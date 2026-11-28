@@ -5028,6 +5028,20 @@ window.rtView = {
               <input id="searchInput" class="form-control"
                 placeholder="Type e.g. 'Number System', 'Synonyms', 'demo'..." />
               <div class="small subtle mt-2">Search results open the selected test directly. To look inside every file's questions, explanations &amp; concept pages, press “Search inside tests” below.</div>
+              <div class="sxl" id="sxLoader" data-state="idle">
+                <button type="button" class="sxl-btn" id="sxLoadBtn" aria-live="polite">
+                  <span class="sxl-fill"></span>
+                  <span class="sxl-ic" aria-hidden="true">
+                    <svg class="sxl-i-bolt" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+                    <svg class="sxl-i-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="sxl-txt"><b class="sxl-t">Load all tests</b><small class="sxl-s">Preload every file once — then search is instant</small></span>
+                  <span class="sxl-pct">0%</span>
+                </button>
+                <button type="button" class="sxl-x" id="sxLoadCancel" title="Cancel loading" hidden>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+                </button>
+              </div>
             </div>
             <div class="col-12 col-lg-6">
               <div class="glass p-3">
@@ -6311,6 +6325,7 @@ window.rtView = {
          existing nodes (no node churn), match highlighting via the CSS Custom Highlight API
          (no <mark> wrapping), updates batched into one requestAnimationFrame. */
       var SXE = null;
+      var SXE_LOADER = null;   // the subject-level "Load tests" button
       var SXE_SUB = null;   // the subject-level "Search inside tests" box (created once, re-scoped per subject)
       const sxeFiles = (topics) => { const s = new Set(); topics.forEach(tg => tg.subtopics.forEach(st => { if (st.file) s.add(st.file); })); return Array.from(s); };
       var SXE_BOUND = false;
@@ -6346,6 +6361,7 @@ window.rtView = {
                 <button type="button" class="ssx-clear" data-act="gclear" aria-label="Clear search" tabindex="-1">${SXE_X}</button>
               </label>
             </div>
+            ${sxlMarkup('', 'sxl-wide sxl-sm')}
             <div class="sx-wrap ssx-gcontent" data-role="gcontent" hidden></div>` : '';
 
           parts.push(`
@@ -6403,6 +6419,7 @@ window.rtView = {
           };
           if (g.gbar) g.chip = sxeText(g.gbar.querySelector('[data-role="gchip"]'));
           g.cs = null;
+          g.loader = sxlBind(col.querySelector('.sxl'), sxeFiles([tg]), tg.name);   // "Load tests" for THIS group only
           const cw = col.querySelector('[data-role="gcontent"]');
           if (cw && g.input) g.cs = createContentSearch(cw, g.input, sxeFiles([tg]), tg.name, true);   // "Search inside tests" for THIS group only
           g.rows = Array.prototype.map.call(rowEls, (el, si) => {
@@ -6425,6 +6442,8 @@ window.rtView = {
         const subFiles = sxeFiles(subject.topics);
         if (!SXE_SUB) SXE_SUB = createContentSearch($('sxeContent'), input, subFiles, subject.title, true);   // …and for the whole SUBJECT
         else SXE_SUB.setScope(subFiles, subject.title);
+        if (!$('sxeLoader')) $('sxeBar').insertAdjacentHTML('afterend', sxlMarkup('sxeLoader', 'sxl-wide'));
+        if (!SXE_LOADER) SXE_LOADER = sxlBind($('sxeLoader'), subFiles, subject.title); else SXE_LOADER.setScope(subFiles, subject.title);
         sxeText($('sxeEmptyName')).nodeValue = subject.title;
         $('sxeBar').classList.remove('has-q');
         $('sxeEmpty').classList.remove('is-on');
@@ -6741,6 +6760,7 @@ window.rtView = {
         let gen = 0;               // bumped whenever the scope changes, so an old scan loop stops itself
         let shownAt = 0;           // when the results box was last drawn (used to ignore accidental taps on a freshly appeared button)
 
+        const isReady = () => FILES.length > 0 && FILES.every(f => cache.has(f));   // every file of THIS box's scope is cached
         const cache = SX_SHARED.cache;   // fileKey -> { status:'ok'|'missing'|'bad', entries:[] } (shared, so a file is never read twice)
         let pumping = false, paused = false, active = false, stopped = false, inflight = Promise.resolve();   // active = user pressed "Search inside tests"
         let lastQ = '', sig = '', shown = PAGE, typeTimer = null, renderTimer = null;
@@ -6816,12 +6836,12 @@ window.rtView = {
         }
 
         /* ---------- loader (scripts share window.TEST_DATA, so strictly one at a time) ---------- */
-        function loadOne(fileKey) {
+        function loadOne(fileKey, srcOverride) {
           return new Promise(resolve => {
             const prev = window.TEST_DATA;
             window.TEST_DATA = undefined;
             const s = document.createElement('script');
-            s.src = 'scripts/' + fileKey + '.js';
+            s.src = srcOverride || ('scripts/' + fileKey + '.js');
             let done = false;
             const finish = (status) => {
               if (done) return;
@@ -7231,6 +7251,16 @@ window.rtView = {
           const my = ++rd.token;
           rd.pos = pos; rd.groups = 0; rd.cur = 0;
           const h = rd.hits[pos].e, meta = META[rd.fk] || {};
+          {   // each reader page = its own ink page for the screen pen
+            const rk = 'rd|' + rd.fk + '|' + h.kind + '|' + h.n, rfk = rd.fk, rkind = h.kind, rn = h.n;
+            window.__sxRInfo = window.__sxRInfo || {};
+            window.__sxRInfo[rk] = {
+              title: (meta.subtopicName || rd.fk) + ' — ' + h.label + (h.kind === 'c' ? ' (concept page)' : ' (question)'),
+              go: async () => { if (!rd || rd.fk !== rfk) return; const i = rd.hits.findIndex(x => x.e.kind === rkind && x.e.n === rn); if (i > -1) await showPage(i); }
+            };
+            window.__sxRk = rk;
+            try { if (window.screenPen && window.screenPen.sync) window.screenPen.sync(); } catch (e) { }
+          }
           rq('ic').textContent = h.kind === 'c' ? '📖' : '❓';
           rq('chips').innerHTML = '<span class="sx-tag sx-t-' + (h.kind === 'c' ? 'c' : 'q') + '">' + escapeHtml(h.label) + ' · ' + (h.kind === 'c' ? 'Concept page' : 'Question') + '</span>';
           rq('title').textContent = meta.subtopicName || rd.fk;
@@ -7289,6 +7319,8 @@ window.rtView = {
         function closeReader() {
           if (!rd) return;
           rd = null;
+          window.__sxRk = null;
+          try { if (window.screenPen && window.screenPen.sync) window.screenPen.sync(); } catch (e) { }
           rawHold = null;
           rdEl.hidden = true;
           rq('body').innerHTML = '';
@@ -7326,6 +7358,7 @@ window.rtView = {
         inp.addEventListener('focus', wake);
         inp.addEventListener('input', () => {
           if (manual && active) { gen++; pumping = false; active = false; stopped = false; paused = false; }   // new text -> back to "press Search inside tests"
+          if (isReady() && !active) { active = true; stopped = false; paused = false; }              // all files preloaded -> search runs by itself
           wake();
           clearTimeout(typeTimer);
           typeTimer = setTimeout(render, 220);
@@ -7334,6 +7367,49 @@ window.rtView = {
         /* ---------- scope control (used by the subject / topic-group search boxes) ---------- */
         const api = {
           pause() { paused = true; },
+          refresh() {                              // called after a bulk preload: everything is cached, show results now
+            if (isReady() && inp.value.trim().length >= MIN_CHARS && !rd) { active = true; stopped = false; paused = false; }
+            sig = ''; scheduleRender();
+          },
+          /* Bulk preload: warms the HTTP cache with 8 parallel downloads while a second loop parses
+             each file as soon as it has arrived (parsing must stay one-at-a-time: scripts share window.TEST_DATA). */
+          async preloadAll(onProgress, token, filesArg) {
+            const files = (filesArg || SX_ALL_FILES).slice(), N = files.length;
+            const todo = files.filter(f => !cache.has(f));
+            let warmed = N - todo.length, parsed = N - todo.length;
+            const tick = () => onProgress && onProgress(N ? Math.round((warmed + parsed) / (2 * N) * 100) : 100, files.filter(f => cache.has(f)).length, N);
+            const urls = [];
+            let lastYield = performance.now();
+            const defs = todo.map(() => { let res; const p = new Promise(r => { res = r; }); return { p, res }; });
+            token.release = () => defs.forEach(d => d.res());
+            tick();
+            let wi = 0;
+            const worker = async () => {
+              while (wi < todo.length && !token.cancelled) {
+                const i = wi++;
+                try {   // download ONCE; the parser then runs it from memory (no second request)
+                  const r = await fetch('scripts/' + todo[i] + '.js', { cache: 'force-cache' });
+                  if (r.ok) urls[i] = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: 'text/javascript' }));
+                } catch (e) { /* e.g. file:// — falls back to the normal script tag */ }
+                warmed++; defs[i].res(); tick();
+              }
+            };
+            const workers = []; for (let w = 0; w < 32; w++) workers.push(worker());
+            for (let i = 0; i < todo.length; i++) {
+              await defs[i].p;
+              if (token.cancelled) break;
+              const f = todo[i];
+              await enqueue(() => (cache.has(f) ? undefined : loadOne(f, urls[i])));
+              if (urls[i]) { URL.revokeObjectURL(urls[i]); urls[i] = null; }
+              parsed++; tick();
+              if (performance.now() - lastYield > 40) {          // only yield when we've held the page for 40ms
+                await new Promise(r => setTimeout(r, 0)); lastYield = performance.now();
+              }
+            }
+            token.cancelled = true; token.release();
+            await Promise.all(workers);
+            return files.filter(f => cache.has(f)).length === N;
+          },
           setScope(files, label) {                 // new subject/group: start clean (nothing scanned, box hidden)
             gen++; pumping = false; paused = false; active = false; stopped = false;
             FILES = (files || []).slice(); SCOPE = new Set(FILES); scopeLabel = label || '';
@@ -7354,7 +7430,60 @@ window.rtView = {
         SX_SHARED.insts.push(api);
         return api;
       }
-      createContentSearch($('contentSearch'), $('searchInput'), null, '');   // the main-page box: whole portal
+      const SX_MAIN = createContentSearch($('contentSearch'), $('searchInput'), null, '');   // the main-page box: whole portal
+
+      /* ========= "Load all tests" buttons — main page, whole subject, or one topic group ========= */
+      function sxlMarkup(id, cls) {
+        return '<div class="sxl ' + (cls || '') + '"' + (id ? ' id="' + id + '"' : '') + ' data-state="idle">' +
+          '<button type="button" class="sxl-btn" aria-live="polite"><span class="sxl-fill"></span>' +
+          '<span class="sxl-ic" aria-hidden="true"><svg class="sxl-i-bolt" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>' +
+          '<svg class="sxl-i-check" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>' +
+          '<span class="sxl-txt"><b class="sxl-t">Load all tests</b><small class="sxl-s"></small></span><span class="sxl-pct">0%</span></button>' +
+          '<button type="button" class="sxl-x" title="Cancel loading" hidden><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg></button></div>';
+      }
+      function sxlBind(root, files0, label0) {
+        if (!root || typeof SX_MAIN === 'undefined' || !SX_MAIN) return null;
+        const btn = root.querySelector('.sxl-btn'), stop = root.querySelector('.sxl-x');
+        const T = btn.querySelector('.sxl-t'), S = btn.querySelector('.sxl-s'), P = btn.querySelector('.sxl-pct');
+        let FILES = (files0 || []).slice(), LABEL = label0 || '', token = null, running = false;
+        const loadedN = () => FILES.filter(f => SX_SHARED.cache.has(f)).length;
+        const set = (state, title, sub, pct) => {
+          root.dataset.state = state; T.textContent = title; S.textContent = sub;
+          P.textContent = pct + '%'; root.style.setProperty('--p', pct + '%');
+          stop.hidden = state !== 'loading';
+        };
+        const show = () => {                                  // idle / resume / done, depending on what is already cached
+          const n = loadedN(), N = FILES.length, pct = N ? Math.round(n / N * 100) : 0;
+          if (N && n === N) {
+            const skipped = FILES.filter(f => { const r = SX_SHARED.cache.get(f); return r && r.status !== 'ok'; }).length;
+            set('done', (LABEL ? LABEL + ': all ' : 'All ') + N + ' tests ready', 'Instant search is on' + (skipped ? ' · ' + skipped + ' file' + (skipped === 1 ? '' : 's') + ' skipped' : ''), 100);
+          } else if (n > 0) set('idle', 'Resume loading', n + ' of ' + N + ' files loaded so far', pct);
+          else set('idle', LABEL ? 'Load ' + LABEL + ' tests' : 'Load all tests', 'Preload ' + N + ' file' + (N === 1 ? '' : 's') + (LABEL ? ' of this section' : '') + ' — then search is instant', 0);
+        };
+        async function start() {
+          if (running || (FILES.length && loadedN() === FILES.length)) return;
+          running = true;
+          const tk = token = { cancelled: false, release: null };
+          SX_SHARED.insts.forEach(i => i.pause && i.pause());           // stop the slow background scan; this loader takes over
+          set('loading', 'Loading tests…', 'Starting…', 0);
+          try {
+            await SX_MAIN.preloadAll((pct, n, N) => { if (tk === token) set('loading', 'Loading tests…', n + ' of ' + N + ' files', pct); }, tk, FILES);
+          } catch (e) { /* fall through */ }
+          running = false;
+          if (tk === token) show();
+          SX_SHARED.insts.forEach(i => i.refresh && i.refresh());
+        }
+        btn.addEventListener('click', start);
+        stop.addEventListener('click', () => { if (token) { token.cancelled = true; if (token.release) token.release(); } });
+        show();
+        return {
+          setScope(files, label) {                              // new subject: cancel any running load and start clean
+            if (token) { token.cancelled = true; if (token.release) token.release(); }
+            token = null; running = false; FILES = (files || []).slice(); LABEL = label || ''; show();
+          }
+        };
+      }
+      sxlBind($('sxLoader'), SX_ALL_FILES, '');                  // main page: every file
 
       /* ========= ENGINE LOADER (data-driven external scripts) ========= */
       function loadScript(src) {
@@ -21556,6 +21685,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
      page's own (empty or previous) ink; X clears only the page you are on. */
   var viewStore = {}, viewKey = 'g', exporting = false;
   function whichView() {
+    if (window.__sxRk) return { key: window.__sxRk, pos: 1e9, kind: 'r' };      // "Found inside tests" reader: one ink page per reader page
     try {
       var eng = document.getElementById('engineView'), st = window.state;
       if (st && st.qIds && st.qIds.length && eng && eng.classList.contains('active')) {
@@ -21607,7 +21737,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
      One record per question / concept page. Ink is anchored to page elements, which can't be stored, so each
      anchor is saved as a small description (card key / id / unique class) and re-attached when that page shows. */
   var _onDirty = null;
-  function markDirty() { if (_onDirty && viewKey && viewKey !== 'g') { try { _onDirty(viewKey, svSig()); } catch (e) { } } }
+  function markDirty() { if (_onDirty && viewKey && viewKey !== 'g' && String(viewKey).indexOf('rd|') !== 0) { try { _onDirty(viewKey, svSig()); } catch (e) { } } }
   function ancDesc(a) {
     if (!a) return null;
     if (a._ck) return { c: a._ck };
@@ -22226,6 +22356,41 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     return composePage(cap, list, bg);
   }
 
+  /* "Found inside tests" reader popup: ink drawn there is stored in screen coordinates ('g' page),
+     so the page behind it = a screenshot of the popup covering the whole viewport. */
+  async function readerPageShot(o, bg) {          // make sure the reader shows page o.key, then screenshot it
+    if (!readerOpen()) return null;
+    if (window.__sxRk !== o.key) {
+      var inf = (window.__sxRInfo || {})[o.key];
+      if (inf && inf.go) { try { await inf.go(); } catch (e) { } await sleep(600); syncView(); }
+    }
+    if (window.__sxRk !== o.key) return null;
+    return readerShot(bg);
+  }
+  function readerOpen() { var o = document.querySelector('.sxp-overlay:not([hidden])'); return !!(o && o.getClientRects().length); }
+  async function readerShot(bgCol) {
+    var ov = document.querySelector('.sxp-overlay:not([hidden])');
+    if (!ov || !window.html2canvas) return null;
+    var sc = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    var cs = document.createElement('style');
+    cs.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;content-visibility:visible!important}';
+    document.head.appendChild(cs);
+    await sleep(60);
+    try {
+      var cv = await withSafeColors(function () { return html2canvas(ov, {
+        scale: sc, backgroundColor: bgCol, useCORS: true, allowTaint: false, logging: false,
+        x: 0, y: 0, width: window.innerWidth, height: window.innerHeight, windowWidth: window.innerWidth, windowHeight: window.innerHeight, scrollX: 0, scrollY: 0,
+        ignoreElements: function (el) {
+          var c = typeof el.className === 'string' ? el.className : '';
+          return (el.id && el.id.indexOf('sp-') === 0) || el.id === 'google_translate_element' || c.indexOf('goog-te') > -1 || c.indexOf('skiptranslate') > -1 || el.tagName === 'IFRAME';
+        },
+        onclone: function (doc) { try { fixClone(doc); } catch (e) { } }
+      }); });
+      return { canvas: cv, sc: sc, aob: function () { return null; } };
+    } catch (e) { console.error('reader capture failed', e); return null; }
+    finally { cs.remove(); }
+  }
+
   async function runExportSV(sel) {                  // Save PDF while the single-screen view is open: capture each card itself
     if (exporting) return;
     sel = sel.slice().sort(function (a, b) { return a.pos - b.pos; });
@@ -22240,6 +22405,11 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
       for (var si = 0; si < sel.length; si++) {
         var o = sel[si];
         toast('Making PDF…  page ' + (si + 1) + ' of ' + sel.length, true);
+        if (o.kind === 'r') {
+          var rBg = pdfBg !== 'auto' ? BG[pdfBg] : bodyBg(), rShot = haveH2C ? await readerPageShot(o, rBg) : null;
+          (viewStore[o.key] ? viewStore[o.key].pages.filter(hasInk) : []).forEach(function (pg) { imgs.push(rShot ? composePage(rShot, pg.items, rBg) : plainPage(pg.items, pickBg([pg.items]), scale)); });
+          continue;
+        }
         if (o.kind === 'g') {
           (viewStore.g ? viewStore.g.pages.filter(hasInk) : []).forEach(function (pg) { imgs.push(plainPage(pg.items, pickBg([pg.items]), scale)); });
           continue;
@@ -22282,17 +22452,18 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
       for (var si = 0; si < sel.length; si++) {
         var o = sel[si], cap = null;
         toast('Making PDF…  page ' + (si + 1) + ' of ' + sel.length, true);
-        if (o.kind !== 'g' && viewKey !== o.key && typeof openSeq === 'function') {
+        if (o.kind !== 'g' && o.kind !== 'r' && viewKey !== o.key && typeof openSeq === 'function') {
           try { openSeq(o.pos); } catch (e) { console.error(e); }
           await sleep(650); syncView();
         }
         var v = viewStore[o.key], inkPages = v ? v.pages.filter(hasInk) : [];
-        if (o.kind !== 'g' && viewKey === o.key && haveH2C && window.html2canvas) {
+        if (o.kind !== 'g' && o.kind !== 'r' && viewKey === o.key && haveH2C && window.html2canvas) {
           var anchors = [];
           inkPages.forEach(function (pg) { pg.items.forEach(function (it) { var a = it.anc || null; if (anchors.indexOf(a) < 0) anchors.push(a); }); });
           try { cap = await captureView(o.kind, pdfBg !== 'auto' ? BG[pdfBg] : bodyBg(), anchors); } catch (e) { console.error('capture failed', e); capFail++; }
           if (!cap) capFail++;
         }
+        if (o.kind === 'r' && haveH2C) cap = await readerPageShot(o, pdfBg !== 'auto' ? BG[pdfBg] : bodyBg());
         var lists = inkPages.length ? inkPages.map(function (pg) { return pg.items; }) : [[]];
         lists.forEach(function (lst) {
           if (cap) imgs.push(composePage(cap, lst, pdfBg !== 'auto' ? BG[pdfBg] : bodyBg()));
@@ -22339,7 +22510,12 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     }
     if (svOn()) { var have = {}; svCards().forEach(function (r) { have[r.el._ck] = 1; }); out = out.filter(function (o) { return have[o.key]; }); }
     if (inkCount(viewStore.g)) out.push({ key: 'g', kind: 'g', pos: 1e9, icon: '🖥️', tag: 'Other', title: 'Writing made outside the questions (home / other screens)' });
-    if (svOn()) { var sk = svInkByCard(); out.forEach(function (o) { o.ink = o.kind === 'g' ? inkCount(viewStore.g) : (sk[o.key] || 0); }); }
+    Object.keys(viewStore).forEach(function (k) {       // writing made on pages of the "Found inside tests" reader
+      if (k.indexOf('rd|') !== 0 || !inkCount(viewStore[k])) return;
+      var inf = (window.__sxRInfo || {})[k];
+      out.push({ key: k, kind: 'r', pos: 1e9, icon: '🔎', tag: 'Search', title: inf ? inf.title : 'Search result page' });
+    });
+    if (svOn()) { var sk = svInkByCard(); out.forEach(function (o) { o.ink = o.kind === 'g' ? inkCount(viewStore.g) : o.kind === 'r' ? inkCount(viewStore[o.key]) : (sk[o.key] || 0); }); }
     else out.forEach(function (o) { o.ink = inkCount(viewStore[o.key]); });
     return out;
   }
@@ -22656,7 +22832,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   /* ───────── go ───────── */
   setup(); sizeTrail(); applyCursor(); refreshBar();
   viewStore.g = { pos: 1e9, kind: 'g', pages: pages, cur: cur };
-  window.screenPen = { savePDF: savePDF, newPage: newPage, setMode: setMode, clear: clearAll, undo: undo, redo: redo };
+  window.screenPen = { sync: syncView, savePDF: savePDF, newPage: newPage, setMode: setMode, clear: clearAll, undo: undo, redo: redo };
 })();
 </script>
 
@@ -27410,6 +27586,49 @@ html:not(#px) .sx-run:active:not(:disabled){transform:translateY(0) scale(.98)}
 html:not(#px) .sx-run.is-off{cursor:default;box-shadow:none;background:var(--px-soft,#eef2ff);color:var(--px-accent,#2f54eb)!important;border:1px solid rgba(111,140,255,.3)}
 html:not(#px) .sx-run.sx-stop{background:rgba(239,68,68,.12);color:#ef4444!important;border:1px solid rgba(239,68,68,.4);box-shadow:none}
 html:not(#px) .sx-run.sx-stop:hover{background:rgba(239,68,68,.2);transform:translateY(-1px)}
+
+/* ===== "Load all tests" preload button ===== */
+html:not(#px) .sxl{--p:0%;display:flex;align-items:stretch;gap:.5rem;margin-top:.85rem;max-width:520px}
+html:not(#px) .sxl-btn{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:.85rem;padding:.75rem 1rem;border-radius:18px;border:1px solid rgba(111,140,255,.35);
+  cursor:pointer;text-align:left;overflow:hidden;isolation:isolate;color:var(--px-accent,#2f54eb);
+  background:linear-gradient(135deg,rgba(79,107,255,.10),rgba(124,92,255,.10));box-shadow:0 10px 24px -14px rgba(79,107,255,.8),inset 0 1px 0 rgba(255,255,255,.5);
+  transition:transform .2s,box-shadow .25s,border-color .25s}
+html:not(#px) .sxl-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 30px -14px rgba(79,107,255,1),inset 0 1px 0 rgba(255,255,255,.5);border-color:rgba(111,140,255,.7)}
+html:not(#px) .sxl-btn:active{transform:translateY(0) scale(.985)}
+html:not(#px) .sxl-fill{position:absolute;inset:0;z-index:-1;width:var(--p);background:linear-gradient(90deg,#4f6bff,#8b5cf6,#f5b942);opacity:0;transition:width .35s ease,opacity .25s}
+html:not(#px) .sxl-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);background-size:200% 100%;animation:sxlShine 1.4s linear infinite}
+html:not(#px) .sxl-ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,#4f6bff,#7c5cff);box-shadow:0 8px 16px -8px rgba(79,107,255,.9),inset 0 1px 0 rgba(255,255,255,.35);transition:background .3s}
+html:not(#px) .sxl-wide{max-width:none}
+html:not(#px) .sxl-sm{margin:.6rem 0 .2rem}
+html:not(#px) .sxl-sm .sxl-btn{padding:.5rem .8rem;border-radius:14px;gap:.65rem}
+html:not(#px) .sxl-sm .sxl-ic{width:32px;height:32px;border-radius:10px}
+html:not(#px) .sxl-sm .sxl-t{font-size:.85rem}
+html:not(#px) .sxl-sm .sxl-x{width:42px;border-radius:13px}
+html:not(#px) .sxl-i-check{display:none}
+html:not(#px) .sxl-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+html:not(#px) .sxl-t{font-size:.95rem;font-weight:800;color:inherit}
+html:not(#px) .sxl-s{font-size:.74rem;font-weight:600;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#px) .sxl-pct{flex:none;min-width:3.4rem;text-align:center;padding:.3rem .6rem;border-radius:99px;font-size:.82rem;font-weight:800;font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.75);border:1px solid rgba(111,140,255,.3);color:var(--px-accent,#2f54eb)}
+html:not(#px) .sxl-x{flex:none;width:52px;border-radius:16px;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.12);color:#ef4444;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s}
+html:not(#px) .sxl-x:hover{background:rgba(239,68,68,.22);transform:translateY(-1px)}
+html:not(#px) .sxl-x[hidden]{display:none}
+/* loading */
+html:not(#px) .sxl[data-state="loading"] .sxl-btn{cursor:progress;border-color:rgba(111,140,255,.6)}
+html:not(#px) .sxl[data-state="loading"] .sxl-fill{opacity:.28}
+html:not(#px) .sxl[data-state="loading"] .sxl-i-bolt{animation:sxlPulse 1s ease-in-out infinite}
+/* done */
+html:not(#px) .sxl[data-state="done"] .sxl-btn{cursor:default;border-color:rgba(34,197,94,.55);color:#15803d;background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(16,185,129,.10));box-shadow:0 10px 24px -14px rgba(34,197,94,.8)}
+html:not(#px) .sxl[data-state="done"] .sxl-btn:hover{transform:none}
+html:not(#px) .sxl[data-state="done"] .sxl-ic{background:linear-gradient(135deg,#22c55e,#10b981)}
+html:not(#px) .sxl[data-state="done"] .sxl-i-bolt{display:none}
+html:not(#px) .sxl[data-state="done"] .sxl-i-check{display:block}
+html:not(#px) .sxl[data-state="done"] .sxl-pct{color:#15803d;border-color:rgba(34,197,94,.4)}
+@keyframes sxlShine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes sxlPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){html:not(#px) .sxl-fill::after,html:not(#px) .sxl-i-bolt{animation:none!important}}
+@media (max-width:520px){html:not(#px) .sxl-s{white-space:normal}}
 html:not(#px) .sx-idle{display:flex;align-items:center;gap:.85rem;padding:1rem 1.05rem;border-radius:16px;border:1px dashed rgba(111,140,255,.45);background:var(--px-soft,#eef2ff)}
 html:not(#px) .sx-idle-ic{font-size:1.5rem}
 html:not(#px) .sx-idle b{display:block;color:var(--px-ink,#0e1526);font-size:.95rem}
@@ -27445,6 +27664,18 @@ html:not(#px) .sx-snip .sx-txt{flex:1 1 auto}
 
 /* ═══ reader popup ═══ */
 html.sxp-lock,html.sxp-lock body{overflow:hidden!important}
+/* Screen pen / blackboard (Space) must stay ABOVE the "Found inside tests" reader popup (z 2147483000) */
+html.sxp-lock #sp-canvas{z-index:2147483100!important}
+html.sxp-lock #sp-live{z-index:2147483110!important}
+html.sxp-lock #sp-trail{z-index:2147483190!important}
+html.sxp-lock #sp-ring,html.sxp-lock #sp-laser{z-index:2147483200!important}
+html.sxp-lock #sp-text{z-index:2147483400!important}
+html.sxp-lock #sp-bar,html.sxp-lock #sp-fab{z-index:2147483500!important}
+html.sxp-lock #sp-selbar{z-index:2147483520!important}
+html.sxp-lock #sp-shapes{z-index:2147483550!important}
+html.sxp-lock #sp-toast{z-index:2147483600!important}
+html.sxp-lock #sp-pick{z-index:2147483620!important}
+html.sxp-lock #sp-help{z-index:2147483640!important}
 html:not(#px) .sxp-overlay[hidden]{display:none!important}
 html:not(#px) .sxp-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:clamp(8px,3vw,32px);
   background:rgba(8,12,26,.72);animation:sxpFade .18s ease both}
