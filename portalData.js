@@ -180,5 +180,26 @@ const PORTAL_DATA = [
         ]
       }
     ]
+  },
+  {
+    title: "Computer Awareness",
+    colorClass: "Computer_Awareness",
+    topics: [
+      {
+        name: "Computer Awareness",
+        subtopics: [
+          { name: "1. Computer History and Generations", file: "Computer_Awareness/Computer_Awareness/Computer_History_and_Generations" },
+          { name: "2. Computer Networks", file: "Computer_Awareness/Computer_Awareness/Computer_Networks" },
+          { name: "3. Hardware and IO Devices", file: "Computer_Awareness/Computer_Awareness/Hardware_and_IO_Devices" },
+          { name: "4. Internet and Computer Security", file: "Computer_Awareness/Computer_Awareness/Internet_and_Computer_Security" },
+          { name: "5. Memory and Storage", file: "Computer_Awareness/Computer_Awareness/Memory_and_Storage" },
+          { name: "6. MS Office and DBMS", file: "Computer_Awareness/Computer_Awareness/MS_Office_and_DBMS" },
+          { name: "7. Number System", file: "Computer_Awareness/Computer_Awareness/Number_System" },
+          { name: "8. Programming Languages and Translators", file: "Computer_Awareness/Computer_Awareness/Programming_Languages_and_Translators" },
+          { name: "9. Software and Operating System", file: "Computer_Awareness/Computer_Awareness/Software_and_Operating_System" },
+          { name: "10. Types of Computers", file: "Computer_Awareness/Computer_Awareness/Types_of_Computers" }
+        ],
+      }
+    ]
   }
 ];
