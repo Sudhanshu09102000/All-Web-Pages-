@@ -14,7 +14,7 @@
   <meta name="author" content="Sudhanshu Sharma" />
   <meta name="copyright" content="© 2026 Sudhanshu Sharma. All Rights Reserved." />
   <meta name="robots" content="noarchive" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap"></noscript>
 
   <!-- ===== Content protection: styles ===== -->
   <style id="ssProtectCss">
@@ -122,12 +122,103 @@
   </script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0d1117" />
-  <script>try{if(localStorage.getItem("gpPerfBoost")!=="0")document.documentElement.classList.add("perf-boost");}catch(e){document.documentElement.classList.add("perf-boost");}</script>
+  <script>try{if(!localStorage.getItem("gpPerfV2")){localStorage.setItem("gpPerfV2","1");localStorage.removeItem("gpPerfBoost");}if(localStorage.getItem("gpPerfBoost")!=="0")document.documentElement.classList.add("perf-boost");}catch(e){document.documentElement.classList.add("perf-boost");}</script>
 <script>/* gp-lag: lets background pollers skip a tick while the finger is scrolling/touching (keeps scroll at full frame-rate) */
 (function(){var until=0;function m(){until=Date.now()+180;}
 addEventListener("scroll",m,{passive:true,capture:true});addEventListener("touchmove",m,{passive:true,capture:true});
 window.__gpBusy=function(){return Date.now()<until;};
 window.__gpEvery=function(fn,ms){return setInterval(function(){if(document.hidden||window.__gpBusy())return;fn();},ms);};})();</script>
+<!-- ===== GP-TURBO: performance core (batched observers, hidden-tab pause, lazy third-party loader) ===== -->
+<style id="gpTurboCss">
+  /* always-on, safe wins (work even if "Performance Boost" toggle is off) */
+  html.gp-hidden *, html.gp-hidden *::before, html.gp-hidden *::after { animation-play-state: paused !important; }
+  html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+  img, video, canvas { max-width: 100%; }
+  img { content-visibility: auto; }
+  /* decorative infinite animations are pure GPU/CPU cost: off in Perf Boost (default) */
+  html.perf-boost .ctb-cta::before, html.perf-boost .ctb-cta-icon,
+  html.perf-boost .bm-rb-orb, html.perf-boost .bm-rb-star, html.perf-boost #bmResultBg::after,
+  html.perf-boost .sxl-fill::after { animation: none !important; }
+  /* long lists/panels: skip layout+paint work for off-screen blocks */
+  html.perf-boost .subject-card, html.perf-boost .topic-btn, html.perf-boost .subtopic-btn { contain: layout paint style; }
+  /* body-level scroll chaining: stops accidental pull-to-refresh on phones (refresh is confirmed instead) */
+  html, body { overscroll-behavior-y: none; }
+  /* refresh-confirm dialog */
+  #gpRfOv { position: fixed; inset: 0; z-index: 2147483647; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(2,6,23,.6); }
+  #gpRfOv.show { display: flex; }
+  #gpRfBox { width: min(92vw, 380px); background: #fff; color: #0f172a; border-radius: 18px; padding: 22px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,.35); font-family: Inter, system-ui, sans-serif; text-align: center; }
+  html[data-gp-theme="Good Board"] #gpRfBox, html:not(.lite-mode) #gpRfBox { background: #111827; color: #e5e7eb; }
+  #gpRfBox h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; }
+  #gpRfBox p { margin: 0 0 16px; font-size: .92rem; opacity: .8; line-height: 1.45; }
+  #gpRfBox .gpRfRow { display: flex; gap: 10px; }
+  #gpRfBox button { flex: 1; border: 0; border-radius: 12px; padding: 12px 10px; font-weight: 700; font-size: .95rem; cursor: pointer; }
+  #gpRfStay { background: #2563eb; color: #fff; }
+  #gpRfGo { background: rgba(100,116,139,.18); color: inherit; }
+</style>
+<script id="gpTurboJs">
+(function () {
+  var root = document.documentElement;
+
+  /* (a) pause every CSS animation while the tab is hidden */
+  document.addEventListener('visibilitychange', function () { root.classList.toggle('gp-hidden', document.hidden); });
+
+  /* (b) MutationObserver batching: dozens of observers watch document.body. Instead of
+         running every callback on every tiny DOM change, records are queued and each
+         callback fires at most once per ~100 ms (and waits while the user is scrolling). */
+  var NativeMO = window.MutationObserver;
+  if (NativeMO && !NativeMO.__gp) {
+    var GpMO = function (cb) {
+      var q = [], t = 0, defers = 0, self = this;
+      var real = new NativeMO(function (recs) {
+        for (var i = 0; i < recs.length; i++) q.push(recs[i]);
+        if (t) return;
+        schedule();
+      });
+      function schedule() {
+        t = setTimeout(function () {
+          if (window.__gpBusy && window.__gpBusy() && defers < 4) { defers++; return schedule(); }
+          t = 0; defers = 0;
+          var r = q; q = [];
+          if (!r.length) return;
+          try { cb.call(self, r, self); } catch (e) { try { console.error(e); } catch (_) {} }
+        }, 100);
+      }
+      this.observe = function (n, o) { return real.observe(n, o); };
+      this.disconnect = function () { clearTimeout(t); t = 0; q = []; real.disconnect(); };
+      this.takeRecords = function () { var r = q.concat(real.takeRecords()); q = []; return r; };
+    };
+    GpMO.__gp = true;
+    GpMO.prototype = NativeMO.prototype;
+    window.MutationObserver = GpMO;
+  }
+
+  /* (c) lazy loader for heavy third-party libraries (loaded after first paint, never blocks) */
+  var loading = {};
+  window.__gpLoad = function (url, cb) {
+    if (loading[url]) { if (cb) loading[url].push(cb); return; }
+    loading[url] = cb ? [cb] : [];
+    var s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onload = s.onerror = function () { var l = loading[url]; loading[url] = []; l.forEach(function (f) { try { f(); } catch (e) {} }); };
+    document.head.appendChild(s);
+  };
+  var PDF = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  var PDFW = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  window.__gpEnsurePdf = function (cb) {
+    if (window.pdfjsLib) { try { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFW; } catch (e) {} return cb(); }
+    window.__gpLoad(PDF, function () {
+      try { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFW; } catch (e) {}
+      cb();
+    });
+  };
+  window.__gpIdle = function (fn, ms) {
+    function go() { (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 50)); }
+    if (document.readyState === 'complete') setTimeout(go, ms || 1200);
+    else addEventListener('load', function () { setTimeout(go, ms || 1200); });
+  };
+})();
+</script>
+
   <script>document.documentElement.classList.add("lite-mode");</script><!-- launch in Light theme (no dark flash) -->
   <!-- Keeps the page invisible (plain white, no logo) until it is fully parsed and styled, so the half-loaded look never shows -->
   <style id="ssBootGuard">html.ss-boot{background:#fff}html.ss-boot body{visibility:hidden!important}</style>
@@ -146,7 +237,7 @@ window.__gpEvery=function(fn,ms){return setInterval(function(){if(document.hidde
   <!-- Google Fonts: Merriweather + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -6211,16 +6302,9 @@ window.rtView = {
 
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- PDF.js for PDF Tutor panel -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>
-      // Set PDF.js worker
-      if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc =
-          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      }
-    </script>
+    <script>window.__gpIdle(function(){window.__gpEnsurePdf(function(){});},2500);</script>
 
     <!-- Google Translate widget (top right) -->
     <script type="text/javascript">
@@ -6231,8 +6315,7 @@ window.rtView = {
         );
       }
     </script>
-    <script type="text/javascript"
-      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>window.__gpIdle(function(){window.__gpLoad("https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit");},1500);</script>
 
     <!-- Portal data (controls all navigation) -->
     <script src="portalData.js"></script>
@@ -11804,7 +11887,7 @@ window.cpCaptionImages = function (body) {
 
       function loadPdfFile(file) {
         if (!window.pdfjsLib) {
-          alert('PDF.js library not loaded yet. Please wait a moment and try again.');
+          window.__gpEnsurePdf(function () { if (window.pdfjsLib) loadPdfFile(file); else alert('PDF.js library could not be loaded. Please check your connection and try again.'); });
           return;
         }
         const reader = new FileReader();
@@ -12492,7 +12575,7 @@ window.cpCaptionImages = function (body) {
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <!-- PeerJS for P2P Voice -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"></script>
+<script>window.__gpIdle(function(){window.__gpLoad("https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js");},2000);</script>
 
 <script>
 /* ============================================================
@@ -17971,7 +18054,7 @@ body.qa-only-mode #qaToolbarRow {
     }
   }
   enforceTriggerVisibility();
-  setInterval(function(){ if(!document.hidden) enforceTriggerVisibility(); }, 4000); // slower cadence — no DOM thrash
+  setInterval(function(){ if(!document.hidden) enforceTriggerVisibility(); }, 8000); // slower cadence — no DOM thrash
 
   // ── Session Deck: live copy of what the old top bar showed ──
   let deckTimer = null;
@@ -18279,7 +18362,7 @@ body.qa-only-mode #qaToolbarRow {
 })();
 </script>
 
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+
 
 
 
@@ -23293,7 +23376,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     var w = function () { var r = f.apply(this, arguments); try { syncView(); } catch (err) { console.error(err); } return r; };
     w.__sp = true; window[n] = w;
   });
-  setInterval(function () { if (document.hidden || (window.__gpBusy && window.__gpBusy())) return; try { syncView(); svRebind(); checkShift(); } catch (_) {} }, 400);
+  setInterval(function () { if (document.hidden || (window.__gpBusy && window.__gpBusy())) return; try { syncView(); svRebind(); checkShift(); } catch (_) {} }, 1000);
 
   /* ───────── go ───────── */
   setup(); sizeTrail(); applyCursor(); refreshBar();
@@ -23396,7 +23479,7 @@ html.lite-mode #questionText .badge { background: #fff !important; background-im
     var el = document.getElementById(id); if (el) mo.observe(el, { childList: true, characterData: true, subtree: true });
   });
   document.addEventListener('click', soon, true); document.addEventListener('input', soon, true); document.addEventListener('change', soon, true);
-  window.addEventListener('load', soon); setInterval(function () { if (!document.hidden) fix(); }, 4000); soon();
+  window.addEventListener('load', soon); setInterval(function () { if (!document.hidden) fix(); }, 8000); soon();
   window.fixBadgeContrast = fix;
 })();
 </script>
@@ -24880,7 +24963,7 @@ html.tl-no-translate #dualLangDropdown { display: none !important; }
     }
     wasNoTr = off;
   }
-  (window.__gpEvery||setInterval)(sync, 400);
+  (window.__gpEvery||setInterval)(sync, 1000);
   sync();
 })();
 </script>
@@ -25069,7 +25152,7 @@ body.on-concept-page #mobileHintSlot { display: none !important; }
     var cb = document.getElementById('conceptBox');
     if (cb) new MutationObserver(sync).observe(cb, { attributes: true, attributeFilter: ['style', 'class'] });
     sync();
-    (window.__gpEvery||setInterval)(sync, 400); // safety net
+    (window.__gpEvery||setInterval)(sync, 1200); // safety net
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
@@ -25384,7 +25467,7 @@ body.on-concept-page #mobileHintSlot { display: none !important; }
     var vt=$('abVoiceTl'); vt.addEventListener('change',function(){ try{localStorage.setItem('abVoiceTl_'+(vt.dataset.base||''),vt.value);}catch(e){} if(st.playing&&!st.paused) resumeChunk(); });
     $('abTest').addEventListener('click',function(){ testVoice(st.voice,st.voice&&st.voice.lang); });
     $('abTestTl').addEventListener('click',function(){ var l=S().dualLang||''; if(!l) return; testVoice(voiceFor(l),l); });
-    setInterval(function(){ fillTl(false); },1000);
+    (window.__gpEvery||setInterval)(function(){ fillTl(false); },2000);
     var r=$('abRate'); r.addEventListener('input',function(){ setRate(parseFloat(r.value)); });
     r.addEventListener('change',function(){ if(st.playing&&!st.paused) resumeChunk(); });
     var m=$('abMode'); m.value=st.mode; m.addEventListener('change',function(){ st.mode=m.value; try{localStorage.setItem('abMode',st.mode);}catch(e){} if(st.playing&&!st.paused) loadCurrent(); });
@@ -25398,7 +25481,7 @@ body.on-concept-page #mobileHintSlot { display: none !important; }
     } };
     if(!synth){ setSub('Speech is not supported in this browser'); b.disabled=true; b.style.opacity=.6; }
     /* if the learner navigates by hand while playing, follow them */
-    setInterval(function(){
+    (window.__gpEvery||setInterval)(function(){
       if(!st.playing) return;
       var s=S();
       if(!s.conceptView){ stop(); return; }
@@ -25487,7 +25570,7 @@ body.tl-only #conceptBox .cp-tl{border-left:0;padding-left:0;margin-top:0}
     if(row){ row.addEventListener('click',toggle); row.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } }); }
     var mo=new MutationObserver(function(muts){ if(busy) return; soon(); });
     ['conceptBox','questionBox'].forEach(function(id){ var el=$(id); if(el) mo.observe(el,{childList:true,subtree:true}); });
-    (window.__gpEvery||setInterval)(apply,700);   /* picks up language changes */
+    (window.__gpEvery||setInterval)(apply,1500);   /* picks up language changes */
     apply();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
@@ -27399,7 +27482,7 @@ html.lite-mode .sv-chip, html.lite-mode .sv-pill { background: #fff !important; 
     if (rec) { jump(rec.el, false); setCurrent(rec); }
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    clearInterval(SV.langTimer); SV.langTimer = setInterval(langTick, 600);
+    clearInterval(SV.langTimer); SV.langTimer = (window.__gpEvery||setInterval)(langTick, 1500);
     onScroll();
     toast('Single-screen view ON — scroll through all pages. Tap ⟲ to go back.');
   }
@@ -30057,7 +30140,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     decorateSubject();
     startObs();
     if (sp()) sp().onDirty(boardDirty);
-    setInterval(function () { if (AU.uid) { updateDock(); applyAll(false); boardSync(); trackResume(); } }, 2000);   // catches panels that were only shown/hidden
+    (window.__gpEvery||setInterval)(function () { if (AU.uid) { updateDock(); applyAll(false); boardSync(); trackResume(); } }, 3000);   // catches panels that were only shown/hidden
     if (initFb()) { fb.auth.onAuthStateChanged(onAuth); }
     else { renderAll(); console.warn('[accounts] Firebase Auth SDK not available'); }
   }
@@ -30743,7 +30826,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
-  setInterval(function () { if (dirty && !engineActive()) { dirty = false; applyPage(); } }, 600);
+  (window.__gpEvery||setInterval)(function () { if (dirty && !engineActive()) { dirty = false; applyPage(); } }, 1500);
 
   /* ---------- keep the test's own translate (state.dualLang) in step ---------- */
   function syncDock(lang) {
@@ -30992,6 +31075,60 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   html:not(#px) .sx-snip{padding:.45rem .45rem .5rem}
 }
 </style>
+
+<div id="gpRfOv" role="dialog" aria-modal="true" aria-labelledby="gpRfT">
+  <div id="gpRfBox">
+    <h3 id="gpRfT">Refresh this page?</h3>
+    <p>Your current progress on this screen may be lost. Do you really want to reload?</p>
+    <div class="gpRfRow"><button id="gpRfStay" type="button">Stay here</button><button id="gpRfGo" type="button">Yes, refresh</button></div>
+  </div>
+</div>
+<script id="gpRefreshConfirm">
+(function () {
+  var allowUnload = false;      /* set true only after the person confirms */
+  var ov = document.getElementById('gpRfOv');
+  var stay = document.getElementById('gpRfStay');
+  var go = document.getElementById('gpRfGo');
+  var lastFocus = null;
+
+  function open() { lastFocus = document.activeElement; ov.classList.add('show'); try { stay.focus(); } catch (e) {} }
+  function close() { ov.classList.remove('show'); try { if (lastFocus && lastFocus.focus) lastFocus.focus(); } catch (e) {} }
+  function reallyReload() { allowUnload = true; close(); location.reload(); }
+
+  stay.addEventListener('click', close);
+  go.addEventListener('click', reallyReload);
+  ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+
+  /* 1) F5 / Ctrl+R / Cmd+R / Ctrl+Shift+R -> our own confirm box (capture phase, before anything else) */
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    var isReload = k === 'f5' || (c && k === 'r');
+    if (ov.classList.contains('show')) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'Enter' && document.activeElement === go) { e.preventDefault(); reallyReload(); }
+      if (!isReload) return;
+    }
+    if (!isReload) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!e.repeat) { ov.classList.contains('show') ? close() : open(); }
+  }, true);
+
+  /* 2) Browser refresh button, pull-to-refresh, mobile browser menu, tab close:
+        the browser shows its own native "Leave / Reload site?" prompt.
+        (Browsers only allow this after the person has tapped or clicked the page once.) */
+  window.addEventListener('beforeunload', function (e) {
+    if (allowUnload) return;
+    e.preventDefault();
+    e.returnValue = 'Reload site? Changes you made may not be saved.';
+    return e.returnValue;
+  });
+
+  /* 3) make sure the page counts as "interacted with" so browsers honour the prompt */
+  function arm() { try { history.replaceState(history.state, '', location.href); } catch (e) {} }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, arm, { once: true, passive: true, capture: true }); });
+})();
+</script>
+
 </body>
 
 
