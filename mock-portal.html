@@ -29281,6 +29281,11 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     if (!sig || BD.loaded[sig] || BD.loading[sig] || Date.now() < (BD.retry[sig] || 0)) return;
     BD.loading[sig] = true; loadBoard(sig);
   }
+  function clearGuestWork() {
+    clearTimeout(BD.timer); BD.loaded = {}; BD.loading = {}; BD.pending = {}; BD.retry = {};
+    var s = sp(); if (s) s.reset();                 // wipes pen / highlighter / shape ink drawn as a guest
+    clearMarks();                                   // and any text-highlight marks left on screen
+  }
   function boardLogout() {
     clearTimeout(BD.timer); BD.loaded = {}; BD.loading = {}; BD.pending = {}; BD.retry = {};
     var s = sp(); if (s) { try { s.reset(); } catch (e) { console.warn(e); } }
@@ -29322,6 +29327,9 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     }
     if (mode === 'verify' && dlgOpen()) { closeDlg(); toast('✅ Email verified — welcome!'); }
     stopTimers();
+    /* GUEST MODE IS NEVER SAVED: anything drawn/written while logged out is thrown away at login,
+       so it can't be uploaded to (or mixed into) the account. Only the account's own saved data is shown. */
+    if (!AU.uid) { try { clearGuestWork(); } catch (e) { console.warn('[accounts] guest cleanup failed', e); } }
     AU.uid = user.uid; AU.email = user.email || ''; AU.phone = ''; AU.name = user.displayName || AU.name || '';
     var c = cacheLoad(user.uid);
     AU.done = (c && c.done) || {}; AU.hl = (c && c.hl) || {}; if (c && c.name && !AU.name) AU.name = c.name;
