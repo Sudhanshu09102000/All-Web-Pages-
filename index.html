@@ -5455,7 +5455,6 @@ window.rtView = {
           var body = el('span');
           body.appendChild(el('span', 'sxf-tile-name', p.name));
           if (p.desc) body.appendChild(el('span', 'sxf-tile-desc', p.desc));
-          body.appendChild(el('span', 'sxf-tile-host', host(url)));
           a.appendChild(body);
           var ext = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
           ext.setAttribute('class', 'sxf-tile-ext'); ext.setAttribute('viewBox', '0 0 24 24');
