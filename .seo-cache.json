@@ -1,0 +1,558 @@
+{
+ "/general-awareness/": {
+  "hash": "83483a29ba4e4abe5810bebb7a43871fdaa3c4ef",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/": {
+  "hash": "f837972d9669d8e77569bc033c4978662db383c7",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/": {
+  "hash": "418a526cc9edb0cca8f36c946de254e632763349",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/": {
+  "hash": "7fd3330f61901b68cce13e42c56e8bec5ea4d4b3",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/": {
+  "hash": "a2d88215af478ae47e2376ce523f141df1b46494",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/": {
+  "hash": "4c3f9a810a8be0ef7d860ec0b8da784aad6d0399",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/": {
+  "hash": "e4d55844c20371153eeab01c87ac680bf26284a3",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/physics/": {
+  "hash": "4855aeab6c286cd0fde4481b17ad1187d7940734",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/chemistry/": {
+  "hash": "1c6f787fd74ac2f18cd78c41edefd26c358bb8b4",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/biology/": {
+  "hash": "f3acc2d48ba89cca7b56e5dad7757ace3ab7cf7b",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/environment/": {
+  "hash": "eee1286f9d35ffcb6751c89f5c05d14b5ec0fffc",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/": {
+  "hash": "e066433305b54b2085468dd2edbd6ff9ad4fe97d",
+  "lastmod": "2026-11-29"
+ },
+ "/english/": {
+  "hash": "c9f7f766b61f7dd896fe9cc4d29afb569d4240da",
+  "lastmod": "2026-11-29"
+ },
+ "/english/vocabulary/": {
+  "hash": "41cc001efff89604dba7d9c5aa5c80dfb21fb7ed",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/": {
+  "hash": "25e6cd61a9ad9505d00975ec37d5cc7d829944b1",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/general-introduction/": {
+  "hash": "031319f819d9cf43e031a5f884b73bd3f7a2184e",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/geological-structure/": {
+  "hash": "c01f7fa91b5e87b7ad68f2b119bc26ba482bf516",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/geomorphic-regions/": {
+  "hash": "31fa836a5777911a8a09a3644103937912a4dc4e",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/drainage-system/": {
+  "hash": "0fef57f5027d55bb0e3af2f94deb71ace447c55e",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/soils-of-india/": {
+  "hash": "4a5b3eb183de78cc61d97af8bda46ef47bb42ad4",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/agriculture-and-animal-husbandry/": {
+  "hash": "bd93e2b9abc79f0bf84ffb433a59b191bf72b522",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/mineral-resources-in-india/": {
+  "hash": "55c383eb635816cc452ceba53870d9f35cf4584a",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/industry-in-india/": {
+  "hash": "e0e2cb566f9995bf04d6be55c5b03a5313c246e0",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/water-resources-irrigation-and-multipurpose-projects/": {
+  "hash": "8edbf11537898ebc44241e4c329a665dc9a6faf0",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/energy-resources/": {
+  "hash": "e956aa0b46b941c8aa6ceb1c4421ddad49019d29",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/transport-in-india/": {
+  "hash": "a7dfd622eca0409f081399eafda351a7e02f9797",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/geography/state-and-union-territory-of-india/": {
+  "hash": "34cd4a0fe82fb65e5f4a95b62401bc22f9264adc",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/stone-age-metal-age-and-chalcolithic-age/": {
+  "hash": "fece8ff84d40b6894cb6b2e07d92b4e11ab6f7a2",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/indus-valley-civilization/": {
+  "hash": "70b2e0e47415b0fb85024fec1828939d909c1da1",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/vedic-age/": {
+  "hash": "6beab9613d1fdc33aad1856acf29e804ce88e9d2",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/mahajanapadas-and-the-rise-of-magadha/": {
+  "hash": "0a1ed7291701c513d3f46bd6e68288d1a3bd0786",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/mauryan-empire/": {
+  "hash": "7828906911ac459ac430919112468620535302a4",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/post-mauryan-empire/": {
+  "hash": "aae1933e4533825c45bcef1c6c28fbe4e5994f3f",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/buddhism-and-jainism/": {
+  "hash": "066706d268ba0e7d4e0704e61968bdc441c85c0f",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/gupta-period/": {
+  "hash": "3e73dd3f0f18bda50fb78271d5060b8756522143",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/post-gupta-period-and-rajput-dynasties/": {
+  "hash": "0ef8adc3b77c956df385f641a52e495136ba7e10",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/ancient-india/sangam-age-and-kingdoms-of-south-india/": {
+  "hash": "f1fe6ed6a8291ece12192111844ac6bf5b4367c5",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/foreign-invasions-and-medieval-india/": {
+  "hash": "c4905d8f9d13e83fce6c2be126628a6edfe7be66",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/sources-of-medieval-india-and-the-slave-dynasty/": {
+  "hash": "e727abd92b83ed0810025af5d3c552ecb73bea99",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/khilji-and-tughlaq-dynasties/": {
+  "hash": "20b03ff5157bdfc7cd576b28b1ec519eafa3f312",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/sayyid-and-lodhi-dynasties/": {
+  "hash": "2282e79d931a3ae4fbce3af2b5a8d6d8fa539bfb",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/vijayanagar-and-bahmani-kingdoms/": {
+  "hash": "8b6a317d0649b9bb92c129f9e905003e1f02badf",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/babur-humayun-and-sher-shah-suri/": {
+  "hash": "815a4ea67dbdad65f008b05fdae2ff2262d25176",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/akbar-and-jahangir/": {
+  "hash": "4b696540ea1765d19a1ba820ea0b53a29d5f8982",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/shah-jahan-and-aurangzeb/": {
+  "hash": "e725cc89d9c104c45120ceb1b322631f70b56750",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/mughal-administrative-structure/": {
+  "hash": "68ce65b926c5ad4405913ea257f0536e0ce15b94",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/post-mughal-period-later-mughals/": {
+  "hash": "9faceb30c7e4f2923f2068520d8bb3c93e3c9aa8",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/medieval-india/bhakti-sufi-and-maratha/": {
+  "hash": "d842922b17b8ca1d85ca34fcf9b0aed097e50948",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/advent-of-the-europeans/": {
+  "hash": "48948065db2454cb939a64ac9f3f2398f845ebb5",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/autonomous-states-of-the-18th-century/": {
+  "hash": "5b957e8eca4d2edc2a906d7cc27194d5eebf0b58",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/the-british-conquest-of-india/": {
+  "hash": "539343aea011882c4ba5641108a70f0c05066ced",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/expansion-of-british-power/": {
+  "hash": "30cfa81d6132cff1c2fbbe6a7d35c6ce0eb50fb2",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/economic-and-administrative-policies/": {
+  "hash": "e89cbf92503892fb428da66c45a1495eed0f2d3e",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/socio-religious-reform-movements/": {
+  "hash": "8f3a208928a0e8f92da8e7daea8a81b531d535c7",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/peasant-and-tribal-movements/": {
+  "hash": "50a5a7a1e7e3bacfc2849f4d5ea7147d2432db28",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/revolt-of-1857/": {
+  "hash": "3f16217b506cbda3b45435e3e4c1e93ce8f168f7",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/development-of-political-consciousness/": {
+  "hash": "d48fd32c733aa0d462be93ea68e9ea6de16f3869",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/rise-of-indian-nationalism/": {
+  "hash": "8d211dd6fa9428dadda9b81f5f737b5e7681208d",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/second-phase-of-the-national-movement/": {
+  "hash": "c031249fbd48322be010591653e769209285aaa3",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/emergence-of-gandhi/": {
+  "hash": "58940bfba3017c0b23d2fa2a82f58872797d90c4",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/revolutionary-activities/": {
+  "hash": "1167f3c4a283e8ea1eb975d72401cea6815c4a5e",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/freedom-struggle/": {
+  "hash": "7b4f6ad6f9477f5d62a63d48d1574fb1cf283996",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/freedom-struggle-ii-the-1940s-and-partition/": {
+  "hash": "8ae783b707826b4a0bd310fddb7fb8032f575b77",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/modern-india/governor-generals-and-viceroys-of-india/": {
+  "hash": "0161ac38896ae5dce51e74879ed792cb28e40b5c",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/historical-background/": {
+  "hash": "670fe9abf204b1a0de3bae9e4465172fb455ac29",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/making-of-the-constitution/": {
+  "hash": "131b136fa46bc1b4758bd62411e8886f6d4da8ec",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/various-sources-and-salient-features-of-the-constitution/": {
+  "hash": "7a18c1fe433daf95b9b5a4f240ea9ff5b106dfb7",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/preamble-and-schedules/": {
+  "hash": "7fa238c406ef1175e89bf3521b5c42d923501689",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/india-and-its-territory-and-citizenship/": {
+  "hash": "e24fe8a5d6520bc73c04f02eda2c3072dd7839dd",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/fundamental-rights/": {
+  "hash": "79fdda3027ac05e8cd4cc0b97e8461ce50b9c82d",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/directive-principles-of-state-policy/": {
+  "hash": "0e7083a0b13d69917c85682361eed1fb4e205b04",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/fundamental-duties-and-doctrine-of-basic-structure/": {
+  "hash": "6713d217c7d6422d0558aa1f398299fe7b910e12",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/president-of-india/": {
+  "hash": "f8a5c6cb2bb929aff53c04e47cb2c2b0f6071b81",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/vice-president-of-india/": {
+  "hash": "47cf22e793d0f5994f0a716a90a874e3204675aa",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/pm-council-of-ministers-and-attorney-general/": {
+  "hash": "8e2ecbd3000a16784a58bc175f51c1d4888b7290",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/parliament/": {
+  "hash": "7b8304f4ac37d2dffbc15cd21f389996cc49920c",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/state-executive-and-state-legislature/": {
+  "hash": "1901a52939ec770d25e7591a913de7060936b7c9",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/supreme-court-high-court-and-subordinate-court/": {
+  "hash": "8c6b9705fd08d17e6528dcce40c8ca75b6943512",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/centre-state-relations-and-emergency-provisions/": {
+  "hash": "8c515469fe233fef162e525d8e9d83e791936037",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/local-self-government/": {
+  "hash": "d37beef531410e485b60b03507a3487f577bff06",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/scheduled-and-tribal-areas/": {
+  "hash": "4d5716d340856ece6edc1f97f3d8b2132c498f62",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/electoral-system-and-constitutional-bodies/": {
+  "hash": "8c79263680de4f7e2a0a2bc551562775289db156",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/new-criminal-laws-overview/": {
+  "hash": "2d3d7e8489a61953c3dec1d195c4530bf5b654b1",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/bns-offences-and-punishments/": {
+  "hash": "41889a34bcbbcd237868a3f5311a2874b8d90a02",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/bnss-fir-arrest-custody-and-bail/": {
+  "hash": "45b6b142468191b037b878f785528c7b3490cffe",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/polity/bnss-trial-courts-and-technology/": {
+  "hash": "98d821d015ddf56e4287e0b3afb2a8e8408b8e37",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/gdp-gnp-national-income/": {
+  "hash": "b075fde631a979d6a1277377b0f791cce89b5b3c",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/banking-sector/": {
+  "hash": "c66bdbcfa1a2ffdb97b33e9014c17abe2b8d4568",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/capital-market/": {
+  "hash": "8bfe8ae92d3ff1c78374e1b767b106ff44a4b368",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/classification-of-economies/": {
+  "hash": "d6955cf5ad76d0a42f65931191cdac259668b163",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/unemployment-and-poverty/": {
+  "hash": "265080bd98006fb59ea39a84ea2f99399b91860a",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/various-sectors-of-economy/": {
+  "hash": "ab2bea87c57b50a2cd267b3bfec67497a28b5f9f",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/five-year-planning/": {
+  "hash": "39132a0baed6784b9412c7a8df09e2f9182b7a17",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/external-sector-of-india/": {
+  "hash": "719741cc739e5a7a18af87e01cea0516c9175752",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/international-financial-institutions-and-agriculture/": {
+  "hash": "6e2bb6df3450a01234cf77db425d07692c80b11d",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/taxation/": {
+  "hash": "58751527401e85df9993371fc0fd1e5ad5bd67ae",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/budget/": {
+  "hash": "4a23c87a4f982714184abed3d3900f0abe2c76a9",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/inflation-and-types-of-money/": {
+  "hash": "db4c87ca6e7e243102a51ea0f9670f04bce6fbe2",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/industrial-policies-and-industrial-development-in-india/": {
+  "hash": "49ffd15b94da90628b0742b0e02b2ceef878f06e",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/economics/census/": {
+  "hash": "0b070f08e3f1c36b6ca9f0736f56725af14f32a7",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/physics/motion-force-and-energy/": {
+  "hash": "b6c59bbda6b32c80eaf91aba5c9056ff34808826",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/physics/oscillations-waves-and-sound/": {
+  "hash": "8a131561e663fc4892c471badb8d4857d36df875",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/physics/heat-and-thermodynamics/": {
+  "hash": "b48e3a58e013b3bde05f1f81a73b1cb344104c92",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/physics/properties-of-matter-and-gravitation/": {
+  "hash": "d62220e1b8ce9feb45bedd99637f39b8bf3acccf",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/physics/light-electricity-magnetism-and-nuclear-reactor/": {
+  "hash": "1f45d43163d8f5fa50bbf519a52fb2a3c92fc763",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/chemistry/matter-acids-bases-salts/": {
+  "hash": "5491596884603db68f10cf11d7f33df00ef6ec49",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/chemistry/atom-and-common-elements/": {
+  "hash": "5b75878857ddbfd65073818872addcaf7916a2e2",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/chemistry/everyday-materials-and-polymers/": {
+  "hash": "73ff06a6dbca1d4ff1f08dc491843124fc4fe8b1",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/chemistry/periodic-table-reactions-metals/": {
+  "hash": "fd815290af00c0c751d67b140b6bf0161b2e4aad",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/chemistry/alloys-bonding-gases-organic-fuels/": {
+  "hash": "5401cf3a2d49cc61b1b5006cdd2c21ddc60ce69f",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/biology/biology-basics-cell-and-tissue/": {
+  "hash": "912b8c909a0af30a8b4fec73f7e9e7909645a312",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/biology/skeletal-nervous-and-endocrine-systems/": {
+  "hash": "c8f180f3430c849d1e5b9b5d3520beb233dbe04f",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/biology/blood-heart-digestion-and-excretion/": {
+  "hash": "a9f31ece369fc2fe4a9faaa1e5f6b39ad7f4fb31",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/biology/vitamins-reproduction-and-plants/": {
+  "hash": "c7fbaa972fb95b6d599889d7cae29693f0a4a944",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/biology/classification-micro-organisms-and-diseases/": {
+  "hash": "8a1f7dcff090510e8e9251aaf395a9381bb6f17d",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/environment/basics-of-environmental-science/": {
+  "hash": "f9e6073ba47fbf3b5df3709bb42a0dc385fde898",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/environment/pollution/": {
+  "hash": "883eb5690f9ced83e198c32847e3b8b8af028eeb",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/environment/greenhouse-effect-ozone-layer-and-protocols/": {
+  "hash": "d3ff947007c83628075469da4f3c1974873344fa",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/environment/important-one-liners/": {
+  "hash": "426324607cf58a7eedd20a26f1df6d89e5b00bfa",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/classical-dance/": {
+  "hash": "71120aaa86e0c3d87f21509ed2717f02a7ddf43a",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/folk-dances-of-india/": {
+  "hash": "862f505398b71da66b4fff4239989b3fd8008ca9",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/census/": {
+  "hash": "f4f02a75e555cf4885995008dd78ef2eaecd637b",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/musical-instruments/": {
+  "hash": "bbf28519ee1fcbf7c68b38a9d3b86d5b7376c82b",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/gharanas/": {
+  "hash": "b18546c73ca9f4dedb15975c7bb04dd4d9ca0074",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/important-days/": {
+  "hash": "81a2ab4ed6036da9f4955aca0a4e2b35352b08cb",
+  "lastmod": "2026-11-29"
+ },
+ "/general-awareness/static-gk/festivals-of-india/": {
+  "hash": "8ecd82010657e1cab4c043f72b96f4530449f9b1",
+  "lastmod": "2026-11-29"
+ },
+ "/english/vocabulary/set-1/": {
+  "hash": "b923669568f384e0f55508a7ee0c2fd925a7a2e8",
+  "lastmod": "2026-11-29"
+ },
+ "/english/vocabulary/set-2/": {
+  "hash": "803fffe9dac245d42b0caa3a26af06e379b39362",
+  "lastmod": "2026-11-29"
+ },
+ "/english/vocabulary/set-3/": {
+  "hash": "46c44b8a9618d4f2a690dd4bd2a3063f61147f74",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/computer-history-and-generations/": {
+  "hash": "80271120eea16374234caed787402732b0a26bd0",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/computer-networks/": {
+  "hash": "72a69e6eb9ded52997ffa6a8d895505591e8d05a",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/hardware-and-io-devices/": {
+  "hash": "77086a32a3952e9eb25e3f6f7e7ab81755fdf3ac",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/internet-and-computer-security/": {
+  "hash": "79d84c5d39dd7fcccdebf9c16d784cecfe87c721",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/memory-and-storage/": {
+  "hash": "39c9cfa4b08a902a78aa8a6f4e06fd30f567ea2a",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/ms-office-and-dbms/": {
+  "hash": "f8fa0440d4aa9c27bfc9054f08f44db2cf6e393a",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/number-system/": {
+  "hash": "6fc2e6fb0e61c55b9e8336689952ae11cd07c5cb",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/programming-languages-and-translators/": {
+  "hash": "3789eac345c88eda422cd66e5704e7528fa5da32",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/software-and-operating-system/": {
+  "hash": "cd09c9bb45421df4db9e0aae381e6e791e894cfb",
+  "lastmod": "2026-11-29"
+ },
+ "/computer-awareness/types-of-computers/": {
+  "hash": "3065866a474121101fdd416a7368bdb434fd329b",
+  "lastmod": "2026-11-29"
+ }
+}
