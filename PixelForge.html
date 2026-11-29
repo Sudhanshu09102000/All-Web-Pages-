@@ -3092,7 +3092,7 @@ try{console.log('%cPixelForge','font:800 28px sans-serif;color:#6d5efc');console
   // F5 / Ctrl+R / Cmd+R / Ctrl+Shift+R -> custom confirmation box
   document.addEventListener('keydown', function(e){
     var k = (e.key || '').toLowerCase();
-    var isRefresh = e.key === 'F5' || ((e.ctrlKey || e.metaKey) && k === 'r');
+    var isRefresh = e.key === 'F5' || e.code === 'F5' || ((e.ctrlKey || e.metaKey) && (k === 'r' || e.code === 'KeyR'));
     if(isOpen()){
       if(e.key === 'Escape'){ e.preventDefault(); hide(); }
       else if(e.key === 'Tab'){ e.preventDefault(); (document.activeElement === stayBtn ? goBtn : stayBtn).focus(); }
@@ -3102,10 +3102,41 @@ try{console.log('%cPixelForge','font:800 28px sans-serif;color:#6d5efc');console
     if(isRefresh){ e.preventDefault(); e.stopPropagation(); show(); }
   }, true);
 
-  // Browser refresh button, pull-to-refresh, tab/window close -> browser's own prompt
+  // Mobile pull-to-refresh -> block the browser's own reload and show the same confirmation box
+  try{
+    var gs = document.createElement('style');
+    gs.textContent = 'html,body{overscroll-behavior-y:contain}';
+    document.head.appendChild(gs);
+  }catch(_){}
+  var pullY = null, pullOK = false;
+  function atTop(t){
+    if((window.pageYOffset || document.documentElement.scrollTop || 0) > 0) return false;
+    for(var n = t; n && n !== document.body && n !== document.documentElement; n = n.parentNode){
+      if(n.scrollTop > 0) return false;
+    }
+    return true;
+  }
+  document.addEventListener('touchstart', function(e){
+    if(isOpen() || e.touches.length !== 1){ pullY = null; return; }
+    pullOK = atTop(e.target);
+    pullY = pullOK ? e.touches[0].clientY : null;
+  }, {passive:true, capture:true});
+  document.addEventListener('touchmove', function(e){
+    if(pullY === null || !pullOK) return;
+    var dy = e.touches[0].clientY - pullY;
+    if(dy > 0 && atTop(e.target)){
+      if(e.cancelable) e.preventDefault();
+      if(dy > 80){ pullY = null; show(); }
+    } else if(dy < -5){ pullY = null; }
+  }, {passive:false, capture:true});
+  document.addEventListener('touchend', function(){ pullY = null; }, {passive:true, capture:true});
+
+  // Browser refresh button, tab/window close -> browser's own prompt
+  // (browsers only show it after the person has clicked/tapped on the page, and cannot restyle it)
   window.addEventListener('beforeunload', function(e){
     if(leaving) return;
     e.preventDefault(); e.returnValue = '';
+    return '';
   });
 })();
 </script>
