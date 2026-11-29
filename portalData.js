@@ -92,7 +92,11 @@ const PORTAL_DATA = [
           { name: "15. Centre-State Relations and Emergency Provisions", file: "General_Awareness/Polity/Centre_State_Relations_and_Emergency_Provisions" },
           { name: "16. Local Self-Government", file: "General_Awareness/Polity/Local_Self_Government" },
           { name: "17. Scheduled and Tribal Areas", file: "General_Awareness/Polity/Scheduled_and_Tribal_Areas" },
-          { name: "18. Electoral System and Constitutional Bodies", file: "General_Awareness/Polity/Electoral_System_and_Constitutional_Bodies" }
+          { name: "18. Electoral System and Constitutional Bodies", file: "General_Awareness/Polity/Electoral_System_and_Constitutional_Bodies" },
+          { name: "19. New Criminal Laws Overview", file: "General_Awareness/Polity/New_Criminal_Laws_Overview" },
+          { name: "20. BNS Offences and Punishments", file: "General_Awareness/Polity/BNS_Offences_and_Punishments" },
+          { name: "21. BNSS FIR, Arrest, Custody and Bail", file: "General_Awareness/Polity/BNSS_FIR_Arrest_Custody_and_Bail" },
+          { name: "22. BNSS Trial, Courts and Technology", file: "General_Awareness/Polity/BNSS_Trial_Courts_and_Technology" }
         ]
       },
       {
