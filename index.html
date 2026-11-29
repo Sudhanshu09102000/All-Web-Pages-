@@ -15,7 +15,6 @@
   <meta name="copyright" content="© 2026 Sudhanshu Sharma. All Rights Reserved." />
   <meta name="robots" content="noarchive" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <noscript><style>#ssSplashHost{display:none!important}html.ss-boot body>*{visibility:visible!important}</style></noscript>
 
   <!-- ===== Content protection: styles ===== -->
   <style id="ssProtectCss">
@@ -130,12 +129,19 @@ addEventListener("scroll",m,{passive:true,capture:true});addEventListener("touch
 window.__gpBusy=function(){return Date.now()<until;};
 window.__gpEvery=function(fn,ms){return setInterval(function(){if(document.hidden||window.__gpBusy())return;fn();},ms);};})();</script>
   <script>document.documentElement.classList.add("lite-mode");</script><!-- launch in Light theme (no dark flash) -->
-  <style id="ssBootGuard">html.ss-boot{background:#f3f5fa}html.ss-boot body>*:not(#ssSplashHost){visibility:hidden!important}</style>
-  <script>(function(){var d=document.documentElement;d.classList.add("ss-boot");window.__ssReveal=function(){d.classList.remove("ss-boot");};setTimeout(window.__ssReveal,6000);})();</script><!-- failsafe: never stay hidden more than 6 s -->
+  <!-- Keeps the page invisible (plain white, no logo) until it is fully parsed and styled, so the half-loaded look never shows -->
+  <style id="ssBootGuard">html.ss-boot{background:#fff}html.ss-boot body{visibility:hidden!important}</style>
+  <noscript><style>html.ss-boot body{visibility:visible!important}</style></noscript>
+  <script>(function(){var d=document.documentElement,done=false;d.classList.add("ss-boot");
+    function show(){if(done)return;done=true;d.classList.remove("ss-boot");}
+    function ready(){requestAnimationFrame(function(){requestAnimationFrame(show);});}
+    if(document.readyState!=="loading")ready();else document.addEventListener("DOMContentLoaded",ready);
+    window.addEventListener("load",show);setTimeout(show,6000);/* failsafe: never stay hidden more than 6 s */
+  })();</script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Mock Test Portal</title>
+  <title>MockPortalSSC</title>
 
   <!-- Google Fonts: Merriweather + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4840,133 +4846,6 @@ window.rtView = {
 };
 </script>
 
-  <!-- ===== Premium loading screen (isolated in Shadow DOM so the app's global styles can't affect it) ===== -->
-  <div id="ssSplashHost" aria-hidden="true" style="position:fixed;inset:0;z-index:2147483647;background:#04060c;"></div>
-  <script>
-  (function () {
-    var host = document.getElementById('ssSplashHost');
-    if (!host) return;
-    var root;
-    try { root = host.attachShadow({ mode: 'closed' }); } catch (e) { host.remove(); if (window.__ssReveal) window.__ssReveal(); return; }
-
-    root.innerHTML =
-    '<style>' +
-    ':host{all:initial}' +
-    '*{box-sizing:border-box;margin:0;padding:0}' +
-    '.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center;overflow:hidden;' +
-      'background:radial-gradient(ellipse at 50% 32%,#111c38 0%,#09101f 46%,#04060c 100%);color:#e8dcc0;' +
-      'font-family:"Cormorant Garamond",Georgia,serif;transition:opacity .2s ease,transform .2s ease,filter .2s ease}' +
-    '.stage.out{opacity:0;transform:scale(1.035);filter:blur(6px);pointer-events:none}' +
-    '.aura{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;' +
-      'background:conic-gradient(from 0deg,transparent 0 62%,rgba(59,130,246,.07) 75%,rgba(212,175,55,.06) 85%,transparent 95%);animation:spin 22s linear infinite}' +
-    '.glow{position:absolute;left:50%;top:38%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;' +
-      'background:radial-gradient(circle,rgba(212,175,55,.10),rgba(59,130,246,.06) 45%,transparent 70%);animation:breathe 5s ease-in-out infinite}' +
-    '.frame{position:absolute;inset:14px;border:1px solid rgba(212,175,55,.16);border-radius:16px;pointer-events:none}' +
-    '.corner{position:absolute;width:26px;height:26px;border:2px solid #d4af37;opacity:.75}' +
-    '.c1{top:10px;left:10px;border-right:0;border-bottom:0;border-top-left-radius:14px}' +
-    '.c2{top:10px;right:10px;border-left:0;border-bottom:0;border-top-right-radius:14px}' +
-    '.c3{bottom:10px;left:10px;border-right:0;border-top:0;border-bottom-left-radius:14px}' +
-    '.c4{bottom:10px;right:10px;border-left:0;border-top:0;border-bottom-right-radius:14px}' +
-    '.dots span{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#e9c95a;opacity:0;animation:floatUp linear infinite}' +
-    '.content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;max-width:640px;width:100%}' +
-    '.rise{opacity:0;transform:translateY(14px);animation:rise .25s ease-out forwards}' +
-    '.emb{width:clamp(92px,22vw,124px);height:auto;filter:drop-shadow(0 6px 22px rgba(212,175,55,.28))}' +
-    '.ring-draw{stroke-dasharray:100;stroke-dashoffset:100;animation:draw .4s 0s ease-out forwards}' +
-    '.ring-spin{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}' +
-    '.mono{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:34px;letter-spacing:2px}' +
-    '.eyebrow{margin-top:22px;font:600 11px/1 Cinzel,Georgia,serif;letter-spacing:.42em;color:#6ea8ff;margin-right:-.42em}' +
-    '.by{margin-top:26px;font:500 11px/1 Cinzel,Georgia,serif;letter-spacing:.38em;color:rgba(212,175,55,.65);margin-right:-.38em}' +
-    '.name{margin-top:12px;font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(22px,6.4vw,38px);line-height:1.15;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;' +
-      'background:linear-gradient(100deg,#8a6a1c 0%,#f7e7a8 22%,#d4af37 42%,#fff6cf 52%,#d4af37 66%,#8a6a1c 100%);background-size:260% 100%;' +
-      '-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:rise .25s ease-out forwards,foil 4.5s linear infinite;' +
-      'filter:drop-shadow(0 2px 10px rgba(212,175,55,.18))}' +
-    '.orn{display:flex;align-items:center;gap:12px;margin-top:16px;width:min(300px,72vw)}' +
-    '.orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.7))}' +
-    '.orn i:last-child{background:linear-gradient(270deg,transparent,rgba(212,175,55,.7))}' +
-    '.orn b{width:7px;height:7px;background:#d4af37;transform:rotate(45deg);box-shadow:0 0 10px rgba(212,175,55,.8)}' +
-    '.copy{margin-top:16px;font-style:italic;font-weight:500;font-size:clamp(15px,3.8vw,19px);letter-spacing:.04em;color:#e8dcc0}' +
-    '.copy em{font-style:normal;color:#d4af37}' +
-    '.prog{margin-top:34px;width:min(340px,76vw)}' +
-    '.track{height:3px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}' +
-    '.bar{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8a6a1c,#d4af37,#fff1b8);box-shadow:0 0 12px rgba(212,175,55,.7);position:relative;overflow:hidden}' +
-    '.bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:sheen 1.4s ease-in-out infinite}' +
-    '.meta{display:flex;justify-content:space-between;margin-top:10px;font:500 10.5px/1 Cinzel,Georgia,serif;letter-spacing:.18em;color:rgba(232,220,192,.6);text-transform:uppercase}' +
-    '.legal{position:absolute;left:0;right:0;bottom:30px;z-index:2;padding:0 34px;font:500 11px/1.6 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:rgba(232,220,192,.45);max-width:600px;margin:0 auto}' +
-    '@keyframes spin{to{transform:rotate(360deg)}}' +
-    '@keyframes draw{to{stroke-dashoffset:0}}' +
-    '@keyframes rise{to{opacity:1;transform:none}}' +
-    '@keyframes foil{from{background-position:130% 0}to{background-position:-130% 0}}' +
-    '@keyframes sheen{to{transform:translateX(100%)}}' +
-    '@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}' +
-    '@keyframes floatUp{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-105vh);opacity:0}}' +
-    '@media (max-height:560px){.legal{display:none}.by{margin-top:14px}.prog{margin-top:20px}}' +
-    '@media (prefers-reduced-motion:reduce){.aura,.glow,.ring-spin,.dots,.bar::after{animation:none!important}.name{animation:none!important}}' +
-    '</style>' +
-    '<div class="stage" role="status" aria-label="Loading">' +
-      '<div class="aura"></div><div class="glow"></div>' +
-      '<div class="frame"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>' +
-      '<div class="dots"></div>' +
-      '<div class="content">' +
-        '<svg class="emb rise" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
-          '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbeeb5"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#7d5f18"/></linearGradient></defs>' +
-          '<circle class="ring-spin" cx="60" cy="60" r="57" fill="none" stroke="url(#g)" stroke-opacity=".45" stroke-width="1" stroke-dasharray="1.5 6"/>' +
-          '<circle class="ring-draw" cx="60" cy="60" r="49" fill="none" stroke="url(#g)" stroke-width="2.2" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/>' +
-          '<circle cx="60" cy="60" r="42" fill="rgba(212,175,55,.05)" stroke="url(#g)" stroke-opacity=".55" stroke-width=".8"/>' +
-          '<path d="M60 1.5l3 4.5-3 4.5-3-4.5z" fill="url(#g)"/><path d="M60 118.5l3-4.5-3-4.5-3 4.5z" fill="url(#g)"/>' +
-          '<path d="M1.5 60l4.5-3 4.5 3-4.5 3z" fill="url(#g)"/><path d="M118.5 60l-4.5-3-4.5 3 4.5 3z" fill="url(#g)"/>' +
-          '<text class="mono" x="60" y="71.5" text-anchor="middle" fill="url(#g)">SS</text>' +
-        '</svg>' +
-        '<div class="eyebrow rise" style="animation-delay:.04s">MOCK TEST PORTAL</div>' +
-        '<div class="by rise" style="animation-delay:.08s">DESIGNED &amp; DEVELOPED BY</div>' +
-        '<div class="name rise" style="animation-delay:.11s">Sudhanshu Sharma</div>' +
-        '<div class="orn rise" style="animation-delay:.14s"><i></i><b></b><i></i></div>' +
-        '<div class="copy rise" style="animation-delay:.17s"><em>&copy; 2026</em> Sudhanshu Sharma &middot; All Rights Reserved</div>' +
-        '<div class="prog rise" style="animation-delay:.2s">' +
-          '<div class="track"><div class="bar"></div></div>' +
-          '<div class="meta"><span class="status">Initialising secure environment</span><span class="pct">0%</span></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="legal">Original work protected by copyright law. Unauthorized copying, reproduction, scraping or distribution of this platform, its design, code or content is strictly prohibited.</div>' +
-    '</div>';
-
-    // floating gold specks
-    var dots = root.querySelector('.dots');
-    for (var i = 0; i < 18; i++) {
-      var s = document.createElement('span');
-      s.style.left = (Math.random() * 100) + '%';
-      s.style.animationDuration = (7 + Math.random() * 8) + 's';
-      s.style.animationDelay = (Math.random() * 8) + 's';
-      s.style.width = s.style.height = (2 + Math.random() * 2.5) + 'px';
-      dots.appendChild(s);
-    }
-
-    var stage = root.querySelector('.stage'),
-        bar = root.querySelector('.bar'),
-        pct = root.querySelector('.pct'),
-        status = root.querySelector('.status');
-    /* total splash time = 0.5 s: 0.3 s visible, 0.2 s fade-out, then removed */
-    bar.style.transition = 'width .3s linear';
-    requestAnimationFrame(function () { bar.style.width = '100%'; });
-    pct.textContent = '100%'; status.textContent = 'Ready';
-    /* keep the splash up until (a) 0.3 s have passed AND (b) the whole page + its final theme CSS has been parsed,
-       so the unstyled / old layout is never visible; then reveal and fade the splash out */
-    var minDone = false, domReady = document.readyState !== 'loading', fired = false;
-    function finish() {
-      if (fired || !minDone || !domReady) return;
-      fired = true;
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        if (window.__ssReveal) window.__ssReveal();        /* page is already styled underneath the splash */
-        stage.classList.add('out');
-        setTimeout(function () {
-          try { host.remove(); } catch (e) {}
-          try { document.dispatchEvent(new Event('ss:splash-done')); } catch (e) {}
-        }, 200);
-      }); });
-    }
-    setTimeout(function () { minDone = true; finish(); }, 300);
-    if (!domReady) document.addEventListener('DOMContentLoaded', function () { domReady = true; finish(); });
-  })();
-  </script>
   <canvas id="particleCanvas"></canvas>
 
   <div class="page-wrap">
@@ -5006,7 +4885,7 @@ window.rtView = {
               </div>
               <style>@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.85)} }</style>
 
-              <h1 class="brand-title mb-0" style="line-height:1.1;background:linear-gradient(135deg, #ffffff 30%, #93c5fd 70%, #60a5fa 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 40px rgba(59,130,246,.25);">Mock Test Portal</h1>
+              <h1 class="brand-title mb-0" style="line-height:1.1;background:linear-gradient(135deg, #ffffff 30%, #93c5fd 70%, #60a5fa 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 40px rgba(59,130,246,.25);">MockPortalSSC</h1>
               <div style="width:64px;height:3px;border-radius:999px;margin:14px auto 12px;background:linear-gradient(90deg, transparent, #3b82f6, #60a5fa, #3b82f6, transparent);box-shadow:0 0 12px rgba(59,130,246,.6);"></div>
               <div style="font-size:1rem;color:rgba(180,210,255,.75);margin-top:8px;max-width:480px;line-height:1.5;margin-left:auto;margin-right:auto;">
                 Practice smarter with AI-powered tests, battle mode, and instant feedback.
@@ -5087,6 +4966,403 @@ window.rtView = {
           <button type="button" id="ctbOpenBtn" class="ctb-btn">Build a Test →</button>
         </div>
       </div>
+
+      <!-- =====================================================================
+           SITE FOOTER  (home page)
+           To add a website under "More websites by the developer", edit the
+           SXF_CONFIG.projects list in the <script> at the bottom of this block.
+           ===================================================================== -->
+      <style id="sxfStyles">
+        .sxf{
+          --f-bg:#0a0f1a; --f-fg:#e8edf5; --f-mut:rgba(232,237,245,.68);
+          --f-line:rgba(255,255,255,.14); --f-soft:rgba(255,255,255,.09);
+          --f-gold:#d4af37; --f-goldtx:#e6c458; --f-tile:rgba(255,255,255,.04);
+          --f-focus:#6ea8ff;
+          position:relative; z-index:1; margin-top:3rem;
+          background:var(--f-bg); color:var(--f-fg);
+          border-top:1px solid var(--f-line);
+          font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+          font-size:14px; line-height:1.6; text-align:left;
+        }
+        html.lite-mode .sxf{
+          --f-bg:#ffffff; --f-fg:#000000; --f-mut:#374151;
+          --f-line:#000000; --f-soft:#d1d5db;
+          --f-gold:#b8921f; --f-goldtx:#7a5c12; --f-tile:#ffffff;
+          --f-focus:#1d4ed8;
+          border-top:2px solid #000;
+        }
+        .sxf *,.sxf *::before,.sxf *::after{box-sizing:border-box}
+        .sxf a{color:inherit;text-decoration:none}
+        .sxf a:focus-visible,.sxf button:focus-visible{outline:2px solid var(--f-focus);outline-offset:3px;border-radius:6px}
+        .sxf-wrap{width:100%;max-width:1920px;margin:0 auto;padding-inline:var(--px-pad,16px)}
+
+        /* ---- More websites by the developer ---- */
+        .sxf-more{padding:2.4rem 0 2rem;border-bottom:1px solid var(--f-soft)}
+        .sxf-more-head{max-width:680px;margin-bottom:1.2rem}
+        .sxf-more-title{
+          margin:0;font-family:"Cinzel",Georgia,serif;font-weight:600;
+          font-size:clamp(1.15rem,2.6vw,1.55rem);line-height:1.25;letter-spacing:.02em!important;color:var(--f-goldtx);
+        }
+        .sxf-more-sub{margin:.35rem 0 0;color:var(--f-mut)}
+        .sxf-tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+        .sxf-tile{
+          position:relative;display:flex;gap:12px;align-items:flex-start;padding:14px 38px 14px 14px;
+          border:1px solid var(--f-soft);border-radius:14px;background:var(--f-tile);
+          transition:border-color .18s ease,transform .18s ease;
+        }
+        .sxf-tile:hover{border-color:var(--f-gold);transform:translateY(-2px)}
+        html.lite-mode .sxf-tile{border-color:#000}
+        .sxf-mono{
+          flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+          border:1.5px solid var(--f-gold);color:var(--f-goldtx);
+          font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:17px;
+        }
+        .sxf-tile-name{display:block;font-weight:600;font-size:15px;color:var(--f-fg)}
+        .sxf-tile-desc{
+          display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+          margin-top:2px;font-size:13px;line-height:1.45;color:var(--f-mut);
+        }
+        .sxf-tile-host{display:block;margin-top:6px;font-size:12px;font-weight:500;color:var(--f-goldtx)}
+        .sxf-tile-ext{position:absolute;top:14px;right:14px;color:var(--f-mut)}
+        .sxf-tile:hover .sxf-tile-ext{color:var(--f-goldtx)}
+        .sxf-empty{
+          grid-column:1/-1;padding:16px 18px;border:1px dashed var(--f-line);border-radius:14px;color:var(--f-mut);
+        }
+
+        /* ---- Main columns ---- */
+        .sxf-grid{
+          display:grid;gap:2rem 2.5rem;padding:2.2rem 0;
+          grid-template-columns:minmax(0,1.7fr) repeat(4,minmax(0,1fr));
+        }
+        .sxf-brand-row{display:flex;align-items:center;gap:12px;margin-bottom:.8rem}
+        .sxf-emblem{width:46px;height:46px;flex:none}
+        .sxf-brand-name{margin:0;font-weight:700;font-size:17px;color:var(--f-fg)}
+        .sxf-about{margin:0 0 .9rem;max-width:44ch;color:var(--f-mut)}
+        .sxf-h{margin:0 0 .7rem;font-size:14px;font-weight:700;color:var(--f-fg)}
+        .sxf-list{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+        .sxf-link{
+          display:inline-block;padding:0;border:0;background:none;font:inherit;color:var(--f-mut);
+          cursor:pointer;text-align:left;transition:color .15s ease;
+        }
+        .sxf a.sxf-link{color:var(--f-mut)}
+        .sxf-link:hover,.sxf a.sxf-link:hover{color:var(--f-goldtx);text-decoration:underline;text-underline-offset:3px}
+
+        /* ---- Bottom bar ---- */
+        .sxf-base{
+          display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;align-items:center;justify-content:space-between;
+          padding:1.1rem 0 1.6rem;border-top:1px solid var(--f-soft);color:var(--f-mut);font-size:13px;
+        }
+        .sxf-base p{margin:0}
+        .sxf-base b{font-family:"Cinzel",Georgia,serif;font-weight:600;color:var(--f-goldtx)}
+        .sxf-top{
+          display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--f-line);border-radius:999px;
+          background:none;color:var(--f-fg);font:inherit;font-size:13px;cursor:pointer;
+        }
+        .sxf-top:hover{border-color:var(--f-gold);color:var(--f-goldtx)}
+
+        /* ---- Information dialog ---- */
+        .sxf-dlg{
+          width:min(620px,calc(100% - 28px));max-height:min(82vh,720px);padding:0;overflow:hidden;
+          border:1px solid var(--f-line);border-radius:18px;background:var(--f-bg);color:var(--f-fg);
+          box-shadow:0 24px 70px rgba(0,0,0,.45);
+        }
+        html.lite-mode .sxf-dlg{border:2px solid #000;box-shadow:none}
+        .sxf-dlg::backdrop{background:rgba(3,6,12,.62)}
+        .sxf-dlg-in{display:flex;flex-direction:column;max-height:inherit}
+        .sxf-dlg-head{
+          display:flex;align-items:center;justify-content:space-between;gap:12px;
+          padding:16px 20px;border-bottom:1px solid var(--f-soft);
+        }
+        .sxf-dlg-title{margin:0;font-family:"Cinzel",Georgia,serif;font-weight:600;font-size:1.15rem;letter-spacing:.02em!important;color:var(--f-goldtx)}
+        .sxf-dlg-x{
+          width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--f-line);border-radius:50%;
+          background:none;color:var(--f-fg);cursor:pointer;
+        }
+        .sxf-dlg-x:hover{border-color:var(--f-gold);color:var(--f-goldtx)}
+        .sxf-dlg-body{padding:18px 20px 22px;overflow:auto;line-height:1.7}
+        .sxf-dlg-body h3{margin:1.1rem 0 .3rem;font-size:14.5px;font-weight:700}
+        .sxf-dlg-body h3:first-child{margin-top:0}
+        .sxf-dlg-body p,.sxf-dlg-body ul{margin:0 0 .6rem;color:var(--f-mut)}
+        .sxf-dlg-body ul{padding-left:1.15rem}
+        .sxf-dlg-body a{color:var(--f-goldtx);text-decoration:underline;text-underline-offset:3px}
+        .sxf-dlg-meta{margin-top:1rem!important;font-size:12.5px}
+
+        @media (max-width:1100px){
+          .sxf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+          .sxf-brandcol{grid-column:1/-1}
+        }
+        @media (max-width:560px){
+          .sxf{margin-top:2rem}
+          .sxf-grid{grid-template-columns:1fr 1fr;gap:1.6rem 1.2rem}
+          .sxf-base{flex-direction:column;align-items:flex-start}
+        }
+        @media (prefers-reduced-motion:reduce){
+          .sxf-tile,.sxf-link{transition:none}
+          .sxf-tile:hover{transform:none}
+        }
+      </style>
+
+      <footer class="sxf" id="sxFooter" aria-label="Site footer">
+        <div class="sxf-wrap">
+
+          <section class="sxf-more" aria-labelledby="sxfMoreTitle">
+            <div class="sxf-more-head">
+              <h2 class="sxf-more-title" id="sxfMoreTitle">More websites by Sudhanshu Sharma</h2>
+              <p class="sxf-more-sub">Other tools and projects built by the same developer.</p>
+            </div>
+            <div class="sxf-tiles" id="sxfTiles"></div>
+          </section>
+
+          <div class="sxf-grid">
+            <div class="sxf-brandcol">
+              <div class="sxf-brand-row">
+                <svg class="sxf-emblem" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="sxfGold" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#e9c95a"/><stop offset=".5" stop-color="#c9a227"/><stop offset="1" stop-color="#7d5f18"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="55" fill="none" stroke="url(#sxfGold)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="1.5 6"/>
+                  <circle cx="60" cy="60" r="47" fill="none" stroke="url(#sxfGold)" stroke-width="3"/>
+                  <circle cx="60" cy="60" r="39" fill="none" stroke="url(#sxfGold)" stroke-opacity=".55" stroke-width="1"/>
+                  <path d="M60 2l4 6-4 6-4-6z M60 118l4-6-4-6-4 6z M2 60l6-4 6 4-6 4z M118 60l-6-4-6 4 6 4z" fill="url(#sxfGold)"/>
+                  <text x="60" y="71" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="32" fill="url(#sxfGold)">SS</text>
+                </svg>
+                <p class="sxf-brand-name">MockPortalSSC</p>
+              </div>
+              <p class="sxf-about">Practise exam-style mock tests by subject and topic, build your own tests from any chapters, and review every answer after you finish.</p>
+            </div>
+
+            <nav aria-label="Portal">
+              <h3 class="sxf-h">Portal</h3>
+              <ul class="sxf-list">
+                <li><button type="button" class="sxf-link" data-sxf-go="subjects">All subjects</button></li>
+                <li><button type="button" class="sxf-link" data-sxf-go="search">Search tests</button></li>
+                <li><button type="button" class="sxf-link" data-sxf-go="builder">Custom test builder</button></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Information">
+              <h3 class="sxf-h">Information</h3>
+              <ul class="sxf-list">
+                <li><button type="button" class="sxf-link" data-sxf-doc="about">About the portal</button></li>
+                <li><button type="button" class="sxf-link" data-sxf-doc="contact">Contact</button></li>
+                <li><a class="sxf-link" id="sxfReport" href="#" rel="noopener">Report a problem</a></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Legal">
+              <h3 class="sxf-h">Legal</h3>
+              <ul class="sxf-list">
+                <li><button type="button" class="sxf-link" data-sxf-doc="privacy">Privacy policy</button></li>
+                <li><button type="button" class="sxf-link" data-sxf-doc="terms">Terms of use</button></li>
+                <li><button type="button" class="sxf-link" data-sxf-doc="disclaimer">Disclaimer</button></li>
+                <li><button type="button" class="sxf-link" data-sxf-doc="copyright">Copyright notice</button></li>
+              </ul>
+            </nav>
+
+            <nav aria-label="Connect">
+              <h3 class="sxf-h">Connect</h3>
+              <ul class="sxf-list" id="sxfConnect"></ul>
+            </nav>
+          </div>
+
+          <div class="sxf-base">
+            <p id="sxfCopy">&copy; 2026 Sudhanshu Sharma. All rights reserved.</p>
+            <p>Designed and developed by <b>Sudhanshu Sharma</b></p>
+            <button type="button" class="sxf-top" id="sxfTop">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+              Back to top
+            </button>
+          </div>
+        </div>
+
+        <dialog class="sxf-dlg" id="sxfDlg" aria-labelledby="sxfDlgTitle">
+          <div class="sxf-dlg-in">
+            <div class="sxf-dlg-head">
+              <h2 class="sxf-dlg-title" id="sxfDlgTitle"></h2>
+              <button type="button" class="sxf-dlg-x" id="sxfDlgX" aria-label="Close">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+            <div class="sxf-dlg-body" id="sxfDlgBody"></div>
+          </div>
+        </dialog>
+      </footer>
+
+      <script id="sxfScript">
+      (function () {
+        /* =====================================================================
+           EDIT HERE
+           ---------------------------------------------------------------------
+           email    : your contact email ('' hides it)
+           socials  : { name, url } entries, entries with an empty url are hidden
+           projects : "More websites by the developer". To add a site, copy one
+                      line, paste it inside the list and change the 3 values.
+                      desc is optional.
+           ===================================================================== */
+        var SXF_CONFIG = {
+          email: '',
+          socials: [
+            { name: 'Instagram', url: '' },
+            { name: 'YouTube',   url: '' },
+            { name: 'Telegram',  url: '' },
+            { name: 'GitHub',    url: '' }
+          ],
+          projects: [
+            // { name: 'Website name', desc: 'One short line about it.', url: 'https://example.com' },
+          ]
+        };
+        /* ===================== end of editable section ===================== */
+
+        var DEV = 'Sudhanshu Sharma';
+        var SITE = 'MockPortalSSC';
+        var UPDATED = '29 November 2026';
+
+        function $(id) { return document.getElementById(id); }
+        function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+        function host(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } }
+        function el(tag, cls, text) {
+          var n = document.createElement(tag);
+          if (cls) n.className = cls;
+          if (text != null) n.textContent = text;
+          return n;
+        }
+
+        /* copyright year */
+        var y = new Date().getFullYear();
+        $('sxfCopy').textContent = '\u00A9 ' + (y > 2026 ? '2026\u2013' + y : '2026') + ' ' + DEV + '. All rights reserved.';
+
+        /* more websites by the developer */
+        var tiles = $('sxfTiles'), shown = 0;
+        (SXF_CONFIG.projects || []).forEach(function (p) {
+          var url = safeUrl(p && p.url);
+          if (!url || !p.name) return;
+          var a = el('a', 'sxf-tile');
+          a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+          a.appendChild(el('span', 'sxf-mono', p.name.trim().charAt(0).toUpperCase()));
+          var body = el('span');
+          body.appendChild(el('span', 'sxf-tile-name', p.name));
+          if (p.desc) body.appendChild(el('span', 'sxf-tile-desc', p.desc));
+          body.appendChild(el('span', 'sxf-tile-host', host(url)));
+          a.appendChild(body);
+          var ext = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          ext.setAttribute('class', 'sxf-tile-ext'); ext.setAttribute('viewBox', '0 0 24 24');
+          ext.setAttribute('width', '16'); ext.setAttribute('height', '16'); ext.setAttribute('fill', 'none');
+          ext.setAttribute('stroke', 'currentColor'); ext.setAttribute('stroke-width', '2.2');
+          ext.setAttribute('stroke-linecap', 'round'); ext.setAttribute('stroke-linejoin', 'round');
+          ext.setAttribute('aria-hidden', 'true');
+          var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M7 17L17 7M8 7h9v9');
+          ext.appendChild(path); a.appendChild(ext);
+          a.setAttribute('aria-label', p.name + ' (opens in a new tab)');
+          tiles.appendChild(a); shown++;
+        });
+        if (!shown) tiles.appendChild(el('div', 'sxf-empty', 'More websites are on the way. Check back soon.'));
+
+        /* connect column + report link */
+        var conn = $('sxfConnect'), email = (SXF_CONFIG.email || '').trim(), hasConn = false;
+        function addConn(label, href, external) {
+          var li = el('li'), a = el('a', 'sxf-link', label);
+          a.href = href;
+          if (external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          li.appendChild(a); conn.appendChild(li); hasConn = true;
+        }
+        if (email) addConn(email, 'mailto:' + email, false);
+        (SXF_CONFIG.socials || []).forEach(function (s) {
+          var u = safeUrl(s && s.url);
+          if (u && s.name) addConn(s.name, u, true);
+        });
+        if (!hasConn) {
+          var li = el('li'), b = el('button', 'sxf-link', 'Contact details');
+          b.type = 'button'; b.setAttribute('data-sxf-doc', 'contact');
+          li.appendChild(b); conn.appendChild(li);
+        }
+        var rep = $('sxfReport');
+        if (email) rep.href = 'mailto:' + email + '?subject=' + encodeURIComponent(SITE + ' \u2013 problem report');
+        else { rep.setAttribute('data-sxf-doc', 'contact'); }
+
+        /* information pages (shown in a dialog) */
+        function contactHtml() {
+          var out = '<p>Questions, feedback or a mistake in a test? Get in touch.</p><ul>';
+          var any = false;
+          if (email) { out += '<li>Email: <a href="mailto:' + email + '">' + email + '</a></li>'; any = true; }
+          (SXF_CONFIG.socials || []).forEach(function (s) {
+            var u = safeUrl(s && s.url);
+            if (u && s.name) { out += '<li>' + s.name + ': <a href="' + u + '" target="_blank" rel="noopener noreferrer">' + host(u) + '</a></li>'; any = true; }
+          });
+          out += '</ul>';
+          if (!any) out = '<p>Contact details will be added here soon.</p>';
+          return out;
+        }
+        var DOCS = {
+          about: { t: 'About the portal', h: function () { return '' +
+            '<h3>What it is</h3><p>' + SITE + ' is a practice platform for exam preparation. You can take mock tests by subject, topic and sub-topic, and see the answer and explanation for each question after you finish.</p>' +
+            '<h3>What you can do</h3><ul><li>Practise subject-wise and topic-wise tests</li><li>Search across all tests for a word or concept</li><li>Build a custom test from any mix of chapters and choose how many questions you want</li><li>Compete with friends in battle mode using an invite code</li></ul>' +
+            '<h3>Who built it</h3><p>' + SITE + ' is designed, developed and maintained by ' + DEV + '.</p>'; } },
+          contact: { t: 'Contact', h: contactHtml },
+          privacy: { t: 'Privacy policy', h: function () { return '' +
+            '<h3>Data stored on your device</h3><p>Your settings, theme choice and preferences are saved in your browser on your own device. Clearing your browser data removes them.</p>' +
+            '<h3>Information you share</h3><p>If you use a feature that involves other people, such as battle mode, or you contact the developer, only the information you provide is used, and only for that purpose.</p>' +
+            '<h3>No selling of data</h3><p>Personal information is never sold or rented to anyone.</p>' +
+            '<h3>Third-party services</h3><p>The portal loads fonts and code libraries from services such as Google Fonts and jsDelivr. These services can see your IP address when your browser requests those files.</p>' +
+            '<h3>Questions</h3><p>For any privacy question, use the Contact page.</p>' +
+            '<p class="sxf-dlg-meta">Last updated: ' + UPDATED + '</p>'; } },
+          terms: { t: 'Terms of use', h: function () { return '' +
+            '<h3>Personal use</h3><p>You may use ' + SITE + ' for your own exam practice. Commercial use is not allowed without written permission.</p>' +
+            '<h3>Protected content</h3><p>The design, code, questions and explanations on this platform are the original work of ' + DEV + '. Copying, scraping, reproducing or redistributing them is prohibited.</p>' +
+            '<h3>Fair use of the service</h3><p>Do not attempt to disrupt the portal, bypass its protections or misuse features such as battle mode.</p>' +
+            '<h3>Changes</h3><p>Features and content may change or be removed at any time. The portal is provided as it is, without guarantees of availability.</p>' +
+            '<p class="sxf-dlg-meta">Last updated: ' + UPDATED + '</p>'; } },
+          disclaimer: { t: 'Disclaimer', h: function () { return '' +
+            '<h3>Practice material</h3><p>Tests and explanations are made for practice. Despite care, a question or answer may contain a mistake, so please verify important facts with official sources.</p>' +
+            '<h3>No guarantee of results</h3><p>Using this portal does not guarantee success in any exam.</p>' +
+            '<h3>Independence</h3><p>' + SITE + ' is an independent project and is not affiliated with or endorsed by any exam-conducting body or government organisation.</p>' +
+            '<p class="sxf-dlg-meta">Last updated: ' + UPDATED + '</p>'; } },
+          copyright: { t: 'Copyright notice', h: function () { return '' +
+            '<p>&copy; 2026 ' + DEV + '. All rights reserved.</p>' +
+            '<p>This platform, its design, code and content are original work protected by copyright law. Unauthorised copying, reproduction, scraping or distribution is strictly prohibited.</p>'; } }
+        };
+
+        var dlg = $('sxfDlg'), lastFocus = null;
+        function openDoc(key) {
+          var d = DOCS[key]; if (!d || !dlg) return;
+          $('sxfDlgTitle').textContent = d.t;
+          $('sxfDlgBody').innerHTML = d.h();
+          lastFocus = document.activeElement;
+          if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+          $('sxfDlgBody').scrollTop = 0;
+        }
+        function closeDoc() {
+          if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+          if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+        }
+        $('sxfDlgX').addEventListener('click', closeDoc);
+        dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDoc(); });
+
+        /* portal shortcuts */
+        function go(what) {
+          var t;
+          if (what === 'subjects') { t = $('subjectsGrid'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          else if (what === 'search') {
+            t = $('searchInput');
+            if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { try { t.focus({ preventScroll: true }); } catch (e) {} }, 350); }
+          }
+          else if (what === 'builder') { t = $('ctbOpenBtn'); if (t) t.click(); }
+        }
+
+        $('sxFooter').addEventListener('click', function (e) {
+          var d = e.target.closest ? e.target.closest('[data-sxf-doc]') : null;
+          if (d) { e.preventDefault(); openDoc(d.getAttribute('data-sxf-doc')); return; }
+          var g = e.target.closest ? e.target.closest('[data-sxf-go]') : null;
+          if (g) { e.preventDefault(); go(g.getAttribute('data-sxf-go')); return; }
+          if (e.target.closest && e.target.closest('#sxfTop')) {
+            var pv = $('portalView');
+            if (pv) pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      })();
+      </script>
     </div>
 
     <!-- 🎯 CUSTOM TEST BUILDER VIEW -->
@@ -6177,7 +6453,7 @@ window.rtView = {
               const ok = await askBack({
                 icon: '🚪', stepLabel: 'Home',
                 title: 'Leave the Portal?',
-                sub: 'You are about to leave the Mock Test Portal and go to the previous page.',
+                sub: 'You are about to leave the MockPortalSSC and go to the previous page.',
                 pathNodes: [
                   { label: '🏠 Portal', active: true },
                 ],
@@ -25088,7 +25364,7 @@ body.on-concept-page #mobileHintSlot { display: none !important; }
   }
   function bgMeta(title,sub){
     if(!('mediaSession' in navigator)||typeof MediaMetadata==='undefined') return;
-    try{ navigator.mediaSession.metadata=new MediaMetadata({title:title||'Concept',artist:sub||'Audiobook',album:'Mock Test Portal'});
+    try{ navigator.mediaSession.metadata=new MediaMetadata({title:title||'Concept',artist:sub||'Audiobook',album:'MockPortalSSC'});
       navigator.mediaSession.setActionHandler('play',function(){ if(st.paused||!st.playing) toggle(); });
       navigator.mediaSession.setActionHandler('pause',function(){ if(st.playing&&!st.paused) toggle(); });
       navigator.mediaSession.setActionHandler('nexttrack',function(){ jump(1); });
