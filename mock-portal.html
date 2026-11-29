@@ -30269,6 +30269,27 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   .btn-glass,.topic-btn,.subtopic-btn,.subject-card{transform:none;will-change:auto}
 }
 </style>
+<style id="mobileWideBoxes">
+/* PHONE: stop wasting side space — slim every wrapper layer around topic groups & search results */
+@media (max-width:640px){
+  html:not(#px) .view > .container{padding-left:6px!important;padding-right:6px!important}
+  /* outer card around the search bar + topic groups */
+  html:not(#px) #subjectView .container > .glass{padding:.55rem .35rem!important;border-radius:18px}
+  /* remove Bootstrap gutters between/around group cards */
+  html:not(#px) #topicsArea{--bs-gutter-x:.4rem;--bs-gutter-y:.6rem;margin-left:0;margin-right:0}
+  html:not(#px) #topicsArea > [data-g]{padding-left:0;padding-right:0}
+  /* each group card: thin padding so inner boxes get the width */
+  html:not(#px) .topic-group-card{padding:.5rem .3rem!important;border-radius:18px}
+  html:not(#px) .subtopic-collapse-inner{padding-top:2px;padding-left:0;padding-right:0}
+  html:not(#px) .subtopic-area{margin-left:0;margin-right:0}
+  /* "Found inside tests" box: use (almost) the full card width */
+  html:not(#px) .sx-wrap{margin-left:-.15rem;margin-right:-.15rem}
+  html:not(#px) .ssx-gcontent{margin-left:-.1rem;margin-right:-.1rem}
+  html:not(#px) .sx-box{padding:.6rem .35rem .55rem;border-radius:14px}
+  html:not(#px) .sx-card{padding:.6rem .45rem .55rem}
+  html:not(#px) .sx-snip{padding:.45rem .45rem .5rem}
+}
+</style>
 </body>
 
 
