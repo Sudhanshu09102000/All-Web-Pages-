@@ -17418,15 +17418,6 @@ body.qa-only-mode #qaToolbarRow {
   </div>
 
 
-  <!-- CAPTURE PPT -->
-  <div class="gcp-section">
-    <div class="gcp-section-title">📊 Capture to PPT</div>
-    <button class="gcp-btn accent-cyan" id="gcp-ppt-btn">
-      <span class="gcp-icon">📊</span>
-      <span>Capture All Questions</span>
-    </button>
-    <div id="gcp-ppt-status"></div>
-  </div>
 
   <!-- IMAGE PROMPTS -> ChatGPT -->
   <div class="gcp-section" id="gcp-imgprompt-section">
@@ -17624,16 +17615,22 @@ body.qa-only-mode #qaToolbarRow {
       <span class="gcp-icon">⚡</span>
       <span id="gpPerfLbl">Performance Boost: ON</span>
     </button>
-    <button class="gcp-btn" id="gpResetBtn" style="margin-top:10px;">
-      <span class="gcp-icon">↺</span>
-      <span>Reset to Midnight (Default)</span>
-    </button>
   </div>
 
   <!-- TEXT STUDIO -->
   <div class="gcp-section" id="gpTextStudioSec">
     <div class="gcp-section-title">✍️ Text Studio</div>
     <div id="gpTextStudio"></div>
+  </div>
+
+  <!-- SETTINGS SYNC + RESET (very last) -->
+  <div class="gcp-section" id="gcpResetSec">
+    <div class="gcp-section-title">&#9729;&#65039; Sync &amp; Reset</div>
+    <div class="gr-sync" id="grSync" data-s="off" role="status"><span class="gr-dot"></span><span class="gr-txt" id="grSyncTx">Log in to save these settings to your account</span></div>
+    <button type="button" class="gr-btn" id="gcp-reset-all" data-s="idle">
+      <span class="gr-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.8h4.8"/></svg></span>
+      <span class="gr-tx"><b id="grBtnT">Reset to default settings</b><small id="grBtnS">Restores every setting in this panel</small></span>
+    </button>
   </div>
 
   <!-- FOOTER -->
@@ -17795,6 +17792,10 @@ body.qa-only-mode #qaToolbarRow {
     let saved = false;
     try { saved = localStorage.getItem('qaOnlyMode') === '1'; } catch (e) {}
     applyQaMode(saved);
+    window.__gpQA = { reload: function () {
+      var v = false; try { v = localStorage.getItem('qaOnlyMode') === '1'; } catch (e) {}
+      applyQaMode(v);
+    } };
 
     qaBtn.addEventListener('click', () => {
       const next = !document.body.classList.contains('qa-only-mode');
@@ -17808,11 +17809,6 @@ body.qa-only-mode #qaToolbarRow {
   //    top of this control panel. ──
   document.body.classList.add('hide-top-bar');
 
-  // PPT from panel
-  document.getElementById('gcp-ppt-btn').addEventListener('click', () => {
-    closePanel();
-    runPPTCapture();
-  });
 
   /* ── GLOBAL KEYBOARD SHORTCUTS ── */
   document.addEventListener('keydown', (e) => {
@@ -18916,7 +18912,7 @@ body.qa-only-mode #qaToolbarRow {
   document.getElementById('gpSizeMinus').addEventListener('click', function(){ state.fs = Math.max(2, state.fs-1); applyAll(); persist(); });
   document.getElementById('gpSizePlus').addEventListener('click', function(){ state.fs = Math.min(40, state.fs+1); applyAll(); persist(); });
 
-  document.getElementById('gpResetBtn').addEventListener('click', function(){
+  (document.getElementById('gpResetBtn') || document.createElement('i')).addEventListener('click', function(){
     state = {
       font: DEFAULTS.font, fs: DEFAULTS.fs, bg: DEFAULTS.bg, box: DEFAULTS.box, text: DEFAULTS.text,
       bgImg: '', bgImgOp: DEFAULTS.bgImgOp, boxImg: '', boxImgOp: DEFAULTS.boxImgOp, accent: '', preset: '', tx: newTx()
@@ -18976,11 +18972,29 @@ body.qa-only-mode #qaToolbarRow {
       paint();
     });
     paint();
+    window.__gpPerf = { reload: function(){
+      var on = true; try{ on = localStorage.getItem('gpPerfBoost') !== '0'; }catch(e){}
+      root.classList.toggle('perf-boost', on); paint();
+    } };
   })();
 
   /* ---------- init ---------- */
   loadSaved();
   applyAll();
+
+  /* ---------- account-sync hook: re-read the saved appearance (incl. colours / theme / text studio) and repaint ---------- */
+  window.__gpAppearance = {
+    reload: function(){
+      var sv = null;
+      try{ sv = JSON.parse(localStorage.getItem('gpAppearanceSettings') || 'null'); }catch(e){}
+      var n = {}, k;
+      for(k in DEFAULTS){ n[k] = DEFAULTS[k]; }
+      if(sv && typeof sv === 'object'){ for(k in DEFAULTS){ if(sv[k] !== undefined) n[k] = sv[k]; } }
+      n.tx = normTx(n.tx);
+      state = n;
+      applyAll();
+    }
+  };
 })();
 </script>
 
@@ -19165,6 +19179,10 @@ html.lite-mode .lite-switch,html.lite-mode .lite-knob{transition:none!important}
   function toggle(){var on=!root.classList.contains('lite-mode');apply(on);save(on);}
   var saved=true; /* every launch starts in Light theme (can still be switched during the session) */
   apply(saved);
+  window.__gpLite = { reload: function(){
+    var v = true; try{ var x = localStorage.getItem(KEY); if(x !== null) v = (x === '1'); }catch(e){}
+    apply(v);
+  } };
   row.addEventListener('click',toggle);
   row.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
 })();
@@ -19844,6 +19862,12 @@ body.rec-live-on #gcp-trigger { animation: recRing 1.4s ease-in-out infinite; }
   $('rec-seg-fps').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cfg.fps = b.dataset.v; store.set('fps', cfg.fps); syncUI(); });
   $('rec-seg-hdr').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cfg.hdr = b.dataset.v; store.set('hdr', cfg.hdr); syncUI(); });
   $('rec-seg-q').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; cfg.q = b.dataset.v; store.set('q', cfg.q); syncUI(); });
+  window.__gpRec = { reload: function () {
+    var d = { sys: true, mic: true, res: '2160', fps: '60', hdr: 'on', q: 'ultra', auto: true, nc: 'standard' };
+    Object.keys(d).forEach(function (k) { cfg[k] = store.get(k, d[k]); });
+    if (!cfg.mic) { try { stopPreview(); } catch (e) {} }
+    syncUI();
+  } };
   $('rec-mic-sel').addEventListener('change', function () { cfg.micId = this.value; store.set('micId', cfg.micId); if (P.stream) startPreview(); });
 
   /* ───────── mic test + level meter (only when user presses “Test mic”) ───────── */
@@ -23590,6 +23614,10 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
         '<div class="wd-tr-wrap"><div class="wd-tr"></div><div class="wd-rom" hidden></div><div class="wd-alt" hidden></div></div></div>' +
       '<div class="wd-sec wd-s-ex"><div class="wd-lab">In a sentence</div><div class="wd-ex"></div></div>' +
       '<div class="wd-hint" hidden>Drag the gold handles to select a phrase, idiom or sentence</div>' +
+      '<div class="wd-sec wd-s-hl" hidden><div class="wd-lab">Highlight</div><div class="wd-hl-row">' +
+        [0, 1, 2, 3, 4, 5, 6, 7].map(function (c) { return '<button type="button" class="wd-hlc" data-c="' + c + '" aria-label="Highlight colour ' + (c + 1) + '"></button>'; }).join('') +
+        '<button type="button" class="wd-hlx" aria-label="Remove highlight" title="Remove highlight" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '</div></div>' +
       '<div class="wd-foot">' +
         '<button type="button" class="wd-copy" aria-label="Copy selected text">' +
           '<svg class="wd-cc" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>' +
@@ -24100,6 +24128,7 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
 
     showHi(hit, true, hit.fromSel);
     layoutHandles(hit);
+    syncHl();
     place();
     pop.classList.remove('wd-out');
     pop.classList.add('wd-show');
@@ -24179,6 +24208,25 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
   });
 
   /* ── resize: drag the corner grip (double-click it to go back to auto size) ── */
+  /* ── highlight colours (saved to the learner's account) ── */
+  var elHlSec = q('.wd-s-hl'), elHlX = q('.wd-hlx');
+  function hlApi() { var A = window.__auHL; return (A && typeof A.can === 'function') ? A : null; }
+  function syncHl() {
+    var A = hlApi(), rg = current && current.range;
+    if (!A || !rg || !A.can(rg)) { elHlSec.hidden = true; return; }
+    elHlSec.hidden = false;
+    var used = A.colors(rg);
+    [].forEach.call(elHlSec.querySelectorAll('.wd-hlc'), function (b) { b.classList.toggle('cur', used.indexOf(+b.getAttribute('data-c')) > -1); });
+    elHlX.hidden = !used.length;
+  }
+  elHlSec.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button'); if (!b || !current) return;
+    var A = hlApi(); if (!A) return;
+    var rg = current.range;
+    closePop();
+    if (b.classList.contains('wd-hlx')) A.remove(rg); else A.add(rg, +b.getAttribute('data-c'));
+  });
+
   var rs = null;
   elGrip.addEventListener('pointerdown', function (e) {
     if (!current) return;
@@ -24886,6 +24934,13 @@ body.on-concept-page #mobileHintSlot { display: none !important; }
     r.addEventListener('change',function(){ if(st.playing&&!st.paused) resumeChunk(); });
     var m=$('abMode'); m.value=st.mode; m.addEventListener('change',function(){ st.mode=m.value; try{localStorage.setItem('abMode',st.mode);}catch(e){} if(st.playing&&!st.paused) loadCurrent(); });
     setRate(st.rate); loadVoices();
+    window.__gpAB = { reload: function(){
+      var g = function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } };
+      setRate(parseFloat(g('abRate')) || 1);
+      st.mode = g('abMode') || 'both'; var mm = $('abMode'); if(mm) mm.value = st.mode;
+      bg.wake = g('abWake') === '1'; var wk2 = $('abWake'); if(wk2) wk2.checked = bg.wake;
+      if(synth && synth.getVoices().length) loadVoices();
+    } };
     if(!synth){ setSub('Speech is not supported in this browser'); b.disabled=true; b.style.opacity=.6; }
     /* if the learner navigates by hand while playing, follow them */
     setInterval(function(){
@@ -24964,6 +25019,10 @@ body.tl-only #conceptBox .cp-tl{border-left:0;padding-left:0;margin-top:0}
     } finally { busy=false; }
   }
   function toggle(){ flag=!flag; try{localStorage.setItem('tlOnly',flag?'1':'0');}catch(e){} if(!flag) unmark(); apply(); }
+  window.__gpTlOnly = { reload: function(){
+    try{ flag = localStorage.getItem('tlOnly')==='1'; }catch(e){ flag=false; }
+    if(!flag) unmark(); apply();
+  } };
 
   var timer=null;
   function soon(){ clearTimeout(timer); timer=setTimeout(apply,120); }
@@ -27331,6 +27390,15 @@ html.lite-mode #rtSection .rt-deg{background:#fff;color:#000;border:2px solid va
   document.getElementById('rtTwist').addEventListener('change', function (e) { twist = e.target.checked; });
   document.getElementById('rtColor').addEventListener('input', function (e) { setColor(e.target.value, true); });
   try { var sc = localStorage.getItem(CKEY); if (sc) setColor(sc, false); } catch (e) {}
+  window.__gpRt = {
+    reload: function () { var c = null; try { c = localStorage.getItem(CKEY); } catch (e) {} setColor(c || '#8b5cf6', false); },
+    resetAngle: function () {
+      try { reset(); } catch (e) {}
+      var sn = document.getElementById('rtSnap'), tw2 = document.getElementById('rtTwist');
+      if (sn) { sn.checked = true; snap = true; }
+      if (tw2) { tw2.checked = false; twist = false; }
+    }
+  };
 
   /* two-finger twist */
   var tw = null;
@@ -28518,7 +28586,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   /* ───────────────────────── HUD dock buttons (inside a test) ───────────────────────── */
   function mountDock() {
     var dock = $('#hudDock');
-    if (!dock || $('#auHlBtn')) return;
+    if (!dock || $('#auDoneBtn')) return;
     var anchor = $('#svToggleBtn', dock) || $('#navToggleIcon', dock);
     function mk(id, ic, tx, title) {
       var d = document.createElement('div');
@@ -28527,14 +28595,12 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       return d;
     }
     var done = mk('auDoneBtn', '✓', 'Mark done', 'Mark this chapter as done / not done');
-    var hl = mk('auHlBtn', '🖍', 'Highlight', 'Highlighter — select any text to highlight it');
     var sep = document.createElement('span'); sep.className = 'hud-sep'; sep.setAttribute('aria-hidden', 'true');
-    dock.insertBefore(done, anchor); dock.insertBefore(hl, anchor); dock.insertBefore(sep, anchor);
+    dock.insertBefore(done, anchor); dock.insertBefore(sep, anchor);
     function act(fn) { return function (e) { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopPropagation(); fn(); }; }
     [['click', 'keydown']].forEach(function (evs) {
       evs.forEach(function (ev) {
         done.addEventListener(ev, act(function () { var t = curTest(); if (t && !t.custom) toggleDone(testKey(t)); }));
-        hl.addEventListener(ev, act(function () { setHlMode(!AU.hlOn); }));
       });
     });
     updateDock();
@@ -29012,10 +29078,11 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     cacheSave(); rset('hl/' + bucket + '/' + id, null);
   }
 
-  function createFromSelection(c) {
-    var sel = window.getSelection();
-    if (!sel || !sel.rangeCount || sel.isCollapsed) return;
-    var r = sel.getRangeAt(0).cloneRange(), root = rootOf(r.commonAncestorContainer);
+  function createFromSelection(c, rng) {
+    var sel = window.getSelection(), r;
+    if (rng) r = rng.cloneRange();
+    else { if (!sel || !sel.rangeCount || sel.isCollapsed) return; r = sel.getRangeAt(0).cloneRange(); }
+    var root = rootOf(r.commonAncestorContainer);
     if (!root) { toast('Select text inside one question, option or concept block.'); return; }
     var bucket = curBucket();
     if (!bucket) { toast('Open a chapter to highlight.'); return; }
@@ -29030,9 +29097,10 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     Object.keys(overlap).forEach(function (id) { delHl(bucket, id); });
     var rec = { t: full.slice(s, e), p: full.slice(Math.max(0, s - PL), s), s: full.slice(e, e + PL), c: c, k: kindOf(root), ts: Date.now() };
     putHl(bucket, 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), rec);
-    sel.removeAllRanges();
+    if (sel) sel.removeAllRanges();
     hideBar();
     applyAll(true);
+    return true;
   }
 
   /* ───────────────────────── highlight mode + floating colour bar ───────────────────────── */
@@ -29245,6 +29313,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       AU.hv++;
       setHlMode(false); clearMarks(); renderAll();
       if (wasIn) boardLogout();
+      try { window.dispatchEvent(new Event('au-state')); } catch (e) {}
       if (dlgOpen()) {
         if (g) { if (mode !== g) { mode = g; renderDlg(); } if (g === 'verify') startVerifyTimers(); }
         else if (mode === 'verify' || mode === 'upgrade') { stopTimers(); mode = 'login'; renderDlg(); }
@@ -29271,6 +29340,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     }).catch(syncFail).then(function () {
       if (uid !== AU.uid) return;
       AU.ready = true; AU.hv++; renderAll(); scheduleApply(true); boardSync();
+      try { window.dispatchEvent(new Event('au-state')); } catch (e) {}
       if (AU.after) { var f = AU.after; AU.after = null; f(); }
     });
   }
@@ -29291,7 +29361,295 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
+  /* ---- public hooks used by the control panel (settings sync) and the word-meaning card (highlights) ---- */
+  window.__auCloud = {
+    uid: function () { return AU.uid; },
+    ready: function () { return !!(AU.uid && AU.ready); },
+    get: function (path) { return (fb.ok && AU.uid) ? uref(path).once('value').then(function (sn) { return sn.val(); }) : Promise.resolve(null); },
+    set: function (path, val) { return Promise.resolve(rset(path, val)); },
+    login: function (msg, cb) { openAuth('login', msg, cb); }
+  };
+  window.__auHL = {
+    can: function (range) { try { return !!(range && AU.uid !== undefined && rootOf(range.commonAncestorContainer) && curBucket()); } catch (e) { return false; } },
+    colors: function (range) {
+      var out = [];
+      try {
+        var root = rootOf(range.commonAncestorContainer);
+        if (root) $$('mark.au-hl', root).forEach(function (m) { try { if (range.intersectsNode(m)) out.push(+m.getAttribute('data-c')); } catch (x) {} });
+      } catch (e) {}
+      return out;
+    },
+    add: function (range, c) {
+      if (!AU.uid) { openAuth('login', 'Log in to save your highlights to your account.'); return 'login'; }
+      if (!AU.ready) { toast('Loading your account...'); return 'wait'; }
+      var ok = createFromSelection(c, range);
+      if (ok) toast('Highlighted', 1100);
+      return ok ? 'ok' : 'fail';
+    },
+    remove: function (range) {
+      var b = curBucket(); if (!b || !range) return;
+      var root = rootOf(range.commonAncestorContainer), ids = {};
+      if (root) $$('mark.au-hl', root).forEach(function (m) { try { if (range.intersectsNode(m)) ids[m.getAttribute('data-hid')] = 1; } catch (x) {} });
+      var n = Object.keys(ids).length;
+      Object.keys(ids).forEach(function (id) { delHl(b, id); });
+      if (n) toast('Highlight removed', 1100);
+    }
+  };
+
   if (window.__AU_EXPOSE) window.__auApi = { buildIndex: buildIndex, wrapRange: wrapRange, locate: locate, offsetIn: offsetIn, normPhone: normPhone, keyOf: keyOf, AU: AU, applyAll: applyAll, createFromSelection: createFromSelection, putHl: putHl, curBucket: curBucket };
+})();
+</script>
+
+<!-- ============================================================
+     CONTROL PANEL: settings saved to the account + "Reset to default settings"
+     WORD CARD: highlight colours merged into the meaning box
+     ============================================================ -->
+<style id="gpSyncCss">
+/* ---------- sync status line ---------- */
+#gcpResetSec .gr-sync{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 13px;border-radius:13px;font:600 12px/1.3 'Inter',system-ui,sans-serif;border:1px solid var(--gp-tx-12,rgba(148,163,184,.28));background:var(--gp-tx-06,rgba(148,163,184,.08));color:inherit}
+#gcpResetSec .gr-sync[data-s="off"]{cursor:pointer}
+#gcpResetSec .gr-sync[data-s="off"]:hover{border-color:var(--gp-glow-40,rgba(99,102,241,.6))}
+#gcpResetSec .gr-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#94a3b8}
+#gcpResetSec .gr-sync[data-s="saved"] .gr-dot{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.22)}
+#gcpResetSec .gr-sync[data-s="saving"] .gr-dot{background:#f59e0b;animation:grPulse 1s ease-in-out infinite}
+#gcpResetSec .gr-sync[data-s="error"] .gr-dot{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.2)}
+@keyframes grPulse{50%{opacity:.3}}
+
+/* ---------- the reset button ---------- */
+html body #gcp-panel #gcpResetSec .gr-btn{
+  position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:15px 16px;
+  border:0!important;border-radius:20px!important;cursor:pointer;text-align:left;font-family:inherit;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:linear-gradient(135deg,#ff5f6d 0%,#ff8a4c 55%,#ffb347 100%)!important;
+  box-shadow:0 14px 28px -12px rgba(255,95,109,.8),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(0,0,0,.12)!important;
+  transition:transform .18s ease,box-shadow .25s ease,filter .25s ease;-webkit-tap-highlight-color:transparent;transform:none}
+html body #gcp-panel #gcpResetSec .gr-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s ease}
+html body #gcp-panel #gcpResetSec .gr-btn:hover{transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 20px 34px -12px rgba(255,95,109,.9),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.12)!important}
+html body #gcp-panel #gcpResetSec .gr-btn:hover::before{transform:translateX(120%)}
+html body #gcp-panel #gcpResetSec .gr-btn:active{transform:scale(.975);transition-duration:.08s}
+html body #gcp-panel #gcpResetSec .gr-btn *{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+#gcpResetSec .gr-ic{flex:none;width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 6px 12px rgba(0,0,0,.16)}
+#gcpResetSec .gr-ic svg{width:23px;height:23px;fill:none;stroke:#fff!important;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+#gcpResetSec .gr-btn:hover .gr-ic svg{transform:rotate(-250deg)}
+#gcpResetSec .gr-tx{display:block;min-width:0}
+#gcpResetSec .gr-tx b{display:block;font:800 14.5px/1.2 'Inter',system-ui,sans-serif;letter-spacing:.2px}
+#gcpResetSec .gr-tx small{display:block;margin-top:4px;font:500 11.5px/1.3 'Inter',system-ui,sans-serif;opacity:.92}
+/* confirm step */
+html body #gcp-panel #gcpResetSec .gr-btn[data-s="armed"]{background:linear-gradient(135deg,#dc2626,#9f1239)!important;box-shadow:0 14px 30px -10px rgba(220,38,38,.85),inset 0 1px 0 rgba(255,255,255,.35)!important;animation:grShake .42s ease}
+html body #gcp-panel #gcpResetSec .gr-btn[data-s="armed"]::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:rgba(255,255,255,.85);transform-origin:left;animation:grDrain 4s linear forwards}
+@keyframes grDrain{to{transform:scaleX(0)}}
+@keyframes grShake{20%{transform:translateX(-4px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
+/* done step */
+html body #gcp-panel #gcpResetSec .gr-btn[data-s="done"]{background:linear-gradient(135deg,#16a34a,#34d399)!important;box-shadow:0 14px 30px -12px rgba(34,197,94,.85),inset 0 1px 0 rgba(255,255,255,.45)!important;pointer-events:none}
+/* light mode = the portal's black & white style */
+html.lite-mode body #gcp-panel #gcpResetSec .gr-btn{background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;border:1.5px solid #000!important;box-shadow:0 3px 0 #000!important}
+html.lite-mode body #gcp-panel #gcpResetSec .gr-btn::before{display:none}
+html.lite-mode body #gcp-panel #gcpResetSec .gr-btn:hover{transform:none;filter:none;background:#f3f3f3!important}
+html.lite-mode body #gcp-panel #gcpResetSec .gr-btn:active{transform:translateY(3px);box-shadow:0 0 0 #000!important}
+html.lite-mode #gcpResetSec .gr-ic{background:#000;box-shadow:none}
+html.lite-mode #gcpResetSec .gr-btn[data-s="armed"],html.lite-mode #gcpResetSec .gr-btn[data-s="done"]{background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.lite-mode #gcpResetSec .gr-btn[data-s="armed"] .gr-ic,html.lite-mode #gcpResetSec .gr-btn[data-s="done"] .gr-ic{background:#fff}
+html.lite-mode #gcpResetSec .gr-btn[data-s="armed"] .gr-ic svg,html.lite-mode #gcpResetSec .gr-btn[data-s="done"] .gr-ic svg{stroke:#000!important}
+html.lite-mode #gcpResetSec .gr-sync{background:#f6f6f6;border:1.5px solid #000;color:#000}
+@media (prefers-reduced-motion:reduce){html body #gcp-panel #gcpResetSec .gr-btn,#gcpResetSec .gr-ic svg{transition:none!important;animation:none!important}}
+
+/* ---------- word-meaning card: highlight colours ---------- */
+html body #wdp .wd-s-hl{margin-top:16px}
+html body #wdp .wd-hl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+html body #wdp .wd-hlc{appearance:none;-webkit-appearance:none;position:relative;flex:none;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:2px solid rgba(255,255,255,.72)!important;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.45)!important;transition:transform .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+html body #wdp .wd-hlc[data-c="0"]{background:#facc15!important}
+html body #wdp .wd-hlc[data-c="1"]{background:#4ade80!important}
+html body #wdp .wd-hlc[data-c="2"]{background:#f472b6!important}
+html body #wdp .wd-hlc[data-c="3"]{background:#60a5fa!important}
+html body #wdp .wd-hlc[data-c="4"]{background:#fb923c!important}
+html body #wdp .wd-hlc[data-c="5"]{background:#c084fc!important}
+html body #wdp .wd-hlc[data-c="6"]{background:#2dd4bf!important}
+html body #wdp .wd-hlc[data-c="7"]{background:#f87171!important}
+html body #wdp .wd-hlc:hover{transform:translateY(-2px) scale(1.14)}
+html body #wdp .wd-hlc:active{transform:scale(.92)}
+html body #wdp .wd-hlc.cur{box-shadow:0 0 0 3px #0f172a,0 0 0 5px #f3dc92,0 0 16px 2px rgba(243,220,146,.6)!important}
+html body #wdp .wd-hlx{appearance:none;-webkit-appearance:none;flex:none;display:inline-grid;place-items:center;width:28px!important;height:28px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0 0 0 4px!important;border-radius:50%!important;cursor:pointer;background:rgba(239,68,68,.2)!important;border:1.5px solid rgba(248,113,113,.85)!important;box-shadow:none!important;transition:transform .15s ease,background .15s ease}
+html body #wdp .wd-hlx[hidden]{display:none!important}
+html body #wdp .wd-hlx:hover{background:rgba(239,68,68,.4)!important;transform:scale(1.1)}
+html body #wdp .wd-hlx svg{width:13px;height:13px;fill:none;stroke:#fecaca!important;stroke-width:2.6;stroke-linecap:round}
+</style>
+
+<script id="gpSyncJs">
+/* ═══════════════════════════════════════════════════════════════════
+   CONTROL-PANEL SETTINGS  ⇄  ACCOUNT   (users/<uid>/settings/…)
+   - While logged in, every change to a panel setting is saved to the account (debounced).
+   - On login, the saved settings are applied to the panel and the page.
+   - First login with nothing saved yet: what this device has now is uploaded.
+   - "Reset to default settings" restores every panel setting (and clears the cloud copy).
+   Not synced on purpose: screen-rotation angle, microphone device (both are per-device).
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (window.__gpCloudSyncOn) return; window.__gpCloudSyncOn = true;
+
+  var APP = 'gpAppearanceSettings';
+  var PLAIN = ['gpPerfBoost', 'quizLiteMode', 'qaOnlyMode', 'tlOnly', 'abRate', 'abMode', 'abVoice', 'abWake', 'ssReadingColor',
+               'rec_sys', 'rec_mic', 'rec_res', 'rec_fps', 'rec_hdr', 'rec_q', 'rec_auto', 'rec_nc'];
+  var PREFIX = ['abVoiceTl_'];
+  var HOOKS = ['__gpAppearance', '__gpLite', '__gpPerf', '__gpQA', '__gpTlOnly', '__gpAB', '__gpRec', '__gpRt'];
+
+  var LS; try { LS = window.localStorage; LS.length; } catch (e) { return; }
+  var _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
+  var applying = false, armed = false, loadedFor = null, timer = 0;
+  var sig = { bg: '', box: '' };
+
+  function $(id) { return document.getElementById(id); }
+  function cloud() { return window.__auCloud || null; }
+  function watched(k) {
+    k = String(k);
+    if (k === APP || PLAIN.indexOf(k) > -1) return true;
+    for (var i = 0; i < PREFIX.length; i++) if (k.indexOf(PREFIX[i]) === 0) return true;
+    return false;
+  }
+  function sigOf(v) { return v ? (v.length + ':' + v.slice(0, 24) + v.slice(-24)) : ''; }
+
+  /* ── status line ── */
+  var TXT = { off: 'Log in to save these settings to your account', saving: 'Saving to your account\u2026', saved: 'Saved to your account', error: 'Sync failed \u2014 saved on this device only' };
+  function setStatus(s) {
+    var el = $('grSync'), tx = $('grSyncTx');
+    if (el) el.setAttribute('data-s', s);
+    if (tx) tx.textContent = TXT[s] || '';
+  }
+
+  /* ── watch localStorage writes made by the panel modules ── */
+  Storage.prototype.setItem = function (k, v) { _set.apply(this, arguments); if (this === LS && !applying && watched(k)) dirty(); };
+  Storage.prototype.removeItem = function (k) { _rem.apply(this, arguments); if (this === LS && !applying && watched(k)) dirty(); };
+
+  function dirty() {
+    var C = cloud();
+    if (!armed || !C || !C.ready()) return;
+    setStatus('saving');
+    clearTimeout(timer); timer = setTimeout(push, 1200);
+  }
+
+  function snapshot() {
+    var data = {}, i, k, imgs = { bg: '', box: '' };
+    for (i = 0; i < LS.length; i++) { k = LS.key(i); if (k !== APP && watched(k)) data[k] = LS.getItem(k); }
+    try {
+      var raw = LS.getItem(APP);
+      if (raw) {
+        var a = JSON.parse(raw);
+        imgs.bg = a.bgImg || ''; imgs.box = a.boxImg || '';
+        a.bgImg = ''; a.boxImg = '';
+        data[APP] = JSON.stringify(a);
+      }
+    } catch (e) {}
+    return { data: data, imgs: imgs };
+  }
+
+  function push() {
+    clearTimeout(timer); timer = 0;
+    var C = cloud(); if (!C || !C.ready()) return;
+    var s = snapshot(), jobs = [];
+    jobs.push(C.set('settings/main', { v: 1, ts: Date.now(), data: s.data }));
+    [['bg', 'settings/imgBg'], ['box', 'settings/imgBox']].forEach(function (p) {
+      var sg = sigOf(s.imgs[p[0]]);
+      if (sg !== sig[p[0]]) { sig[p[0]] = sg; jobs.push(C.set(p[1], s.imgs[p[0]] || null)); }
+    });
+    Promise.all(jobs).then(function () { setStatus('saved'); }, function () { setStatus('error'); });
+  }
+
+  /* ── apply stored values to the live page ── */
+  function reloadAll() {
+    HOOKS.forEach(function (n) {
+      try { if (window[n] && typeof window[n].reload === 'function') window[n].reload(); }
+      catch (e) { console.warn('[settings sync] ' + n + ' failed', e); }
+    });
+  }
+  function wipeKeys() {
+    var del = [], i, k;
+    for (i = 0; i < LS.length; i++) { k = LS.key(i); if (watched(k)) del.push(k); }
+    del.forEach(function (x) { try { _rem.call(LS, x); } catch (e) {} });
+  }
+  function applyCloud(data, imgBg, imgBox) {
+    applying = true;
+    try {
+      wipeKeys();
+      Object.keys(data || {}).forEach(function (k) {
+        if (watched(k) && k !== APP) { try { _set.call(LS, k, String(data[k])); } catch (e) {} }
+      });
+      if ((data && data[APP]) || imgBg || imgBox) {
+        var a = {}; try { a = JSON.parse((data && data[APP]) || '{}') || {}; } catch (e) {}
+        a.bgImg = imgBg || ''; a.boxImg = imgBox || '';
+        try { _set.call(LS, APP, JSON.stringify(a)); } catch (e) { /* storage full: images apply next session from the cloud */ }
+      }
+      reloadAll();
+    } finally { applying = false; }
+  }
+
+  /* ── login / logout ── */
+  function onState() {
+    var C = cloud();
+    if (!C || !C.ready()) { loadedFor = null; armed = false; clearTimeout(timer); setStatus('off'); return; }
+    var uid = C.uid();
+    if (loadedFor === uid) return;
+    loadedFor = uid; armed = false; setStatus('saving');
+    Promise.all([C.get('settings/main'), C.get('settings/imgBg'), C.get('settings/imgBox')]).then(function (r) {
+      if (!cloud() || cloud().uid() !== uid) return;
+      var main = r[0];
+      if (main) {
+        applyCloud(main.data || {}, r[1] || '', r[2] || '');
+        sig.bg = sigOf(r[1] || ''); sig.box = sigOf(r[2] || '');
+        armed = true; setStatus('saved');
+      } else {
+        armed = true; push();                     // first time: save what this device has now
+      }
+    }).catch(function () { loadedFor = null; setStatus('error'); });
+  }
+  window.addEventListener('au-state', onState);
+
+  /* ── reset everything ── */
+  function resetAll() {
+    clearTimeout(timer); timer = 0;
+    applying = true;
+    try {
+      wipeKeys();
+      reloadAll();
+      try { if (window.__gpRt && window.__gpRt.resetAngle) window.__gpRt.resetAngle(); } catch (e) {}
+    } finally { applying = false; }
+    var C = cloud();
+    if (C && C.ready() && armed) {
+      sig.bg = ''; sig.box = ''; setStatus('saving');
+      Promise.all([C.set('settings/main', { v: 1, ts: Date.now() }), C.set('settings/imgBg', null), C.set('settings/imgBox', null)])
+        .then(function () { setStatus('saved'); }, function () { setStatus('error'); });
+    }
+  }
+
+  /* ── UI wiring ── */
+  var btn = $('gcp-reset-all'), tT = $('grBtnT'), tS = $('grBtnS'), armT = 0, doneT = 0;
+  function paint(state) {
+    if (!btn) return;
+    btn.setAttribute('data-s', state);
+    if (state === 'armed') { tT.textContent = 'Tap again to confirm'; tS.textContent = 'Fonts, colours, themes, audio, recorder and more'; }
+    else if (state === 'done') {
+      var C = cloud(); tT.textContent = 'All settings restored';
+      tS.textContent = (C && C.ready()) ? 'Defaults saved to your account too' : 'Back to the original look and behaviour';
+    } else { tT.textContent = 'Reset to default settings'; tS.textContent = 'Restores every setting in this panel'; }
+  }
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var s = btn.getAttribute('data-s');
+      if (s === 'done') return;
+      if (s === 'armed') { clearTimeout(armT); resetAll(); paint('done'); clearTimeout(doneT); doneT = setTimeout(function () { paint('idle'); }, 2600); return; }
+      paint('armed'); clearTimeout(armT); armT = setTimeout(function () { paint('idle'); }, 4000);
+    });
+  }
+  var sy = $('grSync');
+  if (sy) sy.addEventListener('click', function () {
+    var C = cloud();
+    if (sy.getAttribute('data-s') !== 'off' || !C) return;
+    var cb = $('gcp-close-btn'); if (cb) cb.click();           // the login window must not sit behind the panel
+    setTimeout(function () { C.login('Log in to save your control-panel settings to your account.'); }, 150);
+  });
+
+  window.addEventListener('pagehide', function () { if (timer) push(); });
+  setStatus('off');
+  onState();
 })();
 </script>
 
@@ -29860,7 +30218,10 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   html:not(#px) .sx-chip{padding:.22rem .6rem;font-size:.72rem}
 
   /* 2 — no nested scroll box on phones: the page itself scrolls (smoother, nothing gets cut off) */
-  html:not(#px) .sx-list{max-height:none;overflow:visible;padding:0;gap:.55rem}
+  html:not(#px) .sx-list,
+  html:not(#px) .ssx-gcontent .sx-list{max-height:none!important;overflow:visible!important;padding:0;gap:.55rem}
+  /* group panels: never clip the results box (it is inside an overflow:hidden collapse panel) */
+  html:not(#px) .topic-dropdown-header.is-open ~ .subtopic-collapse{overflow:visible}
 
   /* 3 — card: header (breadcrumb + name) | count badge, everything else full width */
   html:not(#px) .sx-card{
