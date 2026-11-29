@@ -7275,7 +7275,7 @@ window.rtView = {
             else if (a === 'hprev') goMark(rd.cur - 1);
             else if (a === 'hnext') goMark(rd.cur + 1);
             else if (a === 'tl') { if (window.SiteTL) window.SiteTL.openMenu(b); }
-            else if (a === 'en') { rdOnly = !rdOnly; try { localStorage.setItem('sxpTlOnly', rdOnly ? '1' : '0'); } catch (e) { } rdSyncBtn(); }
+            else if (a === 'en') { if (window.SiteTL) window.SiteTL.setMode(window.SiteTL.mode === 'only' ? 'both' : 'only'); }
             else if (a === 'gs') rdGoogle();
             else if (a === 'open') { const h = rd.hits[rd.pos].e, fk = rd.fk; closeReader(); openTest(fk, h.kind, h.n); }
           });
@@ -7311,13 +7311,11 @@ window.rtView = {
         }
 
         /* ---------- reader: Translate + Google ---------- */
-        let rdOnly = false;      // "Hide English": show only the translation
-        try { rdOnly = localStorage.getItem('sxpTlOnly') === '1'; } catch (e) { }
         function rdSyncBtn() {
           if (!rdEl) return;
           const b = rq('tl'), T = window.SiteTL; if (!b || !T) return;
           b.classList.toggle('on', !!T.lang);
-          const eb = rq('en');
+          const eb = rq('en'), rdOnly = T.mode === 'only';
           if (eb) {
             eb.hidden = !T.lang;
             eb.classList.toggle('on', !!(T.lang && rdOnly));
@@ -29418,6 +29416,19 @@ html:not(#px) .stl-head{display:flex;align-items:center;gap:.7rem;padding:.15rem
 html:not(#px) .stl-head .stl-orb{width:40px;height:40px}
 html:not(#px) .stl-head b{display:block;font-size:.98rem;line-height:1.2}
 html:not(#px) .stl-head small{display:block;margin-top:2px;font-size:.72rem;font-weight:500;color:var(--px-mute,#586177)}
+html:not(#px) .stl-seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:3px;margin:0 0 .55rem;border-radius:14px;background:var(--px-soft,#eef2ff)}
+html:not(#px) .stl-seg button{padding:.45rem .3rem;border:0;border-radius:11px;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:800;color:var(--px-mute,#586177)!important;background:transparent;transition:background .15s ease,color .15s ease,box-shadow .15s ease}
+html:not(#px) .stl-seg button:hover{color:var(--px-ink,#0e1526)!important}
+html:not(#px) .stl-seg button.active{color:#fff!important;background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#ec4899);box-shadow:0 4px 12px -4px rgba(139,92,246,.7)}
+html:not(#px) #siteTlMenu.need .stl-grid{animation:stlNeed .45s ease 2}
+@keyframes stlNeed{50%{outline:2px solid #8b5cf6;outline-offset:4px;border-radius:14px}}
+html:not(#px) .stl-tr{color:#8f6cf5;font-weight:600;font-size:.94em;font-style:normal}
+html:not(#px) .stl-tr:not(.stl-blk)::before{content:" · ";opacity:.6}
+html:not(#px) .stl-tr.stl-blk{display:block;margin-top:.15rem}
+html.lite-mode:not(#px) .stl-seg{background:#fff!important;border:1px solid #000}
+html.lite-mode:not(#px) .stl-seg button{color:#000!important}
+html.lite-mode:not(#px) .stl-seg button.active{background:#000!important;color:#fff!important;box-shadow:none}
+html.lite-mode:not(#px) .stl-tr{color:#000;font-weight:700}
 html:not(#px) .stl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.45rem}
 html:not(#px) .stl-it{position:relative;display:flex;align-items:center;gap:.55rem;width:100%;min-width:0;text-align:left;cursor:pointer;
   padding:.5rem .6rem;border-radius:13px;font-family:inherit;color:inherit!important;
@@ -29471,7 +29482,13 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
 
   var cur = '';
   try { cur = localStorage.getItem(LS_LANG) || ''; if (!BY[cur]) cur = ''; } catch (e) { }
+  var mode = 'both';                              // 'both' = English + translation, 'only' = translation only
+  try { var sm = localStorage.getItem('siteTlMode'); if (sm === 'only' || sm === 'both') mode = sm; } catch (e) { }
+  var last = '';                                  // language used before English-only was chosen
+  try { last = localStorage.getItem('siteTlLast') || ''; if (!BY[last]) last = ''; } catch (e) { }
+  if (cur) last = cur;
   var listeners = [];
+  function notify() { listeners.slice().forEach(function (fn) { try { fn(cur); } catch (e) { } }); }
 
   /* ---------- translation engine (batched + cached) ---------- */
   var cache = new Map();
@@ -29557,7 +29574,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   var pend = [], pendT = 0, dirty = false;
   function engineActive() { var e = document.getElementById('engineView'); return !!(e && e.classList.contains('active')); }
   var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, CODE: 1, PRE: 1, SELECT: 1 };
-  var EXCL = '[translate="no"],.notranslate,.sxp-overlay,.sxp-tl,#siteTlFab,#siteTlMenu,#engineView,[id^="bm"],[class*="bm-"],svg,[contenteditable="true"],.goog-te-banner-frame,.skiptranslate';
+  var EXCL = '[translate="no"],.notranslate,.stl-tr,.sxp-overlay,.sxp-tl,#siteTlFab,#siteTlMenu,#engineView,[id^="bm"],[class*="bm-"],svg,[contenteditable="true"],.goog-te-banner-frame,.skiptranslate';
   function okNode(n) {
     var v = n.nodeValue;
     if (!v || !/[A-Za-z]{2}/.test(v)) return false;
@@ -29574,7 +29591,16 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   }
   var obs = null;
   function write(n, orig, m, tr) {
-    var t = m[1] + tr + m[3];
+    if (mode === 'both' && n.parentNode) {          // keep the English, add the translation next to it
+      var sp = document.createElement('span');
+      sp.className = 'stl-tr' + (m[2].length > 40 ? ' stl-blk' : '');
+      sp.lang = cur; if (RTL[cur]) sp.dir = 'rtl';
+      sp.textContent = tr;
+      n.parentNode.insertBefore(sp, n.nextSibling);
+      tracked.set(n, { o: orig, t: orig, s: sp });
+      return;
+    }
+    var t = m[1] + tr + m[3];                       // translation only: replace the English
     tracked.set(n, { o: orig, t: t });
     if (n.nodeValue !== t) n.nodeValue = t;
   }
@@ -29584,6 +29610,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
     nodes.forEach(function (n) {
       var v = n.nodeValue, rec = tracked.get(n);
       if (rec && (v === rec.t || (rec.p && v === rec.o))) return;
+      if (rec && rec.s && rec.s.parentNode) rec.s.remove();
       var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(v);
       if (m[2].length < 2) return;
       var k = lang + '\u0001' + m[2];
@@ -29612,6 +29639,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   }
   function restoreAll() {
     tracked.forEach(function (rec, n) {
+      if (rec.s && rec.s.parentNode) rec.s.remove();
       if (n.isConnected && rec.t != null && n.nodeValue === rec.t && rec.t !== rec.o) n.nodeValue = rec.o;
     });
     tracked.clear(); pend = [];
@@ -29661,10 +29689,19 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
     if (lang === cur && !(opts && opts.force)) return;
     cur = lang;
     try { if (lang) localStorage.setItem(LS_LANG, lang); else localStorage.removeItem(LS_LANG); } catch (e) { }
+    if (lang) { last = lang; try { localStorage.setItem('siteTlLast', lang); } catch (e) { } }
     if (!(opts && opts.fromDock)) syncDock(lang);
     updateUi();
     applyPage();
-    listeners.slice().forEach(function (fn) { try { fn(cur); } catch (e) { } });
+    notify();
+  }
+  function setMode(m) {
+    if ((m !== 'both' && m !== 'only') || m === mode) return;
+    mode = m;
+    try { localStorage.setItem('siteTlMode', m); } catch (e) { }
+    updateUi();
+    if (cur) applyPage();
+    notify();
   }
 
   /* ---------- floating button + language menu ---------- */
@@ -29677,6 +29714,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
       fab.querySelector('.stl-txt').textContent = cur ? BY[cur].o : 'Translate';
       fab.title = cur ? 'Website language: ' + BY[cur].n + ' — click to change' : 'Translate this website';
     }
+    if (menu) menu.querySelectorAll('.stl-seg button').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-mode') === (cur ? mode : 'off')); });
     if (menu) menu.querySelectorAll('.stl-it').forEach(function (b) { b.classList.toggle('active', (b.getAttribute('data-lang') || '') === cur); });
   }
   function buildMenu() {
@@ -29688,6 +29726,10 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
     menu.setAttribute('translate', 'no');
     menu.innerHTML =
       '<div class="stl-head"><span class="stl-orb">' + GLOBE + '</span><div><b>Translate this website</b><small>Pick a language — everything switches instantly</small></div></div>' +
+      '<div class="stl-seg" role="group" aria-label="How to show the text">' +
+        '<button type="button" data-mode="off" title="Original English only">English</button>' +
+        '<button type="button" data-mode="both" title="English and the translation together">Both</button>' +
+        '<button type="button" data-mode="only" title="Only the translated text">Translated</button></div>' +
       '<button type="button" class="stl-it stl-off" data-lang=""><span class="stl-f">🅰</span><span class="stl-n">English<small>Original — translation off</small></span><i>✓</i></button>' +
       '<div class="stl-grid">' + LANGS.map(function (l) {
         return '<button type="button" class="stl-it" data-lang="' + l.c + '"><span class="stl-f">' + l.f + '</span><span class="stl-n">' + l.n + '<small>' + l.o + '</small></span><i>✓</i></button>';
@@ -29695,6 +29737,17 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
       '<div class="stl-foot">Powered by Google Translate · saved for next time</div>';
     document.body.appendChild(menu);
     menu.addEventListener('click', function (e) {
+      var sg = e.target.closest('.stl-seg button');
+      if (sg) {
+        var md = sg.getAttribute('data-mode');
+        if (md === 'off') { set(''); closeMenu(); return; }
+        setMode(md);
+        if (!cur) {
+          if (last && BY[last]) set(last);
+          else { menu.classList.add('need'); setTimeout(function () { menu.classList.remove('need'); }, 1300); }
+        }
+        return;
+      }
       var b = e.target.closest('.stl-it'); if (!b) return;
       set(b.getAttribute('data-lang') || ''); closeMenu();
     });
@@ -29744,6 +29797,8 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
 
   window.SiteTL = {
     get lang() { return cur; },
+    get mode() { return mode; },
+    setMode: setMode,
     set: set,
     translate: translate,
     onChange: function (fn) { listeners.push(fn); },
@@ -29762,7 +29817,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
       var it = e.target.closest('.dlang-item'); if (!it) return;
       set(it.getAttribute('data-lang') || '', { fromDock: true });
     }, true);
-    if (cur) setTimeout(function () { syncDock(cur); updateUi(); applyPage(); listeners.slice().forEach(function (fn) { try { fn(cur); } catch (e) { } }); }, 500);
+    if (cur) setTimeout(function () { syncDock(cur); updateUi(); applyPage(); notify(); }, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
