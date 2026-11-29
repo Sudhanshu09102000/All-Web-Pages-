@@ -5456,6 +5456,41 @@ window.rtView = {
           .sxf-more-head{margin-bottom:.5rem}
           .sxf-tile{max-width:none;flex:1 1 100%}
         }
+      
+        /* ---- phone: kill the global 44px button height + loose spacing ---- */
+        @media (max-width:640px){
+          html .sxf button,html .sxf .sxf-link,html .sxf a{min-height:0!important}
+          html .sxf .sxf-link{display:inline-block;padding:2px 0!important;line-height:1.3!important;font-size:13px!important}
+          html .sxf .sxf-list{gap:.15rem!important}
+          html .sxf .sxf-list li{margin:0;padding:0;line-height:1.3}
+          html .sxf{margin-top:.8rem}
+          html .sxf-wrap{padding-inline:14px}
+          html .sxf-more{padding:.8rem 0 .7rem!important}
+          html .sxf-more-head{margin-bottom:.45rem!important}
+          html .sxf-more-title{font-size:10px!important;letter-spacing:.14em!important}
+          html .sxf-tiles{gap:6px!important}
+          html .sxf .sxf-tile{padding:4px 40px 4px 8px!important;min-height:0!important;border-width:1px!important;border-radius:11px!important}
+          html .sxf .sxf-mono{width:24px;height:24px;font-size:11px;border-width:1px}
+          html .sxf .sxf-tile-name{font-size:12.5px}
+          html .sxf .sxf-tile-ext{width:22px;height:22px;padding:5px;right:8px}
+          html .sxf-grid{padding:.7rem 0 .5rem!important;gap:.7rem 1rem!important;grid-template-columns:1fr 1fr!important}
+          html .sxf-brandcol{margin-bottom:0}
+          html .sxf-emblem{width:28px;height:28px}
+          html .sxf-brand-row{gap:8px;margin-bottom:.2rem!important}
+          html .sxf-brand-name{font-size:15px!important}
+          html .sxf-about{font-size:11.5px!important;line-height:1.4!important;-webkit-line-clamp:2}
+          html .sxf .sxf-h{font-size:10px!important;margin:0 0 .3rem!important;padding-bottom:.3rem!important;letter-spacing:.16em!important}
+          html .sxf-base{padding:.45rem 0 3.4rem!important;gap:.15rem .8rem!important;font-size:11.5px!important}
+          html .sxf-base p{line-height:1.35}
+          html .sxf-top{padding:3px 12px!important;font-size:11.5px!important;min-height:0!important;margin-top:.3rem}
+          /* no sticky "hover" fill on touch screens */
+        }
+        @media (hover:none){
+          html .sxf .sxf-tile:hover{transform:none!important;box-shadow:none!important}
+          html .sxf .sxf-tile:hover .sxf-tile-ext{background:transparent!important;color:var(--f-mut)!important;border-color:rgba(255,255,255,.14)!important;transform:translateY(-50%)!important}
+          html.lite-mode .sxf .sxf-tile:hover .sxf-tile-ext{background:transparent!important;color:#000!important;border-color:#000!important}
+          html .sxf-link:hover::before{width:0!important;margin-right:0!important}
+        }
       </style>
 
       <footer class="sxf" id="sxFooter" aria-label="Site footer">
