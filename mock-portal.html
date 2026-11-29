@@ -7248,7 +7248,11 @@ window.rtView = {
                 '<button type="button" class="sxp-x" data-r="close" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg></button>' +
               '</header>' +
               '<div class="sxp-tools"><span class="sxp-hlcount" data-r="count"></span>' +
-                '<div class="sxp-hlnav"><button type="button" data-r="hprev" title="Previous highlight">▲</button><button type="button" data-r="hnext" title="Next highlight">▼</button></div></div>' +
+                '<div class="sxp-acts">' +
+                  '<button type="button" class="sxp-pill" data-r="tl" aria-haspopup="dialog" title="Translate this page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4"/><path d="M12 2.8c2.6 2.5 4 5.7 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.7-4-9.2s1.4-6.7 4-9.2z"/></svg><span class="stl-lb">Translate</span></button>' +
+                  '<button type="button" class="sxp-pill sxp-g" data-r="gs" title="Search this on Google" aria-label="Search on Google"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 48 48"> <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.613 32.973 29.21 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.272 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z" /> <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 16.108 19.01 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.272 4 24 4c-7.682 0-14.344 4.312-17.694 10.691z" /> <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.197l-6.19-5.238C29.23 35.091 26.715 36 24 36c-5.189 0-9.58-3.007-11.283-7.285l-6.522 5.025C9.505 39.556 16.227 44 24 44z" /> <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.06 12.06 0 0 1-4.087 5.565l.002-.001 6.19 5.238C36.97 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z" /> </svg></button>' +
+                  '<div class="sxp-hlnav"><button type="button" data-r="hprev" title="Previous highlight">▲</button><button type="button" data-r="hnext" title="Next highlight">▼</button></div>' +
+                '</div></div>' +
               '<div class="sxp-body" data-r="body"></div>' +
               '<footer class="sxp-foot">' +
                 '<div class="sxp-pager"><button type="button" data-r="pprev">‹ Prev page</button><span data-r="ppos"></span><button type="button" data-r="pnext">Next page ›</button></div>' +
@@ -7256,6 +7260,7 @@ window.rtView = {
               '</footer>' +
             '</div>';
           document.body.appendChild(rdEl);
+          if (window.SiteTL) window.SiteTL.onChange(() => { rdSyncBtn(); if (rd && rdEl && !rdEl.hidden) rdApplyTl(); });
           rdEl.querySelector('.sxp-head').addEventListener('dblclick', (e) => { if (!e.target.closest('button')) toggleMax(); });
           rdEl.addEventListener('mousedown', (e) => { if (e.target === rdEl) closeReader(); });   // click outside = close
           rdEl.addEventListener('click', (e) => {
@@ -7268,6 +7273,8 @@ window.rtView = {
             else if (a === 'pnext') { if (rd.pos < rd.hits.length - 1) showPage(rd.pos + 1); }
             else if (a === 'hprev') goMark(rd.cur - 1);
             else if (a === 'hnext') goMark(rd.cur + 1);
+            else if (a === 'tl') { if (window.SiteTL) window.SiteTL.openMenu(b); }
+            else if (a === 'gs') rdGoogle();
             else if (a === 'open') { const h = rd.hits[rd.pos].e, fk = rd.fk; closeReader(); openTest(fk, h.kind, h.n); }
           });
           return rdEl;
@@ -7301,6 +7308,61 @@ window.rtView = {
           rq('count').innerHTML = '<b>' + (rd.cur + 1) + '</b> of <b>' + rd.groups + '</b> highlighted';
         }
 
+        /* ---------- reader: Translate + Google ---------- */
+        function rdSyncBtn() {
+          if (!rdEl) return;
+          const b = rq('tl'), T = window.SiteTL; if (!b || !T) return;
+          b.classList.toggle('on', !!T.lang);
+          const lb = b.querySelector('.stl-lb'); if (lb) lb.textContent = T.lang ? T.nativeName(T.lang) : 'Translate';
+        }
+        const RD_SEL = 'p,li,h1,h2,h3,h4,h5,h6,td,th,dt,dd,figcaption,blockquote,.sxp-qtext,.sxp-ot,.sxp-h,.sxp-sub';
+        function rdTlTargets(body) {
+          const els = [...body.querySelectorAll(RD_SEL)].filter(el => !el.querySelector(RD_SEL) && !el.closest('.sxp-tl'));
+          body.querySelectorAll('div,section,article,span').forEach(el => {
+            if (el.closest('.sxp-tl') || el.classList.contains('sxp-key') || el.classList.contains('sxp-ok')) return;
+            if (el.parentElement && el.parentElement.closest(RD_SEL)) return;
+            if (el.querySelector(RD_SEL + ',div,section,article,ul,ol,table')) return;
+            if (els.includes(el)) return;
+            els.push(el);
+          });
+          return els.filter(el => /[A-Za-z]{2}/.test(el.textContent));
+        }
+        async function rdApplyTl() {
+          if (!rd || !rdEl) return;
+          const body = rq('body');
+          body.querySelectorAll('.sxp-tl').forEach(n => n.remove());
+          rdSyncBtn();
+          const T = window.SiteTL, lang = T && T.lang;
+          if (!lang || !rd.it) return;
+          const my = rd.token, pos = rd.pos, btn = rq('tl');
+          const els = rdTlTargets(body);
+          const texts = els.map(el => el.textContent.replace(/\s+/g, ' ').trim());
+          if (btn) btn.classList.add('is-busy');
+          let out;
+          try { out = await T.translate(texts, lang); } catch (e) { out = texts; }
+          if (btn) btn.classList.remove('is-busy');
+          if (!rd || rd.token !== my || rd.pos !== pos || T.lang !== lang) return;
+          els.forEach((el, i) => {
+            const tr = out[i];
+            if (!tr || tr === texts[i]) return;
+            const d = document.createElement('div');
+            d.className = 'sxp-tl'; d.lang = lang; d.dir = T.rtl(lang) ? 'rtl' : 'ltr';
+            d.textContent = tr;
+            el.appendChild(d);
+          });
+        }
+        function rdGoogle() {
+          if (!rd || !rd.it) return;
+          const strip = h => (new DOMParser().parseFromString(String(h == null ? '' : h), 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim();
+          let q;
+          if (rd.kind === 'c') q = [strip(rd.it.title), rd.phrase || strip(rd.it.subtitle)].filter(Boolean).join(' ');
+          else {
+            const o = (Array.isArray(rd.it.options) ? rd.it.options : []).map((x, i) => String.fromCharCode(65 + i) + ') ' + strip(x));
+            q = [strip(rd.it.questext)].concat(o).join('\n');
+          }
+          window.open('https://www.google.com/search?q=' + encodeURIComponent(q.slice(0, 600)), '_blank', 'noopener');
+        }
+
         async function showPage(pos) {
           if (!rd) return;
           const my = ++rd.token;
@@ -7332,6 +7394,7 @@ window.rtView = {
           const data = await getRaw(rd.fk);
           if (!rd || rd.token !== my) return;                       // closed, or another page was requested meanwhile
           const it = data ? locate(data, h.kind, h.n) : null;
+          rd.it = it; rd.kind = h.kind;
           if (!it) {
             body.innerHTML = '<div class="sxp-load">Could not read this page from <code>scripts/' + escapeHtml(rd.fk) + '.js</code>.</div>';
             rq('count').textContent = '';
@@ -7343,6 +7406,7 @@ window.rtView = {
           rd.groups = hlDom(body, rd.phrase);
           rq('hprev').disabled = rq('hnext').disabled = rd.groups < 2;
           if (rd.groups) goMark(0); else rq('count').textContent = 'No highlight on this page';
+          rdApplyTl();
         }
 
         function onReaderKey(e) {
@@ -7368,6 +7432,7 @@ window.rtView = {
           window.addEventListener('keydown', onReaderKey, true);
           paused = true;                       // stop background scanning while reading (main cause of lag)
           applyMax();
+          rdSyncBtn();
           showPage(pos);
           const x = rq('close'); if (x) x.focus({ preventScroll: true });
         }
@@ -27777,6 +27842,18 @@ html:not(#px) .sxp-hlnav{display:flex;gap:.3rem}
 html:not(#px) .sxp-hlnav button{width:30px;height:28px;border-radius:9px;cursor:pointer;font-size:.7rem;color:var(--px-accent,#2f54eb)!important;background:var(--px-surface,#fff);border:1px solid rgba(111,140,255,.35)}
 html:not(#px) .sxp-hlnav button:hover:not(:disabled){background:rgba(111,140,255,.2)}
 html:not(#px) .sxp-hlnav button:disabled,html:not(#px) .sxp-pager button:disabled{opacity:.4;cursor:default}
+html:not(#px) .sxp-acts{display:flex;align-items:center;gap:.45rem}
+html:not(#px) .sxp-pill{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:28px;padding:0 .75rem;border-radius:9px;cursor:pointer;font-family:inherit;font-size:.74rem;font-weight:800;
+  color:var(--px-accent,#2f54eb)!important;background:var(--px-surface,#fff);border:1px solid rgba(111,140,255,.35);transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+html:not(#px) .sxp-pill svg{flex:none}
+html:not(#px) .sxp-pill:hover{background:rgba(111,140,255,.2);transform:translateY(-1px)}
+html:not(#px) .sxp-pill.on{color:#fff!important;border-color:transparent;background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#ec4899);box-shadow:0 4px 14px -4px rgba(139,92,246,.7)}
+html:not(#px) .sxp-pill.is-busy::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid rgba(111,140,255,.3);border-top-color:currentColor;animation:stlSpin .7s linear infinite}
+html:not(#px) .sxp-g{width:34px;padding:0}
+html:not(#px) .sxp-tl{display:block;margin:.5rem 0 .2rem;padding:.5rem .75rem;border-left:3px solid #8b5cf6;border-radius:0 11px 11px 0;
+  background:linear-gradient(90deg,rgba(139,92,246,.13),rgba(139,92,246,.04));font-size:.97em;line-height:1.6;font-weight:500;font-style:normal}
+html:not(#px) .sxp-ot>.sxp-tl{margin:.3rem 0 0}
+@media (max-width:560px){html:not(#px) .sxp-pill .stl-lb{display:none}html:not(#px) .sxp-pill:not(.sxp-g){padding:0 .55rem}}
 
 html:not(#px) .sxp-body{flex:1 1 auto;min-height:120px;overflow:auto;contain:content;will-change:scroll-position;padding:1.2rem 1.4rem 1.5rem;font-size:1rem;line-height:1.75;scrollbar-width:thin;overscroll-behavior:contain}
 html:not(#px) .sxp-body img{max-width:100%;height:auto;border-radius:12px}
@@ -29271,7 +29348,405 @@ html:not(#zz) .nav-panel .nav-panel-inner{ padding-top:calc(var(--dk-h,158px) + 
 }
 </style>
 
+<style id="siteTlCss">
+/* ═══ Site Translate: floating button + language menu ═══ */
+html:not(#px) #siteTlFab{
+  position:fixed;right:18px;bottom:18px;z-index:1030;display:inline-flex;align-items:center;gap:.6rem;
+  height:48px;padding:0 1.1rem 0 .45rem;cursor:pointer;border-radius:999px;font-family:inherit;
+  font-size:.86rem;font-weight:800;letter-spacing:.01em;color:var(--px-ink,#0e1526);
+  border:2px solid transparent;
+  background:linear-gradient(var(--px-surface,#fff),var(--px-surface,#fff)) padding-box,
+             linear-gradient(135deg,#6366f1,#8b5cf6 48%,#ec4899) border-box;
+  box-shadow:0 12px 32px -8px rgba(99,102,241,.55),0 2px 8px rgba(15,23,42,.14);
+  transition:transform .22s cubic-bezier(.2,.9,.3,1.3),box-shadow .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+html:not(#px) #siteTlFab:hover{transform:translateY(-3px);box-shadow:0 18px 38px -8px rgba(139,92,246,.62),0 3px 10px rgba(15,23,42,.16)}
+html:not(#px) #siteTlFab:active{transform:translateY(-1px) scale(.97)}
+html:not(#px) #siteTlFab:focus-visible{outline:3px solid rgba(99,102,241,.45);outline-offset:3px}
+html:not(#px) .stl-orb{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:#fff;
+  background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#ec4899);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 4px 12px rgba(99,102,241,.45)}
+html:not(#px) #siteTlFab .stl-orb svg{transition:transform .6s ease}
+html:not(#px) #siteTlFab:hover .stl-orb svg{transform:rotate(25deg) scale(1.08)}
+html:not(#px) #siteTlFab .stl-orb{position:relative}
+html:not(#px) #siteTlFab.is-on .stl-orb::after{content:"";position:absolute;right:-3px;top:-3px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--px-surface,#fff)}
+html:not(#px) #siteTlFab.is-on .stl-txt{background:linear-gradient(90deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:not(#px) #siteTlFab .stl-ring{display:none;width:15px;height:15px;border-radius:50%;border:2.5px solid rgba(99,102,241,.25);border-top-color:#6366f1;animation:stlSpin .7s linear infinite}
+html:not(#px) #siteTlFab.is-busy .stl-ring{display:block}
+@keyframes stlSpin{to{transform:rotate(360deg)}}
+/* hide where it does not belong: inside a test (own dock button), while the reader is open (own button) */
+body:has(#engineView.active) #siteTlFab,html.sxp-lock #siteTlFab,html.tl-no-translate #siteTlFab{display:none!important}
+@media print{#siteTlFab,#siteTlMenu{display:none!important}}
+@media (max-width:640px){
+  html:not(#px) #siteTlFab{right:12px;bottom:12px;height:46px;padding:0 .45rem}
+  html:not(#px) #siteTlFab:not(.is-on) .stl-txt{display:none}
+  html:not(#px) #siteTlFab.is-on{padding:0 .9rem 0 .45rem}
+}
+
+html:not(#px) #siteTlMenu{
+  position:fixed;left:-9999px;top:0;z-index:2147483600;box-sizing:border-box;width:min(344px,calc(100vw - 16px));max-height:min(78vh,560px);overflow:auto;
+  padding:.85rem;border-radius:22px;color:var(--px-ink,#0e1526);
+  background:var(--px-surface,#fff);border:1px solid var(--px-line,#e1e6f0);
+  box-shadow:0 30px 70px -18px rgba(15,23,42,.45),0 4px 14px rgba(15,23,42,.12);
+  opacity:0;visibility:hidden;transform:translateY(8px) scale(.97);transform-origin:90% 100%;pointer-events:none;
+  transition:opacity .16s ease,transform .2s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .2s;
+  scrollbar-width:thin;
+}
+html:not(#px) #siteTlMenu.open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
+html:not(#px) .stl-head{display:flex;align-items:center;gap:.7rem;padding:.15rem .15rem .75rem}
+html:not(#px) .stl-head .stl-orb{width:40px;height:40px}
+html:not(#px) .stl-head b{display:block;font-size:.98rem;line-height:1.2}
+html:not(#px) .stl-head small{display:block;margin-top:2px;font-size:.72rem;font-weight:500;color:var(--px-mute,#586177)}
+html:not(#px) .stl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.45rem}
+html:not(#px) .stl-it{position:relative;display:flex;align-items:center;gap:.55rem;width:100%;min-width:0;text-align:left;cursor:pointer;
+  padding:.5rem .6rem;border-radius:13px;font-family:inherit;color:inherit!important;
+  background:var(--px-soft,#eef2ff);border:1.5px solid transparent;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+html:not(#px) .stl-it:hover{transform:translateY(-1px);border-color:rgba(99,102,241,.45);background:rgba(99,102,241,.13)}
+html:not(#px) .stl-it .stl-f{font-size:1.15rem;line-height:1;flex:none}
+html:not(#px) .stl-it .stl-n{display:block;min-width:0;font-size:.82rem;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#px) .stl-it small{display:block;margin-top:2px;font-size:.7rem;font-weight:500;color:var(--px-mute,#586177)}
+html:not(#px) .stl-it i{display:none;margin-left:auto;font-style:normal;font-weight:800;font-size:.8rem;color:#fff;
+  width:18px;height:18px;border-radius:50%;place-items:center;flex:none;background:linear-gradient(135deg,#6366f1,#ec4899)}
+html:not(#px) .stl-it.active{border-color:#8b5cf6;background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(236,72,153,.12))}
+html:not(#px) .stl-it.active i{display:inline-grid}
+html:not(#px) .stl-off{background:transparent;border:1.5px dashed var(--px-line,#cfd6e6)}
+html:not(#px) .stl-foot{margin-top:.7rem;text-align:center;font-size:.68rem;font-weight:600;color:var(--px-mute,#586177);opacity:.85}
+html.lite-mode:not(#px) #siteTlFab{background:#fff!important;border:2px solid #000!important;box-shadow:none!important;color:#000!important}
+html.lite-mode:not(#px) #siteTlFab.is-on .stl-txt{background:none;-webkit-text-fill-color:#000;color:#000}
+html.lite-mode:not(#px) #siteTlMenu{background:#fff!important;border:2px solid #000!important;box-shadow:none!important;color:#000!important}
+html.lite-mode:not(#px) .stl-it{background:#fff!important;border:1px solid #000!important}
+html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
+@media (prefers-reduced-motion:reduce){html:not(#px) #siteTlFab,html:not(#px) #siteTlMenu,html:not(#px) .stl-it{transition:none}}
+</style>
+<script id="siteTlJs">
+/* ═══════════════════════════════════════════════════════════════
+   SITE TRANSLATE — one language for the whole website
+   • floating 🌐 Translate button on every screen (except inside a test,
+     where the existing top-right dock button is used)
+   • translates every visible text on the portal / builder / subject
+     screens, search results, popups — and keeps doing it as the page changes
+   • shares the language with the test (state.dualLang) and the page reader
+   • Google Translate (free endpoint), cached in the browser
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (window.SiteTL) return;
+
+  var LS_LANG = 'siteTlLang', LS_CACHE = 'siteTlCache1';
+  var LANGS = [
+    { c: 'hi', f: '🇮🇳', n: 'Hindi', o: 'हिन्दी' }, { c: 'bn', f: '🇧🇩', n: 'Bengali', o: 'বাংলা' },
+    { c: 'ta', f: '🇮🇳', n: 'Tamil', o: 'தமிழ்' }, { c: 'te', f: '🇮🇳', n: 'Telugu', o: 'తెలుగు' },
+    { c: 'mr', f: '🇮🇳', n: 'Marathi', o: 'मराठी' }, { c: 'gu', f: '🇮🇳', n: 'Gujarati', o: 'ગુજરાતી' },
+    { c: 'kn', f: '🇮🇳', n: 'Kannada', o: 'ಕನ್ನಡ' }, { c: 'ml', f: '🇮🇳', n: 'Malayalam', o: 'മലയാളം' },
+    { c: 'ur', f: '🇵🇰', n: 'Urdu', o: 'اردو' }, { c: 'pa', f: '🇮🇳', n: 'Punjabi', o: 'ਪੰਜਾਬੀ' },
+    { c: 'fr', f: '🇫🇷', n: 'French', o: 'Français' }, { c: 'de', f: '🇩🇪', n: 'German', o: 'Deutsch' },
+    { c: 'es', f: '🇪🇸', n: 'Spanish', o: 'Español' }, { c: 'zh', f: '🇨🇳', n: 'Chinese', o: '中文' },
+    { c: 'ar', f: '🇸🇦', n: 'Arabic', o: 'العربية' }, { c: 'ja', f: '🇯🇵', n: 'Japanese', o: '日本語' },
+    { c: 'ko', f: '🇰🇷', n: 'Korean', o: '한국어' }, { c: 'ru', f: '🇷🇺', n: 'Russian', o: 'Русский' },
+    { c: 'pt', f: '🇧🇷', n: 'Portuguese', o: 'Português' }
+  ];
+  var BY = {}; LANGS.forEach(function (l) { BY[l.c] = l; });
+  var RTL = { ar: 1, ur: 1 };
+
+  var cur = '';
+  try { cur = localStorage.getItem(LS_LANG) || ''; if (!BY[cur]) cur = ''; } catch (e) { }
+  var listeners = [];
+
+  /* ---------- translation engine (batched + cached) ---------- */
+  var cache = new Map();
+  try { var raw = localStorage.getItem(LS_CACHE); if (raw) JSON.parse(raw).forEach(function (p) { cache.set(p[0], p[1]); }); } catch (e) { }
+  var saveT = 0;
+  function saveCache() {
+    clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      try {
+        var arr = []; cache.forEach(function (v, k) { if (k.length < 420) arr.push([k, v]); });
+        if (arr.length > 3000) arr = arr.slice(arr.length - 3000);
+        localStorage.setItem(LS_CACHE, JSON.stringify(arr));
+      } catch (e) { }
+    }, 1200);
+  }
+
+  function gtx(q, lang) {
+    var tl = lang === 'zh' ? 'zh-CN' : lang;
+    var url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(q);
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      var s = '';
+      if (Array.isArray(d) && Array.isArray(d[0])) d[0].forEach(function (seg) { if (Array.isArray(seg) && seg[0]) s += seg[0]; });
+      return s;
+    });
+  }
+  function runBatch(items, lang) {
+    var flat = items.map(function (t) { return t.replace(/\s*\n\s*/g, ' '); });
+    if (flat.length === 1) return gtx(flat[0], lang).then(function (s) { return [s.trim()]; }).catch(function () { return ['']; });
+    return gtx(flat.join('\n'), lang).then(function (s) {
+      var parts = s.split('\n').map(function (x) { return x.trim(); });
+      while (parts.length > flat.length && parts[parts.length - 1] === '') parts.pop();
+      if (parts.length === flat.length) return parts;
+      throw new Error('mismatch');
+    }).catch(function () {                       // line count changed -> one by one
+      return Promise.all(flat.map(function (t) { return gtx(t, lang).then(function (s) { return s.trim(); }).catch(function () { return ''; }); }));
+    });
+  }
+  function longOne(t, lang) {                    // very long paragraph: sentence groups
+    var sents = t.split(/(?<=[.!?।])\s+/), groups = [], g = '';
+    sents.forEach(function (s) { if ((g + ' ' + s).length > 1200 && g) { groups.push(g); g = s; } else g = g ? g + ' ' + s : s; });
+    if (g) groups.push(g);
+    return Promise.all(groups.map(function (x) { return gtx(x, lang).catch(function () { return ''; }); })).then(function (a) { return a.join(' ').trim(); });
+  }
+  var inflight = 0, waitQ = [];
+  function limit(fn) {
+    return new Promise(function (res, rej) {
+      function go() { inflight++; fn().then(res, rej).then(function () { inflight--; var n = waitQ.shift(); if (n) n(); }); }
+      if (inflight < 3) go(); else waitQ.push(go);
+    });
+  }
+  var busy = 0;
+  function setBusy(d) { busy = Math.max(0, busy + d); var f = document.getElementById('siteTlFab'); if (f) f.classList.toggle('is-busy', busy > 0); }
+
+  function translate(texts, lang) {
+    var out = new Array(texts.length), need = [], map = new Map();
+    texts.forEach(function (t, i) {
+      var k = lang + '\u0001' + t;
+      if (cache.has(k)) out[i] = cache.get(k);
+      else { if (!map.has(t)) { map.set(t, []); need.push(t); } map.get(t).push(i); }
+    });
+    if (!need.length) return Promise.resolve(out);
+    setBusy(1);
+    var batches = [], b = [], len = 0;
+    need.forEach(function (t) {
+      if (t.length > 1400) { batches.push([t]); return; }
+      if (b.length >= 28 || len + t.length > 1500) { batches.push(b); b = []; len = 0; }
+      b.push(t); len += t.length + 1;
+    });
+    if (b.length) batches.push(b);
+    return Promise.all(batches.map(function (bt) {
+      return limit(function () { return (bt.length === 1 && bt[0].length > 1400) ? longOne(bt[0], lang).then(function (x) { return [x]; }) : runBatch(bt, lang); })
+        .then(function (res) {
+          bt.forEach(function (t, j) { var tr = res[j]; if (tr) { cache.set(lang + '\u0001' + t, tr); map.get(t).forEach(function (i) { out[i] = tr; }); } });
+        });
+    })).then(function () {
+      setBusy(-1); saveCache();
+      return out.map(function (v, i) { return v == null ? texts[i] : v; });
+    }, function (e) { setBusy(-1); throw e; });
+  }
+
+  /* ---------- page translator (text nodes) ---------- */
+  var tracked = new Map();                       // text node -> { o: original, t: translated }
+  var pend = [], pendT = 0, dirty = false;
+  function engineActive() { var e = document.getElementById('engineView'); return !!(e && e.classList.contains('active')); }
+  var SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, TEXTAREA: 1, INPUT: 1, CODE: 1, PRE: 1, SELECT: 1 };
+  var EXCL = '[translate="no"],.notranslate,.sxp-overlay,.sxp-tl,#siteTlFab,#siteTlMenu,#engineView,[id^="bm"],[class*="bm-"],svg,[contenteditable="true"],.goog-te-banner-frame,.skiptranslate';
+  function okNode(n) {
+    var v = n.nodeValue;
+    if (!v || !/[A-Za-z]{2}/.test(v)) return false;
+    var p = n.parentNode;
+    if (!p || p.nodeType !== 1 || SKIP[p.nodeName]) return false;
+    return !p.closest(EXCL);
+  }
+  function collect(root, list) {
+    if (root.nodeType === 3) { if (okNode(root)) list.push(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.closest && root.closest(EXCL)) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (okNode(n)) list.push(n);
+  }
+  var obs = null;
+  function write(n, orig, m, tr) {
+    var t = m[1] + tr + m[3];
+    tracked.set(n, { o: orig, t: t });
+    if (n.nodeValue !== t) n.nodeValue = t;
+  }
+  function handle(nodes) {
+    if (!cur) return;
+    var lang = cur, wrote = false;
+    nodes.forEach(function (n) {
+      var v = n.nodeValue, rec = tracked.get(n);
+      if (rec && (v === rec.t || (rec.p && v === rec.o))) return;
+      var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(v);
+      if (m[2].length < 2) return;
+      var k = lang + '\u0001' + m[2];
+      if (cache.has(k)) { write(n, v, m, cache.get(k)); wrote = true; }
+      else { tracked.set(n, { o: v, t: null, p: true }); pend.push({ n: n, v: v, m: m }); }
+    });
+    if (wrote && obs) obs.takeRecords();         // ignore our own writes
+    if (pend.length) { clearTimeout(pendT); pendT = setTimeout(flush, 140); }
+  }
+  function flush() {
+    var lang = cur, items = pend; pend = [];
+    if (!lang || !items.length) return;
+    var uniq = [], seen = {};
+    items.forEach(function (it) { var c = it.m[2]; if (!Object.prototype.hasOwnProperty.call(seen, c)) { seen[c] = 1; uniq.push(c); } });
+    translate(uniq, lang).then(function (res) {
+      if (cur !== lang) return;
+      var tm = new Map(); uniq.forEach(function (c, i) { tm.set(c, res[i]); });
+      items.forEach(function (it) {
+        if (!it.n.isConnected || it.n.nodeValue !== it.v) return;
+        var tr = tm.get(it.m[2]);
+        if (!tr || tr === it.m[2]) { tracked.set(it.n, { o: it.v, t: it.v }); return; }
+        write(it.n, it.v, it.m, tr);
+      });
+      if (obs) obs.takeRecords();
+    }).catch(function () { });
+  }
+  function restoreAll() {
+    tracked.forEach(function (rec, n) {
+      if (n.isConnected && rec.t != null && n.nodeValue === rec.t && rec.t !== rec.o) n.nodeValue = rec.o;
+    });
+    tracked.clear(); pend = [];
+    if (obs) obs.takeRecords();
+  }
+  function applyPage() {
+    restoreAll();
+    if (!cur) return;
+    if (engineActive()) { dirty = true; return; }
+    var list = []; collect(document.body, list); handle(list);
+  }
+  function startObserver() {
+    if (obs || !window.MutationObserver) return;
+    obs = new MutationObserver(function (muts) {
+      if (!cur) return;
+      if (engineActive()) { dirty = true; return; }
+      var list = [];
+      muts.forEach(function (m) {
+        if (m.type === 'characterData') { if (okNode(m.target)) list.push(m.target); }
+        else m.addedNodes.forEach(function (a) { collect(a, list); });
+      });
+      if (list.length) handle(list);
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  setInterval(function () { if (dirty && !engineActive()) { dirty = false; applyPage(); } }, 600);
+
+  /* ---------- keep the test's own translate (state.dualLang) in step ---------- */
+  function syncDock(lang) {
+    try {
+      var st = window.state;
+      if (st) { st.dualLang = lang; st.tlCache = {}; }
+      var dd = document.getElementById('dualLangDropdown');
+      if (dd) dd.querySelectorAll('.dlang-item').forEach(function (i) { i.classList.toggle('active', i.getAttribute('data-lang') === lang); });
+      var btn = document.getElementById('dualLangBtn');
+      if (btn) {
+        var ln = [].slice.call(btn.childNodes).filter(function (n) { return n.nodeType === 3; })[0];
+        btn.classList.toggle('dl-active', !!lang);
+        if (ln) ln.textContent = lang ? ' 🌐 ' + BY[lang].n + ' ' : '🌐 Translate';
+      }
+    } catch (e) { }
+  }
+
+  /* ---------- public API ---------- */
+  function set(lang, opts) {
+    lang = (lang && BY[lang]) ? lang : '';
+    if (lang === cur && !(opts && opts.force)) return;
+    cur = lang;
+    try { if (lang) localStorage.setItem(LS_LANG, lang); else localStorage.removeItem(LS_LANG); } catch (e) { }
+    if (!(opts && opts.fromDock)) syncDock(lang);
+    updateUi();
+    applyPage();
+    listeners.slice().forEach(function (fn) { try { fn(cur); } catch (e) { } });
+  }
+
+  /* ---------- floating button + language menu ---------- */
+  var GLOBE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4"/><path d="M12 2.8c2.6 2.5 4 5.7 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.7-4-9.2s1.4-6.7 4-9.2z"/></svg>';
+  var fab = null, menu = null;
+
+  function updateUi() {
+    if (fab) {
+      fab.classList.toggle('is-on', !!cur);
+      fab.querySelector('.stl-txt').textContent = cur ? BY[cur].o : 'Translate';
+      fab.title = cur ? 'Website language: ' + BY[cur].n + ' — click to change' : 'Translate this website';
+    }
+    if (menu) menu.querySelectorAll('.stl-it').forEach(function (b) { b.classList.toggle('active', (b.getAttribute('data-lang') || '') === cur); });
+  }
+  function buildMenu() {
+    if (menu) return menu;
+    menu = document.createElement('div');
+    menu.id = 'siteTlMenu';
+    menu.setAttribute('role', 'dialog');
+    menu.setAttribute('aria-label', 'Choose language');
+    menu.setAttribute('translate', 'no');
+    menu.innerHTML =
+      '<div class="stl-head"><span class="stl-orb">' + GLOBE + '</span><div><b>Translate this website</b><small>Pick a language — everything switches instantly</small></div></div>' +
+      '<button type="button" class="stl-it stl-off" data-lang=""><span class="stl-f">🅰</span><span class="stl-n">English<small>Original — translation off</small></span><i>✓</i></button>' +
+      '<div class="stl-grid">' + LANGS.map(function (l) {
+        return '<button type="button" class="stl-it" data-lang="' + l.c + '"><span class="stl-f">' + l.f + '</span><span class="stl-n">' + l.n + '<small>' + l.o + '</small></span><i>✓</i></button>';
+      }).join('') + '</div>' +
+      '<div class="stl-foot">Powered by Google Translate · saved for next time</div>';
+    document.body.appendChild(menu);
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest('.stl-it'); if (!b) return;
+      set(b.getAttribute('data-lang') || ''); closeMenu();
+    });
+    updateUi();
+    return menu;
+  }
+  var menuAnchor = null;
+  function openMenu(anchor) {
+    buildMenu();
+    menuAnchor = anchor || fab;
+    menu.style.left = '-9999px'; menu.style.top = '0px';
+    menu.classList.add('open');
+    var r = menuAnchor.getBoundingClientRect(), w = menu.offsetWidth, h = menu.offsetHeight;
+    var left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
+    var top = r.bottom + 10;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 10);
+    menu.style.left = left + 'px'; menu.style.top = top + 'px';
+    if (menuAnchor.setAttribute) menuAnchor.setAttribute('aria-expanded', 'true');
+    var a = menu.querySelector('.stl-it.active'); if (a && a.scrollIntoView) a.scrollIntoView({ block: 'nearest' });
+  }
+  function closeMenu() {
+    if (!menu) return;
+    menu.classList.remove('open');
+    if (menuAnchor && menuAnchor.setAttribute) menuAnchor.setAttribute('aria-expanded', 'false');
+  }
+  function menuOpen() { return !!(menu && menu.classList.contains('open')); }
+
+  function buildFab() {
+    if (fab) return;
+    fab = document.createElement('button');
+    fab.id = 'siteTlFab'; fab.type = 'button';
+    fab.setAttribute('aria-haspopup', 'dialog'); fab.setAttribute('aria-expanded', 'false'); fab.setAttribute('translate', 'no');
+    fab.innerHTML = '<span class="stl-orb">' + GLOBE + '</span><span class="stl-txt">Translate</span><span class="stl-ring" aria-hidden="true"></span>';
+    document.body.appendChild(fab);
+    fab.addEventListener('click', function (e) { e.stopPropagation(); if (menuOpen()) closeMenu(); else openMenu(fab); });
+    updateUi();
+  }
+  document.addEventListener('mousedown', function (e) {
+    if (!menuOpen()) return;
+    if (menu.contains(e.target) || (menuAnchor && menuAnchor.contains && menuAnchor.contains(e.target))) return;
+    closeMenu();
+  }, true);
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen()) { e.preventDefault(); e.stopImmediatePropagation(); closeMenu(); }
+  }, true);
+  window.addEventListener('resize', closeMenu);
+
+  window.SiteTL = {
+    get lang() { return cur; },
+    set: set,
+    translate: translate,
+    onChange: function (fn) { listeners.push(fn); },
+    openMenu: function (anchor) { if (menuOpen() && menuAnchor === anchor) closeMenu(); else openMenu(anchor); },
+    nativeName: function (c) { return BY[c] ? BY[c].o : ''; },
+    name: function (c) { return BY[c] ? BY[c].n : ''; },
+    rtl: function (c) { return !!RTL[c]; },
+    globeSvg: GLOBE
+  };
+
+  function init() {
+    buildFab(); startObserver();
+    /* test dock / concept page / battle language picks -> same language everywhere */
+    var dd = document.getElementById('dualLangDropdown');
+    if (dd) dd.addEventListener('click', function (e) {
+      var it = e.target.closest('.dlang-item'); if (!it) return;
+      set(it.getAttribute('data-lang') || '', { fromDock: true });
+    }, true);
+    if (cur) setTimeout(function () { syncDock(cur); updateUi(); applyPage(); listeners.slice().forEach(function (fn) { try { fn(cur); } catch (e) { } }); }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 
 
-</html>
+</html> 
