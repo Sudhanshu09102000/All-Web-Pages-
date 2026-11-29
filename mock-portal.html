@@ -124,6 +124,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0d1117" />
   <script>try{if(localStorage.getItem("gpPerfBoost")!=="0")document.documentElement.classList.add("perf-boost");}catch(e){document.documentElement.classList.add("perf-boost");}</script>
+<script>/* gp-lag: lets background pollers skip a tick while the finger is scrolling/touching (keeps scroll at full frame-rate) */
+(function(){var until=0;function m(){until=Date.now()+180;}
+addEventListener("scroll",m,{passive:true,capture:true});addEventListener("touchmove",m,{passive:true,capture:true});
+window.__gpBusy=function(){return Date.now()<until;};
+window.__gpEvery=function(fn,ms){return setInterval(function(){if(document.hidden||window.__gpBusy())return;fn();},ms);};})();</script>
   <script>document.documentElement.classList.add("lite-mode");</script><!-- launch in Light theme (no dark flash) -->
   <style id="ssBootGuard">html.ss-boot{background:#f3f5fa}html.ss-boot body>*:not(#ssSplashHost){visibility:hidden!important}</style>
   <script>(function(){var d=document.documentElement;d.classList.add("ss-boot");window.__ssReveal=function(){d.classList.remove("ss-boot");};setTimeout(window.__ssReveal,6000);})();</script><!-- failsafe: never stay hidden more than 6 s -->
@@ -6959,10 +6964,23 @@ window.rtView = {
               caseCache.set(fk, map);
               while (caseCache.size > CASE_MAX) caseCache.delete(caseCache.keys().next().value);
               casePending.delete(fk);
-              if (d) { sig = ''; scheduleRender(); }                 // redraw the cards with their real capitalisation
+              if (d) refreshCase(fk);                                // put the real capitalisation into the cards ALREADY on screen (no full rebuild)
             }).catch(() => casePending.delete(fk));
           }
           return entry.low;                                          // until then: the lowercase copy (same words)
+        }
+        function refreshCase(fk) {
+          const r = viewMap[fk];
+          if (!r) return;
+          wrap.querySelectorAll('.sx-card').forEach(card => {
+            if (card.getAttribute('data-fk') !== fk) return;
+            card.querySelectorAll('.sx-snip').forEach(row => {
+              const k = row.getAttribute('data-k'), n = row.getAttribute('data-n');
+              const h = r.hits.find(x => x.e.kind === k && String(x.e.n) === n);
+              const t = row.querySelector('.sx-txt');
+              if (h && t) t.innerHTML = snippet(h.e, viewPhrase, fk).html;
+            });
+          });
         }
         function snippet(entry, phrase, fk) {
           const texts = (fk ? caseOf(fk, entry) : entry.low).split(SEP);
@@ -6971,7 +6989,7 @@ window.rtView = {
             const at = texts[i].toLowerCase().indexOf(phrase);
             if (at > -1) { pi = i; idx = at; break; }
           }
-          const text = texts[pi] || '', len = phrase.length, R = 85;
+          const text = texts[pi] || '', len = phrase.length, R = window.innerWidth <= 640 ? 70 : 85;   // a little less context on phones: it all stays visible
           let a = Math.max(0, idx - R), b = Math.min(text.length, idx + len + R);
           if (a > 0) { const sp = text.indexOf(' ', a); if (sp > -1 && sp < idx) a = sp + 1; }
           if (b < text.length) { const sp = text.lastIndexOf(' ', b); if (sp > idx + len) b = sp; }
@@ -7100,7 +7118,7 @@ window.rtView = {
         function scheduleRender() {
           if (renderTimer || rd) return;      // popup open -> leave the page behind it alone
           const busy = loadedCount() < FILES.length;
-          renderTimer = setTimeout(() => { renderTimer = null; render(); }, busy ? 500 : 80);
+          renderTimer = setTimeout(() => { renderTimer = null; render(); }, busy ? (window.innerWidth <= 900 ? 1000 : 500) : 80);   // phones: redraw the list less often while files are still loading
         }
 
         /* ---------- open a test (on the exact page that matched) ---------- */
@@ -22971,7 +22989,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     var w = function () { var r = f.apply(this, arguments); try { syncView(); } catch (err) { console.error(err); } return r; };
     w.__sp = true; window[n] = w;
   });
-  setInterval(function () { if (document.hidden) return; try { syncView(); svRebind(); checkShift(); } catch (_) {} }, 400);
+  setInterval(function () { if (document.hidden || (window.__gpBusy && window.__gpBusy())) return; try { syncView(); svRebind(); checkShift(); } catch (_) {} }, 400);
 
   /* ───────── go ───────── */
   setup(); sizeTrail(); applyCursor(); refreshBar();
@@ -24359,7 +24377,7 @@ html.tl-no-translate #dualLangDropdown { display: none !important; }
     }
     wasNoTr = off;
   }
-  setInterval(sync, 400);
+  (window.__gpEvery||setInterval)(sync, 400);
   sync();
 })();
 </script>
@@ -24548,7 +24566,7 @@ body.on-concept-page #mobileHintSlot { display: none !important; }
     var cb = document.getElementById('conceptBox');
     if (cb) new MutationObserver(sync).observe(cb, { attributes: true, attributeFilter: ['style', 'class'] });
     sync();
-    setInterval(sync, 400); // safety net
+    (window.__gpEvery||setInterval)(sync, 400); // safety net
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
@@ -24938,9 +24956,9 @@ body.tl-only #conceptBox .cp-tl{border-left:0;padding-left:0;margin-top:0}
     if(busy) return; busy=true;
     try{
       var lang=S().dualLang||'', on=flag&&!!lang;
-      var hb=$('hideEnBtn'); if(hb){ hb.style.display=lang?'inline-flex':'none'; hb.classList.toggle('on',flag); hb.textContent=flag?'🅰 Show English':'🅰 Hide English'; }
-      var row=$('tlOnlyRow'); if(row){ row.setAttribute('aria-checked',flag?'true':'false'); row.classList.toggle('on',flag); }
-      var sub=$('tlOnlySub'); if(sub) sub.textContent=!lang?'Turn on Translate first, then hide English':(flag?'Showing translation only':'English + translation');
+      var hb=$('hideEnBtn'); if(hb){ var hd=lang?'inline-flex':'none'; if(hb.style.display!==hd) hb.style.display=hd; hb.classList.toggle('on',flag); var ht=flag?'🅰 Show English':'🅰 Hide English'; if(hb.textContent!==ht) hb.textContent=ht; }
+      var row=$('tlOnlyRow'); if(row){ var ac=flag?'true':'false'; if(row.getAttribute('aria-checked')!==ac) row.setAttribute('aria-checked',ac); row.classList.toggle('on',flag); }
+      var sub=$('tlOnlySub'); if(sub){ var stx=!lang?'Turn on Translate first, then hide English':(flag?'Showing translation only':'English + translation'); if(sub.textContent!==stx) sub.textContent=stx; }
       document.body.classList.toggle('tl-only',on);
       if(on){ markConcept(); markQuestion(); } else if(!lang||!flag){ unmark(); }
     } finally { busy=false; }
@@ -24955,7 +24973,7 @@ body.tl-only #conceptBox .cp-tl{border-left:0;padding-left:0;margin-top:0}
     if(row){ row.addEventListener('click',toggle); row.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } }); }
     var mo=new MutationObserver(function(muts){ if(busy) return; soon(); });
     ['conceptBox','questionBox'].forEach(function(id){ var el=$(id); if(el) mo.observe(el,{childList:true,subtree:true}); });
-    setInterval(apply,700);   /* picks up language changes */
+    (window.__gpEvery||setInterval)(apply,700);   /* picks up language changes */
     apply();
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
@@ -29822,6 +29840,74 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<style id="sxMobileLayout">
+/* ═══════════════════════════════════════════════════════════════════════
+   "Found inside tests" — PHONE LAYOUT  (+ lighter rendering on phones)
+   Problem: each match row was  [tag][text][Read]  on ONE line, with a 50px
+   count-badge column and 3 layers of padding around it, so the actual text
+   got ~150px. Now: tag + Read on a thin top line, the text gets the FULL
+   card width underneath (4 lines), the count badge sits top-right.
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (max-width:640px){
+  /* 1 — take back the dead margins */
+  html:not(#px) .sx-wrap{margin-top:.8rem;margin-left:-.4rem;margin-right:-.4rem}
+  html:not(#px) .sx-box{padding:.7rem .5rem .6rem;border-radius:16px;
+    background:var(--px-surface,#fff);border:1px solid rgba(111,140,255,.4);box-shadow:none}
+  html:not(#px) .sx-head{gap:.55rem;margin-bottom:.6rem}
+  html:not(#px) .sx-title{gap:.6rem}
+  html:not(#px) .sx-spark{width:34px;height:34px;flex:0 0 34px;border-radius:11px;box-shadow:none}
+  html:not(#px) .sx-title b{font-size:.98rem}
+  html:not(#px) .sx-chip{padding:.22rem .6rem;font-size:.72rem}
+
+  /* 2 — no nested scroll box on phones: the page itself scrolls (smoother, nothing gets cut off) */
+  html:not(#px) .sx-list{max-height:none;overflow:visible;padding:0;gap:.55rem}
+
+  /* 3 — card: header (breadcrumb + name) | count badge, everything else full width */
+  html:not(#px) .sx-card{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.55rem;row-gap:0;align-items:start;
+    padding:.65rem .6rem .6rem;border-radius:14px;box-shadow:none;transition:none;
+    content-visibility:auto;contain-intrinsic-size:auto 240px}
+  html:not(#px) .sx-card::before{display:none}
+  html:not(#px) .sx-main{display:contents}
+  html:not(#px) .sx-crumb{grid-column:1;grid-row:1;white-space:normal;overflow:visible;text-overflow:clip;
+    font-size:.62rem;line-height:1.35;letter-spacing:.05em}
+  html:not(#px) .sx-name{grid-column:1;grid-row:2;margin-top:2px;font-size:1rem;line-height:1.25}
+  html:not(#px) .sx-num{grid-column:2;grid-row:1 / span 2;align-self:center;width:auto;height:auto;min-width:0;
+    padding:.32rem .6rem;border-radius:12px}
+  html:not(#px) .sx-num span{font-size:1.15rem}
+  html:not(#px) .sx-num small{margin-top:2px;font-size:.5rem;letter-spacing:.07em}
+  html:not(#px) .sx-snip,html:not(#px) .sx-moreline,html:not(#px) .sx-act{grid-column:1 / -1}
+
+  /* 4 — one match: [tag ........ Read] on top, text across the FULL width below */
+  html:not(#px) .sx-snip{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"tag rd" "txt txt";
+    gap:.35rem .5rem;align-items:center;margin:.5rem 0 0;padding:.5rem .55rem .55rem;border-radius:11px;
+    background:var(--px-soft,#eef2ff)}
+  html:not(#px) .sx-snip:hover{background:var(--px-soft,#eef2ff)}
+  html:not(#px) .sx-snip .sx-tag{grid-area:tag;justify-self:start;margin:0;white-space:normal}
+  html:not(#px) .sx-snip .sx-rd{grid-area:rd;margin:0;align-self:center;padding:.34rem .7rem;font-size:.72rem;min-height:30px}
+  html:not(#px) .sx-snip .sx-txt{grid-area:txt;flex:none;opacity:1;font-size:.87rem;line-height:1.5;
+    -webkit-line-clamp:4;overflow-wrap:anywhere}
+  html:not(#px) .sx-moreline{width:100%;margin-top:.5rem;padding:.5rem .6rem;font-size:.8rem}
+
+  /* 5 — bottom buttons: two equal, comfortably tappable buttons */
+  html:not(#px) .sx-act{display:flex;flex-direction:row;gap:.5rem;margin-top:.55rem}
+  html:not(#px) .sx-act>*{flex:1 1 0;justify-content:center;min-height:42px;padding:.5rem .4rem;box-shadow:none}
+
+  /* 6 — no entry animation / hover lift on phones (cheaper redraw of the list) */
+  html:not(#px) .sx-anim .sx-card{animation:none}
+  html:not(#px) .sx-card:hover,html:not(#px) .sx-card:focus-visible{transform:none}
+}
+
+/* ═══ Lag fixes for all phones / tablets ═══
+   god-perf-overrides gave EVERY subject card + topic button + chapter button its own
+   GPU layer (will-change + translateZ(0)). With hundreds of chapter buttons that is
+   a lot of video memory and the main reason scrolling stutters on a phone. Undo it
+   there (the :active press effect still works, it has higher specificity).            */
+@media (max-width:900px){
+  .btn-glass,.topic-btn,.subtopic-btn,.subject-card{transform:none;will-change:auto}
+}
+</style>
 </body>
 
 
