@@ -5310,6 +5310,122 @@ window.rtView = {
         .sxf-link{font-size:12.5px}
         .sxf-base{padding:.5rem 0 .65rem;font-size:12px;gap:.3rem 1.2rem}
         .sxf-top{padding:4px 12px;font-size:12px}
+              /* ================= PREMIUM FOOTER v2 (final layer) ================= */
+        .sxf{
+          margin-top:2rem;
+          background:
+            radial-gradient(1000px 320px at 10% -4%, rgba(212,175,55,.13), transparent 70%),
+            radial-gradient(800px 300px at 95% 0%, rgba(110,168,255,.08), transparent 70%),
+            linear-gradient(180deg,#0e1526 0%,#070a12 100%);
+        }
+        .sxf::after{
+          content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+          background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);
+          background-size:26px 26px;
+          -webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%);
+        }
+        .sxf-wrap{z-index:1;padding-inline:max(var(--px-pad,16px),clamp(16px,4vw,64px))}
+
+        /* -- more websites -- */
+        .sxf-more{padding:1.4rem 0 1.3rem;border-bottom:1px solid rgba(255,255,255,.07)}
+        .sxf-more-head{display:block;max-width:none;margin-bottom:.9rem}
+        .sxf-more-title{
+          display:flex;align-items:center;gap:1rem;margin:0;
+          font-family:"Cinzel",Georgia,serif;font-size:12.5px;font-weight:600;
+          letter-spacing:.24em!important;text-transform:uppercase;color:var(--f-goldtx);
+        }
+        .sxf-more-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.5),transparent)}
+        .sxf-more-sub{display:none;margin:.55rem 0 0;font-size:13.5px;line-height:1.5;color:var(--f-mut)}
+        .sxf-tiles{gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+        .sxf-tile{
+          padding:10px 56px 10px 12px;gap:12px;align-items:center;border-radius:16px;
+          border:1px solid rgba(255,255,255,.09);
+          background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+          box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 18px 36px -22px rgba(0,0,0,.85);
+          backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+        }
+        .sxf-tile:hover{
+          transform:translateY(-4px);border-color:rgba(212,175,55,.6);
+          box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 22px 40px -18px rgba(212,175,55,.35);
+        }
+        .sxf-mono{
+          width:36px;height:36px;font-size:15px;border-radius:11px;
+          border:1px solid rgba(212,175,55,.65);
+          background:linear-gradient(145deg,rgba(233,201,90,.28),rgba(212,175,55,.04));
+          box-shadow:0 0 18px rgba(212,175,55,.2),0 1px 0 rgba(255,255,255,.15) inset;
+        }
+        .sxf-tile-name{font-size:15.5px;line-height:1.25;letter-spacing:.01em}
+        .sxf-tile-desc{margin-top:2px;font-size:12.5px;line-height:1.35;-webkit-line-clamp:1}
+        .sxf-tile-ext{
+          top:50%;right:14px;width:28px;height:28px;padding:7px;box-sizing:border-box;
+          transform:translateY(-50%);border-radius:50%;
+          border:1px solid rgba(255,255,255,.14);color:var(--f-mut);
+          transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
+        }
+        .sxf-tile:hover .sxf-tile-ext{background:linear-gradient(180deg,#f0d77a,#c9a227);border-color:#e9c95a;color:#0a0f1a;transform:translateY(-50%) rotate(45deg)}
+
+        /* -- columns -- */
+        .sxf-grid{padding:1.6rem 0 1.3rem;gap:1.4rem 2.2rem;grid-template-columns:minmax(0,1.9fr) repeat(4,minmax(0,1fr))}
+        .sxf-brand-row{gap:12px;margin-bottom:.5rem}
+        .sxf-emblem{width:40px;height:40px}
+        .sxf-brand-name{font-size:18px;letter-spacing:.12em}
+        .sxf-about{font-size:12.5px;line-height:1.55;max-width:46ch;color:rgba(232,237,245,.62);
+          display:block;-webkit-line-clamp:unset;overflow:visible}
+        .sxf .sxf-h{margin:0 0 .7rem;padding-bottom:.5rem;font-size:11px;letter-spacing:.22em!important}
+        .sxf .sxf-h::after{width:34px}
+        .sxf-list{gap:.38rem}
+        .sxf-link{font-size:13px;line-height:1.35;color:rgba(232,237,245,.7)}
+        .sxf-link::before{
+          content:"";display:inline-block;width:0;height:1px;margin-right:0;vertical-align:middle;
+          background:var(--f-gold);transition:width .22s ease,margin-right .22s ease;
+        }
+        .sxf-link:hover::before,.sxf a.sxf-link:hover::before{width:12px;margin-right:8px}
+        .sxf-link:hover,.sxf a.sxf-link:hover{transform:none}
+
+        /* -- bottom bar -- */
+        .sxf-base{
+          padding:.8rem 0 .9rem;font-size:12.5px;gap:.4rem 1.5rem;
+          padding-right:clamp(0px,14vw,200px); /* keeps clear of the floating Translate button */
+        }
+        .sxf-base p{color:rgba(232,237,245,.6)}
+        .sxf-base b{font-size:13px;letter-spacing:.08em}
+        .sxf-top{padding:5px 14px;font-size:12px;letter-spacing:.04em;gap:8px;font-weight:600;margin-left:auto}
+
+        /* -- light (lite) mode -- */
+        html.lite-mode .sxf{background:#fff;margin-top:2rem;border-top:2px solid #000}
+        html.lite-mode .sxf::after{display:none}
+        html.lite-mode .sxf-more{border-bottom:1px solid #000}
+        html.lite-mode .sxf-more-title{color:#000}
+        html.lite-mode .sxf-more-title::after{background:#000}
+        html.lite-mode .sxf-tile{background:#fff;border:1.5px solid #000;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+        html.lite-mode .sxf-tile:hover{border-color:#000;box-shadow:4px 4px 0 #000;transform:translate(-2px,-2px)}
+        html.lite-mode .sxf-mono{background:#fff;border:1.5px solid #000;color:#000;box-shadow:none}
+        html.lite-mode .sxf-tile-ext{border-color:#000;color:#000}
+        html.lite-mode .sxf-tile:hover .sxf-tile-ext{background:#000;border-color:#000;color:#fff}
+        html.lite-mode .sxf .sxf-h{color:#000}
+        html.lite-mode .sxf .sxf-h::after{background:#000}
+        html.lite-mode .sxf-about,html.lite-mode .sxf-link,html.lite-mode .sxf-base p{color:#1f2937}
+        html.lite-mode .sxf-link:hover,html.lite-mode .sxf a.sxf-link:hover{color:#000;text-decoration:underline}
+        html.lite-mode .sxf-link::before{background:#000}
+        html.lite-mode .sxf-base b{color:#000}
+        html.lite-mode .sxf-top{border:1.5px solid #000;color:#000;background:#fff}
+
+        @media (max-width:1100px){
+          .sxf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+          .sxf-brandcol{grid-column:1/-1}
+        }
+        @media (max-width:640px){
+          .sxf{margin-top:1.5rem}
+          .sxf-more{padding:1.2rem 0 1.1rem}
+          .sxf-more-title{letter-spacing:.18em!important}
+          .sxf-grid{padding:1.2rem 0 1rem;gap:1.2rem 1rem}
+          .sxf-base{padding-right:0;padding-bottom:4rem;flex-direction:column;align-items:flex-start}
+          .sxf-top{margin-left:0}
+        }
+        @media (prefers-reduced-motion:reduce){
+          .sxf-tile:hover,.sxf-tile:hover .sxf-tile-ext{transform:none}
+          .sxf-tile:hover .sxf-tile-ext{transform:translateY(-50%)}
+        }
       </style>
 
       <footer class="sxf" id="sxFooter" aria-label="Site footer">
