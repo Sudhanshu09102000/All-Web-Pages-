@@ -7250,6 +7250,7 @@ window.rtView = {
               '<div class="sxp-tools"><span class="sxp-hlcount" data-r="count"></span>' +
                 '<div class="sxp-acts">' +
                   '<button type="button" class="sxp-pill" data-r="tl" aria-haspopup="dialog" title="Translate this page"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4"/><path d="M12 2.8c2.6 2.5 4 5.7 4 9.2s-1.4 6.7-4 9.2c-2.6-2.5-4-5.7-4-9.2s1.4-6.7 4-9.2z"/></svg><span class="stl-lb">Translate</span></button>' +
+                  '<button type="button" class="sxp-pill" data-r="en" hidden title="Hide the English text and show only the translation">🅰 <span class="stl-lb">Hide English</span></button>' +
                   '<button type="button" class="sxp-pill sxp-g" data-r="gs" title="Search this on Google" aria-label="Search on Google"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 48 48"> <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.613 32.973 29.21 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.272 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z" /> <path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 16.108 19.01 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.272 4 24 4c-7.682 0-14.344 4.312-17.694 10.691z" /> <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.197l-6.19-5.238C29.23 35.091 26.715 36 24 36c-5.189 0-9.58-3.007-11.283-7.285l-6.522 5.025C9.505 39.556 16.227 44 24 44z" /> <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.06 12.06 0 0 1-4.087 5.565l.002-.001 6.19 5.238C36.97 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z" /> </svg></button>' +
                   '<div class="sxp-hlnav"><button type="button" data-r="hprev" title="Previous highlight">▲</button><button type="button" data-r="hnext" title="Next highlight">▼</button></div>' +
                 '</div></div>' +
@@ -7274,6 +7275,7 @@ window.rtView = {
             else if (a === 'hprev') goMark(rd.cur - 1);
             else if (a === 'hnext') goMark(rd.cur + 1);
             else if (a === 'tl') { if (window.SiteTL) window.SiteTL.openMenu(b); }
+            else if (a === 'en') { rdOnly = !rdOnly; try { localStorage.setItem('sxpTlOnly', rdOnly ? '1' : '0'); } catch (e) { } rdSyncBtn(); }
             else if (a === 'gs') rdGoogle();
             else if (a === 'open') { const h = rd.hits[rd.pos].e, fk = rd.fk; closeReader(); openTest(fk, h.kind, h.n); }
           });
@@ -7309,10 +7311,19 @@ window.rtView = {
         }
 
         /* ---------- reader: Translate + Google ---------- */
+        let rdOnly = false;      // "Hide English": show only the translation
+        try { rdOnly = localStorage.getItem('sxpTlOnly') === '1'; } catch (e) { }
         function rdSyncBtn() {
           if (!rdEl) return;
           const b = rq('tl'), T = window.SiteTL; if (!b || !T) return;
           b.classList.toggle('on', !!T.lang);
+          const eb = rq('en');
+          if (eb) {
+            eb.hidden = !T.lang;
+            eb.classList.toggle('on', !!(T.lang && rdOnly));
+            eb.querySelector('.stl-lb').textContent = rdOnly ? 'Show English' : 'Hide English';
+          }
+          rdEl.classList.toggle('sxp-tlonly', !!(T.lang && rdOnly));
           const lb = b.querySelector('.stl-lb'); if (lb) lb.textContent = T.lang ? T.nativeName(T.lang) : 'Translate';
         }
         const RD_SEL = 'p,li,h1,h2,h3,h4,h5,h6,td,th,dt,dd,figcaption,blockquote,.sxp-qtext,.sxp-ot,.sxp-h,.sxp-sub';
@@ -7331,6 +7342,7 @@ window.rtView = {
           if (!rd || !rdEl) return;
           const body = rq('body');
           body.querySelectorAll('.sxp-tl').forEach(n => n.remove());
+          body.querySelectorAll('.sxp-en').forEach(w => { while (w.firstChild) w.parentNode.insertBefore(w.firstChild, w); w.remove(); });
           rdSyncBtn();
           const T = window.SiteTL, lang = T && T.lang;
           if (!lang || !rd.it) return;
@@ -7348,6 +7360,10 @@ window.rtView = {
             const d = document.createElement('div');
             d.className = 'sxp-tl'; d.lang = lang; d.dir = T.rtl(lang) ? 'rtl' : 'ltr';
             d.textContent = tr;
+            const w = document.createElement('span');          // wraps the English so "Hide English" can hide it
+            w.className = 'sxp-en';
+            while (el.firstChild) w.appendChild(el.firstChild);
+            el.appendChild(w);
             el.appendChild(d);
           });
         }
@@ -27850,6 +27866,11 @@ html:not(#px) .sxp-pill:hover{background:rgba(111,140,255,.2);transform:translat
 html:not(#px) .sxp-pill.on{color:#fff!important;border-color:transparent;background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#ec4899);box-shadow:0 4px 14px -4px rgba(139,92,246,.7)}
 html:not(#px) .sxp-pill.is-busy::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid rgba(111,140,255,.3);border-top-color:currentColor;animation:stlSpin .7s linear infinite}
 html:not(#px) .sxp-g{width:34px;padding:0}
+html:not(#px) .sxp-pill[hidden]{display:none!important}
+html:not(#px) .sxp-pill[data-r=en].on{background:linear-gradient(135deg,#ec4899,#8b5cf6)}
+html:not(#px) .sxp-en{display:contents}
+html:not(#px) .sxp-tlonly .sxp-en{display:none!important}
+html:not(#px) .sxp-tlonly .sxp-tl{margin:0;padding:.15rem 0;border:0;background:none;font-size:1em}
 html:not(#px) .sxp-tl{display:block;margin:.5rem 0 .2rem;padding:.5rem .75rem;border-left:3px solid #8b5cf6;border-radius:0 11px 11px 0;
   background:linear-gradient(90deg,rgba(139,92,246,.13),rgba(139,92,246,.04));font-size:.97em;line-height:1.6;font-weight:500;font-style:normal}
 html:not(#px) .sxp-ot>.sxp-tl{margin:.3rem 0 0}
@@ -29749,4 +29770,4 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
 </body>
 
 
-</html> 
+</html>
