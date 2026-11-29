@@ -29491,7 +29491,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     if (!user || g) {                          // signed out, OR signed in but NOT allowed in yet → behave as logged out
       var wasIn = !!AU.uid;
       try { if (AU.uid) sessionStorage.removeItem('mp_resume_shown_' + AU.uid); } catch (e) {}
-      stopResumeLive(); AU.resDirty = false;
+      stopResumeLive(); AU.resDirty = false; resShownFor = null;
       closeResumeBox(true);
       AU.uid = null; AU.name = ''; AU.email = ''; AU.phone = ''; AU.done = {}; AU.hl = {}; AU.ready = false; AU.resume = null;
       if (!g) AU.after = null;
@@ -29541,6 +29541,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
 
   /* ───────────────────────── "Continue where you left off" ───────────────────────── */
   var resumeT = 0, rEl = null, rKeyH = null;
+  var resShownFor = null;
   function engineOn() { var e = document.getElementById('engineView'); return !!(e && e.classList.contains('active')); }
   /* device id + server clock: so "newest" is decided on the server's time, not on each phone's own clock */
   var DEV = (function () { try { var d = localStorage.getItem('mp_dev_id'); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem('mp_dev_id', d); } return d; } catch (e) { return Math.random().toString(36).slice(2, 10); } })();
@@ -29634,10 +29635,11 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       if (!AU.uid || !AU.ready || !AU.resume) return;
       if (dlgOpen()) { if (tries < 6) showResumeSoon(tries + 1); return; }   // wait for the login box to close
       if (engineOn() || rEl) return;
-      var k = 'mp_resume_shown_' + AU.uid;
-      try { if (sessionStorage.getItem(k)) return; } catch (e) {}
+      /* once per page load (NOT per tab session — sessionStorage survives a refresh, which is why the box vanished on reload) */
+      if (resShownFor === AU.uid) return;
       if (!resumeValid(AU.resume)) return;
-      try { sessionStorage.setItem(k, '1'); } catch (e) {}
+      resShownFor = AU.uid;
+      try { sessionStorage.setItem('mp_resume_seen_' + AU.uid, String(AU.resume.ts || 0)); } catch (e) {}
       openResumeBox(AU.resume);
     }, tries ? 500 : 900);
   }
