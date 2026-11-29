@@ -1,11 +1,7 @@
+git pull --rebase origin main
 git add .
-git commit -m "Added new file"
+git commit -m "Updated website"
 git push origin main
-
-
-
-
-git pull origin main
 
 
 
