@@ -6315,6 +6315,7 @@ window.rtView = {
         });
       }
 
+      window.openSubject = openSubject;
       function openSubject(subjectIndex) {
         state.selectedSubjectIndex = subjectIndex;
         const subject = PORTAL_DATA[subjectIndex];
@@ -7702,6 +7703,7 @@ window.rtView = {
         });
       }
 
+      window.startTestFromPortal = startTestFromPortal;
       async function startTestFromPortal(sel) {
         const __sxJ = window.__sxJump || null; window.__sxJump = null;   // one-shot: page to land on (from content search)
         state.customReturn = false;
@@ -23764,19 +23766,35 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
     var last3 = str.slice(-3), rest = str.slice(0, -3);
     return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + last3;
   }
+
+  /* Hindi number words computed locally (machine translation gets these wrong, e.g. 59 -> 39) */
+  var HI = ('शून्य,एक,दो,तीन,चार,पाँच,छह,सात,आठ,नौ,दस,ग्यारह,बारह,तेरह,चौदह,पंद्रह,सोलह,सत्रह,अठारह,उन्नीस,' +
+    'बीस,इक्कीस,बाईस,तेईस,चौबीस,पच्चीस,छब्बीस,सत्ताईस,अट्ठाईस,उनतीस,तीस,इकतीस,बत्तीस,तैंतीस,चौंतीस,पैंतीस,छत्तीस,सैंतीस,अड़तीस,उनतालीस,' +
+    'चालीस,इकतालीस,बयालीस,तैंतालीस,चौवालीस,पैंतालीस,छियालीस,सैंतालीस,अड़तालीस,उनचास,पचास,इक्यावन,बावन,तिरपन,चौवन,पचपन,छप्पन,सत्तावन,अट्ठावन,उनसठ,' +
+    'साठ,इकसठ,बासठ,तिरसठ,चौंसठ,पैंसठ,छियासठ,सड़सठ,अड़सठ,उनहत्तर,सत्तर,इकहत्तर,बहत्तर,तिहत्तर,चौहत्तर,पचहत्तर,छिहत्तर,सतहत्तर,अठहत्तर,उनासी,' +
+    'अस्सी,इक्यासी,बयासी,तिरासी,चौरासी,पचासी,छियासी,सत्तासी,अट्ठासी,नवासी,नब्बे,इक्यानवे,बानवे,तिरानवे,चौरानवे,पचानवे,छियानवे,सत्तानवे,अट्ठानवे,निन्यानवे').split(',');
+  var HI_UNITS = [[1e11, 'खरब'], [1e9, 'अरब'], [1e7, 'करोड़'], [1e5, 'लाख'], [1e3, 'हज़ार'], [100, 'सौ']];
+  function hiWords(n) {
+    if (n < 100) return HI[n];
+    var out = [];
+    HI_UNITS.forEach(function (u) { if (n >= u[0]) { var c = Math.floor(n / u[0]); n %= u[0]; out.push(hiWords(c) + ' ' + u[1]); } });
+    if (n > 0) out.push(HI[n]);
+    return out.join(' ');
+  }
   function numInfo(tok) {
     var a = asciiDigits(tok).replace(/,/g, '');
     var parts = a.split('.'), ip = parts[0].replace(/^0+(?=\d)/, '');
-    var big = ip.length > 15, intl, ind = '', dec = '';
-    if (big) { intl = ip.split('').map(function (d) { return ONES[+d]; }).join(' '); }
-    else { var n = parseInt(ip, 10); intl = intlWords(n); if (n >= 1e5) ind = indianWords(n); }
+    var big = ip.length > 15, intl, ind = '', dec = '', hiw = '', hdec = '';
+    if (big) { intl = ip.split('').map(function (d) { return ONES[+d]; }).join(' '); hiw = ip.split('').map(function (d) { return HI[+d]; }).join(' '); }
+    else { var n = parseInt(ip, 10); intl = intlWords(n); hiw = hiWords(n); if (n >= 1e5) ind = indianWords(n); }
     if (parts.length > 1) {
       dec = ' point ' + parts.slice(1).join('').split('').map(function (d) { return ONES[+d]; }).join(' ');
     }
+    if (parts.length > 1) hdec = ' दशमलव ' + parts.slice(1).join('').split('').map(function (d) { return HI[+d]; }).join(' ');
     var grouped = big ? ip : (parseInt(ip, 10) >= 1e5 ? groupIndian(ip) : ip);
     return {
       intl: intl + dec, ind: ind ? ind + dec : '', grouped: grouped + (parts.length > 1 ? '.' + parts.slice(1).join('.') : ''),
-      speak: (ind || intl) + dec
+      speak: (ind || intl) + dec, hi: hiw + hdec
     };
   }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -24206,6 +24224,7 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
     elTrSec.hidden = false; elTrLab.textContent = LANGS[lang] ? 'Hindi Translation' : 'Translation';
     var n = hit.display.length;
     elTr.className = 'wd-tr' + (hit.kind === 'sentence' || n > 90 ? ' l' : n > 28 ? ' m' : '');
+    if (hit.kind === 'number' && lang === 'hi') { renderTr({ tr: hit.nums.hi, rom: '', srom: '', sl: '', alts: [] }, hit); place(); return; }
     getTr(textFor(hit), lang).then(function (t) {
       if (token !== seq || !isOpen) return;
       renderTr(t, hit);
@@ -28600,12 +28619,12 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   }
 
   /* ───────────────────────── account state ───────────────────────── */
-  var AU = { uid: null, name: '', email: '', phone: '', done: {}, hl: {}, ready: false, hlOn: false, hv: 0, warned: false, after: null };
+  var AU = { uid: null, name: '', email: '', phone: '', done: {}, hl: {}, ready: false, resume: null, hlOn: false, hv: 0, warned: false, after: null };
   window.getLoggedInName = function () {
     try { return ((AU && AU.name) || (fb && fb.auth && fb.auth.currentUser && fb.auth.currentUser.displayName) || '').trim(); } catch (e) { return ''; }
   };
   var LS = 'mp_acct_v1_';
-  function cacheSave() { try { localStorage.setItem(LS + AU.uid, JSON.stringify({ done: AU.done, hl: AU.hl, name: AU.name })); } catch (e) {} }
+  function cacheSave() { try { localStorage.setItem(LS + AU.uid, JSON.stringify({ done: AU.done, hl: AU.hl, name: AU.name, resume: AU.resume, resDirty: !!AU.resDirty })); } catch (e) {} }
   function cacheLoad(uid) { try { return JSON.parse(localStorage.getItem(LS + uid) || 'null'); } catch (e) { return null; } }
   function uref(path) { return fb.db.ref('users/' + AU.uid + (path ? '/' + path : '')); }
   function syncFail(e) {
@@ -29471,7 +29490,10 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     var g = gateMode();                        // 'verify' | 'upgrade' | null
     if (!user || g) {                          // signed out, OR signed in but NOT allowed in yet → behave as logged out
       var wasIn = !!AU.uid;
-      AU.uid = null; AU.name = ''; AU.email = ''; AU.phone = ''; AU.done = {}; AU.hl = {}; AU.ready = false;
+      try { if (AU.uid) sessionStorage.removeItem('mp_resume_shown_' + AU.uid); } catch (e) {}
+      stopResumeLive(); AU.resDirty = false;
+      closeResumeBox(true);
+      AU.uid = null; AU.name = ''; AU.email = ''; AU.phone = ''; AU.done = {}; AU.hl = {}; AU.ready = false; AU.resume = null;
       if (!g) AU.after = null;
       AU.hv++;
       setHlMode(false); clearMarks(); renderAll();
@@ -29491,13 +29513,19 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     AU.uid = user.uid; AU.email = user.email || ''; AU.phone = ''; AU.name = user.displayName || AU.name || '';
     var c = cacheLoad(user.uid);
     AU.done = (c && c.done) || {}; AU.hl = (c && c.hl) || {}; if (c && c.name && !AU.name) AU.name = c.name;
+    AU.resume = (c && c.resume) || null; AU.resDirty = !!(c && c.resDirty && c.resume);
     AU.ready = false; AU.hv++;
     renderAll();
     var uid = user.uid;
-    Promise.all(['done', 'hl', 'profile'].map(function (k) { return uref(k).once('value'); })).then(function (snaps) {
+    Promise.all(['done', 'hl', 'profile', 'resume'].map(function (k) { return uref(k).once('value'); })).then(function (snaps) {
       if (uid !== AU.uid) return;
-      var v = { done: snaps[0].val(), hl: snaps[1].val(), profile: snaps[2].val() };
+      var v = { done: snaps[0].val(), hl: snaps[1].val(), profile: snaps[2].val(), resume: snaps[3].val() };
       AU.done = v.done || {}; AU.hl = v.hl || {};
+      /* MULTI-DEVICE: the cloud copy is the truth. Local progress only wins if it was never uploaded AND is newer
+         (so a stale cache on this device can't hide, or resurrect, progress made on another device). */
+      var rem = (v.resume && v.resume.fileKey) ? v.resume : null;
+      if (AU.resDirty && AU.resume && (!rem || (AU.resume.ts || 0) > (rem.ts || 0))) { flushResume(); }
+      else { AU.resume = rem; AU.resDirty = false; }
       if (v.profile && v.profile.name) AU.name = v.profile.name;
       cacheSave();
       if (!v.profile || v.profile.email !== user.email) {      // first verified login (or migrated old account) → save profile
@@ -29505,9 +29533,209 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       }
     }).catch(syncFail).then(function () {
       if (uid !== AU.uid) return;
-      AU.ready = true; AU.hv++; renderAll(); scheduleApply(true); boardSync();
+      AU.ready = true; AU.hv++; renderAll(); scheduleApply(true); boardSync(); if (AU.resDirty) flushResume(); showResumeSoon(0); startResumeLive();
       try { window.dispatchEvent(new Event('au-state')); } catch (e) {}
       if (AU.after) { var f = AU.after; AU.after = null; f(); }
+    });
+  }
+
+  /* ───────────────────────── "Continue where you left off" ───────────────────────── */
+  var resumeT = 0, rEl = null, rKeyH = null;
+  function engineOn() { var e = document.getElementById('engineView'); return !!(e && e.classList.contains('active')); }
+  /* device id + server clock: so "newest" is decided on the server's time, not on each phone's own clock */
+  var DEV = (function () { try { var d = localStorage.getItem('mp_dev_id'); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem('mp_dev_id', d); } return d; } catch (e) { return Math.random().toString(36).slice(2, 10); } })();
+  var srvOff = 0, srvRef = null;
+  function nowTs() { return Date.now() + srvOff; }
+  function clean(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return null; } }   /* Firebase .set() THROWS on undefined fields */
+  function flushResume() {
+    clearTimeout(resumeT);
+    if (!(AU.uid && AU.ready && AU.resume)) return;
+    var snap = clean(AU.resume); if (!snap) return;
+    var uid = AU.uid, ts = snap.ts, p = rset('resume', snap);
+    if (p && p.then) p.then(function () { if (uid === AU.uid && AU.resume && AU.resume.ts === ts) { AU.resDirty = false; cacheSave(); } });
+  }
+  /* live sync: pick up progress made on ANOTHER device while this one is open / in the background */
+  var rLiveRef = null, rLiveFn = null;
+  function stopResumeLive() {
+    try { if (rLiveRef && rLiveFn) rLiveRef.off('value', rLiveFn); if (srvRef) srvRef.off(); } catch (e) {}
+    rLiveRef = rLiveFn = srvRef = null;
+  }
+  function startResumeLive() {
+    if (rLiveRef || !fb.ok || !AU.uid) return;
+    try {
+      srvRef = fb.db.ref('.info/serverTimeOffset');
+      srvRef.on('value', function (sn) { srvOff = +sn.val() || 0; });
+      rLiveRef = uref('resume');
+      rLiveFn = function (sn) {
+        if (!AU.uid || !AU.ready) return;
+        var rem = sn.val(); if (rem && !rem.fileKey) rem = null;
+        if (!rem) {                                                  // finished / cleared on another device
+          if (AU.resume && !AU.resDirty) { AU.resume = null; cacheSave(); closeResumeBox(); }
+          return;
+        }
+        if (AU.resume && (AU.resume.ts || 0) >= (rem.ts || 0)) return;   // we already have the newest
+        if (rem.dev === DEV) return;                                      // our own write echoing back
+        AU.resume = rem; AU.resDirty = false; cacheSave();
+        if (document.visibilityState === 'visible') showRemoteResume();
+      };
+      rLiveRef.on('value', rLiveFn, function (e) { syncFail(e); });
+    } catch (e) { console.warn('[accounts] resume live-sync failed', e); }
+  }
+  function showRemoteResume() {                                      // another device moved on → offer to jump there
+    setTimeout(function () {
+      if (!AU.uid || !AU.ready || !AU.resume || AU.resume.dev === DEV) return;
+      if (dlgOpen() || engineOn() || rEl || !resumeValid(AU.resume)) return;
+      var k = 'mp_resume_seen_' + AU.uid, seen = 0;
+      try { seen = +sessionStorage.getItem(k) || 0; sessionStorage.setItem(k, String(AU.resume.ts || 0)); } catch (e) {}
+      if (seen >= (AU.resume.ts || 0)) return;
+      openResumeBox(AU.resume);
+    }, 400);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') showRemoteResume(); });
+  /* remember the exact page the learner is on (called every 2 s while a test is open) */
+  function trackResume() {
+    if (!AU.uid || !AU.ready) return;
+    var S = window.state; if (!S || !engineOn()) return;
+    var t = S.selectedTest;
+    if (!t || !t.fileKey || t.custom || t.fileKey === '__custom__') return;
+    if (S.submitted) {                                   // finished this test → nothing left to resume
+      if (AU.resume && AU.resume.fileKey === t.fileKey) { AU.resume = null; AU.resDirty = false; cacheSave(); rset('resume', null); }
+      return;
+    }
+    var seq = S.seq || []; if (!seq.length) return;
+    var r = { subjectTitle: t.subjectTitle || '', topicName: t.topicName || '', subtopicName: t.subtopicName || '', fileKey: t.fileKey || '', ts: nowTs(), dev: DEV }, p = -1, i;
+    if (S.conceptView && seq[S.seqPos] && seq[S.seqPos].t === 'c') {
+      p = S.seqPos; r.k = 'c'; r.n = seq[p].ci;
+      var no = 0; for (i = 0; i <= p; i++) if (seq[i].t === 'c') no++;
+      r.label = 'Concept ' + no + ' of ' + (S.concepts ? S.concepts.length : no);
+    } else {
+      var qi = S.currentIndex || 0; r.k = 'q'; r.n = qi;
+      for (i = 0; i < seq.length; i++) if (seq[i].t === 'q' && seq[i].idx === qi) { p = i; break; }
+      r.label = 'Question ' + (qi + 1) + ' of ' + (S.qCount || '?');
+    }
+    r.pct = p >= 0 ? Math.round(((p + 1) / seq.length) * 100) : 0;
+    var o = AU.resume;
+    if (o && o.fileKey === r.fileKey && o.k === r.k && o.n === r.n) return;
+    AU.resume = r; AU.resDirty = true; cacheSave();
+    clearTimeout(resumeT); resumeT = setTimeout(flushResume, 2500);
+  }
+  window.addEventListener('pagehide', flushResume);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushResume(); });
+
+  function resumeValid(r) {
+    return !!(r && r.fileKey && portal().some(function (sj) {
+      return sj.title === r.subjectTitle && (sj.topics || []).some(function (tg) {
+        return (tg.subtopics || []).some(function (st) { return st.file === r.fileKey; });
+      });
+    }));
+  }
+  function showResumeSoon(tries) {
+    setTimeout(function () {
+      if (!AU.uid || !AU.ready || !AU.resume) return;
+      if (dlgOpen()) { if (tries < 6) showResumeSoon(tries + 1); return; }   // wait for the login box to close
+      if (engineOn() || rEl) return;
+      var k = 'mp_resume_shown_' + AU.uid;
+      try { if (sessionStorage.getItem(k)) return; } catch (e) {}
+      if (!resumeValid(AU.resume)) return;
+      try { sessionStorage.setItem(k, '1'); } catch (e) {}
+      openResumeBox(AU.resume);
+    }, tries ? 500 : 900);
+  }
+  function agoText(ts) {
+    var m = Math.max(0, Math.round((nowTs() - (ts || 0)) / 60000));
+    if (!ts || m < 1) return 'just now';
+    if (m < 60) return m + (m === 1 ? ' minute ago' : ' minutes ago');
+    var h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+    var d = Math.round(h / 24); return d + (d === 1 ? ' day ago' : ' days ago');
+  }
+  function closeResumeBox(now) {
+    if (!rEl) return;
+    var el = rEl; rEl = null;
+    document.removeEventListener('keydown', rKeyH, true);
+    el.classList.remove('on');
+    setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, now ? 0 : 320);
+  }
+  function goResume(r) {
+    closeResumeBox();
+    var P = portal(), si = -1;
+    for (var i = 0; i < P.length; i++) if (P[i].title === r.subjectTitle) { si = i; break; }
+    if (si < 0 || typeof window.startTestFromPortal !== 'function') { toast('Could not open that chapter.'); return; }
+    try { if (typeof window.openSubject === 'function') window.openSubject(si); } catch (e) {}
+    window.__sxJump = { k: r.k, n: r.n };                // lands on the exact concept / question
+    window.startTestFromPortal({ subjectTitle: r.subjectTitle, topicName: r.topicName, subtopicName: r.subtopicName, fileKey: r.fileKey });
+  }
+  function ensureResumeCss() {
+    if (document.getElementById('auResumeCss')) return;
+    var st = document.createElement('style'); st.id = 'auResumeCss';
+    st.textContent =
+'#auResume{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(2,6,23,.55);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .3s ease;font-family:inherit}' +
+'#auResume.on{opacity:1}' +
+'#auResume .ar-box{position:relative;width:min(440px,100%);padding:26px 24px 20px;border-radius:24px;color:#f1f5f9;background:linear-gradient(155deg,#17234a 0%,#0b1226 64%);border:1px solid rgba(251,191,36,.3);box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset,0 0 70px rgba(59,130,246,.2);transform:translateY(24px) scale(.94);transition:transform .42s cubic-bezier(.2,.9,.25,1.15);overflow:hidden}' +
+'#auResume.on .ar-box{transform:none}' +
+'#auResume .ar-box::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,.28),transparent 68%);pointer-events:none}' +
+'#auResume .ar-box::after{content:"";position:absolute;left:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,.25),transparent 68%);pointer-events:none}' +
+'#auResume .ar-x{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#cbd5e1;font-size:20px;line-height:1;cursor:pointer;z-index:2;transition:background .15s}' +
+'#auResume .ar-x:hover{background:rgba(255,255,255,.16);color:#fff}' +
+'#auResume .ar-eyebrow{position:relative;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#fbbf24;margin-bottom:6px}' +
+'#auResume .ar-title{position:relative;font-size:26px;font-weight:800;line-height:1.15;margin:0 0 16px;background:linear-gradient(90deg,#fff,#bfdbfe);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}' +
+'#auResume .ar-card{position:relative;display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}' +
+'#auResume .ar-ico{flex:none;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,#3b82f6,#06b6d4);box-shadow:0 8px 22px rgba(59,130,246,.45)}' +
+'#auResume .ar-info{min-width:0}' +
+'#auResume .ar-subj{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#93c5fd}' +
+'#auResume .ar-chap{font-size:16px;font-weight:700;line-height:1.3;margin:2px 0;word-break:break-word}' +
+'#auResume .ar-topic{font-size:12.5px;color:#94a3b8;word-break:break-word}' +
+'#auResume .ar-prog{position:relative;margin:16px 2px 4px}' +
+'#auResume .ar-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}' +
+'#auResume .ar-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#f59e0b);box-shadow:0 0 14px rgba(251,191,36,.6);transition:width .9s cubic-bezier(.2,.8,.2,1) .25s}' +
+'#auResume .ar-meta{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12.5px;color:#cbd5e1}' +
+'#auResume .ar-meta span:last-child{color:#94a3b8}' +
+'#auResume .ar-btns{position:relative;display:flex;gap:10px;margin-top:18px}' +
+'#auResume .ar-go{flex:1;border:0;border-radius:14px;padding:13px 16px;font:inherit;font-weight:800;font-size:15px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#3b82f6,#06b6d4);box-shadow:0 10px 26px rgba(59,130,246,.5);transition:transform .15s,box-shadow .15s}' +
+'#auResume .ar-go:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(59,130,246,.6)}' +
+'#auResume .ar-go:active{transform:none}' +
+'#auResume .ar-no{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 18px;font:inherit;font-weight:600;font-size:14px;color:#cbd5e1;background:transparent;cursor:pointer;transition:background .15s}' +
+'#auResume .ar-no:hover{background:rgba(255,255,255,.08)}' +
+'html.lite-mode #auResume .ar-box{background:linear-gradient(155deg,#ffffff,#eef4ff);color:#0f172a;border-color:rgba(245,158,11,.5)}' +
+'html.lite-mode #auResume .ar-title{background:none;-webkit-text-fill-color:#0f172a;color:#0f172a}' +
+'html.lite-mode #auResume .ar-card{background:rgba(15,23,42,.05);border-color:rgba(15,23,42,.1)}' +
+'html.lite-mode #auResume .ar-subj{color:#1d4ed8}html.lite-mode #auResume .ar-topic,html.lite-mode #auResume .ar-meta span:last-child{color:#475569}' +
+'html.lite-mode #auResume .ar-meta{color:#334155}html.lite-mode #auResume .ar-no{color:#334155;border-color:rgba(15,23,42,.2)}' +
+'@media (prefers-reduced-motion:reduce){#auResume,#auResume .ar-box,#auResume .ar-bar i{transition:none}}';
+    document.head.appendChild(st);
+  }
+  function openResumeBox(r) {
+    ensureResumeCss();
+    closeResumeBox(true);
+    var first = (AU.name || '').trim().split(/\s+/)[0];
+    var el = document.createElement('div'); el.id = 'auResume';
+    el.innerHTML =
+      '<div class="ar-box" role="dialog" aria-modal="true" aria-label="Continue where you left off">' +
+        '<button type="button" class="ar-x" aria-label="Close">\u00d7</button>' +
+        '<div class="ar-eyebrow"></div>' +
+        '<div class="ar-title">Continue where you left off</div>' +
+        '<div class="ar-card"><div class="ar-ico"></div><div class="ar-info"><div class="ar-subj"></div><div class="ar-chap"></div><div class="ar-topic"></div></div></div>' +
+        '<div class="ar-prog"><div class="ar-bar"><i></i></div><div class="ar-meta"><span class="ar-lab"></span><span class="ar-ago"></span></div></div>' +
+        '<div class="ar-btns"><button type="button" class="ar-go">Continue \u25b6</button><button type="button" class="ar-no">Not now</button></div>' +
+      '</div>';
+    function q(sel) { return el.querySelector(sel); }
+    q('.ar-eyebrow').textContent = first ? 'Welcome back, ' + first : 'Welcome back';
+    q('.ar-ico').textContent = r.k === 'c' ? '\ud83d\udcd6' : '\ud83d\udcdd';
+    q('.ar-subj').textContent = r.subjectTitle || '';
+    q('.ar-chap').textContent = r.subtopicName || '';
+    q('.ar-topic').textContent = r.topicName || '';
+    q('.ar-lab').textContent = r.label || '';
+    q('.ar-ago').textContent = 'Last studied ' + agoText(r.ts);
+    el.addEventListener('mousedown', function (e) { if (e.target === el) closeResumeBox(); });
+    q('.ar-x').addEventListener('click', function () { closeResumeBox(); });
+    q('.ar-no').addEventListener('click', function () { closeResumeBox(); });
+    q('.ar-go').addEventListener('click', function () { goResume(r); });
+    rKeyH = function (e) { if (e.key === 'Escape') { e.stopPropagation(); closeResumeBox(); } };
+    document.addEventListener('keydown', rKeyH, true);
+    document.body.appendChild(el); rEl = el;
+    requestAnimationFrame(function () {
+      el.classList.add('on');
+      var bar = q('.ar-bar i'); if (bar) bar.style.width = Math.max(4, Math.min(100, r.pct || 0)) + '%';
+      var go = q('.ar-go'); if (go) try { go.focus({ preventScroll: true }); } catch (e) {}
     });
   }
 
@@ -29521,7 +29749,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     decorateSubject();
     startObs();
     if (sp()) sp().onDirty(boardDirty);
-    setInterval(function () { if (AU.uid) { updateDock(); applyAll(false); boardSync(); } }, 2000);   // catches panels that were only shown/hidden
+    setInterval(function () { if (AU.uid) { updateDock(); applyAll(false); boardSync(); trackResume(); } }, 2000);   // catches panels that were only shown/hidden
     if (initFb()) { fb.auth.onAuthStateChanged(onAuth); }
     else { renderAll(); console.warn('[accounts] Firebase Auth SDK not available'); }
   }
