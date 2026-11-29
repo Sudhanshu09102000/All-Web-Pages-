@@ -5030,7 +5030,9 @@ window.rtView = {
           <div class="row g-3 align-items-center">
             <div class="col-12 col-lg-6">
               <label class="form-label subtle mb-1">🔍 Search chapters / subtopics / keywords</label>
-              <input id="searchInput" class="form-control"
+              <input id="searchInput" class="form-control" type="search" name="portal-search-q" role="searchbox"
+                autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-autocomplete="none"
+                data-lpignore="true" data-1p-ignore="true" data-form-type="other"
                 placeholder="Type e.g. 'Number System', 'Synonyms', 'demo'..." />
               <div class="small subtle mt-2">Search results open the selected test directly. To look inside every file's questions, explanations &amp; concept pages, press “Search inside tests” below.</div>
               <div class="sxl" id="sxLoader" data-state="idle">
@@ -28923,7 +28925,9 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   }
 
   function emailField() {
-    return '<label class="au-f"><span>Email</span><input class="au-in" id="auEm" type="email" inputmode="email" maxlength="120" placeholder="you@gmail.com" autocomplete="email" autocapitalize="off" spellcheck="false"></label>';
+    /* "username" tells Chrome/password managers THIS is the login id that pairs with the password box (autofill used to drop it into the page search box) */
+    var ac = (mode === 'login' || mode === 'upgrade') ? 'username' : 'email';
+    return '<label class="au-f"><span>Email</span><input class="au-in" id="auEm" name="email" type="email" inputmode="email" maxlength="120" placeholder="you@gmail.com" autocomplete="' + ac + '" autocapitalize="off" spellcheck="false"></label>';
   }
   function pwField(su) {
     return '<label class="au-f"><span>Password</span><div class="au-pw"><input class="au-in" id="auPw" type="password" placeholder="' + (su ? 'At least 8 characters' : 'Your password') + '" autocomplete="' + (su ? 'new-password' : 'current-password') + '">' +
