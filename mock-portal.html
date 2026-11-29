@@ -6986,15 +6986,23 @@ window.rtView = {
         /* ---------- rendering ---------- */
         function fileLabel(fk) { return String(fk).split('/').pop() + '.js'; }
 
+        const expandedFks = new Set();   // tests whose "+ N more matches" list is open
         function cardHtml(r, i, phrase) {
           const m = r.meta || {};
-          const snips = r.hits.slice(0, 3).map(h => {
+          const rowHtml = h => {
             const s = snippet(h.e, phrase, r.fk);
             return '<div class="sx-snip" data-k="' + h.e.kind + '" data-n="' + h.e.n + '" title="Open this page"><span class="sx-tag sx-t-' + s.cls + '">' + escapeHtml(h.e.label) + ' · ' + s.kind + '</span>' +
               '<span class="sx-txt">' + s.html + '</span>' +
               '<button type="button" class="sx-rd" data-read="1" title="Read this page here"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path></svg>Read</button></div>';
-          }).join('');
-          const more = r.count > 3 ? '<div class="sx-moreline">+ ' + (r.count - 3) + ' more ' + (r.count - 3 === 1 ? 'match' : 'matches') + ' in this test</div>' : '';
+          };
+          const isOpen = expandedFks.has(r.fk);
+          const snips = r.hits.slice(0, 3).map(rowHtml).join('');
+          const extra = r.count - 3;
+          const restRows = (isOpen && extra > 0) ? r.hits.slice(3).map(rowHtml).join('') : '';
+          const more = extra > 0
+            ? restRows + '<button type="button" class="sx-moreline" data-expand="1" aria-expanded="' + isOpen + '">' +
+                (isOpen ? '− Show fewer matches' : '+ ' + extra + ' more ' + (extra === 1 ? 'match' : 'matches') + ' in this test') + '</button>'
+            : '';
           return '<div class="sx-card" role="button" tabindex="0" data-fk="' + escapeHtml(r.fk) + '" data-k="' + r.hits[0].e.kind + '" data-n="' + r.hits[0].e.n + '" style="--i:' + Math.min(i, 9) + '"' +
             ' title="Open this test at the first match">' +
             '<div class="sx-num"><span>' + r.count + '</span><small>' + (r.count === 1 ? 'match' : 'matches') + '</small></div>' +
@@ -7382,6 +7390,12 @@ window.rtView = {
           if (e.target.closest('[data-stop]')) { stopped = true; paused = true; render(); return; }          // abort: the file being read finishes, then it stops
           if (e.target.closest('[data-run]')) { if (manual && Date.now() - shownAt < 400) return; active = true; stopped = false; paused = false; render(); pump(); return; }   // start / resume scanning ONLY on this click
           if (e.target.closest('[data-more]')) { shown += PAGE; render(); return; }
+          const ex = e.target.closest('[data-expand]');            // "+ N more matches" -> show / hide the hidden rows
+          if (ex) {
+            const fk = ex.closest('.sx-card').getAttribute('data-fk');
+            if (expandedFks.has(fk)) expandedFks.delete(fk); else expandedFks.add(fk);
+            sig = ''; render(); return;
+          }
           const card = e.target.closest('.sx-card');
           if (!card) return;
           const rb = e.target.closest('[data-read]');            // 📖 Read = popup, the test is NOT opened
@@ -27601,7 +27615,8 @@ html:not(#px) .sx-t-q{background:rgba(91,124,255,.15);color:#5b7cff!important}
 html:not(#px) .sx-t-o{background:rgba(167,139,250,.17);color:#9a77f5!important}
 html:not(#px) .sx-t-e{background:rgba(34,181,115,.16);color:#1fa86a!important}
 html:not(#px) .sx-t-c{background:rgba(245,185,66,.2);color:#d99211!important}
-html:not(#px) .sx-moreline{margin-top:.45rem;font-size:.73rem;font-weight:600;color:var(--px-accent,#2f54eb)}
+html:not(#px) .sx-moreline{margin-top:.45rem;padding:.25rem .6rem;border:1px solid currentColor;border-radius:999px;background:transparent;cursor:pointer;font:inherit;font-size:.73rem;font-weight:700;color:var(--px-accent,#2f54eb)}
+html:not(#px) .sx-moreline:hover{background:rgba(111,140,255,.14)}
 
 html:not(#px) .sx-card mark{background:linear-gradient(120deg,rgba(255,200,0,.6),rgba(255,160,0,.42));color:inherit;border-radius:5px;
   padding:.02em .24em;font-weight:700;box-shadow:inset 0 -1px 0 rgba(255,150,0,.45)}
