@@ -23246,8 +23246,8 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
       }
       tagE.forEach(function (t) { t[0].setAttribute('data-sp-e', t[1]); }); tagE.length = 0;   // write after all reads
     });
-    var est = bR.height + extra, sc = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-    while (sc > 0.5 && (bR.width * sc * est * sc > 22e6 || est * sc > 16000)) sc -= 0.25;
+    var est = bR.height + extra, sc = Math.min(4, Math.max(3, window.devicePixelRatio || 1));
+    while (sc > 0.5 && (bR.width * sc * est * sc > 40e6 || est * sc > 16000)) sc -= 0.25;
 
     var cs = document.createElement('style');
     cs.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;content-visibility:visible!important;contain-intrinsic-size:auto!important}img{content-visibility:visible!important;height:auto}#particleCanvas{display:none!important}';
@@ -23318,7 +23318,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     }
   }
   function jpegOf(canvas, sc) {
-    var b64 = canvas.toDataURL('image/jpeg', 0.85).split(',')[1], bin = atob(b64), arr = new Uint8Array(bin.length);
+    var b64 = canvas.toDataURL('image/jpeg', 0.95).split(',')[1], bin = atob(b64), arr = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return { data: arr, url: 'data:image/jpeg;base64,' + b64, w: canvas.width, h: canvas.height, pw: Math.round(canvas.width / sc * 0.75), ph: Math.round(canvas.height / sc * 0.75) };
   }
@@ -23350,6 +23350,9 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     });
     minX = Math.max(minX, -300); minY = Math.max(minY, -300);
     maxX = Math.min(maxX, cw + 600); maxY = Math.min(maxY, ch + 3000);
+    var _wpx = Math.max(1, (maxX - minX) * sc), _mh = Math.min(16000, 70e6 / _wpx) / sc;   // stay under the canvas size limit at HD
+    if (maxY - minY > _mh) maxY = minY + _mh;
+    if ((maxX - minX) * sc > 16000) maxX = minX + 16000 / sc;
     minX = Math.floor(minX); minY = Math.floor(minY);
     var out = document.createElement('canvas'); out.width = Math.ceil((maxX - minX) * sc); out.height = Math.ceil((maxY - minY) * sc);
     var oc = out.getContext('2d'); oc.fillStyle = bg; oc.fillRect(0, 0, out.width, out.height);
@@ -23382,7 +23385,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   async function readerShot(bgCol) {
     var ov = document.querySelector('.sxp-overlay:not([hidden])');
     if (!ov || !window.html2canvas) return null;
-    var sc = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+    var sc = Math.min(4, Math.max(3, window.devicePixelRatio || 1));
     var cs = document.createElement('style');
     cs.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;content-visibility:visible!important}';
     document.head.appendChild(cs);
@@ -23412,7 +23415,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
       syncView(); savePage(); svRebind();
       var haveH2C = true;
       try { await loadH2C(); } catch (e) { haveH2C = false; console.warn(e); }
-      var scale = Math.min(2, Math.max(1, dpr)), v = viewStore[svSig() + '#sv'];
+      var scale = Math.min(4, Math.max(3, dpr)), v = viewStore[svSig() + '#sv'];
       for (var si = 0; si < sel.length; si++) {
         var o = sel[si];
         toast('Making PDF…  page ' + (si + 1) + ' of ' + sel.length, true);
@@ -23474,7 +23477,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     try {
       var haveH2C = true;
       try { await loadH2C(); } catch (e) { haveH2C = false; console.warn(e); }
-      var scale = Math.min(2, Math.max(1, dpr));
+      var scale = Math.min(4, Math.max(3, dpr));
       for (var si = 0; si < sel.length; si++) {
         var o = sel[si], cap = null;
         if (o.kind === 'b') {                               // blank board: its pages on the board colour
