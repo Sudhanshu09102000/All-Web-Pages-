@@ -7567,19 +7567,48 @@ window.rtView = {
           else setTimeout(r, 60);
         });
 
+        /* FAST SCAN: downloads up to 12 files in parallel, parses them one by one from memory
+           (time-sliced so typing/scrolling stay smooth). No per-file idle waiting any more. */
         async function pump() {
           if (pumping) return;
           pumping = true;
           const my = gen;
+          const stop = () => paused || my !== gen;
           try {
-            for (const f of FILES) {
-              if (paused || my !== gen) break;
-              if (cache.has(f)) continue;
-              await idle();
-              if (paused || my !== gen) break;
-              inflight = enqueue(() => (cache.has(f) ? undefined : loadOne(f)));
-              await inflight;
-              scheduleRender();
+            const todo = FILES.filter(f => !cache.has(f));
+            const N = todo.length;
+            const CONC = 12, AHEAD = 30;
+            const texts = new Array(N);
+            const defs = todo.map(() => { let res; const p = new Promise(r => { res = r; }); return { p, res }; });
+            let wi = 0, pi = 0;
+            const worker = async () => {
+              while (wi < N && !stop()) {
+                const i = wi++;
+                while (i - pi > AHEAD && !stop()) await new Promise(r => setTimeout(r, 20));
+                if (stop()) break;
+                try {
+                  const r = await fetch('scripts/' + todo[i] + '.js', { cache: 'force-cache' });
+                  if (r.ok) texts[i] = await r.text();
+                } catch (e) { /* e.g. file:// -> falls back to the <script> loader below */ }
+                defs[i].res();
+              }
+            };
+            const workers = []; for (let w = 0; w < CONC; w++) workers.push(worker());
+            Promise.all(workers).then(() => defs.forEach(d => d.res()));   // never leave the parser waiting if the scan is stopped
+            let last = performance.now();
+            for (let i = 0; i < N; i++) {
+              await defs[i].p;
+              if (stop()) break;
+              const f = todo[i], body = texts[i]; texts[i] = null;
+              if (!cache.has(f)) {
+                await enqueue(() => (cache.has(f) ? undefined : ((body && loadText(f, body)) ? undefined : loadOne(f))));
+              }
+              pi = i + 1;
+              if (performance.now() - last > 30) {                 // let the page breathe only when we've held it for 30ms
+                scheduleRender();
+                await new Promise(r => setTimeout(r, 0));
+                last = performance.now();
+              }
             }
           } finally {
             if (my === gen) pumping = false;
