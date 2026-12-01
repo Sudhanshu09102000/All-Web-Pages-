@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /*
- * MockPortalSSC SEO page generator (v2)
+ * MockPortalSSC SEO page generator (v3 - premium design, relative links)
  *
  * Run from the ROOT of your GitHub Pages repository:
  *   node generate-seo-pages.js --dry-run
  *   node generate-seo-pages.js
  *   node generate-seo-pages.js --sample=10      (how many sample questions per page)
+ *   node generate-seo-pages.js --local          (links end in index.html, for opening files from disk)
  *
  * It reads portalData.js and scripts/<chapter>.js and creates:
  *   - one static page per chapter, with REAL sample questions, answers and explanations
@@ -400,60 +401,153 @@ function loadChapterQuestions(chapter) {
   }
 }
 
+
 /* ------------------------------------------------------------------ */
 /* Page rendering                                                      */
 /* ------------------------------------------------------------------ */
 
+/*
+ * Links between generated pages and the "Start practice" buttons are RELATIVE
+ * (../../ style), so they work on mockportalssc.in, on a github.io preview and
+ * when you open the files from your computer. Canonical URLs, schema and the
+ * sitemap stay absolute.
+ *
+ * Opening generated files directly from disk (file://)? Run with --local so
+ * links end in index.html:   node generate-seo-pages.js --local
+ */
+const LOCAL_MODE = process.argv.includes('--local');
+let CURRENT_DEPTH = 1; // how many folders deep the page being rendered is
+
+function upPath() { return '../'.repeat(CURRENT_DEPTH); }
+function homeHref() { return upPath() + (LOCAL_MODE ? 'index.html' : ''); }
+function routeHref(route) { return upPath() + route.slice(1) + (LOCAL_MODE ? 'index.html' : ''); }
+
 const CSS = `
-    :root{color-scheme:dark;--bg:#0d1117;--panel:#111827;--text:#f1f5f9;--muted:#aab5c5;--blue:#3b82f6;--line:rgba(255,255,255,.13)}
+    :root{color-scheme:dark;--ink:#090e1c;--surface:#111933;--raised:#172042;--line:#27335a;--text:#eef1fa;--soft:#c3cbe3;--muted:#8f9bbf;--saffron:#f4b740;--saffron-ink:#2a1a00;--right:#58d6a0;--wrong:#ff7b86;--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",Arial,sans-serif}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.65 Inter,Arial,sans-serif}
-    a{color:#93c5fd}
-    .wrap{width:min(920px,calc(100% - 36px));margin:0 auto}
-    header{border-bottom:1px solid var(--line);padding:19px 0}
-    .brand{font-weight:800;letter-spacing:.3px;color:#fff;text-decoration:none;font-size:1.12rem}
-    main{padding:36px 0 60px}
-    .crumbs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;color:var(--muted);font-size:.88rem;margin-bottom:24px}
-    .crumbs a{color:#93c5fd;text-decoration:none}
-    .eyebrow{color:#93c5fd;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:800}
-    h1{font-size:clamp(2rem,5vw,3.15rem);line-height:1.12;letter-spacing:-.035em;margin:10px 0 18px}
-    .lead{font-size:1.08rem;color:#cbd5e1;max-width:760px}
-    .panel{margin-top:28px;padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.025));box-shadow:0 12px 35px rgba(0,0,0,.2)}
-    h2{font-size:1.22rem;margin:0 0 10px}
-    h3{font-size:1.02rem;margin:0 0 8px}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;min-height:100vh;background:var(--ink);color:var(--text);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:var(--saffron);text-underline-offset:3px}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--saffron);outline-offset:3px;border-radius:8px}
+    .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .wrap{width:min(960px,calc(100% - 40px));margin:0 auto}
+
+    .top{position:sticky;top:0;z-index:5;background:rgba(9,14,28,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+    .brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.18rem;letter-spacing:-.01em;color:var(--text);text-decoration:none}
+    .mark{width:22px;height:22px;border-radius:50%;border:2px solid var(--saffron);display:grid;place-items:center}
+    .mark::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--saffron)}
+    .toplink{color:var(--soft);text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 14px;border:1px solid var(--line);border-radius:999px;transition:border-color .15s,color .15s}
+    .toplink:hover{border-color:var(--saffron);color:var(--saffron)}
+
+    main{padding:0 0 72px}
+    .crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--muted);font-size:.88rem}
+    .crumbs a{color:var(--muted);text-decoration:none}
+    .crumbs a:hover{color:var(--saffron)}
+    .crumbs [aria-current]{color:var(--soft)}
+
+    .hero{position:relative;isolation:isolate;padding:34px 0 8px}
+    .hero::before{content:"";position:absolute;inset:0 0 0 42%;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,transparent 6px,rgba(143,155,191,.2) 6.5px,rgba(143,155,191,.2) 7.5px,transparent 8px);background-size:30px 30px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+    h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5.4vw,3.5rem);line-height:1.08;letter-spacing:-.022em;margin:26px 0 0;max-width:820px}
+    h1 small{display:block;font-family:var(--sans);font-weight:500;font-size:clamp(1rem,2.2vw,1.18rem);letter-spacing:0;line-height:1.4;color:var(--muted);margin-top:12px}
+    .lead{font-size:1.1rem;color:var(--soft);max-width:660px;margin:20px 0 0}
+    .facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:26px 0 0;padding:0;list-style:none;color:var(--soft);font-size:.95rem}
+    .facts li{display:flex;align-items:center;gap:9px}
+    .facts li::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid var(--saffron);flex:none}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:14px;background:var(--saffron);color:var(--saffron-ink);font-weight:600;font-size:1rem;text-decoration:none;box-shadow:0 10px 28px -10px rgba(244,183,64,.6);transition:transform .15s,box-shadow .15s}
+    .button:hover{transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(244,183,64,.7)}
+    .button.secondary{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .button.secondary:hover{border-color:var(--saffron);color:var(--saffron)}
+
+    .sec{margin-top:60px}
+    h2{font-family:var(--serif);font-weight:700;font-size:1.65rem;line-height:1.2;letter-spacing:-.012em;margin:0 0 8px}
+    h2 a{color:inherit;text-decoration:none}
+    h2 a:hover{color:var(--saffron)}
+    .sub{color:var(--muted);margin:0 0 24px}
+    .sec p{max-width:70ch}
     .muted{color:var(--muted)}
-    .points{padding-left:20px;color:#dbe4ef}
-    .points li{margin:5px 0}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;border:1px solid rgba(147,197,253,.35)}
-    .button:hover{filter:brightness(1.1)}
-    .secondary{background:rgba(255,255,255,.07);border-color:var(--line)}
-    .qs{list-style:none;margin:0;padding:0;counter-reset:q}
-    .qs>li{counter-increment:q;padding:18px 0;border-top:1px solid var(--line)}
-    .qs>li:first-child{border-top:0;padding-top:4px}
-    .qs .qt::before{content:"Q" counter(q) ". ";color:#93c5fd;font-weight:800}
-    .qt{font-weight:700;margin:0 0 8px}
-    .opts{margin:0 0 8px;padding-left:24px;list-style:upper-alpha;color:#dbe4ef}
-    details{margin-top:6px;color:#dbe4ef}
-    summary{cursor:pointer;color:#93c5fd;font-weight:700}
-    .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px 18px}
-    .links a{text-decoration:none}
-    .links a:hover{text-decoration:underline}
-    .pn{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-bottom:14px}
-    footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:.88rem}
-    @media(max-width:560px){main{padding-top:25px}.panel{padding:19px}.actions a{width:100%}}
+
+    .qs{list-style:none;margin:0;padding:0}
+    .q{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 16px}
+    .qt{font-family:var(--serif);font-weight:500;font-size:1.16rem;line-height:1.55;margin:0 0 18px}
+    .qn{display:inline-block;margin-right:10px;padding:1px 10px;border-radius:999px;background:var(--saffron);color:var(--saffron-ink);font-family:var(--sans);font-size:.78rem;font-weight:600;vertical-align:2px}
+    .opts{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+    .opt{display:flex;align-items:flex-start;gap:12px;width:100%;padding:11px 14px;text-align:left;font:inherit;color:var(--soft);background:transparent;border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+    .opt:hover:not(:disabled){border-color:var(--saffron);background:var(--raised)}
+    .opt:disabled{cursor:default;color:var(--soft)}
+    .bub{flex:none;width:28px;height:28px;margin-top:-1px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:.78rem;font-weight:600;color:var(--muted);transition:background .15s,border-color .15s,color .15s}
+    .opt.right{border-color:var(--right);background:rgba(88,214,160,.09)}
+    .opt.right .bub{background:var(--right);border-color:var(--right);color:#052418}
+    .opt.wrong{border-color:var(--wrong);background:rgba(255,123,134,.09)}
+    .opt.wrong .bub{background:var(--wrong);border-color:var(--wrong);color:#2e060b}
+    .q details{border-top:1px dashed var(--line);padding-top:14px}
+    .q summary{cursor:pointer;color:var(--saffron);font-weight:600;list-style:none}
+    .q summary::-webkit-details-marker{display:none}
+    .q summary::before{content:"+";display:inline-block;width:1.1em}
+    .q details[open] summary::before{content:"\\2013"}
+    .ans{margin-top:12px}
+    .ans-line{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-weight:600;color:var(--right)}
+    .ans-line .bub{border-color:var(--right);background:var(--right);color:#052418}
+    .ans p{margin:0 0 6px;color:var(--soft)}
+
+    .cta{margin-top:60px;padding:34px;border-radius:24px;background:var(--raised);border:1px solid rgba(244,183,64,.5)}
+    .cta h2{margin-bottom:14px}
+    .points{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--soft)}
+    .points li{display:flex;gap:12px;align-items:baseline}
+    .points li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--saffron);transform:translateY(-1px)}
+    .cta .actions{margin-top:26px}
+
+    .links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+    .links a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s,background .15s}
+    .links a:hover{border-color:var(--saffron);background:var(--raised)}
+    .links .n{flex:none;font-size:.8rem;color:var(--muted)}
+    .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+    .pn a{display:block;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-decoration:none;transition:border-color .15s}
+    .pn a:hover{border-color:var(--saffron)}
+    .pn small{display:block;color:var(--muted);font-size:.82rem}
+    .pn .next{text-align:right}
+    .group + .group{margin-top:44px}
+
+    footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:.88rem}
+    @media(max-width:640px){.hero{padding-top:24px}.hero::before{inset:0 0 0 20%;opacity:.6}.q{padding:18px}.cta{padding:24px}.actions .button{width:100%}.pn{grid-template-columns:1fr}.pn .next{text-align:left}.toplink{display:none}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+`;
+
+const PAGE_SCRIPT = `
+(function(){
+  var qs=document.querySelectorAll('.q');
+  Array.prototype.forEach.call(qs,function(q){
+    var ans=parseInt(q.getAttribute('data-ans'),10);
+    var opts=q.querySelectorAll('.opt');
+    var det=q.querySelector('details');
+    Array.prototype.forEach.call(opts,function(b){
+      b.addEventListener('click',function(){
+        if(q.classList.contains('done'))return;
+        q.classList.add('done');
+        var i=parseInt(b.getAttribute('data-i'),10);
+        Array.prototype.forEach.call(opts,function(o){
+          o.disabled=true;
+          if(parseInt(o.getAttribute('data-i'),10)===ans)o.classList.add('right');
+        });
+        if(ans>=0&&i!==ans)b.classList.add('wrong');
+        if(det)det.open=true;
+      });
+    });
+  });
+})();
 `;
 
 function renderCrumbs(crumbs) {
   const parts = crumbs.map((c, i) => {
     if (i === crumbs.length - 1) return '<span aria-current="page">' + htmlEscape(c.name) + '</span>';
-    return '<a href="' + htmlEscape(c.url) + '">' + htmlEscape(c.name) + '</a>';
+    return '<a href="' + htmlEscape(routeHref(c.route)) + '">' + htmlEscape(c.name) + '</a>';
   });
   return '<nav class="crumbs" aria-label="Breadcrumb">\n      ' +
-    parts.join('\n      <span aria-hidden="true">›</span>\n      ') + '\n    </nav>';
+    parts.join('\n      <span aria-hidden="true">/</span>\n      ') + '\n    </nav>';
 }
 
-function pageShell({ title, description, canonical, crumbs, extraSchema, body }) {
+function pageShell({ title, description, canonical, crumbs, extraSchema, body, hasScript }) {
   const breadcrumbSchema = {
     '@type': 'BreadcrumbList',
     itemListElement: crumbs.map((c, i) => ({
@@ -493,59 +587,95 @@ function pageShell({ title, description, canonical, crumbs, extraSchema, body })
   <meta name="description" content="${htmlEscape(description)}">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="${htmlEscape(canonical)}">
-  <meta name="theme-color" content="#0d1117">
+  <meta name="theme-color" content="#090e1c">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="${SITE_NAME}">
   <meta property="og:title" content="${htmlEscape(title)}">
   <meta property="og:description" content="${htmlEscape(description)}">
   <meta property="og:url" content="${htmlEscape(canonical)}">${ogImage}
   <meta name="twitter:card" content="${OG_IMAGE ? 'summary_large_image' : 'summary'}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap">
   <script type="application/ld+json">${schemaText}</script>
   <style>${CSS}  </style>
 </head>
 <body>
-  <header>
-    <div class="wrap"><a class="brand" href="${SITE_URL}">${SITE_NAME}</a></div>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="${htmlEscape(homeHref())}"><span class="mark" aria-hidden="true"></span>${SITE_NAME}</a>
+      <a class="toplink" href="${htmlEscape(homeHref())}">Open practice portal</a>
+    </div>
   </header>
   <main class="wrap">
-    ${renderCrumbs(crumbs)}
-
 ${body}
   </main>
-  <footer><div class="wrap">© ${new Date().getFullYear()} Sudhanshu Sharma · ${SITE_NAME}</div></footer>
+  <footer><div class="wrap">© ${new Date().getFullYear()} Sudhanshu Sharma · ${SITE_NAME}</div></footer>${hasScript ? '\n  <script>' + PAGE_SCRIPT + '</script>' : ''}
 </body>
 </html>
 `;
 }
 
-function makeLaunchUrl(chapter) {
+/* Absolute launch URL (used for logging only). */
+function launchParams(chapter) {
   const params = new URLSearchParams();
   params.set('launch', '1');
   params.set('file', chapter.fileKey);
   params.set('subject', chapter.subjectTitle);
   params.set('topic', chapter.topicName);
   params.set('subtopic', chapter.chapterName);
-  return SITE_URL + '?' + params.toString();
+  return params.toString();
+}
+
+function makeLaunchUrl(chapter) {
+  return SITE_URL + '?' + launchParams(chapter);
+}
+
+/* Relative launch link used inside generated pages. */
+function launchHref(chapter) {
+  return homeHref() + '?' + launchParams(chapter);
 }
 
 function linkList(items) {
-  return '<ul class="links">' + items
-    .map(c => '<li><a href="' + htmlEscape(abs(c.route)) + '">' + htmlEscape(c.chapterName) + '</a></li>')
-    .join('') + '</ul>';
+  return '<ul class="links">' + items.map(c => {
+    const n = c.questions && c.questions.length
+      ? '<span class="n">' + c.questions.length + ' Qs</span>'
+      : '';
+    return '<li><a href="' + htmlEscape(routeHref(c.route)) + '"><span>' + htmlEscape(c.chapterName) + '</span>' + n + '</a></li>';
+  }).join('') + '</ul>';
+}
+
+function renderHero({ crumbs, title, sub, lead, facts, actions }) {
+  const factsHtml = facts && facts.length
+    ? '\n      <ul class="facts">' + facts.map(f => '<li>' + htmlEscape(f) + '</li>').join('') + '</ul>'
+    : '';
+  const actionsHtml = actions ? '\n      <div class="actions">' + actions + '</div>' : '';
+  return `    <section class="hero">
+      ${renderCrumbs(crumbs)}
+      <h1>${title}${sub ? '<span class="sr-only"> - </span><small>' + htmlEscape(sub) + '</small>' : ''}</h1>
+      <p class="lead">${lead}</p>${factsHtml}${actionsHtml}
+    </section>`;
 }
 
 function renderQuestions(questions) {
-  return '<ol class="qs">' + questions.map(q => {
-    const opts = '<ol class="opts">' + q.options.map(o => '<li>' + htmlEscape(o) + '</li>').join('') + '</ol>';
+  return '<ol class="qs">' + questions.map((q, i) => {
+    const opts = '<ul class="opts">' + q.options.map((o, j) =>
+      '<li><button type="button" class="opt" data-i="' + j + '"><span class="bub" aria-hidden="true">' +
+      String.fromCharCode(65 + j) + '</span><span>' + htmlEscape(o) + '</span></button></li>'
+    ).join('') + '</ul>';
+    const bubble = q.answerIndex >= 0 ? '<span class="bub" aria-hidden="true">' + String.fromCharCode(65 + q.answerIndex) + '</span>' : '';
     const letter = q.answerIndex >= 0 ? String.fromCharCode(65 + q.answerIndex) + '. ' : '';
     const exp = q.explanation ? '<p>' + htmlEscape(q.explanation) + '</p>' : '';
-    return '<li><p class="qt">' + htmlEscape(q.question) + '</p>' + opts +
-      '<details><summary>Show answer</summary><p><strong>Answer: ' + htmlEscape(letter + q.answerText) +
-      '</strong></p>' + exp + '</details></li>';
+    return '<li class="q" data-ans="' + q.answerIndex + '">' +
+      '<p class="qt"><span class="qn">Q' + (i + 1) + '</span>' + htmlEscape(q.question) + '</p>' +
+      opts +
+      '<details><summary>Show answer</summary><div class="ans"><p class="ans-line">' + bubble +
+      '<span>Answer: ' + htmlEscape(letter + q.answerText) + '</span></p>' + exp + '</div></details></li>';
   }).join('') + '</ol>';
 }
 
 function makeChapterPage(chapter, extraContent) {
+  CURRENT_DEPTH = chapter.segments.length;
   const canonical = abs(chapter.route);
   const topicForDisplay = chapter.hasTopicUrl ? chapter.topicName : '';
   const categoryLabel = topicForDisplay
@@ -560,56 +690,52 @@ function makeChapterPage(chapter, extraContent) {
     (total ? ' (' + total + ' questions)' : '') + ', with answers and explanations.',
     158
   );
-  const h1 = chapter.chapterName + ' MCQs - ' + categoryLabel;
-  const launchUrl = makeLaunchUrl(chapter);
+  const launchUrl = launchHref(chapter);
   const sample = chapter.questions.slice(0, SAMPLE_SIZE);
 
-  const crumbs = [{ name: 'Home', url: SITE_URL }, { name: chapter.subjectTitle, url: abs(chapter.subject.route) }];
-  if (chapter.group.route) crumbs.push({ name: chapter.group.name, url: abs(chapter.group.route) });
-  crumbs.push({ name: chapter.chapterName, url: canonical });
+  const crumbs = [
+    { name: 'Home', url: SITE_URL, route: '/' },
+    { name: chapter.subjectTitle, url: abs(chapter.subject.route), route: chapter.subject.route }
+  ];
+  if (chapter.group.route) crumbs.push({ name: chapter.group.name, url: abs(chapter.group.route), route: chapter.group.route });
+  crumbs.push({ name: chapter.chapterName, url: canonical, route: chapter.route });
 
-  // Intro
+  const hero = renderHero({
+    crumbs,
+    title: htmlEscape(chapter.chapterName) + ' MCQs',
+    sub: categoryLabel,
+    lead: 'Practise ' + htmlEscape(chapter.chapterName) + ' with chapter-wise multiple-choice questions on ' + SITE_NAME + '.' +
+      (sample.length ? ' Try the sample questions below, then open the full practice set.' : ' Open the practice set to attempt questions and review answers and explanations.'),
+    facts: [
+      total ? total + ' multiple-choice questions' : 'Chapter-wise multiple-choice practice',
+      'Instant answer checking with explanations',
+      'For SSC CGL and other exams'
+    ],
+    actions:
+      '<a class="button" rel="nofollow" href="' + htmlEscape(launchUrl) + '">Start ' + htmlEscape(chapter.chapterName) + ' practice</a>' +
+      (sample.length ? '<a class="button secondary" href="#samples">See sample questions</a>' : '')
+  });
+
+  // Optional hand-written intro
   let aboutHtml = '';
   if (extraContent && extraContent.intro) {
     const paras = String(extraContent.intro).split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
     aboutHtml = `
-    <section class="panel" aria-labelledby="about-heading">
+    <section class="sec" aria-labelledby="about-heading">
       <h2 id="about-heading">About ${htmlEscape(chapter.chapterName)}</h2>
       ${paras.map(p => '<p>' + htmlEscape(p) + '</p>').join('\n      ')}
     </section>`;
   }
-
-  // Practice call to action
-  const points = [
-    total
-      ? total + ' multiple-choice questions on ' + chapter.chapterName
-      : 'Chapter-wise multiple-choice question practice',
-    'Instant answer checking with explanations',
-    'Part of ' + categoryLabel + ' for SSC CGL and other competitive exams'
-  ];
-  const practiceHtml = `
-    <section class="panel" aria-labelledby="practice-heading">
-      <h2 id="practice-heading">Practise ${htmlEscape(chapter.chapterName)}</h2>
-      <ul class="points">
-        ${points.map(p => '<li>' + htmlEscape(p) + '</li>').join('\n        ')}
-      </ul>
-      <div class="actions">
-        <a class="button" href="${htmlEscape(launchUrl)}">Start ${htmlEscape(chapter.chapterName)} Practice →</a>
-        <a class="button secondary" href="${SITE_URL}">Back to ${SITE_NAME}</a>
-      </div>
-    </section>`;
 
   // Sample questions
   let sampleHtml = '';
   const extraSchema = [];
   if (sample.length) {
     sampleHtml = `
-    <section class="panel" aria-labelledby="sample-heading">
+    <section class="sec" id="samples" aria-labelledby="sample-heading">
       <h2 id="sample-heading">Sample ${htmlEscape(chapter.chapterName)} questions with answers</h2>
+      <p class="sub">Tap an option to check your answer. The explanation opens automatically.</p>
       ${renderQuestions(sample)}
-      <div class="actions">
-        <a class="button" href="${htmlEscape(launchUrl)}">Practise all ${total} questions →</a>
-      </div>
     </section>`;
     extraSchema.push({
       '@type': 'Quiz',
@@ -627,6 +753,21 @@ function makeChapterPage(chapter, extraContent) {
     });
   }
 
+  // Practice call to action
+  const practiceHtml = `
+    <section class="cta" aria-labelledby="practice-heading">
+      <h2 id="practice-heading">Practise ${htmlEscape(chapter.chapterName)}</h2>
+      <ul class="points">
+        <li>${htmlEscape(total ? total + ' multiple-choice questions on ' + chapter.chapterName : 'Chapter-wise multiple-choice question practice')}</li>
+        <li>Instant answer checking with explanations</li>
+        <li>${htmlEscape('Part of ' + categoryLabel + ' for SSC CGL and other competitive exams')}</li>
+      </ul>
+      <div class="actions">
+        <a class="button" rel="nofollow" href="${htmlEscape(launchUrl)}">${total ? 'Practise all ' + total + ' questions' : 'Start practice'}</a>
+        <a class="button secondary" href="${htmlEscape(homeHref())}">Back to ${SITE_NAME}</a>
+      </div>
+    </section>`;
+
   // Related chapters (prev/next + siblings in the same topic)
   const siblings = chapter.group.chapters;
   const idx = siblings.indexOf(chapter);
@@ -637,31 +778,30 @@ function makeChapterPage(chapter, extraContent) {
   if (others.length) {
     const pn = (prev || next)
       ? '<div class="pn">' +
-        (prev ? '<a href="' + htmlEscape(abs(prev.route)) + '">← ' + htmlEscape(prev.chapterName) + '</a>' : '<span></span>') +
-        (next ? '<a href="' + htmlEscape(abs(next.route)) + '">' + htmlEscape(next.chapterName) + ' →</a>' : '<span></span>') +
+        (prev ? '<a href="' + htmlEscape(routeHref(prev.route)) + '"><small>Previous chapter</small>' + htmlEscape(prev.chapterName) + '</a>' : '<span></span>') +
+        (next ? '<a class="next" href="' + htmlEscape(routeHref(next.route)) + '"><small>Next chapter</small>' + htmlEscape(next.chapterName) + '</a>' : '<span></span>') +
         '</div>'
       : '';
     const hubLink = chapter.group.route
-      ? '<a href="' + htmlEscape(abs(chapter.group.route)) + '">' + htmlEscape(chapter.group.name) + '</a>'
-      : '<a href="' + htmlEscape(abs(chapter.subject.route)) + '">' + htmlEscape(chapter.subjectTitle) + '</a>';
+      ? '<a href="' + htmlEscape(routeHref(chapter.group.route)) + '">' + htmlEscape(chapter.group.name) + '</a>'
+      : '<a href="' + htmlEscape(routeHref(chapter.subject.route)) + '">' + htmlEscape(chapter.subjectTitle) + '</a>';
     relatedHtml = `
-    <section class="panel" aria-labelledby="related-heading">
+    <section class="sec" aria-labelledby="related-heading">
       <h2 id="related-heading">More ${htmlEscape(shortCategory)} chapters</h2>
+      <p class="sub">See all chapters in ${hubLink}.</p>
       ${pn}
       ${linkList(others)}
-      <p class="muted" style="margin-top:14px">See all chapters in ${hubLink}.</p>
     </section>`;
   }
 
-  const body = `    <div class="eyebrow">${htmlEscape(categoryLabel)}</div>
-    <h1>${htmlEscape(h1)}</h1>
-    <p class="lead">Practise ${htmlEscape(chapter.chapterName)} with chapter-wise multiple-choice questions on ${SITE_NAME}.${sample.length ? ' Try the sample questions below, then open the full practice set.' : ' Open the practice set to attempt questions and review answers and explanations.'}</p>
+  const body = `${hero}
 ${aboutHtml}${sampleHtml}${practiceHtml}${relatedHtml}`;
 
-  return pageShell({ title, description, canonical, crumbs, extraSchema, body });
+  return pageShell({ title, description, canonical, crumbs, extraSchema, body, hasScript: sample.length > 0 });
 }
 
 function makeGroupHubPage(group) {
+  CURRENT_DEPTH = 2;
   const subject = group.subject;
   const canonical = abs(group.route);
   const title = group.name + ' MCQs for SSC CGL - ' + subject.title + ' | ' + SITE_NAME;
@@ -671,21 +811,28 @@ function makeGroupHubPage(group) {
     158
   );
   const crumbs = [
-    { name: 'Home', url: SITE_URL },
-    { name: subject.title, url: abs(subject.route) },
-    { name: group.name, url: canonical }
+    { name: 'Home', url: SITE_URL, route: '/' },
+    { name: subject.title, url: abs(subject.route), route: subject.route },
+    { name: group.name, url: canonical, route: group.route }
   ];
-  const body = `    <div class="eyebrow">${htmlEscape(subject.title)}</div>
-    <h1>${htmlEscape(group.name)} MCQs - ${htmlEscape(subject.title)}</h1>
-    <p class="lead">${group.chapters.length} chapter${group.chapters.length === 1 ? '' : 's'} of ${htmlEscape(group.name)} multiple-choice practice for SSC CGL and other competitive exams. Pick a chapter to see sample questions with answers and start practising.</p>
-    <section class="panel" aria-labelledby="chapters-heading">
+  const hero = renderHero({
+    crumbs,
+    title: htmlEscape(group.name) + ' MCQs',
+    sub: subject.title,
+    lead: group.chapters.length + ' chapter' + (group.chapters.length === 1 ? '' : 's') + ' of ' + htmlEscape(group.name) +
+      ' multiple-choice practice for SSC CGL and other competitive exams. Pick a chapter to see sample questions with answers and start practising.'
+  });
+  const body = `${hero}
+    <section class="sec" aria-labelledby="chapters-heading">
       <h2 id="chapters-heading">${htmlEscape(group.name)} chapters</h2>
+      <p class="sub">Choose a chapter to begin.</p>
       ${linkList(group.chapters)}
     </section>`;
   return pageShell({ title, description, canonical, crumbs, body });
 }
 
 function makeSubjectHubPage(subject) {
+  CURRENT_DEPTH = 1;
   const canonical = abs(subject.route);
   const groups = [...subject.groups.values()];
   const chapterCount = groups.reduce((n, g) => n + g.chapters.length, 0);
@@ -695,22 +842,32 @@ function makeSubjectHubPage(subject) {
     ' chapters with answers and explanations.',
     158
   );
-  const crumbs = [{ name: 'Home', url: SITE_URL }, { name: subject.title, url: canonical }];
+  const crumbs = [
+    { name: 'Home', url: SITE_URL, route: '/' },
+    { name: subject.title, url: canonical, route: subject.route }
+  ];
 
   const sections = groups.map((g, i) => {
     const heading = g.route
-      ? '<a href="' + htmlEscape(abs(g.route)) + '">' + htmlEscape(g.name) + '</a>'
+      ? '<a href="' + htmlEscape(routeHref(g.route)) + '">' + htmlEscape(g.name) + '</a>'
       : htmlEscape(groups.length > 1 ? 'Other chapters' : subject.title + ' chapters');
     return `
-    <section class="panel" aria-labelledby="g${i}-heading">
-      <h2 id="g${i}-heading">${heading}</h2>
-      ${linkList(g.chapters)}
-    </section>`;
+      <div class="group">
+        <h2 id="g${i}-heading">${heading}</h2>
+        <p class="sub">${g.chapters.length} chapter${g.chapters.length === 1 ? '' : 's'}</p>
+        ${linkList(g.chapters)}
+      </div>`;
   }).join('');
 
-  const body = `    <div class="eyebrow">Chapter-wise practice</div>
-    <h1>${htmlEscape(subject.title)} MCQs for SSC CGL</h1>
-    <p class="lead">${chapterCount} chapters of ${htmlEscape(subject.title)} multiple-choice practice, each with sample questions, answers and explanations.</p>${sections}`;
+  const hero = renderHero({
+    crumbs,
+    title: htmlEscape(subject.title) + ' MCQs for SSC CGL',
+    sub: 'Chapter-wise practice',
+    lead: chapterCount + ' chapters of ' + htmlEscape(subject.title) + ' multiple-choice practice, each with sample questions, answers and explanations.'
+  });
+  const body = `${hero}
+    <section class="sec" aria-label="${htmlEscape(subject.title)} chapters">${sections}
+    </section>`;
   return pageShell({ title, description, canonical, crumbs, body });
 }
 
@@ -720,6 +877,33 @@ function makeSubjectHubPage(subject) {
 
 function readJsonSafe(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return null; }
+}
+
+
+/* Looks for code that reads the ?launch=...&file=... parameters, so a dead "Start practice" button is explained. */
+function checkLaunchHandler() {
+  const files = [];
+  try {
+    for (const f of fs.readdirSync(ROOT)) {
+      if (/\.(html|js)$/i.test(f) && f !== 'generate-seo-pages.js') files.push(path.join(ROOT, f));
+    }
+  } catch (e) { /* ignore */ }
+  let text = '';
+  for (const f of files) {
+    try { text += '\n' + fs.readFileSync(f, 'utf8'); } catch (e) { /* ignore */ }
+  }
+  const reads = name => new RegExp('[\'"]' + name + '[\'"]').test(text);
+  const wanted = ['launch', 'file', 'subject', 'topic', 'subtopic'];
+  const missingParams = wanted.filter(n => !reads(n));
+  if (!text) return;
+  if (!reads('launch')) {
+    console.warn('\nWARNING: no code reading the "launch" URL parameter was found in index.html or the root .js files.');
+    console.warn('The "Start practice" buttons open  ' + SITE_URL + '?launch=1&file=...  and the app must read that to open the test.');
+    console.warn('If your app uses a different URL format, change launchParams() / launchHref() near the top of the Page rendering section.');
+  } else if (missingParams.length) {
+    console.warn('\nNOTE: the app reads "launch" but these parameters were not found in its code: ' + missingParams.join(', '));
+    console.warn('If tests still do not open, the app may expect different parameter names than launchParams() sends.');
+  }
 }
 
 function main() {
@@ -756,7 +940,7 @@ function main() {
     addPage(c.route, c.segments, makeChapterPage(c, customContent[c.route]), 'Chapter: ' + c.chapterName);
   }
 
-  console.log('MockPortalSSC SEO generator v2');
+  console.log('MockPortalSSC SEO generator v3');
   console.log('Subjects found: ' + subjects.size);
   console.log('Chapter pages: ' + chapters.length);
   console.log('Hub pages: ' + (pages.size - chapters.length));
@@ -788,6 +972,8 @@ function main() {
       console.warn('  <link rel="canonical" href="' + SITE_URL + '">');
     }
   }
+
+  checkLaunchHandler();
 
   const sample = withQuestions[0] || chapters[0];
   console.log('\nSample chapter URL: ' + abs(sample.route));
