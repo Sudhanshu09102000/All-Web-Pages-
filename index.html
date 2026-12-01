@@ -5949,7 +5949,7 @@ window.rtView = {
               </button>
 
               <!-- 🖼 Copy all image prompts → ChatGPT (one tab per prompt) -->
-              <button id="copyImgPromptsBtn" class="btn btn-glass btn-sm" title="Copy all image prompts of this test and open one ChatGPT tab per prompt" style="display:inline-flex;gap:6px;align-items:center;">
+              <button id="copyImgPromptsBtn" class="btn btn-glass btn-sm" title="Copy all image prompts of this test and open one tab per prompt (ChatGPT for AI images, Google Images for real photos)" style="display:inline-flex;gap:6px;align-items:center;">
                 🖼 Copy all image prompts
               </button>
 
@@ -27009,6 +27009,16 @@ html.lite-mode #cipPanel .cip-check[aria-pressed="true"] .cip-box-i{ background:
 @keyframes cipPulse{ 0%{ box-shadow:0 0 0 0 rgba(16,163,127,.8);} 100%{ box-shadow:0 0 0 14px rgba(16,163,127,0);} }
 html.lite-mode .cip-gpt{ background:#fff !important; border:1.5px solid #000 !important; box-shadow:none !important; }
 html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
+/* Google variant (shown instead of the ChatGPT icon when the prompt is a Google Images search) */
+.cip-gpt.cip-g, #cipPanel .cip-go.g{ background:#fff !important; box-shadow:0 3px 12px rgba(66,133,244,.45), inset 0 0 0 1px rgba(0,0,0,.12) !important; }
+.cip-gpt.cip-g:hover{ box-shadow:0 6px 18px rgba(66,133,244,.65), inset 0 0 0 1px rgba(0,0,0,.12) !important; }
+.cip-gpt.cip-g svg, #cipPanel .cip-go.g svg{ width:20px; height:20px; }
+.cip-gpt.cip-g svg path, #cipPanel .cip-go.g svg path{ stroke:none !important; }
+.cip-gpt.cip-g svg path.gb, #cipPanel .cip-go.g svg path.gb{ fill:#4285F4 !important; }
+.cip-gpt.cip-g svg path.gr, #cipPanel .cip-go.g svg path.gr{ fill:#EA4335 !important; }
+.cip-gpt.cip-g svg path.gy, #cipPanel .cip-go.g svg path.gy{ fill:#FBBC05 !important; }
+.cip-gpt.cip-g svg path.gg, #cipPanel .cip-go.g svg path.gg{ fill:#34A853 !important; }
+html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg path.gr, html.lite-mode .cip-gpt.cip-g svg path.gy, html.lite-mode .cip-gpt.cip-g svg path.gg{ fill:#000 !important; }
 </style>
 <script id="copyImgPromptsScript">
 // Copy all image prompts -> one ChatGPT tab per prompt (each prompt ends with "Name this image <file>.").
@@ -27238,7 +27248,27 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
     return items;
   }
   function promptText(x) { return x.prompt + '. Name this image ' + x.name + '.'; }
-  function urlFor(x) { return CHATGPT + encodeURIComponent((/^(create|generate|draw|make|design|produce|illustrate)\b/i.test(x.prompt) ? '' : PREFIX) + promptText(x)); }
+  /* Prompts that are really "find a real photo on Google" (REAL PHOTO NEEDED / search Google ...) go to Google Images, not ChatGPT */
+  var GOOGLE_IMG = 'https://www.google.com/search?tbm=isch&q=';
+  var GOOGLE_RE  = /REAL PHOTO NEEDED|do not generate with AI|\b(?:search|find|look\s*up|check)\b[^.\n]{0,40}\bgoogle\b|\bgoogle(?:\s+images?)?(?:\s+search)?\s*[:\-\u2013\u2014]|^\s*google\b/i;
+  function isGoogleItem(p) { return GOOGLE_RE.test(String(p || '')); }
+  function googleQuery(p) {
+    var s = String(p || ''), m;
+    m = s.match(/(?:google(?:\s+images?)?(?:\s+search)?|search(?:\s+(?:on|in))?\s+google(?:\s+images?)?(?:\s+for)?)\s*[:\-\u2013\u2014]?\s*["\u201C]([^"\u201D]{3,200})["\u201D]/i);
+    if (m) return m[1].trim();
+    s = s.replace(/REAL PHOTO NEEDED/ig, ' ')
+         .replace(/\(?\s*do not generate with AI\s*\)?/ig, ' ')
+         .replace(/\b(?:search|find|look\s*up|check)(?:\s+(?:it|this|for))?\s+(?:on|in)\s+google(?:\s+images?)?(?:\s+for)?/ig, ' ')
+         .replace(/\bgoogle(?:\s+images?)?(?:\s+search)?\s*[:\-\u2013\u2014]/ig, ' ');
+    m = s.match(/["\u201C]([^"\u201D]{3,200})["\u201D]/);
+    if (m) return m[1].trim();
+    s = s.replace(/^[\s:\-\u2013\u2014.,;()\[\]]+|[\s.,;]+$/g, '').replace(/\s+/g, ' ');
+    return (s || String(p || '')).slice(0, 200);
+  }
+  function urlFor(x) {
+    if (isGoogleItem(x.prompt)) return GOOGLE_IMG + encodeURIComponent(googleQuery(x.prompt));
+    return CHATGPT + encodeURIComponent((/^(create|generate|draw|make|design|produce|illustrate)\b/i.test(x.prompt) ? '' : PREFIX) + promptText(x));
+  }
 
   function copyText(text) {
     var ok = false;
@@ -27257,7 +27287,7 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
   function setDone(x, v) { x._done = v; try { if (v) localStorage.setItem(doneKey(x), '1'); else localStorage.removeItem(doneKey(x)); } catch (e) {} }
   function kindOf(x) {
     if (/^thumb/i.test(x.name)) return { cls: 'thumb', txt: '🎬 Thumbnail' };
-    if (/REAL PHOTO NEEDED|do not generate with AI/i.test(x.prompt)) return { cls: 'real', txt: '📷 Real photo' };
+    if (isGoogleItem(x.prompt)) return { cls: 'real', txt: '📷 Real photo · Google Images' };
     return { cls: 'ai', txt: '🎨 AI image' };
   }
   var CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 12.5l4.3 4.3L18.5 7.8"/></svg>';
@@ -27268,7 +27298,7 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
     var d = document.createElement('div'); d.id = 'cipPanel';
     var box = document.createElement('div'); box.className = 'cip-box';
     var head = document.createElement('div'); head.className = 'cip-head';
-    head.innerHTML = '<div><div class="cip-title">Image prompts</div><div class="cip-sub">Tap a row to open it in ChatGPT · tick <b>Done</b> when the image is saved.</div></div>';
+    head.innerHTML = '<div><div class="cip-title">Image prompts</div><div class="cip-sub">Tap a row to open it in ChatGPT (real photos open in Google Images) · tick <b>Done</b> when the image is saved.</div></div>';
     var x1 = document.createElement('button'); x1.type = 'button'; x1.className = 'cip-x'; x1.title = 'Close'; x1.innerHTML = X_SVG; x1.onclick = function () { d.remove(); };
     head.appendChild(x1); box.appendChild(head);
 
@@ -27302,7 +27332,7 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
       if (x.page) { var pg = document.createElement('span'); pg.className = 'cip-page'; pg.textContent = x.page; meta.appendChild(pg); }
       var tx = document.createElement('div'); tx.className = 'cip-text'; tx.textContent = txt;
       var left = document.createElement('div'); left.className = 'cip-left'; left.appendChild(meta); left.appendChild(tx);
-      var go = document.createElement('span'); go.className = 'cip-go'; go.innerHTML = GPT_SVG;
+      var go = document.createElement('span'); var gItem = isGoogleItem(x.prompt); go.className = 'cip-go' + (gItem ? ' g' : ''); go.innerHTML = gItem ? G_SVG : GPT_SVG; a.title = gItem ? 'Search on Google Images: ' + googleQuery(x.prompt) : x.prompt;
       a.appendChild(left); a.appendChild(go);
 
       row.appendChild(chk); row.appendChild(a); box.appendChild(row);
@@ -27323,7 +27353,12 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
       var w = null; try { w = window.open(urlFor(x), '_blank'); } catch (e) {}
       if (w) { opened++; try { w.opener = null; } catch (e) {} }
     });
-    if (opened === list.length) say('Opened ' + opened + ' ChatGPT tab' + (opened > 1 ? 's' : '') + ' (prompts also copied).');
+    if (opened === list.length) {
+      var gN = list.filter(function (x) { return isGoogleItem(x.prompt); }).length, cN = list.length - gN, parts = [];
+      if (cN) parts.push(cN + ' ChatGPT tab' + (cN > 1 ? 's' : ''));
+      if (gN) parts.push(gN + ' Google Images tab' + (gN > 1 ? 's' : ''));
+      say('Opened ' + parts.join(' + ') + ' (prompts also copied).');
+    }
     else { say('Browser blocked ' + (list.length - opened) + ' tab(s) – use the links.', true); showPanel(list); }
   }
 
@@ -27343,6 +27378,7 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
   }
 
   /* ---------- 🟢 little ChatGPT icon inside every image-prompt box ---------- */
+  var G_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="gy" d="M43.611 20.083H42V20H24v8h11.303C33.613 32.973 29.21 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.272 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path class="gr" d="M6.306 14.691l6.571 4.819C14.655 16.108 19.01 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.272 4 24 4c-7.682 0-14.344 4.312-17.694 10.691z"/><path class="gg" d="M24 44c5.166 0 9.86-1.977 13.409-5.197l-6.19-5.238C29.23 35.091 26.715 36 24 36c-5.189 0-9.58-3.007-11.283-7.285l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path class="gb" d="M43.611 20.083H42V20H24v8h11.303a12.06 12.06 0 0 1-4.087 5.565l.002-.001 6.19 5.238C36.97 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>';
   var GPT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12)">' +
     [0, 60, 120, 180, 240, 300].map(function (a) { return '<rect x="0.9" y="-9.7" width="4" height="10.9" rx="2" transform="rotate(' + a + ')"/>'; }).join('') + '</g></svg>';
 
@@ -27354,9 +27390,29 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
     try { return staticPromptFor(copyBtn); } catch (e) { return ''; }
   }
 
+  function styleIcon(ic, isG) {
+    ic.classList.toggle('cip-g', !!isG);
+    ic.innerHTML = isG ? G_SVG : GPT_SVG;
+    ic.title = isG ? 'Search this on Google Images' : 'Send this prompt to ChatGPT';
+    ic.setAttribute('aria-label', ic.title);
+  }
+  function looksGoogle(cb) {                        // decided before any click, so the icon already shows the right logo
+    var sp = ''; try { sp = staticPromptFor(cb); } catch (e) {}
+    if (sp) return isGoogleItem(sp);
+    var el = cb, i;
+    for (i = 0; el && i < 5; i++, el = el.parentElement) {
+      if (i > 0 && leafButtons(el).length > 1) break;
+      var t = el.textContent || '';
+      if (t.length > 4000) break;
+      if (GOOGLE_RE.test(t)) return true;
+    }
+    return false;
+  }
+
   function sendOne(copyBtn, icon) {
     var prompt = tidy(promptOf(copyBtn));
     if (prompt.length < 9) { say('Could not read the prompt of this box.', true); return; }
+    var isG = isGoogleItem(prompt); styleIcon(icon, isG);
     var name = ''; try { name = nameFor(copyBtn); } catch (e) {}
     if (!name) {
       var all = promptButtons(), ix = all.indexOf(copyBtn);
@@ -27364,7 +27420,7 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
     }
     var item = { prompt: prompt, name: name };
     var w = null; try { w = window.open(urlFor(item), '_blank'); } catch (e) {}
-    if (w) { try { w.opener = null; } catch (e) {} say('Sent ' + name + ' to ChatGPT.'); icon.classList.add('sent'); setTimeout(function () { icon.classList.remove('sent'); }, 1200); }
+    if (w) { try { w.opener = null; } catch (e) {} say(isG ? 'Opened Google Images for ' + name + '.' : 'Sent ' + name + ' to ChatGPT.'); icon.classList.add('sent'); setTimeout(function () { icon.classList.remove('sent'); }, 1200); }
     else { say('Browser blocked the tab – use the link.', true); showPanel([item]); }
   }
 
@@ -27385,8 +27441,8 @@ html.lite-mode .cip-gpt svg *{ stroke:#000 !important; }
       if (nx && nx.classList && nx.classList.contains('cip-gpt')) return;
       var ic = document.createElement('button');
       ic.type = 'button'; ic.className = 'cip-gpt';
-      ic.title = 'Send this prompt to ChatGPT'; ic.setAttribute('aria-label', 'Send this prompt to ChatGPT');
-      ic.innerHTML = GPT_SVG;
+      var g = false; try { g = looksGoogle(cb); } catch (e) {}
+      styleIcon(ic, g);
       ic.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); sendOne(cb, ic); });
       cb.insertAdjacentElement('afterend', ic);
     });
