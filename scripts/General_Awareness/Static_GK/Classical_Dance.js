@@ -391,539 +391,604 @@
   fix();
 })();
 
-/* ═══ SNIPPET 4 — put right after SNIPPET 3 ═══ */
-/* ── IMAGE-ROW SNIPPET: pictures that come one after another sit side by side in ONE row (2, 3 or 4 per row) instead of a tall stack with empty space ── */
-(function () {
-  var CSS = [
-    ".cp-figrow{display:grid!important;gap:14px;align-items:stretch;width:100%;max-width:100%;margin:16px auto!important;box-sizing:border-box;padding:0}",
-    ".cp-figrow.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}",
-    ".cp-figrow.n3{grid-template-columns:repeat(3,minmax(0,1fr))}",
-    ".cp-figrow.n4{grid-template-columns:repeat(4,minmax(0,1fr))}",
-    ".cp-figcell{display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-width:0;margin:0!important;padding:0!important}",
-    ".cp-figcell>.cp-fig{margin:0!important;width:100%!important;max-width:100%!important;min-width:0}",
-    ".cp-figrow img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:4/3;object-fit:contain!important;margin:0 auto!important}",
-    ".cp-figrow .cpm{width:100%!important;max-width:none!important;margin:0!important}",
-    "@media (max-width:980px){.cp-figrow.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}",
-    "@media (max-width:560px){.cp-figrow{gap:10px}.cp-figrow.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.cp-figrow.n3>.cp-figcell:last-child{grid-column:1/-1}.cp-figrow.n3>.cp-figcell:last-child img{aspect-ratio:16/9}}"
-  ].join("");
-  function add() {
-    if (document.getElementById("cpfr-style")) return;
-    var st = document.createElement("style");
-    st.id = "cpfr-style";
-    st.textContent = CSS;
-    (document.head || document.documentElement).appendChild(st);
-  }
-  add();
-})();
-
-/* Field: General_Awareness · Subject: Art_and_Culture · Chapter: Classical_Dances_Exponents · 10 concept pages (+ overview) · 46 questions */
+/* Field: General_Awareness · Subject: Static_GK · Chapter: Classical_Dance · 12 concept pages (+ overview) · 54 questions */
 
 window.TEST_DATA = {
   1: {
-    type: "concept", icon: "🎯", accent: "#6366f1", pauseTimer: true,
-    title: "Class Overview — Classical Dances and Their Exponents",
+    type: "concept", icon: "💃", accent: "#6366f1", pauseTimer: true,
+    title: "Class Overview — What We Will Learn Today",
     thumb: {
-      image: "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/thumbnail.png",
-      banner: "COMPETITIVE EXAMS 2026",
-      line1: "CLASSICAL DANCES",
-      line2: "ALL EXPONENTS",
-      line3: "STATIC GK",
+      image: "images/General_Awareness/Static_GK/Classical_Dance/thumbnail.png",
+      banner: "SSC CGL 2026 STATIC GK",
+      line1: "CLASSICAL",
+      line2: "DANCES",
+      line3: "OF INDIA",
       badge: "FULL CLASS",
-      ribbon: "FACTS • EXPONENTS • TRICKS",
+      ribbon: "DANCES • EXPONENTS • TRICKS",
       burst: "",
       mode: "creator"
     },
     yt: {
-      title: "Classical Dances of India & Exponents | Static GK for SSC CGL",
-      altTitles: ["8 Classical Dances and Their Exponents in One Class", "Classical Dance Exponents Trick for All Exams"],
-      description: "Classical dances and their exponents are sure-shot marks in Static GK. In this class you learn all eight dances, their states, elements, famous artists and organisations in a clear, simple way.\n\n📌 IN THIS CLASS\n✅ Facts, Lasya and Tandava\n✅ Bharatanatyam, Kuchipudi, Mohiniyattam, Kathakali\n✅ Odissi, Kathak, Manipuri, Sattriya\n✅ Dance organisations\n✅ Practice questions\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 Facts\n\n👍 Like, share, subscribe.\n\n#SSCCGL #StaticGK #ClassicalDances",
-      tags: ["classical dances of india", "classical dance exponents", "static gk", "static gk for ssc cgl", "bharatanatyam exponents", "kuchipudi exponents", "kathak exponents", "odissi exponents", "mohiniyattam", "kathakali", "manipuri dance", "sattriya dance", "indian art and culture", "dance and element trick", "ssc cgl gk", "railways gk", "banking gk", "dance organisations", "sangeet natak akademi", "competitive exams gk", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "Classical Dances Exponents A"],
-      hashtags: ["SSCCGL", "StaticGK", "ClassicalDances"],
-      thumbText: "CLASSICAL DANCES + EXPONENTS",
-      pinnedComment: "📌 Solve the questions and write your score below 👇",
-      communityPost: "💃 New class is live: Classical Dances and Exponents. Try the questions and tell me your score! 🎯",
-      chapters: "00:00 Class overview\n00:00 Facts\n00:00 Bharatanatyam\n00:00 Kuchipudi\n00:00 Mohiniyattam\n00:00 Kathakali\n00:00 Odissi\n00:00 Kathak\n00:00 Manipuri\n00:00 Sattriya\n00:00 Organisations",
+      title: "Classical Dances of India Full Class | Static GK for SSC CGL",
+      altTitles: ["Indian Classical Dance Exponents Tricks in One Class", "8 Classical Dances of India with States and Dancers"],
+      description: "Classical dances of India give you easy marks in General Awareness. In this full class we learn every dance, its state, its special facts and its famous dancers in a very simple way.\n\n📌 IN THIS CLASS\n✅ Bharatnatyam, Kuchipudi, Odissi and Kathak\n✅ Mohiniyattam, Kathakali, Manipuri and Sattriya\n✅ Famous exponents with easy tricks\n✅ Dance institutions and their founders\n✅ Practice questions for SSC CGL\n\n⏱️ CHAPTERS\n00:00 Class overview\n\n👍 Like, share and subscribe.\n\n#SSCCGL #StaticGK #ClassicalDance",
+      tags: ["classical dance of india", "indian classical dance", "classical dance tricks", "static gk classical dance", "bharatnatyam", "kuchipudi", "odissi", "kathak", "mohiniyattam", "kathakali", "manipuri dance", "sattriya dance", "dance exponents tricks", "ssc cgl static gk", "general awareness", "art and culture", "indian culture", "gk for competitive exams", "important questions", "previous year questions", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "MCQ", "exam preparation", "Classical Dance St"],
+      hashtags: ["SSCCGL", "StaticGK", "ClassicalDance"],
+      thumbText: "CLASSICAL DANCES OF INDIA",
+      pinnedComment: "📌 Solve the questions and write your answers below 👇",
+      communityPost: "💃 New class is live: Classical Dances of India. Try the questions and tell me your score! 🎯",
+      chapters: "00:00 Class overview\n00:00 Indian Dance Forms\n00:00 Classical Dance Forms\n00:00 Bharatnatyam\n00:00 Kuchipudi\n00:00 Odissi\n00:00 Kathak\n00:00 Mohiniyattam\n00:00 Kathakali\n00:00 Manipuri\n00:00 Sattriya\n00:00 Various Organisations",
       playlist: "Static GK — Fast Track Classes"
     },
     html: `
-      <p class="cp-lead">A <u>simple, step-by-step class on the eight classical dances of India and the famous artists linked with each one</u>. Exponent names are asked again and again in Static General Knowledge, so we will learn them with clear patterns.</p>
+      <p class="cp-lead">A <u>simple, step-by-step class on the Classical Dances of India</u>. Every year, Static General Knowledge questions come from the state, the exponents and the special facts of each dance, so we will learn them slowly and clearly.</p>
       <div class="cp-stats">
-        <div class="cp-stat"><b>10</b><span>Concept pages</span></div>
-        <div class="cp-stat"><b>46</b><span>Questions</span></div>
-        <div class="cp-stat"><b>~66 min</b><span>Time needed</span></div>
+        <div class="cp-stat"><b>12</b><span>Concept pages</span></div>
+        <div class="cp-stat"><b>54</b><span>Questions</span></div>
+        <div class="cp-stat"><b>~78 min</b><span>Time needed</span></div>
       </div>
       <div class="cp-divider">Your roadmap</div>
       <ul class="cp-timeline">
-        <li><b>Facts About Classical Dances</b><br>The total number of classical dances, the old books that describe them, and the two natures of dance: Lasya and Tandava.</li>
-        <li><b>Bharatanatyam</b><br>The fire dance of Tamil Nadu, its old names, how it was revived, and its most famous dancers.</li>
-        <li><b>Kuchipudi</b><br>The earth dance of Andhra Pradesh, who gave it shape, and why it was first danced by Brahmin boys.</li>
-        <li><b>Mohiniyattam</b><br>The air dance of Kerala, its soft and swaying style, and who brought it back to life.</li>
-        <li><b>Kathakali</b><br>The story dance of Kerala, its five make-up types, and its main artists.</li>
-        <li><b>Odissi</b><br>The water dance of Odisha, the pattern in its exponent names, and the leading dancers.</li>
-        <li><b>Kathak</b><br>The dance of Uttar Pradesh with Persian touches, its royal patron, and the family of Maharaj artists.</li>
-        <li><b>Manipuri</b><br>The gentle dance of Manipur, its Ras Leela, Sankirtana and martial forms.</li>
-        <li><b>Sattriya</b><br>The Assam dance of the monasteries, and the year it became a classical dance.</li>
-        <li><b>Dance Organisations</b><br>Which school or academy was set up by whom, where, and in which year.</li>
+        <li><b>Indian Dance Forms</b><br>The two types of Indian dance, and how a classical dance is different from a folk dance.</li>
+        <li><b>Classical Dance Forms</b><br>How many classical dances India has, and the key words such as Natya Shastra, Nritta and Nritya.</li>
+        <li><b>Bharatnatyam</b><br>The oldest solo classical dance of Tamil Nadu, its earlier names, its revival and the stages of a performance.</li>
+        <li><b>Bharatnatyam Exponents</b><br>The famous dancers of Bharatnatyam, with the awards and special facts that questions are built on.</li>
+        <li><b>Kuchipudi</b><br>The dance-drama of Andhra Pradesh, its founders, its parts and its famous dancers.</li>
+        <li><b>Odissi</b><br>The dance of Odisha, the Gotipua tradition, its parts and its famous dancers.</li>
+        <li><b>Kathak</b><br>The storytelling dance of Uttar Pradesh, its three gharanas and its famous dancers.</li>
+        <li><b>Mohiniyattam</b><br>The graceful dance of Kerala, its history and the people who brought it back to life.</li>
+        <li><b>Kathakali</b><br>The mask-like dance of Kerala, with its five types of makeup and its famous dancers.</li>
+        <li><b>Manipuri</b><br>The gentle dance of Manipur and its three forms.</li>
+        <li><b>Sattriya</b><br>The Assamese dance founded by Srimanta Sankaradeva.</li>
+        <li><b>Various Organisations</b><br>The schools and institutions of dance, with their founders and cities.</li>
       </ul>
-      <div class="cp-note exam"><b>Why it matters:</b> questions such as "Who is the exponent of which dance?", "Which dance symbolises which element?" and "Which institute was founded by whom?" come again and again in Staff Selection Commission papers. One clear page per dance makes them easy marks.</div>
+      <div class="cp-note exam"><b>Why it matters:</b> questions on dance forms, states, exponents and institutions appear again and again in General Awareness papers, so this one chapter can give you easy and sure marks.</div>
     `
   },
   2: {
-    type: "concept", icon: "🎭", accent: "#22c55e", pauseTimer: true,
-    title: "Facts About Classical Dances",
+    type: "concept", icon: "💃", accent: "#22c55e", pauseTimer: true,
+    title: "Indian Dance Forms",
     html: `
-      <p class="cp-lead">India has <b>eight classical dances</b>. <u>A dance is called classical when it follows the rules of the old Sanskrit book on performing arts and is taught through a strict teacher-to-student tradition.</u></p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/1.png" alt="Natya Shastra manuscript Bharata Muni illustration" data-caption="The Natya Shastra, the oldest book on Indian dance and drama." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/2.png" alt="Nataraja Shiva bronze statue Tandava pose museum" data-caption="Lord Shiva as Nataraja, the lord of Tandava dance." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/3.png" alt="Two-column picture. Left column Lasya with label Feminine and Parvati, soft and graceful. " data-caption="Lasya is soft and graceful, while Tandava is strong and energetic." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The oldest book on dance is the <b>Natya Shastra</b>, written by the sage <b>Bharata Muni</b>. A later book, the <b>Abhinaya Darpana</b>, was written by <b>Nandikeshvara</b> and explains hand gestures and expressions. Because dance has two moods, a soft one and a strong one, we divide its nature into <b>Lasya</b> and <b>Tandava</b>.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>Total classical dances</td><td>Eight, recognised by the Sangeet Natak Akademi, the national academy of music, dance and drama</td></tr><tr><td>Main literary source</td><td>Natya Shastra by Bharata Muni</td></tr><tr><td>Another literary source</td><td>Abhinaya Darpana by Nandikeshvara</td></tr><tr><td>Lasya nature</td><td>Feminine, soft and graceful, linked with Goddess Parvati</td></tr><tr><td>Tandava nature</td><td>Masculine, strong and energetic, linked with Lord Shiva</td></tr><tr><td>Shaivite form</td><td>Dance related to Lord Shiva</td></tr><tr><td>Vaishnavite form</td><td>Dance related to Lord Vishnu</td></tr></tbody></table>
-      <div class="cp-example"><b>Example:</b> Bharatanatyam and Kathak use many strong, fast steps, so we link them with Tandava. Mohiniyattam is slow and swaying, so we link it with Lasya.</div>
-      <div class="cp-note trap">Do not mix the two books. Natya Shastra belongs to Bharata Muni, and Abhinaya Darpana belongs to Nandikeshvara.</div>
-      <div class="cp-note exam">The Sangeet Natak Akademi was set up in 1952. Sattriya of Assam was the last dance to be added to the list, in the year 2000, which made the total eight.</div>
-      <div class="cp-mnemonic">Lasya = Ladies and Parvati. Tandava = Tough and Shiva.</div>
+      <p class="cp-lead">Indian dance forms are divided into <b>two types</b>: classical dance forms and folk dance forms. <u>Know the difference, because exam questions often test it.</u></p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/1.png" alt="Two-column comparison picture. Left column titled Classical Dance with a small temple icon" data-caption="Classical dance follows fixed steps, while folk dance is performed freely during rituals and festivals." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Type</th><th>Steps</th><th>Where it is performed</th></tr></thead><tbody><tr><td>Classical dance</td><td>Particular steps that must be followed</td><td>Mostly in temples</td></tr><tr><td>Folk dance</td><td>No particular steps are defined</td><td>In a specific ritual</td></tr></tbody></table>
+      <p class="cp-lead">A classical dance has strict rules, so every dancer learns the same steps in the same way. A folk dance is passed from one person to another in a village, so it has no fixed steps.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/2.png" alt="Indian classical dancer performing on stage photo" data-caption="A classical dancer performing on stage in a traditional costume and jewellery." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note trap">Do not mix the two types. A dance with particular steps that was performed in temples is classical, while a dance linked to a village ritual is folk.</div>
+      <div class="cp-note exam">Questions often ask which type has particular steps. The answer is always the classical dance forms.</div>
     `
   },
   3: {
-    questext: "Who is the author of the Natya Shastra, the oldest Indian book on dance and drama?",
-    options: ["Nandikeshvara", "Kalidasa", "Bharata Muni", "Patanjali"],
-    correct: "3",
-    exptext: "✅ Bharata Muni wrote the Natya Shastra. 📌 Remember Bharata and Natya go together. ❌ Nandikeshvara is tempting, but he wrote the Abhinaya Darpana."
+    questext: "Which type of Indian dance has particular steps that are mostly performed in temples?",
+    options: ["Tribal dance", "Classical dance", "Folk dance", "Street dance"],
+    correct: "2",
+    exptext: "✅ Classical dance forms have particular steps and were mostly performed in temples. 📌 Think of \"classical\" as \"classic rules\". ❌ Folk dance is wrong because it has no particular steps and is linked to a ritual."
   },
   4: {
-    questext: "The Abhinaya Darpana, a book on gestures and expressions in dance, was written by which author?",
-    options: ["Bharata Muni", "Nandikeshvara", "Jayadeva", "Vyasa"],
-    correct: "2",
-    exptext: "✅ Nandikeshvara wrote the Abhinaya Darpana. 📌 Natya Shastra belongs to Bharata, so the other book is Nandikeshvara's. ❌ Bharata Muni is wrong because he wrote the Natya Shastra."
+    questext: "Consider the following statements about Indian dance forms:\n1. Classical dance forms have particular steps.\n2. Folk dance forms have strict fixed steps.\nWhich of the statements given above is correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "1",
+    exptext: "✅ Only statement 1 is correct, because classical dances follow particular steps. 📌 Folk means free and fixed means classical. ❌ Statement 2 is wrong because folk dance forms have no particular steps."
   },
   5: {
-    questext: "Consider the following statements about the nature of Indian dance:\n1. Lasya is a graceful, feminine style linked with Goddess Parvati.\n2. Tandava is a gentle style linked with Goddess Parvati.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Tandava is the strong style of Lord Shiva. ❌ Statement 2 is wrong because Tandava is not gentle and is not linked with Parvati."
+    type: "concept", icon: "🎭", accent: "#f59e0b", pauseTimer: true,
+    title: "Classical Dance Forms",
+    html: `
+      <p class="cp-lead">The Sangeet Natak Akademi, whose headquarters are in New Delhi, recognises <b>eight</b> classical dances. The Ministry of Culture recognises <b>nine</b>, because it also counts Chhau.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/3.png" alt="A grid of nine boxes. Eight blue boxes labelled Bharatnatyam, Kathak, Kuchipudi, Odissi, K" data-caption="The eight classical dances recognised by the Akademi, plus Chhau, which the Ministry of Culture adds." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Natya Shastra</td><td>The ancient text on dance and drama, written by Bharat Muni and called the "Fifth Veda"</td></tr><tr><td>Abhinaya Darpana</td><td>A text by Nandikeshvara that describes expressions, movements and gestures</td></tr><tr><td>Nritta</td><td>The pure form of dance, with movement only</td></tr><tr><td>Nritya</td><td>The expressive form of dance, which is pure dance plus expression</td></tr><tr><td>Lasya</td><td>The soft, feminine style, linked to Goddess Parvati</td></tr><tr><td>Tandava</td><td>The strong, masculine style, linked to Lord Shiva</td></tr></tbody></table>
+      <p class="cp-lead">All classical dances are rooted in the Natya Shastra. Each dance later grew in its own state with its own costume, music and style.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/4.png" alt="A simple tree. The root is Natya Shastra. Two branches: Nritta labelled Pure movement and " data-caption="How the key terms connect: Nritta is pure movement, while Nritya adds expression and feeling." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/5.png" alt="Chhau dance mask performance photo" data-caption="A Chhau dancer wearing a colourful mask during a stage performance." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note trap">The Akademi counts eight classical dances and the Ministry of Culture counts nine. The ninth dance is Chhau.</div>
+      <div class="cp-mnemonic">Nritta is only movement. Nritya is movement plus feeling.</div>
+    `
   },
   6: {
-    questext: "How many classical dances are recognised in India by the Sangeet Natak Akademi?",
-    options: ["Six", "Seven", "Nine", "Eight"],
-    correct: "4",
-    exptext: "✅ Eight dances are recognised, after Sattriya was added in the year 2000. 📌 Seven older dances plus Sattriya make eight. ❌ Seven is wrong because it leaves out Sattriya."
+    questext: "Which ancient text, called the \"Fifth Veda\", is the root of Indian classical dance?",
+    options: ["Abhinaya Darpana", "Cilappatikaram", "Natya Shastra", "Manimegalai"],
+    correct: "3",
+    exptext: "✅ The Natya Shastra, written by Bharat Muni, is called the Fifth Veda. 📌 Natya means drama and dance. ❌ Abhinaya Darpana is wrong because it is a later text on gestures by Nandikeshvara."
   },
   7: {
-    type: "concept", icon: "🪔", accent: "#f59e0b", pauseTimer: true,
-    title: "Bharatanatyam",
-    html: `
-      <p class="cp-lead">Bharatanatyam is the classical dance of <b>Tamil Nadu</b>. <u>It symbolises Fire</u>, because its movements are sharp, bright and full of energy.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/4.png" alt="Bharatanatyam dancer araimandi pose stage photo" data-caption="A Bharatanatyam dancer in the half-sitting pose." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/5.png" alt="Rukmini Devi Arundale Kalakshetra portrait photo" data-caption="Rukmini Devi Arundale, who gave the dance its modern form." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/6.png" alt="Flow of six boxes left to right: Alarippu, Jatiswaram, Shabdam, Varnam, Padam, Tillana, wi" data-caption="The usual order of items in a Bharatanatyam recital." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>In the old days the dance was called <b>Sadir</b> and was performed by temple dancers known as <b>Devadasis</b>. It is an <b>Ekaharya</b> dance, which means one dancer plays many roles alone, so it is performed as a solo. Later, <b>Rukmini Devi Arundale</b> removed the bad name that had been attached to temple dancing, gave it the name Bharatanatyam and started the Kalakshetra school in Chennai in 1936. That is why she is called the mother of modern Bharatanatyam.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Tamil Nadu</td></tr><tr><td>Element</td><td>Fire</td></tr><tr><td>Other names</td><td>Sadir, Dasiattam, Thevaradiyal, Parathaiyarattam</td></tr><tr><td>Style</td><td>Ekaharya, a solo dance</td></tr><tr><td>Performed in the past by</td><td>Devadasis in temples</td></tr><tr><td>Revived by</td><td>Rukmini Devi Arundale</td></tr><tr><td>Tanjore Quartet</td><td>Four brothers (Chinnayya, Ponnayya, Sivanandam, Vadivelu) who shaped the recital order</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Alarmel Valli, Rukmini Devi Arundale, Padma Subrahmanyam, Meenakshi Sundaram Pillai, Mallika Sarabhai, Mrinalini Sarabhai, Bala Saraswati, Yamini Krishnamurthy, Leela Samson, Shanta Dhananjayan, V. P. Dhananjayan, Sonal Mansingh, Rama Vaidyanathan, Narthaki Nataraj, Urmila Satyanarayanan. Other names: Meenakshi Chittaranjan, M. K. Saroja, Radha Sridhar, Deepak Mazumdar and C. V. Chandrasekhar.</p>
-      <div class="cp-note trap">Some dancers appear in two dances. Yamini Krishnamurthy and Mallika Sarabhai are linked with both Bharatanatyam and Kuchipudi, and Mrinalini Sarabhai is also linked with Kathakali. Read the question carefully.</div>
-      <div class="cp-note exam">V. P. Dhananjayan and Shanta Dhananjayan are a famous husband and wife pair of Bharatanatyam. Bharatanatyam is a name that many people link with Bhava (feeling), Raga (music) and Tala (rhythm).</div>
-      <div class="cp-mnemonic">Bharatanatyam = Burning Fire from Tamil Nadu.</div>
-    `
+    questext: "How many classical dances does the Ministry of Culture recognise, counting Chhau?",
+    options: ["Seven", "Eight", "Ten", "Nine"],
+    correct: "4",
+    exptext: "✅ The Ministry of Culture recognises nine, which is eight classical dances plus Chhau. 📌 Remember 8 + 1. ❌ Eight is the count of the Sangeet Natak Akademi, so it does not include Chhau."
   },
   8: {
-    questext: "Which classical dance of Tamil Nadu symbolises the element Fire?",
-    options: ["Kuchipudi", "Bharatanatyam", "Odissi", "Mohiniyattam"],
+    questext: "Abhinaya Darpana, which describes expressions, movements and gestures, was written by whom?",
+    options: ["Bharat Muni", "Nandikeshvara", "Jayadeva", "Narayan Teertha"],
     correct: "2",
-    exptext: "✅ Bharatanatyam symbolises Fire and belongs to Tamil Nadu. 📌 Bright, sharp movements match fire. ❌ Kuchipudi is wrong because it symbolises Earth."
+    exptext: "✅ Nandikeshvara wrote the Abhinaya Darpana. 📌 Abhinaya means expression. ❌ Bharat Muni is wrong because he wrote the Natya Shastra, which is a different and earlier text."
   },
   9: {
-    questext: "Which one of the following was an old name of Bharatanatyam?",
-    options: ["Pung", "Ankiya Naat", "Sadir", "Bhaona"],
-    correct: "3",
-    exptext: "✅ Sadir was the old name of Bharatanatyam, danced by temple dancers. 📌 Sadir is the old, Bharatanatyam is the new name. ❌ Ankiya Naat and Bhaona belong to Assam."
+    questext: "Which term means the expressive form of dance, which is pure dance plus expression?",
+    options: ["Nritya", "Nritta", "Tandava", "Lasya"],
+    correct: "1",
+    exptext: "✅ Nritya is the expressive form of dance. 📌 Nritta is only movement, and Nritya adds feeling. ❌ Nritta is wrong because it is the pure form of dance with no expression."
   },
   10: {
-    questext: "Which one of the following is NOT an exponent of Bharatanatyam?",
-    options: ["Padma Subrahmanyam", "Alarmel Valli", "Birju Maharaj", "Leela Samson"],
+    questext: "Consider the following statements about styles of dance:\n1. Lasya is the feminine style linked to Parvati.\n2. Tandava is the masculine style linked to Shiva.\nWhich of the statements given above is correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
     correct: "3",
-    exptext: "✅ Birju Maharaj is a famous Kathak dancer. 📌 The Maharaj family means Kathak. ❌ The other three are well known Bharatanatyam dancers."
+    exptext: "✅ Both statements are correct. Lasya is soft and feminine, and Tandava is strong and masculine. 📌 Lasya goes with Parvati, Tandava goes with Shiva. ❌ Only 1 or Only 2 is wrong because each statement is true."
   },
   11: {
-    questext: "Rukmini Devi Arundale, called the mother of modern Bharatanatyam, founded which school?",
-    options: ["Darpana Academy", "Kathak Kendra", "Nalanda Nritya Kala Mahavidyalaya", "Kalakshetra"],
-    correct: "4",
-    exptext: "✅ Rukmini Devi Arundale founded Kalakshetra in Chennai. 📌 Kalakshetra means a field of art, and Rukmini Devi built it. ❌ Darpana Academy was founded by Mrinalini and Vikram Sarabhai."
+    type: "concept", icon: "🪔", accent: "#ef4444", pauseTimer: true,
+    title: "Bharatnatyam",
+    html: `
+      <p class="cp-lead">Bharatnatyam comes from <b>Tamil Nadu</b>. It is the <u>oldest classical dance of India</u> that is performed solo, by a single person, so it is also known as <b>Ekaharya</b>.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/6.png" alt="Bharatnatyam dancer pose photo" data-caption="A Bharatnatyam dancer in the typical bent-knee pose with hands raised in a gesture." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Tamil Nadu</td></tr><tr><td>Earlier names</td><td>Sadirattam, Thevarattam, Parathaiyar Attam and Dasiattam</td></tr><tr><td>Traditionally performed by</td><td>Devadasis, who were female temple dancers</td></tr><tr><td>Last surviving devadasi</td><td>R. Muthukannammal</td></tr><tr><td>Symbolises</td><td>Fire</td></tr><tr><td>Main hand gesture</td><td>Kataka Mukha Hasta</td></tr><tr><td>Styles</td><td>Pandanallur, Vazhuvoor, Kalakshetra, Melattur and Tanjore</td></tr><tr><td>Mentioned in</td><td>Cilappatikaram by Ilango Adigal and Manimegalai by Chithalai Chathanar</td></tr></tbody></table>
+      <p class="cp-lead">In the past, devadasis danced in the temples, so the dance was also called Dasiattam. Certain families of the Tanjore district performed it, and these inheritors were known as Nattuvanar.</p>
+      <p class="cp-lead">The dance has two forms. The Shaivite form, which is the majority, is dedicated to Lord Shiva and is masculine. The Vaishnavite form is dedicated to Lord Vishnu and is feminine.</p>
+      <div class="cp-note tip">Bharatnatyam is also shown in the carvings on the temple gateway, called the Gopuram, of the Chidambaram Temple.</div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/7.png" alt="A horizontal timeline with four boxes: Sadirattam in temples by devadasis, Banned in 1910," data-caption="The dance was banned in 1910, then revived and renamed Bharatnatyam." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <p class="cp-lead">The British banned the dance in 1910, but it was later revived by E. Krishna Iyer and Rukmini Devi Arundale. They renamed Sadirattam as Bharatnatyam.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/8.png" alt="Seven boxes in a row in this order: Alarippu, Jatiswaram, Shabdam, Varnam, Padam, Tillana," data-caption="The seven stages of a Bharatnatyam performance, starting with Alarippu and ending with Mangalam." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note exam">The stages in order are Alarippu (flowers offering), Jatiswaram, Shabdam, Varnam, Padam, Tillana and Mangalam.</div>
+    `
   },
   12: {
-    questext: "Consider the following statements about Bharatanatyam:\n1. It is an Ekaharya dance performed by a single dancer.\n2. In the past it was performed by Devadasis in temples.\n3. It symbolises the element Air.\nWhich of the statements given above are correct?",
-    options: ["1 and 2 only", "2 and 3 only", "1 and 3 only", "1, 2 and 3"],
-    correct: "1",
-    exptext: "✅ Statements 1 and 2 are correct. 📌 Bharatanatyam is Fire, while Mohiniyattam is Air. ❌ Statement 3 is wrong because Bharatanatyam symbolises Fire, not Air."
+    questext: "Which classical dance is the oldest in India that is performed solo and is known as Ekaharya?",
+    options: ["Kathak", "Odissi", "Manipuri", "Bharatnatyam"],
+    correct: "4",
+    exptext: "✅ Bharatnatyam is the oldest solo classical dance, so it is called Ekaharya. 📌 Eka means one. ❌ Kathak is wrong because it is a storytelling dance of Uttar Pradesh and not the oldest."
   },
   13: {
-    type: "concept", icon: "🌾", accent: "#ef4444", pauseTimer: true,
-    title: "Kuchipudi",
-    html: `
-      <p class="cp-lead">Kuchipudi is the classical dance of <b>Andhra Pradesh</b>. <u>It symbolises Earth</u>, and it is named after the village Kuchipudi in the Krishna district.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/7.png" alt="Kuchipudi dancer stage performance photo" data-caption="A Kuchipudi dancer in bright traditional costume." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/8.png" alt="Tarangam Kuchipudi dance brass plate water pot photo" data-caption="Tarangam, the dance on a brass plate with a water pot." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/9.png" alt="Simple chain: Tirtha Narayana Yati, then Siddhendra Yogi, then Brahmin boys of Kuchipudi v" data-caption="How the Kuchipudi tradition passed from teacher to student." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Kuchipudi began as a dance drama about stories of Lord Krishna. <b>Tirtha Narayana Yati</b> gave it a musical form, and his disciple <b>Siddhendra Yogi</b> shaped it into the dance we know today. In the beginning only <b>Brahmin boys</b> performed it, and they even played the female roles. Later, women also began to learn it.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Andhra Pradesh</td></tr><tr><td>Element</td><td>Earth</td></tr><tr><td>Link with Thanjavur</td><td>Related to the Bhagavata Mela temple theatre of Tanjore in Tamil Nadu</td></tr><tr><td>Modern form given by</td><td>Tirtha Narayana Yati</td></tr><tr><td>His disciple</td><td>Siddhendra Yogi</td></tr><tr><td>First performers</td><td>Brahmin boys</td></tr><tr><td>Famous item</td><td>Tarangam, a dance on a brass plate</td></tr><tr><td>Names ending in</td><td>Reddy, for example Raja Reddy and Radha Reddy</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Vempati Chinna Satyam, Raja Reddy, Radha Reddy, Aparna Satyanarayanan, Lakshmi Narayan Shastri, Vedantam Satyanarayana Sarma, Swapna Sundari, Shobha Naidu, Haleem Khan, Yamini Krishnamurthy and Mallika Sarabhai.</p>
-      <div class="cp-note trap">Kuchipudi and Bharatanatyam both come from the south, so many students mix them up. Remember: Kuchipudi is Andhra Pradesh and Earth, while Bharatanatyam is Tamil Nadu and Fire.</div>
-      <div class="cp-note exam">Haleem Khan is a well-known Muslim Kuchipudi dancer. The mix of Lasya and Tandava, and the use of speech in the dance, make Kuchipudi look like a dance drama.</div>
-      <div class="cp-mnemonic">Element order: Kuchipudi is Earth, Odissi is Water, Bharatanatyam is Fire, Mohiniyattam is Air.</div>
-    `
+    questext: "Bharatnatyam was traditionally performed in temples by female dancers called what?",
+    options: ["Maharis", "Nattuvanars", "Devadasis", "Gotipuas"],
+    correct: "3",
+    exptext: "✅ Devadasis were the female temple dancers of Bharatnatyam. 📌 Dasiattam means dance of the devadasis. ❌ Maharis are wrong because they were the temple dancers of Odissi."
   },
   14: {
-    questext: "The classical dance Kuchipudi belongs to which state?",
-    options: ["Kerala", "Odisha", "Andhra Pradesh", "Tamil Nadu"],
-    correct: "3",
-    exptext: "✅ Kuchipudi comes from Andhra Pradesh, from the village Kuchipudi. 📌 The dance is named after the village. ❌ Tamil Nadu is tempting, but that is the home of Bharatanatyam."
+    questext: "Who revived Bharatnatyam with Rukmini Devi Arundale and renamed Sadirattam as Bharatnatyam?",
+    options: ["E. Krishna Iyer", "Kelucharan Mohapatra", "Birju Maharaj", "Ilango Adigal"],
+    correct: "1",
+    exptext: "✅ E. Krishna Iyer and Rukmini Devi Arundale revived the dance after the British ban. 📌 Think Krishna Iyer with Rukmini Devi. ❌ Ilango Adigal is wrong because he wrote the Cilappatikaram."
   },
   15: {
-    questext: "Which classical dance symbolises the element Earth?",
-    options: ["Odissi", "Mohiniyattam", "Bharatanatyam", "Kuchipudi"],
-    correct: "4",
-    exptext: "✅ Kuchipudi symbolises Earth. 📌 Earth, Water, Fire, Air are Kuchipudi, Odissi, Bharatanatyam, Mohiniyattam in that order. ❌ Odissi is wrong because it symbolises Water."
+    questext: "Which element does Bharatnatyam symbolise?",
+    options: ["Water", "Fire", "Earth", "Air"],
+    correct: "2",
+    exptext: "✅ Bharatnatyam symbolises fire. 📌 Fire, Water, Earth, Air go with Bharatnatyam, Odissi, Kuchipudi, Mohiniyattam. ❌ Water is wrong because it belongs to Odissi."
   },
   16: {
-    questext: "In the beginning, Kuchipudi was performed only by whom?",
-    options: ["Devadasis", "Brahmin boys", "Royal women", "Tribal groups"],
-    correct: "2",
-    exptext: "✅ Brahmin boys of the village performed it first. 📌 Think boys for Kuchipudi, Devadasis for Bharatanatyam. ❌ Devadasis are linked with the old Sadir dance."
+    questext: "Consider the following statements about Bharatnatyam:\n1. Its main hand gesture is Kataka Mukha Hasta.\n2. A performance begins with Mangalam.\nWhich of the statements given above is correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "1",
+    exptext: "✅ Only statement 1 is correct. 📌 A performance starts with Alarippu and ends with Mangalam. ❌ Statement 2 is wrong because Mangalam is the closing stage, not the opening one."
   },
   17: {
-    questext: "Which one of the following is NOT a Kuchipudi exponent?",
-    options: ["Vempati Chinna Satyam", "Swapna Sundari", "Raja Reddy", "Kelucharan Mohapatra"],
-    correct: "4",
-    exptext: "✅ Kelucharan Mohapatra is the great teacher of Odissi. 📌 Mohapatra means Odissi. ❌ The other three are Kuchipudi artists."
+    type: "concept", icon: "🌟", accent: "#8b5cf6", pauseTimer: true,
+    title: "Bharatnatyam Exponents",
+    html: `
+      <p class="cp-lead">Many famous dancers made Bharatnatyam popular. <u>Learn each name together with its special fact.</u></p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/9.png" alt="Rukmini Devi Arundale portrait photo" data-caption="Rukmini Devi Arundale, the founder of the Kalakshetra dance school in Chennai." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Special fact</th></tr></thead><tbody><tr><td>Rukmini Devi Arundale</td><td>First woman to be nominated to the Rajya Sabha; founder of Kalakshetra in 1936; received the Padma Bhushan in 1956</td></tr><tr><td>Yamini Krishnamurthy</td><td>Given the title "Asthana Narthaki", which means resident dancer, by the Tirumala Tirupati Devasthanams; also a Kuchipudi exponent</td></tr><tr><td>Sonal Mansingh</td><td>Youngest recipient of the Padma Vibhushan (2003); also an Odissi exponent</td></tr><tr><td>Padma Subrahmanyam</td><td>A leading figure of Bharatnatyam</td></tr><tr><td>Alarmel Valli</td><td>Associated with the Pandanallur style</td></tr><tr><td>Mrinalini Sarabhai</td><td>Also a Kathakali exponent</td></tr><tr><td>Mallika Sarabhai</td><td>Also a Kuchipudi exponent</td></tr></tbody></table>
+      <p class="cp-lead">Rukmini Devi Arundale is also called the mother of modern Bharatnatyam. Her school, Kalakshetra, was started in 1936 and still trains dancers today.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/10.png" alt="A timeline of awards for Yamini Krishnamurthy with four boxes: Padma Shri 1968, Sangeet Na" data-caption="The awards of Yamini Krishnamurthy in order: Padma Shri, Akademi Award, Padma Bhushan and Padma Vibhushan." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Other exponents of Bharatnatyam</th></tr></thead><tbody><tr><td>Bala Saraswati</td></tr><tr><td>Meenakshi Sundaram Pillai</td></tr><tr><td>Leela Samson</td></tr><tr><td>Shanta Dhananjayan and V. P. Dhananjayan</td></tr><tr><td>Rama Vaidyanathan</td></tr><tr><td>Meenakshi Chittaranjan</td></tr><tr><td>Narthaki Nataraj</td></tr><tr><td>Urmila Satyanarayanan</td></tr><tr><td>M. K. Saroja</td></tr><tr><td>Radha Sridhar</td></tr><tr><td>Deepak Mazumdar</td></tr><tr><td>C. V. Chandrasekhar</td></tr></tbody></table>
+      <div class="cp-mnemonic">भरत : Bharatnatyam | अलार्म : Alarmel Valli | रुक्मिणी देवी : Rukmini Devi Arundale | पदम : Padma Subrahmanyam | मीनाक्षी : Meenakshi Sundaram Pillai | भाई : Mrinalini Sarabhai | बाल : Bala Saraswati | कृष्ण : Yamini Krishnamurthy | लीला : Leela Samson | धन : Shanta Dhananjayan | सो गया : Sonal Mansingh</div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/11.png" alt="Kalakshetra Foundation Chennai campus photo" data-caption="The Kalakshetra campus in Chennai, where Bharatnatyam is taught." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note trap">Yamini Krishnamurthy is an exponent of both Bharatnatyam and Kuchipudi, and Sonal Mansingh is an exponent of both Bharatnatyam and Odissi.</div>
+    `
   },
   18: {
-    questext: "Consider the following statements about Kuchipudi:\n1. Siddhendra Yogi shaped the dance as a disciple of Tirtha Narayana Yati.\n2. Kuchipudi is performed only by women even today.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Teacher Tirtha Narayana, student Siddhendra. ❌ Statement 2 is wrong because Kuchipudi was first performed by boys, and today both men and women perform it."
+    questext: "Who was the first woman to be nominated to the Rajya Sabha and founded Kalakshetra?",
+    options: ["Sonal Mansingh", "Yamini Krishnamurthy", "Rukmini Devi Arundale", "Sitara Devi"],
+    correct: "3",
+    exptext: "✅ Rukmini Devi Arundale was the first woman nominated to the Rajya Sabha and founded Kalakshetra in 1936. 📌 Rukmini means Kalakshetra. ❌ Sonal Mansingh is wrong because she is known for the Padma Vibhushan at a young age."
   },
   19: {
-    type: "concept", icon: "🌬️", accent: "#8b5cf6", pauseTimer: true,
-    title: "Mohiniyattam",
-    html: `
-      <p class="cp-lead">Mohiniyattam is the classical dance of <b>Kerala</b>. <u>It symbolises Air</u>, because its steps are slow, smooth and swaying like a gentle breeze.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/10.png" alt="Mohiniyattam dancer white gold kasavu saree photo" data-caption="A Mohiniyattam dancer in white and gold costume." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/11.png" alt="Vallathol Narayana Menon Kerala Kalamandalam founder portrait" data-caption="Vallathol Narayana Menon, who revived the dance." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/12.png" alt="Comparison picture: left side Bharatanatyam sharp straight lines, right side Mohiniyattam " data-caption="Bharatanatyam is sharp like fire; Mohiniyattam is smooth like air." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The name comes from <b>Mohini</b>, the beautiful female form that Lord Vishnu took in the old stories. The dance has <u>no sudden jerks</u>; the body moves in smooth, flowing waves. It is performed as a <b>solo dance by women</b>. The dance was almost lost, and <b>Vallathol Narayana Menon</b> revived it by setting up the Kerala Kalamandalam school in 1930.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Kerala</td></tr><tr><td>Element</td><td>Air</td></tr><tr><td>Linked with</td><td>Mohini, the female form of Lord Vishnu</td></tr><tr><td>Style</td><td>No abrupt jerks, smooth and swaying</td></tr><tr><td>Performed by</td><td>Women as a solo dance</td></tr><tr><td>Hand gestures</td><td>24</td></tr><tr><td>Earliest reference</td><td>Vyavaharamala by Mazhamangalam Narayanan Namboodiri</td></tr><tr><td>Revived by</td><td>Vallathol Narayana Menon</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Gopika Varma, Kanak Rele, Sunanda Nair, Jayaprabha Menon, Radha Dutta, Pallavi Krishnan and Kalyanikutty Amma.</p>
-      <div class="cp-note trap">Mohiniyattam and Kathakali are both from Kerala and both were revived by Vallathol Narayana Menon. But Mohiniyattam is a soft solo dance of women, while Kathakali is a bold dance of men.</div>
-      <div class="cp-note exam">Kalyanikutty Amma is called the mother of modern Mohiniyattam. Swathi Thirunal, the king of Travancore, supported this dance and wrote songs for it.</div>
-      <div class="cp-mnemonic">Mohini = Moving like Air.</div>
-    `
+    questext: "Who was given the title \"Asthana Narthaki\" by the Tirumala Tirupati Devasthanams?",
+    options: ["Rukmini Devi Arundale", "Sonal Mansingh", "Leela Samson", "Yamini Krishnamurthy"],
+    correct: "4",
+    exptext: "✅ Yamini Krishnamurthy received the title Asthana Narthaki, which means resident dancer. 📌 Asthana means resident. ❌ Rukmini Devi Arundale is wrong because she is known for Kalakshetra and the Rajya Sabha."
   },
   20: {
-    questext: "Which classical dance symbolises Air and has smooth movements without sudden jerks?",
-    options: ["Odissi", "Mohiniyattam", "Kathak", "Kuchipudi"],
+    questext: "Who is the youngest recipient of the Padma Vibhushan among dancers?",
+    options: ["Yamini Krishnamurthy", "Sonal Mansingh", "Leela Samson", "Padma Subrahmanyam"],
     correct: "2",
-    exptext: "✅ Mohiniyattam symbolises Air and has smooth, swaying movements. 📌 Air moves softly, so the dance is soft. ❌ Odissi is wrong because it symbolises Water."
+    exptext: "✅ Sonal Mansingh is the youngest recipient of the Padma Vibhushan, received in 2003. 📌 Sonal is the youngest. ❌ Yamini Krishnamurthy is wrong because she received the Padma Vibhushan later, in 2016."
   },
   21: {
-    questext: "Mohiniyattam is related to which character from Hindu stories?",
-    options: ["Parvati", "Mohini, the female form of Lord Vishnu", "Radha", "Sita"],
-    correct: "2",
-    exptext: "✅ Mohiniyattam takes its name from Mohini, the female form of Lord Vishnu. 📌 Mohini plus attam (dance) gives Mohiniyattam. ❌ Radha is linked with the Manipuri Ras Leela."
+    questext: "In which year was the Kalakshetra School of Dance established by Rukmini Devi Arundale?",
+    options: ["1926", "1946", "1956", "1936"],
+    correct: "4",
+    exptext: "✅ Kalakshetra was established in 1936. 📌 Remember 1936 for Kalakshetra. ❌ 1956 is wrong because it is the year Rukmini Devi Arundale received the Padma Bhushan."
   },
   22: {
-    questext: "Who revived Mohiniyattam and Kathakali by founding the Kerala Kalamandalam?",
-    options: ["Rukmini Devi Arundale", "Vallathol Narayana Menon", "Kumudini Lakhia", "Birju Maharaj"],
-    correct: "2",
-    exptext: "✅ The poet Vallathol Narayana Menon revived both dances. 📌 Vallathol and Kerala go together. ❌ Rukmini Devi Arundale worked for Bharatanatyam."
+    questext: "Which of the following is NOT an exponent of Bharatnatyam?",
+    options: ["Kelucharan Mohapatra", "Leela Samson", "Padma Subrahmanyam", "Alarmel Valli"],
+    correct: "1",
+    exptext: "✅ Kelucharan Mohapatra is an Odissi legend, not a Bharatnatyam dancer. 📌 Mohapatra means Odissi. ❌ Leela Samson, Padma Subrahmanyam and Alarmel Valli are all Bharatnatyam dancers."
   },
   23: {
-    questext: "Which one of the following is a Mohiniyattam exponent?",
-    options: ["Sonal Mansingh", "Sitara Devi", "Sunanda Nair", "Swapna Sundari"],
-    correct: "3",
-    exptext: "✅ Sunanda Nair is a known Mohiniyattam dancer. 📌 Kerala dancers include Gopika Varma and Kanak Rele too. ❌ Sonal Mansingh is linked with Odissi, Sitara Devi with Kathak and Swapna Sundari with Kuchipudi."
-  },
-  24: {
-    type: "concept", icon: "🎭", accent: "#14b8a6", pauseTimer: true,
-    title: "Kathakali",
+    type: "concept", icon: "🏵️", accent: "#14b8a6", pauseTimer: true,
+    title: "Kuchipudi",
     html: `
-      <p class="cp-lead">Kathakali is the classical dance drama of <b>Kerala</b>. <u>The name means story play</u>: <i>katha</i> means story and <i>kali</i> means play.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/13.png" alt="Kathakali performer pacha green make-up photo" data-caption="A Kathakali artist with green face make-up and a large crown." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/14.png" alt="Kathakali kathi vesham knife make-up face photo" data-caption="A Kathakali villain with the knife-shaped kathi make-up." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/15.png" alt="Five colour boxes with labels: Pacha green for noble heroes, Kathi knife for evil, Kari bl" data-caption="The five main make-up types of Kathakali and what each shows." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Kathakali tells stories from the <b>Ramayana</b> and the <b>Mahabharata</b>. Traditionally it is <u>performed by men</u>, who also play the female roles. The dancers tell the story only with <b>24 hand gestures and nine facial expressions</b>, and they wear huge crowns and heavy face make-up. <b>Vallathol Narayana Menon</b> revived the art form in modern times.</p>
-      <table><thead><tr><th>Make-up type (Vesham)</th><th>What it shows</th></tr></thead><tbody><tr><td>Pacha</td><td>Green, for noble and strong heroes</td></tr><tr><td>Thaadi</td><td>Beard, for special characters such as the white beard of Hanuman</td></tr><tr><td>Kari</td><td>Black, for forest dwellers and wild characters</td></tr><tr><td>Kathi</td><td>Knife, for evil characters</td></tr><tr><td>Minukku</td><td>Radiant, for women and sages</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Mrinalini Sarabhai, P. V. Balakrishnan, Kottakkal Nandakumaran Nair, Milena Salvini, Kunchu Kurup and Gopi Nath.</p>
-      <div class="cp-note trap">Kathakali is performed by men, while Mohiniyattam is performed by women. Both are from Kerala, so do not mix them up.</div>
-      <div class="cp-note exam">The five main make-up types are asked often. Pacha means green, Kari means black, and Kathi means knife. Kerala Kalamandalam, set up in 1930, is the famous school for Kathakali. Milena Salvini was an Italian dancer who became a known Kathakali artist.</div>
-      <div class="cp-mnemonic">PaThaKaKaMi = Pacha, Thaadi, Kari, Kathi, Minukku.</div>
+      <p class="cp-lead">Kuchipudi comes from <b>Andhra Pradesh</b>. It began as a dance-drama that was <u>initially performed by Brahmin boys</u>.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/12.png" alt="Kuchipudi dancer in classical pose photo" data-caption="A Kuchipudi dancer in a bright traditional costume and jewellery." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Andhra Pradesh</td></tr><tr><td>Earlier known as</td><td>Bhagavata Mela</td></tr><tr><td>Modern form attributed to</td><td>Tirtha Narayana Yati and Siddhendra Yogi</td></tr><tr><td>Famous dance-drama</td><td>Bhama Kalapam, the story of Satyabhama, the charming but jealous wife of Lord Krishna</td></tr><tr><td>Symbolises</td><td>Earth</td></tr><tr><td>Written by Narayan Teertha</td><td>Sri Krishna Leela Tarangini</td></tr><tr><td>Earlier form of presentation</td><td>Yakshagana, presented from dusk till dawn</td></tr></tbody></table>
+      <p class="cp-lead">Siddhendra Yogi developed Kuchipudi as a dance-drama with the story of Bhama Kalapam. In the past, boys from Brahmin families played even the female roles.</p>
+      <p class="cp-lead">A Kuchipudi performance has these parts in order: Ganesha Vandana, Jatiswaram, Shabdam, Kalapam, Padam and Tarangam. <u>Tarangam is the concluding part</u>, where the dancer dances on the rim of a brass plate.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/13.png" alt="Six boxes in a row in this order: Ganesha Vandana, Jatiswaram, Shabdam, Kalapam, Padam, Ta" data-caption="The parts of a Kuchipudi performance in order, ending with Tarangam on a brass plate." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/14.png" alt="Tarangam dance on brass plate photo" data-caption="A Kuchipudi dancer performing Tarangam while balancing on the rim of a brass plate." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>Raja Reddy, Radha Reddy, Padmaja Reddy, Bhavana Reddy, Yamini Reddy</td><td>Kuchipudi dancers who carry the surname Reddy</td></tr><tr><td>Yamini Krishnamurthy and Mallika Sarabhai</td><td>Also exponents of Bharatnatyam</td></tr><tr><td>Vempati Chinna Satyam</td><td>A famous Kuchipudi teacher and dancer</td></tr><tr><td>Aparna Satheesh, Lakshmi Narayan Shastri, Swapna Sundari, Shobha Naidu, Halim Khan</td><td>Other Kuchipudi exponents</td></tr><tr><td>Vedantam Satyanarayana</td><td>A Padma Shri awardee</td></tr></tbody></table>
+      <div class="cp-mnemonic">जिसके सरनेम में Reddy दिख जाए, वह Kuchipudi से related होगा।</div>
+      <div class="cp-mnemonic">सत्यम और सतीश : Vempati Chinna Satyam, Aparna Satheesh | लक्ष्मी, सत्यनारायण : Lakshmi Narayan Shastri, Vedantam Satyanarayana | सुंदर, शोभा : Swapna Sundari, Shobha Naidu | कुर्ची पूड़ी : Kuchipudi</div>
+      <div class="cp-note trap">Mallika Sarabhai is listed as a Kuchipudi exponent, but she is also a Bharatnatyam dancer like her mother Mrinalini Sarabhai.</div>
     `
   },
-  25: {
-    questext: "Which classical dance of Kerala is based on stories of the Ramayana and the Mahabharata and is mostly performed by men?",
-    options: ["Mohiniyattam", "Kuchipudi", "Kathakali", "Sattriya"],
+  24: {
+    questext: "In Kuchipudi, the concluding part called Tarangam is danced on the rim of which object?",
+    options: ["A clay pot", "A wooden plank", "A brass plate", "A copper coin"],
     correct: "3",
-    exptext: "✅ Kathakali is the male dance drama of Kerala. 📌 Katha (story) plus kali (play). ❌ Mohiniyattam is wrong because it is a dance of women."
+    exptext: "✅ In Tarangam the dancer dances on the rim of a brass plate. 📌 Tarangam means a wave, so the plate moves like a wave. ❌ A clay pot is wrong because no such object is used in the dance."
+  },
+  25: {
+    questext: "Bhama Kalapam, the story of Satyabhama, is a famous dance-drama of which dance?",
+    options: ["Kuchipudi", "Kathak", "Manipuri", "Odissi"],
+    correct: "1",
+    exptext: "✅ Siddhendra Yogi developed Kuchipudi with the dance-drama Bhama Kalapam. 📌 Bhama Kalapam means Kuchipudi. ❌ Odissi is wrong because it comes from Odisha and is linked with the Mahari and Gotipua tradition."
   },
   26: {
-    questext: "In Kathakali make-up, which type is used to show evil characters?",
-    options: ["Pacha", "Minukku", "Kari", "Kathi"],
+    questext: "Which element does Kuchipudi symbolise?",
+    options: ["Fire", "Water", "Air", "Earth"],
     correct: "4",
-    exptext: "✅ Kathi, meaning knife, is used for evil characters. 📌 A knife is dangerous, so Kathi is the villain. ❌ Pacha is wrong because green shows noble heroes."
+    exptext: "✅ Kuchipudi symbolises earth. 📌 Kuchipudi starts with K and earth is the \"ground\" of the stage. ❌ Water is wrong because it belongs to Odissi."
   },
   27: {
-    questext: "In Kathakali make-up, the colour green is known as which type?",
-    options: ["Kari", "Thaadi", "Minukku", "Pacha"],
-    correct: "4",
-    exptext: "✅ Pacha means green and shows noble, strong heroes. 📌 Pacha is the green make-up, and green stands for the noble hero. ❌ Kari is black and is used for forest dwellers."
+    questext: "Which of the following is an exponent of Kuchipudi?",
+    options: ["Kelucharan Mohapatra", "Raja Reddy", "Birju Maharaj", "Sitara Devi"],
+    correct: "2",
+    exptext: "✅ Raja Reddy is a Kuchipudi dancer. 📌 A surname of Reddy points to Kuchipudi. ❌ Birju Maharaj is wrong because he is a Kathak legend."
   },
   28: {
-    questext: "Which one of the following is a Kathakali exponent?",
-    options: ["Kanak Rele", "Kunchu Kurup", "Gopika Varma", "Pallavi Krishnan"],
-    correct: "2",
-    exptext: "✅ Kunchu Kurup is a well-known Kathakali artist. 📌 Kunchu Kurup and Gopi Nath are male Kathakali names. ❌ The other three are Mohiniyattam dancers."
+    questext: "Consider the following statements about Kuchipudi:\n1. It was initially performed by Brahmin boys.\n2. Sri Krishna Leela Tarangini was written by Narayan Teertha.\nWhich of the statements given above is correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Both statements are correct. 📌 Brahmin boys played all roles, and Narayan Teertha wrote the Tarangini. ❌ Only 1 or Only 2 is wrong because each statement is true."
   },
   29: {
-    questext: "Consider the following statements about Kathakali:\n1. It uses 24 hand gestures and nine facial expressions.\n2. Kari make-up is used to show noble heroes.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Green Pacha is for heroes, and black Kari is for forest dwellers. ❌ Statement 2 is wrong because noble heroes wear Pacha make-up."
-  },
-  30: {
     type: "concept", icon: "🌊", accent: "#ec4899", pauseTimer: true,
     title: "Odissi",
     html: `
-      <p class="cp-lead">Odissi is the classical dance of <b>Odisha</b>. <u>It symbolises Water</u>, because its movements flow like waves and its body bends in soft curves.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/16.png" alt="Odissi dancer tribhanga pose stage photo" data-caption="An Odissi dancer in the graceful three-bend pose." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/17.png" alt="Konark Sun Temple dancer sculpture photo" data-caption="Dancing figures carved on the Konark Sun Temple walls." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/18.png" alt="Chart with two columns. Left: Names ending with Mohapatra. Right: Names ending with Mohant" data-caption="Many Odissi artists carry the surnames Mohapatra or Mohanty." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Odissi is one of the oldest dances that survive today. Old carvings in the Udayagiri and Khandagiri caves and on the Konark Sun Temple show its poses. In the past, temple dancers called <b>Maharis</b> performed it, and young boys called <b>Gotipuas</b> also danced in this style. Its famous posture is the <b>tribhanga</b>, where the body bends at the neck, waist and knee.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Odisha</td></tr><tr><td>Element</td><td>Water</td></tr><tr><td>Surname clue</td><td>Names ending with Mohapatra or Mohanty</td></tr><tr><td>Temple dancers</td><td>Maharis</td></tr><tr><td>Famous posture</td><td>Tribhanga, the three-bend pose</td></tr><tr><td>Great teacher</td><td>Kelucharan Mohapatra</td></tr><tr><td>Famous poem used</td><td>Gita Govinda by Jayadeva</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Kelucharan Mohapatra, Shagun Bhutani, Gangadhar Pradhan, Mohini Mudgal, Bijayani Shatpathy, Sanjukta Panigrahi, Sudhakar Sahoo, Sonal Mansingh and Sutapa Talukdar. <b>Other exponents:</b> Kiran Sehgal, Mayadhar Raut and Indrani Rahman.</p>
-      <div class="cp-note trap">Sonal Mansingh is linked with both Bharatanatyam and Odissi, and Indrani Rahman is also a name seen in Odissi lists. If Odissi is asked, think of Odisha names first.</div>
-      <div class="cp-note exam">A surname ending in Mohapatra or Mohanty is a strong clue for an Odissi artist. Sanjukta Panigrahi was the wife of Raghunath Panigrahi and a leading Odissi star.</div>
-      <div class="cp-mnemonic">Odissi = Odisha = Ocean and Water.</div>
+      <p class="cp-lead">Odissi comes from <b>Odisha</b> and symbolises <u>water</u>. It was first performed by female temple dancers called Maharis.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/15.png" alt="Odissi dancer tribhanga pose photo" data-caption="An Odissi dancer in the graceful three-bend pose with an ornate silver headdress." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Odisha</td></tr><tr><td>Symbolises</td><td>Water</td></tr><tr><td>Earlier dancers</td><td>Maharis, who were female temple dancers</td></tr><tr><td>Precursor</td><td>Gotipua, in which young boys dance in the style of the Maharis</td></tr><tr><td>Father of Odissi</td><td>Kelucharan Mohapatra, who popularised the dance and received the Padma Vibhushan in 2000</td></tr><tr><td>Adiguru of Odissi</td><td>Pankaj Charan Das</td></tr><tr><td>Parts of the dance</td><td>Mangalacharan, Batu Nritya, Pallavi, Tharijham and Moksha</td></tr><tr><td>Dance village</td><td>Nrityagram, founded by Protima Gauri in Karnataka</td></tr></tbody></table>
+      <p class="cp-lead">Today, young boys perform the Gotipua dance in the style of the Maharis. Gotipua grew into the classical Odissi dance that we see now.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/16.png" alt="Gotipua dancers Odisha young boys photo" data-caption="Young boys performing the Gotipua dance, which is the forerunner of Odissi." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>Kelucharan Mohapatra, Sujata Mohapatra</td><td>Odissi dancers with the surname Mohapatra</td></tr><tr><td>Leela Mohanty, Niharika Mohanty</td><td>Odissi dancers with the surname Mohanty</td></tr><tr><td>Sanjukta Panigrahi, Sonal Mansingh, Madhavi Mudgal</td><td>Famous Odissi dancers</td></tr><tr><td>Gangadhar Pradhan, Bijayani Satpathy, Sudhakar Sahu</td><td>Other Odissi exponents</td></tr><tr><td>Shagun Bhutani, Sutapa Talukdar</td><td>Other Odissi exponents</td></tr><tr><td>Kiran Sehgal, Mayadhar Raut, Indrani Rehman</td><td>Other Odissi exponents</td></tr><tr><td>Protima Gauri</td><td>Founded Nrityagram and popularised Odissi</td></tr></tbody></table>
+      <div class="cp-mnemonic">अगर नाम में Mohapatra और Mohanty दिख जाए, तो Odissi से related है।</div>
+      <div class="cp-mnemonic">भूदान : Shagun Bhutani | प्रधान : Gangadhar Pradhan | माथली : Madhavi Mudgal | उड़ीशा : Odissi | विजय : Bijayani Satpathy | संजू : Sanjukta Panigrahi | साहू : Sudhakar Sahu</div>
+      <div class="cp-note trap">Nrityagram was founded by Protima Gauri to popularise Odissi, but it is a dance village in Karnataka, not in Odisha.</div>
     `
+  },
+  30: {
+    questext: "Which element does Odissi symbolise?",
+    options: ["Air", "Water", "Fire", "Earth"],
+    correct: "2",
+    exptext: "✅ Odissi symbolises water. 📌 The flowing, wave-like body movement matches water. ❌ Fire is wrong because it belongs to Bharatnatyam."
   },
   31: {
-    questext: "Which classical dance symbolises Water?",
-    options: ["Kuchipudi", "Bharatanatyam", "Odissi", "Mohiniyattam"],
-    correct: "3",
-    exptext: "✅ Odissi symbolises Water. 📌 Odisha has a long sea coast, so think of waves. ❌ Kuchipudi is wrong because it symbolises Earth."
+    questext: "Which dance form has the Gotipua tradition as its precursor?",
+    options: ["Kuchipudi", "Kathak", "Mohiniyattam", "Odissi"],
+    correct: "4",
+    exptext: "✅ Gotipua is the forerunner of the classical Odissi dance. 📌 Gotipua boys copied the Maharis of Odisha. ❌ Kuchipudi is wrong because its early performers were Brahmin boys of Andhra Pradesh."
   },
   32: {
-    questext: "Which one of the following is a famous Odissi exponent?",
-    options: ["Birju Maharaj", "Kelucharan Mohapatra", "Padma Subrahmanyam", "Vempati Chinna Satyam"],
-    correct: "2",
-    exptext: "✅ Kelucharan Mohapatra was the great Odissi guru. 📌 A surname with Mohapatra or Mohanty means Odissi. ❌ Birju Maharaj is a Kathak master."
+    questext: "Who was the first Odissi dancer to receive the Padma Vibhushan and is called the father of Odissi?",
+    options: ["Kelucharan Mohapatra", "Pankaj Charan Das", "Sanjukta Panigrahi", "Madhavi Mudgal"],
+    correct: "1",
+    exptext: "✅ Kelucharan Mohapatra received the Padma Vibhushan in 2000. 📌 Father of Odissi means Kelucharan. ❌ Pankaj Charan Das is wrong because he is known as the Adiguru of Odissi."
   },
   33: {
-    questext: "Which one of the following dancers is NOT an Odissi artist?",
-    options: ["Sanjukta Panigrahi", "Sonal Mansingh", "Sutapa Talukdar", "Sitara Devi"],
-    correct: "4",
-    exptext: "✅ Sitara Devi was a Kathak dancer. 📌 Devi, as a surname, points to Kathak or Manipuri in this chapter. ❌ The other three are linked with Odissi."
+    questext: "Nrityagram, a dance village that popularised Odissi, was founded by Protima Gauri in which state?",
+    options: ["Odisha", "Kerala", "Karnataka", "Tamil Nadu"],
+    correct: "3",
+    exptext: "✅ Nrityagram is a dance village in Karnataka. 📌 Protima Gauri worked in Karnataka, not in Odisha. ❌ Odisha is the tempting answer because Odissi comes from there, but the village is elsewhere."
   },
   34: {
-    questext: "In the old days, who performed Odissi in the temples of Odisha?",
-    options: ["Brahmin boys", "Kathaks", "Maharis", "Devadasis of Tamil Nadu"],
-    correct: "3",
-    exptext: "✅ Temple dancers called Maharis performed Odissi. 📌 Mahari is the Odisha word for temple dancer. ❌ Brahmin boys are linked with Kuchipudi."
+    questext: "Which of the following is NOT a part of an Odissi performance?",
+    options: ["Mangalacharan", "Batu Nritya", "Pallavi", "Tarangam"],
+    correct: "4",
+    exptext: "✅ Tarangam is the concluding part of Kuchipudi, not Odissi. 📌 Odissi ends with Moksha. ❌ Mangalacharan, Batu Nritya and Pallavi are all parts of Odissi."
   },
   35: {
-    questext: "Consider the following statements about Odissi:\n1. The tribhanga is a famous posture of Odissi with bends at three places.\n2. Odissi is the classical dance of Kerala.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Odissi comes from Odisha. ❌ Statement 2 is wrong because Kerala has Kathakali and Mohiniyattam."
-  },
-  36: {
-    type: "concept", icon: "🪘", accent: "#3b82f6", pauseTimer: true,
+    type: "concept", icon: "🎶", accent: "#3b82f6", pauseTimer: true,
     title: "Kathak",
     html: `
-      <p class="cp-lead">Kathak is the classical dance of <b>North India</b>, mainly Uttar Pradesh. <u>It is the only classical dance that has Persian elements</u>, which came with the Mughal courts.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/19.png" alt="Kathak dancer chakkar spin stage photo" data-caption="A Kathak dancer spinning in a long flowing skirt." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/20.png" alt="Birju Maharaj Kathak performance photo" data-caption="Birju Maharaj, the best-known Kathak master of recent times." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/21.png" alt="Picture with three labels: Persian elements, Hindustani music, Thumri songs, all pointing " data-caption="Kathak uses Persian touches, Hindustani music and Thumri songs." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The word Kathak comes from <i>katha</i>, a story, because wandering storytellers called Kathakas told stories through song and gesture. Later the dance moved to royal courts. <b>Wajid Ali Shah</b>, the last Nawab of Awadh, was a great patron of Kathak. The dance uses <b>Hindustani music</b>, and its songs are often <b>Thumri</b>.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>Region</td><td>Uttar Pradesh and North India</td></tr><tr><td>Music</td><td>Hindustani music, with Thumri songs</td></tr><tr><td>Special feature</td><td>Only classical dance with Persian elements</td></tr><tr><td>Patron</td><td>Wajid Ali Shah, last Nawab of Awadh</td></tr><tr><td>Gharanas</td><td>Lucknow, Jaipur and Banaras</td></tr><tr><td>Famous family</td><td>Maharaj family: Birju Maharaj, Lachhu Maharaj, Achhan Maharaj</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Birju Maharaj, Lachhu Maharaj, Achhan Maharaj, Shovana Narayan, Sitara Devi, Kamini Asthana, Nalini Asthana, Narayan Prasad, Kalika Prasad, Ishwari Prasad, Vidya Gauri Adkar, Kumudini Lakhia, Aditi Mangaldas, Kumkum Dhar and Roshan Kumari. <b>Other exponents:</b> Gopi Krishna, Rani Karna, Geetanjali Lal and Maulik Shah.</p>
-      <div class="cp-note trap">Kumudini Lakhia, Kumkum Dhar and Sitara Devi are Kathak dancers even though their names do not sound like it. Maharaj as a surname is also a strong Kathak clue.</div>
-      <div class="cp-note exam">The three old schools of Kathak are called gharanas: Lucknow, Jaipur and Banaras. Kathak dancers wear ankle bells called ghungroo and spin in fast turns called chakkars.</div>
-      <div class="cp-mnemonic">Kathak = Kings, Persian, Thumri.</div>
+      <p class="cp-lead">The name Kathak comes from <b>Katha</b>, which means storytelling. It is the <u>only classical dance with Persian elements</u>, and it comes from Uttar Pradesh.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/17.png" alt="Kathak dancer chakkar spin photo" data-caption="A Kathak dancer in a fast spin, a famous move of the dance." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Uttar Pradesh</td></tr><tr><td>Name comes from</td><td>Katha, which means storytelling</td></tr><tr><td>Special feature</td><td>The only classical dance with Persian elements</td></tr><tr><td>Patronised by</td><td>The Mughals</td></tr><tr><td>Music</td><td>Hindustani music and Urdu ghazals</td></tr><tr><td>Famous patron</td><td>Wajid Ali Shah, the last Nawab of Awadh</td></tr><tr><td>Parts of the dance</td><td>Amad, Thaat (standing position), Tukra, Paran, Jugalbandi, Tarana and Bhav</td></tr></tbody></table>
+      <p class="cp-lead">Kathak grew in the royal courts of the Mughals, so it took in Persian style, Hindustani music and Urdu poetry. The Nawab of Awadh, Wajid Ali Shah, widely supported the dance.</p>
+      <table><thead><tr><th>Gharana</th><th>Founder</th></tr></thead><tbody><tr><td>Lucknow Gharana</td><td>Ishwari Prasad</td></tr><tr><td>Jaipur Gharana</td><td>Bhanuji Maharaj</td></tr><tr><td>Banaras Gharana</td><td>Janaki Prasad</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/18.png" alt="Three boxes side by side titled Lucknow Gharana, Jaipur Gharana and Banaras Gharana. Under" data-caption="The three Kathak gharanas with their founders: Lucknow, Jaipur and Banaras." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <p class="cp-lead">Birju Maharaj belongs to the Kalka Bindadin Gharana of Lucknow. He received the Padma Vibhushan in 1986 and founded the Kalashram dance school in Delhi in 1998.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/19.png" alt="Birju Maharaj Kathak legend photo" data-caption="Birju Maharaj, the Kathak legend of the Lucknow gharana, who founded Kalashram in Delhi." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>Birju Maharaj, Lacchu Maharaj, Acchan Maharaj</td><td>Famous Kathak dancers with the title Maharaj</td></tr><tr><td>Shovna Narayan, Sitara Devi</td><td>Famous Kathak dancers</td></tr><tr><td>Kamini Asthana, Nalini Asthana</td><td>Kathak dancers with the surname Asthana</td></tr><tr><td>Narayan Prasad, Kalka Prasad, Ishwari Prasad</td><td>Kathak dancers with the name Prasad</td></tr><tr><td>Vidhya Gauri Adkar, Kumudini Lakhia</td><td>Famous Kathak dancers</td></tr><tr><td>Aditi Mangal Das, Kumkum Dhar, Roshan Kumari</td><td>Other Kathak exponents</td></tr><tr><td>Gopi Krishan, Rani Kasna, Geetanjali Lal, Maulik Shah</td><td>Other Kathak exponents</td></tr></tbody></table>
+      <div class="cp-mnemonic">महाराज : Birju, Lacchu, Acchan Maharaj | नारायण : Shovna Narayan | देवी : Sitara Devi | आस्था : Kamini and Nalini Asthana | प्रसाद : Narayan, Kalka, Ishwari Prasad | विद्या : Vidhya Gauri Adkar | लखपति : Kumudini Lakhia | मंगल : Aditi Mangal Das</div>
     `
+  },
+  36: {
+    questext: "Which is the only classical dance of India that has Persian elements?",
+    options: ["Odissi", "Kathak", "Manipuri", "Sattriya"],
+    correct: "2",
+    exptext: "✅ Kathak is the only classical dance with Persian elements, because the Mughals patronised it. 📌 Mughals brought Persia to Kathak. ❌ Manipuri is wrong because it is a Vaishnavite dance of Manipur."
   },
   37: {
-    questext: "Which is the only classical dance of India that shows Persian elements?",
-    options: ["Odissi", "Manipuri", "Kuchipudi", "Kathak"],
-    correct: "4",
-    exptext: "✅ Kathak shows Persian influence from the Mughal courts. 📌 Kings and courts mean Kathak. ❌ Odissi is a temple dance, so it does not carry that mix."
+    questext: "Which last Nawab of Awadh widely supported the Kathak dance?",
+    options: ["Bahadur Shah Zafar", "Tipu Sultan", "Wajid Ali Shah", "Siraj-ud-Daulah"],
+    correct: "3",
+    exptext: "✅ Wajid Ali Shah was the last Nawab of Awadh and a great patron of Kathak. 📌 Awadh means Lucknow, and Lucknow means Kathak. ❌ Bahadur Shah Zafar is wrong because he was the last Mughal emperor."
   },
   38: {
-    questext: "Which Nawab of Awadh was a great patron of Kathak?",
-    options: ["Asaf-ud-Daula", "Siraj-ud-Daulah", "Wajid Ali Shah", "Tipu Sultan"],
-    correct: "3",
-    exptext: "✅ Wajid Ali Shah, the last Nawab of Awadh, supported Kathak. 📌 Last Nawab, Awadh, Kathak. ❌ Siraj-ud-Daulah ruled Bengal, not Awadh."
+    questext: "Who is the founder of the Lucknow Gharana of Kathak?",
+    options: ["Ishwari Prasad", "Bhanuji Maharaj", "Janaki Prasad", "Birju Maharaj"],
+    correct: "1",
+    exptext: "✅ Ishwari Prasad founded the Lucknow Gharana. 📌 Prasad goes with Lucknow. ❌ Bhanuji Maharaj is wrong because he founded the Jaipur Gharana."
   },
   39: {
-    questext: "Which type of song is most closely linked with Kathak?",
-    options: ["Borgeet", "Gita Govinda", "Sankirtana", "Thumri"],
+    questext: "Who is the founder of the Jaipur Gharana of Kathak?",
+    options: ["Janaki Prasad", "Ishwari Prasad", "Birju Maharaj", "Bhanuji Maharaj"],
     correct: "4",
-    exptext: "✅ Thumri is the light song style used in Kathak. 📌 Thumri equals Kathak. ❌ Borgeet is the music of Sattriya."
+    exptext: "✅ Bhanuji Maharaj founded the Jaipur Gharana. 📌 Jaipur means Bhanuji. ❌ Janaki Prasad is wrong because he founded the Banaras Gharana."
   },
   40: {
-    questext: "Which one of the following is NOT a Kathak dancer?",
-    options: ["Shovana Narayan", "Birju Maharaj", "Sitara Devi", "Alarmel Valli"],
-    correct: "4",
-    exptext: "✅ Alarmel Valli is a Bharatanatyam dancer. 📌 Valli with Tamil roots points to Bharatanatyam. ❌ The other three are Kathak artists."
+    questext: "In which year did Birju Maharaj found the Kalashram Kathak school in Delhi?",
+    options: ["1967", "1964", "1998", "2000"],
+    correct: "3",
+    exptext: "✅ Birju Maharaj founded Kalashram in Delhi in 1998. 📌 Remember 1998 for Kalashram. ❌ 1964 is wrong because it is the year of the National Institute of Kathak."
   },
   41: {
-    questext: "Which Kathak teacher belonged to the famous Maharaj family?",
-    options: ["Kelucharan Mohapatra", "Bipin Singh", "Lachhu Maharaj", "Guru Ghanakanta Bora"],
-    correct: "3",
-    exptext: "✅ Lachhu Maharaj was a Kathak master of the Maharaj family. 📌 Maharaj means Kathak. ❌ The other names belong to Odissi, Manipuri and Sattriya."
+    type: "concept", icon: "🌿", accent: "#f97316", pauseTimer: true,
+    title: "Mohiniyattam",
+    html: `
+      <p class="cp-lead">Mohiniyattam comes from <b>Kerala</b> and is linked with Lord Vishnu, who took the female form of <b>Mohini</b>. It is also called the <u>"Dance of Enchanters"</u>, which means a graceful dance.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/20.png" alt="Mohiniyattam dancer white and gold costume photo" data-caption="A Mohiniyattam dancer in the traditional white and gold costume of Kerala." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Kerala</td></tr><tr><td>Linked with</td><td>Lord Vishnu in his female avatar, Mohini</td></tr><tr><td>Symbolises</td><td>Air</td></tr><tr><td>Mentioned in</td><td>Vyavaharamala, an ancient text written by Mazhamangalam Narayanan Namputiri</td></tr><tr><td>Style</td><td>Smooth performance with no abrupt jerks</td></tr><tr><td>Hand gestures</td><td>24</td></tr><tr><td>Parts of the dance</td><td>Cholkettu, Jatiswaram, Padavarnam, Padam, Tillana, Slokam and Saptam</td></tr><tr><td>Dance forms</td><td>Tevitichiyattam, Nangai Natakam and Dasiyattam</td></tr></tbody></table>
+      <p class="cp-lead">The dance moves in soft waves, like a gentle breeze, so it symbolises air. There are no sharp jerks in the movement.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/21.png" alt="Two simple pictures side by side. Left: a smooth wavy line labelled Mohiniyattam, smooth w" data-caption="Mohiniyattam moves in smooth waves and has no sharp jerks." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Person</th><th>Contribution</th></tr></thead><tbody><tr><td>Kalyanikutty Amma</td><td>Played a major role in reviving Mohiniyattam; received the Sangeet Natak Akademi Award in 1974; founder of Kerala Kalyanam (1952)</td></tr><tr><td>Vallathol Narayana Menon</td><td>Helped repeal the ban on temple dancing in Kerala, which revived Mohiniyattam</td></tr><tr><td>King Swathi Thirunal</td><td>Revived Mohiniyattam and added Carnatic classical music to the dance</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/22.png" alt="Three boxes in a row. Box 1: Kalyanikutty Amma, major role in revival. Box 2: Vallathol Na" data-caption="The three people who revived Mohiniyattam, with the role of each." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>Gopika Verma, Kanak Rele, Sunanda Nair</td><td>Famous Mohiniyattam dancers</td></tr><tr><td>Jayaprabha Menon, Radha Dutta, Pallavi Krishnan</td><td>Famous Mohiniyattam dancers</td></tr><tr><td>Kalyanikutty Amma</td><td>Called a pioneer of the revival of the dance</td></tr></tbody></table>
+      <div class="cp-mnemonic">मोहिनी : Mohiniyattam | गोपी : Gopika Verma | कान : Kanak Rele | सुना : Sunanda Nair | जय : Jayaprabha Menon | राधा : Radha Dutta | कृष्णा : Pallavi Krishnan | अम्मा : Kalyanikutty Amma</div>
+    `
   },
   42: {
-    type: "concept", icon: "🌸", accent: "#f97316", pauseTimer: true,
-    title: "Manipuri",
-    html: `
-      <p class="cp-lead">Manipuri is the classical dance of <b>Manipur</b>. <u>It is a gentle, soft dance of the Vaishnavite form, where the dancer looks inward and the movements are smooth</u>, so it is called an introverted dance.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/22.png" alt="Manipuri Ras Leela dancers barrel skirt kumil photo" data-caption="Manipuri dancers in the stiff barrel-shaped skirt." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/23.png" alt="Pung Cholom drummers Manipur dance photo" data-caption="Pung Cholom, the drum dance of Manipur." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/24.png" alt="Four-box chart. Boxes: Ras Leela with Radha and Krishna, Sankirtana with Pung drum, Jagoi " data-caption="The main forms linked with Manipuri dance." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Manipuri tells the love story of <b>Radha and Krishna</b> in the <b>Ras Leela</b>. King <b>Rajarshi Bhagyachandra</b> is called the propounder of the Ras Leela in the eighteenth century. The dance does not use heavy foot stamps, so it looks light and floating. <b>Rabindranath Tagore</b> brought it to Shantiniketan, which made it known across India.</p>
-      <table><thead><tr><th>Form</th><th>Fact</th></tr></thead><tbody><tr><td>Ras Leela</td><td>Radha and Krishna; propounder Rajarshi Bhagyachandra</td></tr><tr><td>Sankirtana</td><td>Devotional singing and dance with the Pung drum</td></tr><tr><td>Jagoi and Cholom</td><td>Dance styles played with the Pung drum</td></tr><tr><td>Thang Ta</td><td>Martial dance of Manipur</td></tr><tr><td>Type</td><td>Introverted, Vaishnavite form</td></tr><tr><td>Exponents' name clue</td><td>Names ending with Devi</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Guru Bipin Singh, the Jhaveri Sisters, Nirmala Mehta, Charu Mathur, Devyani Chalia, Rajkumar Singhajit Singh and Nileshwar Mukherjee.</p>
-      <div class="cp-note trap">Radha and Krishna appear in the Manipuri Ras Leela, but this dance is Vaishnavite and gentle. Do not link Manipuri with the strong Tandava style.</div>
-      <div class="cp-note exam">The Pung is the main drum of Manipuri. Thang Ta is a martial art of Manipur that is also danced. Many Manipuri women artists carry the title Devi in their names.</div>
-      <div class="cp-mnemonic">Manipuri = Mild, Radha, Pung.</div>
-    `
+    questext: "Mohiniyattam is associated with the female avatar, Mohini, of which Hindu god?",
+    options: ["Shiva", "Brahma", "Krishna", "Vishnu"],
+    correct: "4",
+    exptext: "✅ Mohini was the female avatar of Lord Vishnu. 📌 Mohini means a woman who charms. ❌ Krishna is wrong because Krishna is the theme of Manipuri and Sattriya."
   },
   43: {
-    questext: "Which classical dance is called an introverted type and is performed with the Ras Leela of Radha and Krishna?",
-    options: ["Kathak", "Manipuri", "Odissi", "Kuchipudi"],
-    correct: "2",
-    exptext: "✅ Manipuri is a gentle, introverted Vaishnavite dance. 📌 Mild and Manipuri both start with M. ❌ Kathak is wrong because it uses fast, bold spins."
+    questext: "Which element does Mohiniyattam symbolise?",
+    options: ["Air", "Water", "Earth", "Fire"],
+    correct: "1",
+    exptext: "✅ Mohiniyattam symbolises air. 📌 Smooth, soft movement is like a gentle breeze. ❌ Water is wrong because it belongs to Odissi."
   },
   44: {
-    questext: "Which king is called the propounder of the Manipuri Ras Leela?",
-    options: ["Wajid Ali Shah", "Rajarshi Bhagyachandra", "Krishnadevaraya", "Ashoka"],
+    questext: "Mohiniyattam is known to have how many hand gestures?",
+    options: ["9", "24", "32", "8"],
     correct: "2",
-    exptext: "✅ Rajarshi Bhagyachandra created the Ras Leela form of Manipuri. 📌 Rajarshi is the royal sage of Manipur. ❌ Wajid Ali Shah is linked with Kathak."
+    exptext: "✅ Mohiniyattam has 24 hand gestures. 📌 Remember 24 for Mohiniyattam. ❌ Nine is wrong because it matches the number of expressions in Kathakali."
   },
   45: {
-    questext: "Which drum is used in the Manipuri Sankirtana and Cholom?",
-    options: ["Chenda", "Tabla", "Mridangam", "Pung"],
-    correct: "4",
-    exptext: "✅ The Pung is the drum of Manipur. 📌 Pung belongs to Manipur. ❌ The Chenda is the drum of Kerala."
+    questext: "Who helped repeal the ban on temple dancing in Kerala, which revived Mohiniyattam?",
+    options: ["King Swathi Thirunal", "Kalyanikutty Amma", "Vallathol Narayana Menon", "Mazhamangalam Narayanan Namputiri"],
+    correct: "3",
+    exptext: "✅ Vallathol Narayana Menon helped repeal the ban on temple dancing. 📌 Menon removed the ban. ❌ King Swathi Thirunal is wrong because he added Carnatic music to the dance."
   },
   46: {
-    questext: "Which one of the following is a martial art of Manipur that is also danced?",
-    options: ["Gatka", "Thang Ta", "Kalaripayattu", "Chhau"],
+    questext: "Consider the following statements about Mohiniyattam:\n1. Its performance is full of abrupt jerks.\n2. It is also called the Dance of Enchanters.\nWhich of the statements given above is correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
     correct: "2",
-    exptext: "✅ Thang Ta is the martial dance of Manipur. 📌 Thang Ta shows the same Ta ending as Manipur. ❌ Kalaripayattu belongs to Kerala."
+    exptext: "✅ Only statement 2 is correct. 📌 Mohiniyattam is smooth and graceful. ❌ Statement 1 is wrong because Mohiniyattam has no abrupt jerks."
   },
   47: {
-    questext: "Which one of the following is a Manipuri exponent?",
-    options: ["Guru Bipin Singh", "Kelucharan Mohapatra", "Birju Maharaj", "Leela Samson"],
-    correct: "1",
-    exptext: "✅ Guru Bipin Singh is a well-known Manipuri teacher. 📌 Singh of Manipur is a safe clue. ❌ Kelucharan Mohapatra is Odissi, and Birju Maharaj is Kathak."
-  },
-  48: {
-    type: "concept", icon: "🏯", accent: "#84cc16", pauseTimer: true,
-    title: "Sattriya",
+    type: "concept", icon: "🎭", accent: "#84cc16", pauseTimer: true,
+    title: "Kathakali",
     html: `
-      <p class="cp-lead">Sattriya is the classical dance of <b>Assam</b>. <u>It was added as the eighth classical dance in the year 2000</u>, and it grew inside the Vaishnavite monasteries called Satras.</p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/25.png" alt="Sattriya dancer Assam Satra performance photo" data-caption="A Sattriya dancer in traditional Assamese silk costume." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/26.png" alt="Majuli Satra Assam monastery photo" data-caption="A Satra monastery on Majuli island in Assam." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/27.png" alt="Simple tree. Top: Srimanta Sankardeva. Branches: Ankiya Naat, Bhaona, Borgeet, Sattriya da" data-caption="Srimanta Sankardeva gave Assam plays, songs and the Sattriya dance." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Sattriya was created by the saint <b>Srimanta Sankardeva</b>, a Vaishnavite, in the fifteenth and sixteenth centuries. He used it to tell the story of Lord Krishna. The dance is performed inside the monasteries as part of the plays called <b>Ankiya Naat</b>. A presentation of an Ankiya Naat is called <b>Bhaona</b>.</p>
-      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Assam</td></tr><tr><td>Founder</td><td>Srimanta Sankardeva</td></tr><tr><td>Theme</td><td>Lord Krishna, Vaishnavite form</td></tr><tr><td>Music</td><td>Borgeet</td></tr><tr><td>Dance numbers</td><td>Chali, Jhumura and Nadu Bhangi</td></tr><tr><td>Presentation of Ankiya Naat</td><td>Bhaona</td></tr><tr><td>Recognised as classical</td><td>In the year 2000</td></tr></tbody></table>
-      <p><b>Famous exponents:</b> Jatin Goswami, Guru Ghanakanta Bora, Indira Bora, Sharodi Saikia, Meenakshi Medhi and Krishnakshi Kashyap.</p>
-      <div class="cp-note trap">Ankiya Naat is the play, and Bhaona is its presentation. Do not mix them. Also remember that Sattriya is Vaishnavite, like Manipuri.</div>
-      <div class="cp-note exam">Sattriya is the youngest classical dance on the list. Sangeet Natak Akademi gave it the status in the year 2000.</div>
-      <div class="cp-mnemonic">Sattriya = Satra, Sankardeva, Sattriya joined in 2000.</div>
+      <p class="cp-lead">Kathakali comes from <b>Kerala</b>. The word <b>Katha</b> means "story" and <b>Kali</b> means "performance", so it is a <u>story told through dance</u>.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/23.png" alt="Kathakali Pacha green makeup performer photo" data-caption="A Kathakali dancer with green face makeup and a tall crown." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Kerala</td></tr><tr><td>Performed by</td><td>Male performers, usually in temples after the Sevakali session</td></tr><tr><td>Language of the songs</td><td>Sanskritised Malayalam</td></tr><tr><td>Based on</td><td>The epics Ramayana and Mahabharata</td></tr><tr><td>Special feature</td><td>Facial expressions and face colour; the painted face is like a mask, so it is called a mask dance</td></tr><tr><td>Counts</td><td>5 veshams (makeup types), 9 expressions and 24 hand gestures</td></tr><tr><td>Forms</td><td>Natyam, Nritham, Nrithyam, Sangeetam and Vadya</td></tr><tr><td>Parts of the dance</td><td>Kelikottu, Thodayam, Purappadu, Tiranokku, Ilakiyattam and Kalasam</td></tr></tbody></table>
+      <p class="cp-lead">The colour of the face tells the audience about the character. Green shows strength and a noble nature, and red shows evil. The word Aharya means costume and makeup in Sanskrit.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/24.png" alt="Five round face symbols in a row: Pacha (green), Kathi (green with a knife mark), Thadi (b" data-caption="The five veshams of Kathakali, drawn as simple face symbols with their names." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Vesham</th><th>Meaning</th></tr></thead><tbody><tr><td>Pacha</td><td>Green, for noble, heroic and generous characters</td></tr><tr><td>Kathi</td><td>Knife, for villainous characters</td></tr><tr><td>Thadi</td><td>Beard, for characters with beards</td></tr><tr><td>Kari</td><td>Black, for evil characters</td></tr><tr><td>Minukku</td><td>Radiant, for noble and virtuous female characters</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/25.png" alt="five Kathakali veshams Pacha Kathi Thadi Kari Minukku photo" data-caption="A collage of the five Kathakali makeup types: Pacha, Kathi, Thadi, Kari and Minukku." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>P. V. Balakrishna, Milena Salvini</td><td>Famous Kathakali dancers</td></tr><tr><td>Kunchu Kurup, Gopi Nath</td><td>Famous Kathakali dancers</td></tr><tr><td>Kottakal Nandakumaran Nair, Mrinalini Sarabhai</td><td>Famous Kathakali dancers</td></tr></tbody></table>
+      <div class="cp-mnemonic">बाल : P. V. Balakrishna | मिले : Milena Salvini | कुछ : Kunchu Kurup | गोपी : Gopi Nath | कली : Kottakal Nandakumaran Nair and Mrinalini Sarabhai</div>
+      <div class="cp-note trap">Kalaripayattu is a martial art of Kerala. It is not a classical dance, so do not mix it with Kathakali.</div>
     `
   },
-  49: {
-    questext: "In which year was Sattriya recognised as a classical dance by the Sangeet Natak Akademi?",
-    options: ["1952", "1990", "2000", "2010"],
+  48: {
+    questext: "The words Katha and Kali in Kathakali mean what?",
+    options: ["Song and music", "Dance and drama", "Story and performance", "Mask and costume"],
     correct: "3",
-    exptext: "✅ Sattriya was recognised in the year 2000. 📌 Sattriya is the youngest of the eight. ❌ 1952 is the year the Sangeet Natak Akademi was set up."
+    exptext: "✅ Katha means story and Kali means performance. 📌 A story told through performance. ❌ Mask and costume is wrong because that describes the makeup, not the name."
+  },
+  49: {
+    questext: "In Kathakali, which vesham is green and is used for noble, heroic and generous characters?",
+    options: ["Kari", "Thadi", "Minukku", "Pacha"],
+    correct: "4",
+    exptext: "✅ Pacha is the green makeup for noble, heroic and generous characters. 📌 Pacha means green. ❌ Kari is wrong because it is black and is used for evil characters."
   },
   50: {
-    questext: "Which saint is the creator of the Sattriya dance?",
-    options: ["Tirtha Narayana Yati", "Siddhendra Yogi", "Vallathol Narayana Menon", "Srimanta Sankardeva"],
-    correct: "4",
-    exptext: "✅ Srimanta Sankardeva of Assam created Sattriya. 📌 Sankardeva and Satra both start with S. ❌ Siddhendra Yogi is linked with Kuchipudi."
+    questext: "In Kathakali, which vesham, shown with a knife, is used for villainous characters?",
+    options: ["Kathi", "Pacha", "Thadi", "Minukku"],
+    correct: "1",
+    exptext: "✅ Kathi means knife and is used for villainous characters. 📌 Kathi sounds like knife. ❌ Pacha is wrong because it is green and is used for noble characters."
   },
   51: {
-    questext: "The presentation of Ankiya Naat of Assam is known by which name?",
-    options: ["Bhaona", "Jhumura", "Borgeet", "Chali"],
-    correct: "1",
-    exptext: "✅ Bhaona is the presentation of Ankiya Naat. 📌 Play is Ankiya Naat, show is Bhaona. ❌ Jhumura and Chali are dance numbers."
+    questext: "Which of the following is a martial art of Kerala?",
+    options: ["Thang-Ta", "Kalaripayattu", "Gatka", "Chhau"],
+    correct: "2",
+    exptext: "✅ Kalaripayattu is a martial art of Kerala. 📌 Kalari means a training place in Kerala. ❌ Thang-Ta is wrong because it is the martial art of Manipur."
   },
   52: {
-    questext: "Consider the following statements about Sattriya:\n1. Its music is called Borgeet.\n2. It is a classical dance of Odisha.\nWhich of the statements given above is correct?",
+    questext: "Consider the following statements about Kathakali:\n1. It is mostly performed by female dancers.\n2. Its vocal performance is in Sanskritised Malayalam.\nWhich of the statements given above is correct?",
     options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Borgeet and Assam go together. ❌ Statement 2 is wrong because Sattriya belongs to Assam."
+    correct: "2",
+    exptext: "✅ Only statement 2 is correct. The songs are in Sanskritised Malayalam. 📌 Kathakali is a male performance. ❌ Statement 1 is wrong because Kathakali is performed by male performers."
   },
   53: {
-    type: "concept", icon: "🏫", accent: "#06b6d4", pauseTimer: true,
-    title: "Dance Organisations",
+    type: "concept", icon: "🥁", accent: "#06b6d4", pauseTimer: true,
+    title: "Manipuri",
     html: `
-      <p class="cp-lead">Many schools and academies train classical dancers. <u>Exam questions ask who founded which school, where it is, and in which year.</u></p>
-      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/28.png" alt="Kalakshetra Foundation Chennai campus photo" data-caption="The Kalakshetra campus in Chennai, home of Bharatanatyam training." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/29.png" alt="Darpana Academy of Performing Arts Ahmedabad photo" data-caption="Darpana Academy of Performing Arts in Ahmedabad." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/30.png" alt="Map-like schematic, not a map: cities Chennai, Ahmedabad, New Delhi, Mumbai, Imphal as box" data-caption="Which city hosts which famous dance school." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Organisation</th><th>Details</th></tr></thead><tbody><tr><td>Sangeet Natak Akademi and Indian National School of Dance</td><td>Delhi; national centre for the performing arts</td></tr><tr><td>Kalakshetra</td><td>Chennai; founded by Rukmini Devi Arundale in 1936; she is the mother of modern Bharatanatyam</td></tr><tr><td>National Institute of Kathak (Kathak Kendra)</td><td>New Delhi; set up in 1964</td></tr><tr><td>Nehru Manipur Dance Academy</td><td>Imphal; set up in 1954</td></tr><tr><td>Govindji Nrityalaya</td><td>Manipur</td></tr><tr><td>Darpana Academy of Performing Arts</td><td>Ahmedabad; 1949; founded by Mrinalini Sarabhai and Vikram Sarabhai</td></tr><tr><td>Nalanda Nritya Kala Mahavidyalaya</td><td>Mumbai; founded by Kanak Rele</td></tr><tr><td>National Centre for the Performing Arts</td><td>Mumbai</td></tr><tr><td>Kalashram Kathak School</td><td>New Delhi; founded by Birju Maharaj</td></tr><tr><td>Kadam School of Dance and Music</td><td>Ahmedabad; 1967; founded by Kumudini Lakhia</td></tr></tbody></table>
-      <div class="cp-note trap">Darpana Academy was founded by two people, Mrinalini Sarabhai and Vikram Sarabhai, while Kadam was founded by Kumudini Lakhia. Do not mix the Ahmedabad schools.</div>
-      <div class="cp-note exam">Match the pairs: Kalakshetra with Rukmini Devi Arundale, Kadam with Kumudini Lakhia, Kalashram with Birju Maharaj, Nalanda with Kanak Rele, Darpana with the Sarabhai pair.</div>
-      <div class="cp-mnemonic">Dance schools by city: Chennai Kalakshetra, Ahmedabad Darpana and Kadam, Delhi Kathak Kendra, Mumbai Nalanda.</div>
+      <p class="cp-lead">Manipuri comes from <b>Manipur</b>. It is an <u>introverted</u>, gentle dance form that is based on <b>Vaishnavism</b>, the worship of Lord Vishnu and Lord Krishna.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/26.png" alt="Manipuri Raas Leela dancers photo" data-caption="Manipuri dancers in the traditional costume performing the Raas Leela." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Form</th><th>Fact</th></tr></thead><tbody><tr><td>Raas Leela</td><td>Shows the love story of Krishna and Radha; the propounder was Rajarshi Bhagya Chandra</td></tr><tr><td>Sankirtana tradition</td><td>Has two parts, Jagoi and Cholom; Cholom is the masculine side, in which the pung drum is used</td></tr><tr><td>Thang-Ta</td><td>A martial art</td></tr></tbody></table>
+      <p class="cp-lead">The Ashtapadis of Jayadeva's Gita Govinda are sung in Manipuri. They describe the love of Radha and Krishna.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/27.png" alt="Three boxes in a row. Box 1: Raas Leela, love story of Krishna and Radha. Box 2: Sankirtan" data-caption="The three forms of Manipuri: Raas Leela, Sankirtana and Thang-Ta." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/28.png" alt="Pung Cholom drum dancers Manipur photo" data-caption="Men dancing with the pung drum in the Cholom tradition of Manipur." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>Kalavati Devi, Gambhini Devi, Bimbavati Devi</td><td>Manipuri dancers with the surname Devi</td></tr><tr><td>Jhaveri sisters, Nirmala Mehta</td><td>Famous Manipuri dancers</td></tr><tr><td>Guru Bipin Singh</td><td>Received the title "Hanjaba"</td></tr><tr><td>Charu Mathur, Devyani Chalia, Aluna Kabuini</td><td>Other Manipuri exponents</td></tr><tr><td>Rajkumar Singhajit Singh, Nileshwar Mukherjee</td><td>Other Manipuri exponents</td></tr></tbody></table>
+      <div class="cp-note tip">The surname Devi is mostly linked with Manipuri dancers, for example Kalavati Devi, Gambhini Devi and Bimbavati Devi.</div>
     `
   },
   54: {
-    questext: "Who founded the Kalakshetra School of Dance in Chennai?",
-    options: ["Mrinalini Sarabhai", "Kumudini Lakhia", "Birju Maharaj", "Rukmini Devi Arundale"],
+    questext: "Manipuri dance is based on which form of worship?",
+    options: ["Shaivism", "Shaktism", "Buddhism", "Vaishnavism"],
     correct: "4",
-    exptext: "✅ Rukmini Devi Arundale founded Kalakshetra in 1936. 📌 Rukmini equals modern Bharatanatyam. ❌ Mrinalini Sarabhai is linked with Darpana."
+    exptext: "✅ Manipuri is based on Vaishnavism, the worship of Vishnu and Krishna. 📌 Manipuri means Vaishnavite. ❌ Shaivism is wrong because it is the worship of Lord Shiva."
   },
   55: {
-    questext: "In which city was the Darpana Academy of Performing Arts founded in 1949?",
-    options: ["Chennai", "Ahmedabad", "Mumbai", "Imphal"],
-    correct: "2",
-    exptext: "✅ Darpana was founded in Ahmedabad by Mrinalini and Vikram Sarabhai. 📌 Darpana and Ahmedabad both have an A sound in the name. ❌ Chennai is the city of Kalakshetra."
+    questext: "Who was the propounder of the Raas Leela form of Manipuri dance?",
+    options: ["Rajarshi Bhagya Chandra", "Jayadeva", "Guru Bipin Singh", "Srimanta Sankaradeva"],
+    correct: "1",
+    exptext: "✅ Rajarshi Bhagya Chandra was the propounder of Raas Leela. 📌 Bhagya Chandra means Manipuri. ❌ Srimanta Sankaradeva is wrong because he founded Sattriya."
   },
   56: {
-    questext: "Which dance school was set up by the Kathak master Birju Maharaj in New Delhi?",
-    options: ["Kadam", "Nalanda", "Kalashram", "Govindji Nrityalaya"],
+    questext: "In which Manipuri tradition is the pung drum used for the masculine side called Cholom?",
+    options: ["Raas Leela", "Thang-Ta", "Sankirtana", "Jagoi"],
     correct: "3",
-    exptext: "✅ Kalashram was started by Birju Maharaj in New Delhi. 📌 Birju and Kalashram go together. ❌ Kadam was started by Kumudini Lakhia."
+    exptext: "✅ Cholom is a part of the Sankirtana tradition, and the pung drum is used there. 📌 Jagoi and Cholom are the two parts of Sankirtana. ❌ Thang-Ta is wrong because it is a martial art."
   },
   57: {
-    questext: "Consider the following statements about dance organisations:\n1. The Nehru Manipur Dance Academy was set up in 1954 at Imphal.\n2. Kadam School of Dance and Music was founded by Kumudini Lakhia.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    questext: "Thang-Ta is a martial art of which state?",
+    options: ["Assam", "Manipur", "Kerala", "Punjab"],
+    correct: "2",
+    exptext: "✅ Thang-Ta is the martial art linked with Manipur. 📌 Thang-Ta goes with Manipuri. ❌ Kerala is wrong because its martial art is Kalaripayattu."
+  },
+  58: {
+    type: "concept", icon: "🪘", accent: "#a855f7", pauseTimer: true,
+    title: "Sattriya",
+    html: `
+      <p class="cp-lead">Sattriya comes from <b>Assam</b>. It is a <u>Vaishnavite</u> dance that was included in the classical dance category in <b>2000</b>.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/29.png" alt="Sattriya dancers Assam photo" data-caption="Two Sattriya dancers in traditional Assamese silk costume." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Topic</th><th>Fact</th></tr></thead><tbody><tr><td>State</td><td>Assam</td></tr><tr><td>Type</td><td>Vaishnavite</td></tr><tr><td>Included as classical</td><td>2000</td></tr><tr><td>Theme</td><td>Lord Krishna</td></tr><tr><td>Founder</td><td>Srimanta Sankaradeva</td></tr><tr><td>Ankiya Naat</td><td>A one-act play written in Brajavali</td></tr><tr><td>Bhaona</td><td>The name in Assam for a traditional art form that combines dance, music and visual art</td></tr><tr><td>Dance numbers</td><td>Chali, Jhumura and Nadu Bhangi</td></tr></tbody></table>
+      <p class="cp-lead">Srimanta Sankaradeva created Sattriya to tell the stories of Lord Krishna. In Assam, the play form is called Bhaona.</p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/30.png" alt="A fact card with four lines: Founder Srimanta Sankaradeva, Classical status 2000, Language" data-caption="A fact card of Sattriya: founder, year of classical status, language and theme." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/31.png" alt="Bhaona performance Assam Sattra photo" data-caption="A Bhaona play being performed at a Sattra, a Vaishnavite monastery of Assam." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Exponent</th><th>Fact</th></tr></thead><tbody><tr><td>Jatin Goswami, Guru Ghanakanta Bora</td><td>Famous Sattriya dancers</td></tr><tr><td>Indira Bora, Maniram Dutta</td><td>Famous Sattriya dancers</td></tr><tr><td>Krishnakshi Kashyap, Meenakshi Medhi, Sharodi Saikia</td><td>Other Sattriya exponents</td></tr></tbody></table>
+    `
+  },
+  59: {
+    questext: "Who is the founder of the Sattriya dance?",
+    options: ["Jayadeva", "Rajarshi Bhagya Chandra", "Srimanta Sankaradeva", "Narayan Teertha"],
     correct: "3",
-    exptext: "✅ Both statements are correct. 📌 Imphal for Manipuri, Ahmedabad for Kadam. ❌ The other options wrongly call one of the correct facts false."
+    exptext: "✅ Srimanta Sankaradeva founded Sattriya. 📌 Sankaradeva means Sattriya. ❌ Rajarshi Bhagya Chandra is wrong because he is linked with Manipuri."
+  },
+  60: {
+    questext: "In which year was Sattriya included in the classical dance category?",
+    options: ["1996", "1998", "2004", "2000"],
+    correct: "4",
+    exptext: "✅ Sattriya became a classical dance in 2000. 📌 Remember the year 2000. ❌ 1998 is wrong because that year is the year Birju Maharaj founded Kalashram."
+  },
+  61: {
+    questext: "Ankiya Naat, a one-act play of Assam, is written in which language?",
+    options: ["Brajavali", "Sanskrit", "Persian", "Tamil"],
+    correct: "1",
+    exptext: "✅ Ankiya Naat is written in Brajavali. 📌 Ankiya means one act. ❌ Sanskrit is wrong because the plays use the Brajavali language."
+  },
+  62: {
+    questext: "Which of the following is NOT a dance number of Sattriya?",
+    options: ["Chali", "Tillana", "Jhumura", "Nadu Bhangi"],
+    correct: "2",
+    exptext: "✅ Tillana is a part of Bharatnatyam and Mohiniyattam, not of Sattriya. 📌 Sattriya numbers are Chali, Jhumura and Nadu Bhangi. ❌ Chali, Jhumura and Nadu Bhangi are all real Sattriya numbers."
+  },
+  63: {
+    type: "concept", icon: "🏛️", accent: "#e11d48", pauseTimer: true,
+    title: "Various Organisations",
+    html: `
+      <p class="cp-lead">Many schools and institutions train dancers and protect the classical dances. <u>Learn each institution with its founder, year and city.</u></p>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/32.png" alt="Kalakshetra Foundation Rukmini Devi school photo" data-caption="The Kalakshetra school in Chennai, founded by Rukmini Devi Arundale." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Institution</th><th>Fact</th></tr></thead><tbody><tr><td>Sangeet Natak Akademi, Indian National School of Dance</td><td>Delhi</td></tr><tr><td>Kalakshetra School of Dance</td><td>Founded by Rukmini Devi Arundale, the mother of modern Bharatnatyam</td></tr><tr><td>National Institute of Kathak</td><td>1964, New Delhi</td></tr><tr><td>Nehru Manipur Dance Academy</td><td>1954, Imphal</td></tr><tr><td>Govindji Nrityalaya</td><td>Manipur</td></tr><tr><td>Darpana Academy of Performing Arts</td><td>Established by Mrinalini Sarabhai and Vikram Sarabhai in 1949, Ahmedabad</td></tr><tr><td>Nalanda Nritya Kala Mahavidyalaya</td><td>Mumbai</td></tr><tr><td>National Institute of Performing Arts</td><td>Mumbai</td></tr><tr><td>Kalashram Kathak School</td><td>Established by Birju Maharaj, New Delhi</td></tr><tr><td>Kadam School of Dance and Music</td><td>Founded by Kumudini Lakhia in 1967, Ahmedabad</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/33.png" alt="Four city groups drawn as boxes, schematic and not a map. Delhi: Sangeet Natak Akademi, Na" data-caption="Dance institutions grouped by city: Delhi, Ahmedabad, Mumbai and Manipur." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-fig"><img src="images/General_Awareness/Static_GK/Classical_Dance/34.png" alt="Sangeet Natak Akademi Rabindra Bhavan Delhi photo" data-caption="The Sangeet Natak Akademi building in New Delhi, which supports the performing arts." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note trap">Two schools of Ahmedabad are easy to mix up. Darpana was founded in 1949 by the Sarabhais, and Kadam was founded in 1967 by Kumudini Lakhia.</div>
+    `
+  },
+  64: {
+    questext: "The Darpana Academy of Performing Arts, started by Mrinalini Sarabhai and Vikram Sarabhai in 1949, is in which city?",
+    options: ["Mumbai", "Delhi", "Imphal", "Ahmedabad"],
+    correct: "4",
+    exptext: "✅ Darpana Academy was established in Ahmedabad in 1949. 📌 Sarabhai means Ahmedabad. ❌ Mumbai is wrong because the Nalanda school and the National Institute of Performing Arts are there."
+  },
+  65: {
+    questext: "The Nehru Manipur Dance Academy, established in 1954, is located in which city?",
+    options: ["Imphal", "Guwahati", "Kolkata", "Mumbai"],
+    correct: "1",
+    exptext: "✅ The Nehru Manipur Dance Academy is in Imphal. 📌 The academy matches the Manipuri dance. ❌ Guwahati is wrong because it is the city of Assam."
+  },
+  66: {
+    questext: "Which Kathak school in New Delhi was established by Birju Maharaj?",
+    options: ["Kadam", "Darpana", "Kalashram", "Kalakshetra"],
+    correct: "3",
+    exptext: "✅ Birju Maharaj established Kalashram in New Delhi. 📌 Kalashram is the Maharaj school. ❌ Kalakshetra is wrong because it was founded by Rukmini Devi Arundale."
+  },
+  67: {
+    questext: "The Kadam School of Dance and Music was founded in 1967 in Ahmedabad by whom?",
+    options: ["Mrinalini Sarabhai", "Kumudini Lakhia", "Sonal Mansingh", "Protima Gauri"],
+    correct: "2",
+    exptext: "✅ Kumudini Lakhia founded Kadam in 1967. 📌 Lakhia means Kadam. ❌ Mrinalini Sarabhai is wrong because she founded Darpana with her husband."
   }
 };
 
 window.IMG_PROMPTS = Object.assign(window.IMG_PROMPTS || {}, {
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "an elegant gold-lined classical dancer silhouette in a graceful mudra pose, a lit brass oil lamp and a few jasmine flowers" },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/1.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Natya Shastra manuscript Bharata Muni illustration\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/1.png. an old Natya Shastra manuscript page or statue of Bharata Muni",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Nataraja Shiva bronze statue Tandava pose museum\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/2.png. the bronze Nataraja statue of Lord Shiva in Tandava pose",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/3.png": { t: "fig", about: "Two-column picture. Left column Lasya with label Feminine and Parvati, soft and graceful. Right column Tandava with label Masculine and Shiva, strong and energetic." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/4.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bharatanatyam dancer araimandi pose stage photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/4.png. a dancer in the half-sitting araimandi pose with hand gesture",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Rukmini Devi Arundale Kalakshetra portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/5.png. portrait of Rukmini Devi Arundale",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/6.png": { t: "fig", about: "Flow of six boxes left to right: Alarippu, Jatiswaram, Shabdam, Varnam, Padam, Tillana, with the heading Order of a Bharatanatyam recital." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/7.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kuchipudi dancer stage performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/7.png. a Kuchipudi dancer in costume on stage",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/8.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Tarangam Kuchipudi dance brass plate water pot photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/8.png. a dancer performing on the rim of a brass plate with a water pot",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/9.png": { t: "fig", about: "Simple chain: Tirtha Narayana Yati, then Siddhendra Yogi, then Brahmin boys of Kuchipudi village, then modern dancers." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mohiniyattam dancer white gold kasavu saree photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/10.png. a Mohiniyattam dancer in white and gold costume",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Vallathol Narayana Menon Kerala Kalamandalam founder portrait\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/11.png. portrait of Vallathol Narayana Menon",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/12.png": { t: "fig", about: "Comparison picture: left side Bharatanatyam sharp straight lines, right side Mohiniyattam soft curved wave lines, with labels Sharp and Fire, Smooth and Air." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/13.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kathakali performer pacha green make-up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/13.png. a Kathakali artist with green pacha face make-up and large headdress",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kathakali kathi vesham knife make-up face photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/14.png. a Kathakali villain character with kathi make-up",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/15.png": { t: "fig", about: "Five colour boxes with labels: Pacha green for noble heroes, Kathi knife for evil, Kari black for forest dwellers, Thaadi beard for special characters, Minukku radiant for women and sages." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Odissi dancer tribhanga pose stage photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/16.png. an Odissi dancer in the tribhanga three-bend pose",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/17.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Konark Sun Temple dancer sculpture photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/17.png. dancing figures carved on the Konark Sun Temple",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/18.png": { t: "fig", about: "Chart with two columns. Left: Names ending with Mohapatra. Right: Names ending with Mohanty. Heading: Surname clues for Odissi artists." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kathak dancer chakkar spin stage photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/19.png. a Kathak dancer spinning in a long flowing skirt",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/20.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Birju Maharaj Kathak performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/20.png. Birju Maharaj performing Kathak",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/21.png": { t: "fig", about: "Picture with three labels: Persian elements, Hindustani music, Thumri songs, all pointing to a central Kathak dancer." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/22.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Manipuri Ras Leela dancers barrel skirt kumil photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/22.png. Manipuri Ras Leela dancers in the barrel-shaped skirt",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pung Cholom drummers Manipur dance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/23.png. Pung Cholom drum dance of Manipur",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/24.png": { t: "fig", about: "Four-box chart. Boxes: Ras Leela with Radha and Krishna, Sankirtana with Pung drum, Jagoi and Cholom, Thang Ta martial art. Heading: Forms of Manipuri." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/25.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sattriya dancer Assam Satra performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/25.png. a Sattriya dancer in traditional Assamese silk costume",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/26.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Majuli Satra Assam monastery photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/26.png. a Satra monastery on Majuli island in Assam",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/27.png": { t: "fig", about: "Simple tree. Top: Srimanta Sankardeva. Branches: Ankiya Naat, Bhaona, Borgeet, Sattriya dance." },
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/28.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kalakshetra Foundation Chennai campus photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/28.png. the campus of Kalakshetra in Chennai",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/29.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Darpana Academy of Performing Arts Ahmedabad photo\". Download a clear, suitable photo and save it as images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/29.png. Darpana Academy building in Ahmedabad",
-  "images/General_Awareness/Art_and_Culture/Classical_Dances_Exponents/30.png": { t: "fig", about: "Map-like schematic, not a map: cities Chennai, Ahmedabad, New Delhi, Mumbai, Imphal as boxes linked to school names." }
+  "images/General_Awareness/Static_GK/Classical_Dance/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a pair of gold ghungroo anklets, a classical dancer's hand in a graceful mudra and a lit brass diya" },
+  "images/General_Awareness/Static_GK/Classical_Dance/1.png": { t: "fig", about: "Two-column comparison picture. Left column titled Classical Dance with a small temple icon and the label Fixed steps. Right column titled Folk Dance with a small village circle icon and the label No fixed steps." },
+  "images/General_Awareness/Static_GK/Classical_Dance/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian classical dancer performing on stage photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/2.png. a dancer in a classical costume on a stage",
+  "images/General_Awareness/Static_GK/Classical_Dance/3.png": { t: "fig", about: "A grid of nine boxes. Eight blue boxes labelled Bharatnatyam, Kathak, Kuchipudi, Odissi, Kathakali, Mohiniyattam, Manipuri and Sattriya. One amber box labelled Chhau. A label under the grid: 8 + 1 = 9." },
+  "images/General_Awareness/Static_GK/Classical_Dance/4.png": { t: "fig", about: "A simple tree. The root is Natya Shastra. Two branches: Nritta labelled Pure movement and Nritya labelled Movement plus expression. Two small side boxes: Lasya labelled Soft and Tandava labelled Strong." },
+  "images/General_Awareness/Static_GK/Classical_Dance/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Chhau dance mask performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/5.png. a Chhau dancer wearing a colourful mask",
+  "images/General_Awareness/Static_GK/Classical_Dance/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bharatnatyam dancer pose photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/6.png. a dancer in the typical bent-knee pose with raised hands",
+  "images/General_Awareness/Static_GK/Classical_Dance/7.png": { t: "fig", about: "A horizontal timeline with four boxes: Sadirattam in temples by devadasis, Banned in 1910, Revival by E. Krishna Iyer and Rukmini Devi Arundale, Renamed Bharatnatyam." },
+  "images/General_Awareness/Static_GK/Classical_Dance/8.png": { t: "fig", about: "Seven boxes in a row in this order: Alarippu, Jatiswaram, Shabdam, Varnam, Padam, Tillana, Mangalam. Under Alarippu write Flowers offering." },
+  "images/General_Awareness/Static_GK/Classical_Dance/9.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Rukmini Devi Arundale portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/9.png. a portrait of the founder of Kalakshetra",
+  "images/General_Awareness/Static_GK/Classical_Dance/10.png": { t: "fig", about: "A timeline of awards for Yamini Krishnamurthy with four boxes: Padma Shri 1968, Sangeet Natak Akademi Award 1977, Padma Bhushan 2001, Padma Vibhushan 2016." },
+  "images/General_Awareness/Static_GK/Classical_Dance/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kalakshetra Foundation Chennai campus photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/11.png. the campus of the dance school founded by Rukmini Devi",
+  "images/General_Awareness/Static_GK/Classical_Dance/12.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kuchipudi dancer in classical pose photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/12.png. a Kuchipudi dancer in a bright costume",
+  "images/General_Awareness/Static_GK/Classical_Dance/13.png": { t: "fig", about: "Six boxes in a row in this order: Ganesha Vandana, Jatiswaram, Shabdam, Kalapam, Padam, Tarangam. Under Tarangam write Concluding part, brass plate." },
+  "images/General_Awareness/Static_GK/Classical_Dance/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Tarangam dance on brass plate photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/14.png. a dancer balancing on the rim of a brass plate",
+  "images/General_Awareness/Static_GK/Classical_Dance/15.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Odissi dancer tribhanga pose photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/15.png. an Odissi dancer in the graceful three-bend pose",
+  "images/General_Awareness/Static_GK/Classical_Dance/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Gotipua dancers Odisha young boys photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/16.png. young boys performing the Gotipua dance",
+  "images/General_Awareness/Static_GK/Classical_Dance/17.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kathak dancer chakkar spin photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/17.png. a Kathak dancer in a fast spin",
+  "images/General_Awareness/Static_GK/Classical_Dance/18.png": { t: "fig", about: "Three boxes side by side titled Lucknow Gharana, Jaipur Gharana and Banaras Gharana. Under them the founders: Ishwari Prasad, Bhanuji Maharaj and Janaki Prasad." },
+  "images/General_Awareness/Static_GK/Classical_Dance/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Birju Maharaj Kathak legend photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/19.png. a portrait of the Kathak legend",
+  "images/General_Awareness/Static_GK/Classical_Dance/20.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mohiniyattam dancer white and gold costume photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/20.png. a dancer in a white and gold costume",
+  "images/General_Awareness/Static_GK/Classical_Dance/21.png": { t: "fig", about: "Two simple pictures side by side. Left: a smooth wavy line labelled Mohiniyattam, smooth waves. Right: a zigzag line labelled Sharp jerks, not used." },
+  "images/General_Awareness/Static_GK/Classical_Dance/22.png": { t: "fig", about: "Three boxes in a row. Box 1: Kalyanikutty Amma, major role in revival. Box 2: Vallathol Narayana Menon, ban on temple dancing repealed. Box 3: King Swathi Thirunal, Carnatic music added." },
+  "images/General_Awareness/Static_GK/Classical_Dance/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kathakali Pacha green makeup performer photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/23.png. a Kathakali dancer with green face makeup and a tall crown",
+  "images/General_Awareness/Static_GK/Classical_Dance/24.png": { t: "fig", about: "Five round face symbols in a row: Pacha (green), Kathi (green with a knife mark), Thadi (beard), Kari (black), Minukku (radiant yellow). Each is labelled with its name." },
+  "images/General_Awareness/Static_GK/Classical_Dance/25.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"five Kathakali veshams Pacha Kathi Thadi Kari Minukku photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/25.png. a collage of five Kathakali makeup types",
+  "images/General_Awareness/Static_GK/Classical_Dance/26.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Manipuri Raas Leela dancers photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/26.png. two Manipuri dancers in the cylindrical skirt costume",
+  "images/General_Awareness/Static_GK/Classical_Dance/27.png": { t: "fig", about: "Three boxes in a row. Box 1: Raas Leela, love story of Krishna and Radha. Box 2: Sankirtana, Jagoi and Cholom, with a drum. Box 3: Thang-Ta, martial art." },
+  "images/General_Awareness/Static_GK/Classical_Dance/28.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pung Cholom drum dancers Manipur photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/28.png. men dancing with the pung drum",
+  "images/General_Awareness/Static_GK/Classical_Dance/29.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sattriya dancers Assam photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/29.png. two Sattriya dancers in white and gold silk",
+  "images/General_Awareness/Static_GK/Classical_Dance/30.png": { t: "fig", about: "A fact card with four lines: Founder Srimanta Sankaradeva, Classical status 2000, Language Brajavali, Theme Lord Krishna." },
+  "images/General_Awareness/Static_GK/Classical_Dance/31.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bhaona performance Assam Sattra photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/31.png. a Bhaona play being performed at an Assam monastery",
+  "images/General_Awareness/Static_GK/Classical_Dance/32.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kalakshetra Foundation Rukmini Devi school photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/32.png. the Kalakshetra school buildings",
+  "images/General_Awareness/Static_GK/Classical_Dance/33.png": { t: "fig", about: "Four city groups drawn as boxes, schematic and not a map. Delhi: Sangeet Natak Akademi, National Institute of Kathak, Kalashram. Ahmedabad: Darpana Academy, Kadam School. Mumbai: Nalanda Nritya Kala Mahavidyalaya, National Institute of Performing Arts. Manipur: Nehru Manipur Dance Academy, Govindji Nrityalaya." },
+  "images/General_Awareness/Static_GK/Classical_Dance/34.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sangeet Natak Akademi Rabindra Bhavan Delhi photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Classical_Dance/34.png. the building of the national academy for performing arts"
 });
 
 /* CHANGE LOG
-   - Bharatanatyam: the old name Sadir and the other temple-dance names are listed together, and the Tanjore Quartet is added as extra exam information.
-   - Kuchipudi: the link to Bhagavata Mela is written as a related temple-theatre tradition of Thanjavur, because it is a separate but related tradition.
-   - Kuchipudi: Siddhendra Yogi is placed as the artist who shaped the dance after Tirtha Narayana Yati.
-   - Manipuri: the name written as Nimala Mehta is corrected to Nirmala Mehta; one unclear name (Aluna Kabuini) is left out because it could not be confirmed.
-   - Sattriya: the names Bhupen Hazarika and Monogram Dutta are left out because they could not be confirmed as Sattriya exponents.
-   - Organisations: National Institute of Performing Arts at Mumbai is written correctly as the National Centre for the Performing Arts; Nalanda Nritya Kala Mahavidyalaya is credited to Kanak Rele; Kalakshetra year 1936 and Kathak Kendra year 1964 are added.
-   - Names with initials are written in full form where possible (for example Vallathol Narayana Menon, Kottakkal Nandakumaran Nair).
+   - Removed the claim that Alarmel Valli is also an exponent of Odissi; she is a Bharatnatyam dancer of the Pandanallur style.
+   - Removed Bhupen Hazarika from the Sattriya exponents; he was a singer and composer, not a Sattriya dancer.
+   - Kalaripayattu is written as a martial art, not a martial dance.
+   - Spelling corrected: Ilango Adigal, Vempati Chinna Satyam, Aparna Satheesh, Vedantam Satyanarayana; V N Menon written in full as Vallathol Narayana Menon.
+   - The Padma Vibhushan of Birju Maharaj (1986) and the Padma Vibhushan of Kelucharan Mohapatra (2000) are kept with the correct dancer.
 */
