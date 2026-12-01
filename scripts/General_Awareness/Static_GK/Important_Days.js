@@ -416,444 +416,554 @@
   add();
 })();
 
-/* Field: General_Awareness · Subject: Static_GK · Chapter: Important_Days · 12 concept pages (+ overview) · 37 questions */
+/* Field: General_Awareness · Subject: Static_GK · Chapter: Important_Days · 12 concept pages (+ overview) · 48 questions */
 
 window.TEST_DATA = {
   1: {
     type: "concept", icon: "📅", accent: "#6366f1", pauseTimer: true,
-    title: "Class Overview — Important Days and Dates",
+    title: "Class Overview — Important Days",
     thumb: {
       image: "images/General_Awareness/Static_GK/Important_Days/thumbnail.png",
       banner: "STATIC GK 2026",
-      line1: "IMPORTANT DAYS",
-      line2: "AND DATES",
+      line1: "IMPORTANT",
+      line2: "DAYS",
       line3: "JAN TO DEC",
       badge: "FULL CLASS",
-      ribbon: "NATIONAL • INTERNATIONAL • TRICKS",
+      ribbon: "DATES • REASONS • PRACTICE",
       burst: "",
       mode: "creator"
     },
     yt: {
-      title: "Important Days and Dates Jan to Dec | Static GK | SSC CGL",
-      altTitles: ["All Important Days in One Class", "Important Days Tricks Month-wise"],
-      description: "Important days are sure marks in Static GK. In this class we go month by month and learn the national and international days with their dates and the traps.\n\n📌 IN THIS CLASS\n✅ January to December\n✅ National and international days\n✅ Practice questions\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 January\n\n👍 Like, share, subscribe.\n\n#SSCCGL #StaticGK #ImportantDays",
-      tags: ["important days", "important days and dates", "national days", "international days", "static gk", "ssc cgl static gk", "important days 2026", "days and dates", "month wise important days", "january important days", "important days tricks", "gk for competitive exams", "railway exam gk", "banking exam gk", "defence exam gk", "world days", "important dates", "days gk", "current affairs days", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "MCQ", "previous year questions", "Important Days Static_"],
-      hashtags: ["SSCCGL", "StaticGK", "ImportantDays"],
-      thumbText: "IMPORTANT DAYS AND DATES",
-      pinnedComment: "📌 Which dance did you find hardest? Write the dance and state below 👇",
-      communityPost: "📅 New class is live: Important Days and Dates, month by month. Try the questions and tell me your score! 🎯",
-      chapters: "00:00 Class overview\n00:00 Basic idea",
+      title: "Important Days of the Year Month-wise | Static GK for SSC CGL",
+      altTitles: ["All Important National and International Days in One Class", "Important Days Trick: Remember Every Date Easily"],
+      description: "Important Days come in every Staff Selection Commission exam. In this class we learn every month, one by one, with the reason behind each day so that you remember it for ever.\n\n📌 IN THIS CLASS\n✅ January to December important days\n✅ Days that fall on a weekday of a month\n✅ Practice questions with simple explanations\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 January\n\n👍 Like, share, subscribe.\n\n#SSCCGL #ImportantDays #StaticGK",
+      tags: ["important days", "important days 2026", "important days and dates", "important days static gk", "important days for ssc cgl", "important days for railways", "important days for banking", "important days for defence", "important days month wise", "important days trick", "days and dates gk", "static gk", "static gk for ssc cgl", "static gk tricks", "general awareness", "general awareness for ssc", "ssc cgl general awareness", "ssc cgl 2026", "ssc cgl static gk", "world days list", "national days of india", "united nations days", "full class"],
+      hashtags: ["SSCCGL", "ImportantDays", "StaticGK"],
+      thumbText: "IMPORTANT DAYS JAN TO DEC",
+      pinnedComment: "📌 Solve the questions and write your score below 👇",
+      communityPost: "📅 New class is live: Important Days, month by month. Try the questions and tell me your score! 🎯",
+      chapters: "00:00 Class overview\n00:00 January",
       playlist: "Static GK — Fast Track Classes"
     },
     html: `
-      <p class="cp-lead">A <u>simple month-by-month class on the important national and international days</u>. Exams ask the exact date of a day, so we learn each month in order and also the traps.</p>
+      <p class="cp-lead">A <u>simple, month-by-month class on the important national and international days</u> of the year. Every month has a few days that come again and again in exams, so we will learn the dates together with the reason behind each day.</p>
       <div class="cp-stats">
         <div class="cp-stat"><b>12</b><span>Concept pages</span></div>
-        <div class="cp-stat"><b>37</b><span>Questions</span></div>
-        <div class="cp-stat"><b>~61 min</b><span>Time needed</span></div>
+        <div class="cp-stat"><b>48</b><span>Questions</span></div>
+        <div class="cp-stat"><b>~72 min</b><span>Time needed</span></div>
       </div>
       <div class="cp-divider">Your roadmap</div>
       <ul class="cp-timeline">
-        <li><b>January and February</b><br>All the important national and international days of January and February, with the dates exams ask and the reason behind the main ones.</li>
-        <li><b>March and April</b><br>All the important national and international days of March and April, with the dates exams ask and the reason behind the main ones.</li>
-        <li><b>May and June</b><br>All the important national and international days of May and June, with the dates exams ask and the reason behind the main ones.</li>
-        <li><b>July and August</b><br>All the important national and international days of July and August, with the dates exams ask and the reason behind the main ones.</li>
-        <li><b>September and October</b><br>All the important national and international days of September and October, with the dates exams ask and the reason behind the main ones.</li>
-        <li><b>November and December</b><br>All the important national and international days of November and December, with the dates exams ask and the reason behind the main ones.</li>
+        <li><b>January</b><br>The days of youth, the army, the voters and the freedom fighters. We learn why each day is celebrated and which dates are easy to confuse.</li>
+        <li><b>February</b><br>The days of wetlands, cancer, mother language and science. We learn the famous Raman effect story and the Ramsar Convention.</li>
+        <li><b>March</b><br>The days of women, wildlife, water, forests and tuberculosis. We learn which days belong to the United Nations and which belong to India.</li>
+        <li><b>April</b><br>The days of health, heritage, the Earth and Panchayati Raj. We learn the Jallianwala Bagh story and the amendment behind Panchayati Raj.</li>
+        <li><b>May</b><br>The days of labour, nurses, the Red Cross and technology. We learn the days that fall on a weekday of the month instead of a fixed date.</li>
+        <li><b>June</b><br>The days of the environment, yoga, blood donors and statistics. We learn the story of Professor Mahalanobis.</li>
+        <li><b>July</b><br>The days of doctors, population, Kargil and tigers. We learn the Kargil Vijay story and the tiger declaration.</li>
+        <li><b>August</b><br>The days of Hiroshima, Quit India, handloom, organ donation and sports. We learn why 29 August is National Sports Day.</li>
+        <li><b>September</b><br>The days of teachers, literacy, Hindi, ozone and tourism. We learn the Montreal Protocol and the Hindi story.</li>
+        <li><b>October</b><br>The days of Gandhi, the Air Force, the girl child and national unity. We learn why 31 October is National Unity Day.</li>
+        <li><b>November</b><br>The days of state formation, Children's Day, Constitution Day and more. We learn which eight states were formed on 1 November.</li>
+        <li><b>December</b><br>The days of the Navy, human rights, Vijay Diwas and Goa Liberation. We learn the victories of 1961 and 1971.</li>
       </ul>
-      <div class="cp-note exam"><b>Why it matters:</b> Important Days is one of the most repeated topics in Static General Knowledge, and each question is a simple one-mark match of day and date.</div>
+      <div class="cp-note exam"><b>Why it matters:</b> Staff Selection Commission papers ask direct questions such as 'Which day is celebrated on this date?' every year. A clear month-wise memory of dates, themes and reasons wins these marks quickly.</div>
     `
   },
   2: {
-    type: "concept", icon: "🎆", accent: "#f97316", pauseTimer: true,
+    type: "concept", icon: "🎆", accent: "#0ea5e9", pauseTimer: true,
     title: "January",
     html: `
-      <p class="cp-lead">January holds many national days, and <u>the most asked are National Youth Day, Army Day, Voters Day and Martyrs' Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/1.png" alt="Swami Vivekananda statue National Youth Day photo" data-caption="Swami Vivekananda, whose birthday is celebrated as National Youth Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/2.png" alt="Indian Army Day parade photo" data-caption="Soldiers march at the Army Day parade in New Delhi." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>English New Year and Global Family Day</td></tr><tr><td>4</td><td>World Braille Day</td></tr><tr><td>5</td><td>National Birds Day</td></tr><tr><td>6</td><td>World War Orphans Day</td></tr><tr><td>9</td><td>Pravasi Bharatiya Divas (Non-Resident Indians Day)</td></tr><tr><td>10</td><td>World Hindi Day</td></tr><tr><td>11</td><td>Death anniversary of Lal Bahadur Shastri</td></tr><tr><td>12</td><td>National Youth Day</td></tr><tr><td>15</td><td>Army Day</td></tr><tr><td>16</td><td>National Startup Day</td></tr><tr><td>23</td><td>Birthday of Netaji Subhas Chandra Bose</td></tr><tr><td>24</td><td>National Girl Child Day</td></tr><tr><td>25</td><td>National Voters Day and National Tourism Day</td></tr><tr><td>26</td><td>International Customs Day</td></tr><tr><td>27</td><td>International Holocaust Remembrance Day</td></tr><tr><td>28</td><td>Birthday of Lala Lajpat Rai and Data Protection Day</td></tr><tr><td>30</td><td>Martyrs' Day and World Leprosy Eradication Day</td></tr><tr><td>31</td><td>International Zebra Day</td></tr></tbody></table>
-      <div class="cp-note trap">World Hindi Day is on 10 January, but Hindi Diwas is on 14 September. Questions often use both.</div>
-      <div class="cp-note exam">National Youth Day marks the birthday of Swami Vivekananda, and Army Day marks the day General K. M. Cariappa became the first Indian Commander-in-Chief in 1949.</div>
-      <div class="cp-note tip">Pravasi Bharatiya Divas, on 9 January, recalls the return of Mahatma Gandhi from South Africa in 1915.</div>
+      <p class="cp-lead">January begins the year, and its important days celebrate youth, the army, voters and our freedom fighters. <u>Learn the date first, then the reason behind it.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/1.png" alt="Army Day parade Delhi Cantonment 15 January photo" data-caption="Soldiers march on Army Day, which is held every year on 15 January." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/2.png" alt="Swami Vivekananda Chicago 1893 portrait photo" data-caption="Swami Vivekananda, whose birth anniversary is celebrated as National Youth Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Army Day is on 15 January because on that day in 1949 Field Marshal Kodandera Madappa Cariappa became the first Indian Commander-in-Chief of the Indian Army. Before him, only British officers held this post.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>9 January</td><td>Pravasi Bharatiya Diwas</td><td>Honours Non-Resident Indians; Mahatma Gandhi returned to India on this day in 1915</td></tr><tr><td>10 January</td><td>World Hindi Day</td><td>Marks the first World Hindi Conference held in Nagpur in 1975</td></tr><tr><td>12 January</td><td>National Youth Day</td><td>Birth anniversary of Swami Vivekananda, who was born in 1863</td></tr><tr><td>15 January</td><td>Army Day</td><td>Cariappa became the first Indian chief in 1949</td></tr><tr><td>16 January</td><td>National Startup Day</td><td>Celebrates new business ideas of young Indians</td></tr><tr><td>23 January</td><td>Parakram Diwas</td><td>Birth anniversary of Subhas Chandra Bose</td></tr><tr><td>24 January</td><td>National Girl Child Day</td><td>Raises awareness about the rights of girls</td></tr><tr><td>25 January</td><td>National Voters Day</td><td>The Election Commission of India was established on 25 January 1950</td></tr><tr><td>30 January</td><td>Martyrs' Day</td><td>Death anniversary of Mahatma Gandhi</td></tr></tbody></table>
+      <p class="cp-lead">Some days are easy to miss. World Braille Day is on 4 January, National Birds Day on 5 January, World War Orphans Day on 6 January and International Customs Day on 26 January. International Holocaust Remembrance Day falls on 27 January, and the birth anniversary of Lala Lajpat Rai on 28 January.</p>
+      <div class="cp-note trap">Do not mix up the two Gandhi days. Martyrs' Day on 30 January remembers his death, and Gandhi Jayanti on 2 October celebrates his birth.</div>
+      <div class="cp-note exam">Netaji's birth anniversary on 23 January is now observed as Parakram Diwas. The word "Parakram" means courage, and this is a favourite question.</div>
+      <div class="cp-mnemonic">Twelve for youth, fifteen for the army, twenty-five for the voters.</div>
     `
   },
   3: {
-    questext: "National Youth Day is observed on which date?",
-    options: ["12 January", "15 January", "23 January", "25 January"],
-    correct: "1",
-    exptext: "✅ National Youth Day is on 12 January, the birthday of Swami Vivekananda. 📌 Think of the twelfth and youth power. ❌ 23 January is tempting because it is Netaji's birthday."
+    questext: "The Indian Army celebrates Army Day every year on 15 January because on that day in 1949, an Indian officer first became the Commander-in-Chief. Who was this officer?",
+    options: ["Sam Manekshaw", "Kodandera Madappa Cariappa", "Rajendra Sinhji", "Kodandera Subayya Thimayya"],
+    correct: "2",
+    exptext: "✅ Field Marshal Kodandera Madappa Cariappa became the first Indian Commander-in-Chief on 15 January 1949. 📌 Remember: Army Day equals Cariappa. ❌ Sam Manekshaw became a Field Marshal later, but he was not the first Indian chief."
   },
   4: {
-    questext: "Army Day is observed in India on which date?",
-    options: ["26 January", "15 January", "30 January", "9 January"],
-    correct: "2",
-    exptext: "✅ Army Day is on 15 January, to honour General K. M. Cariappa, the first Indian Commander-in-Chief. 📌 15 is also the date of Independence Day in August. ❌ 26 January is tempting, but it is Republic Day."
+    questext: "National Youth Day is celebrated every year on 12 January on the birth anniversary of which person?",
+    options: ["Subhas Chandra Bose", "Lala Lajpat Rai", "Swami Vivekananda", "Lal Bahadur Shastri"],
+    correct: "3",
+    exptext: "✅ Swami Vivekananda was born on 12 January 1863, so this date is National Youth Day. 📌 Think of the word \"youth\" and the young monk. ❌ Subhas Chandra Bose is remembered on 23 January, which is a different day."
   },
   5: {
-    questext: "Consider the following statements about the days of January:\n1. Pravasi Bharatiya Divas is observed on 9 January.\n2. National Voters Day is observed on 25 January.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "3",
-    exptext: "✅ Both statements are correct. 📌 Nine is for Pravasi and twenty-five is for voters. ❌ \"Only 1\" is tempting because Pravasi Bharatiya Divas is better known."
+    questext: "Consider the following statements about important days in January:\n1. Parakram Diwas is celebrated on 23 January.\n2. Martyrs' Day is celebrated on 23 January.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "2",
+    exptext: "✅ Only statement 1 is correct. Parakram Diwas is on 23 January, while Martyrs' Day is on 30 January. 📌 Remember: 23 for Netaji, 30 for Gandhi. ❌ Statement 2 is wrong because the two dates are often confused."
   },
   6: {
-    type: "concept", icon: "📚", accent: "#e11d48", pauseTimer: true,
-    title: "February",
-    html: `
-      <p class="cp-lead">February is the month of <u>National Science Day, Mother Language Day and Coast Guard Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/3.png" alt="C. V. Raman scientist photo" data-caption="Sir C. V. Raman discovered the Raman Effect, which National Science Day remembers." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/4.png" alt="Indian Coast Guard ship photo" data-caption="An Indian Coast Guard ship sails at sea." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>Indian Coast Guard Day</td></tr><tr><td>2</td><td>World Wetlands Day</td></tr><tr><td>4</td><td>World Cancer Day</td></tr><tr><td>6</td><td>International Day of Zero Tolerance for Female Genital Mutilation</td></tr><tr><td>6 to 12</td><td>International Development Week</td></tr><tr><td>8</td><td>Safer Internet Day</td></tr><tr><td>10</td><td>National Deworming Day and World Pulses Day</td></tr><tr><td>11</td><td>World Day of the Sick and International Day of Women and Girls in Science</td></tr><tr><td>21</td><td>International Mother Language Day</td></tr><tr><td>22</td><td>World Thinking Day</td></tr><tr><td>24</td><td>Central Excise Day</td></tr><tr><td>27</td><td>World Non-Governmental Organisation Day</td></tr><tr><td>28</td><td>National Science Day</td></tr></tbody></table>
-      <div class="cp-note trap">World Wetlands Day is on 2 February because the Ramsar Convention on wetlands was signed on that date in 1971.</div>
-      <div class="cp-note exam">National Science Day, on 28 February, honours Sir C. V. Raman's discovery of the Raman Effect in 1928.</div>
-    `
+    questext: "Which of the following days is NOT celebrated in the month of January?",
+    options: ["National Voters Day", "Pravasi Bharatiya Diwas", "Army Day", "National Science Day"],
+    correct: "4",
+    exptext: "✅ National Science Day is celebrated on 28 February, not in January. 📌 Science Day belongs to the Raman effect, which was announced in February. ❌ National Voters Day on 25 January is tempting, but it is correctly placed in January."
   },
   7: {
-    questext: "National Science Day is observed on which date?",
-    options: ["21 February", "22 February", "28 February", "24 February"],
-    correct: "3",
-    exptext: "✅ National Science Day is on 28 February, for the Raman Effect. 📌 Raman found it on 28 February 1928. ❌ 21 February is tempting because it is International Mother Language Day."
+    type: "concept", icon: "🔬", accent: "#22c55e", pauseTimer: true,
+    title: "February",
+    html: `
+      <p class="cp-lead">February has the days of wetlands, cancer, mother language and science. <u>The biggest day of the month is National Science Day on 28 February.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/3.png" alt="Chilika Lake Odisha Ramsar wetland birds photo" data-caption="Chilika Lake in Odisha, a wetland protected under the Ramsar Convention." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/4.png" alt="Chandrasekhara Venkata Raman Nobel Prize physicist portrait photo" data-caption="Chandrasekhara Venkata Raman, who won the Nobel Prize in Physics in 1930." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">National Science Day is celebrated on 28 February because on that day in 1928, Sir Chandrasekhara Venkata Raman and his student Kariamanikkam Srinivasa Krishnan announced the discovery of the Raman effect. Raman received the Nobel Prize in Physics for it in 1930 and the Bharat Ratna in 1954.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 February</td><td>Indian Coast Guard Day</td><td>Celebrates the Indian Coast Guard</td></tr><tr><td>2 February</td><td>World Wetlands Day</td><td>The Ramsar Convention was adopted on this day in 1971 in Ramsar, Iran</td></tr><tr><td>4 February</td><td>World Cancer Day</td><td>Spreads awareness about cancer</td></tr><tr><td>6 February</td><td>Day of Zero Tolerance for Female Genital Mutilation</td><td>Fights a harmful practice against girls</td></tr><tr><td>10 February</td><td>World Pulses Day</td><td>Celebrates pulses such as lentils and chickpeas</td></tr><tr><td>11 February</td><td>Day of Women and Girls in Science</td><td>Encourages girls to study science</td></tr><tr><td>21 February</td><td>International Mother Language Day</td><td>Protects the languages people speak at home</td></tr><tr><td>28 February</td><td>National Science Day</td><td>Discovery of the Raman effect in 1928</td></tr></tbody></table>
+      <p class="cp-lead">Other days to know are Safer Internet Day on 8 February, World Thinking Day on 22 February, Central Excise Day on 24 February and World Non-Governmental Organisation Day on 27 February. India also aims to remove lymphatic filariasis, a disease spread by mosquitoes, by 2027.</p>
+      <div class="cp-note trap">The Ramsar Convention is named after a city in Iran, but it is about wetlands, not about a treaty on rivers or oceans.</div>
+      <div class="cp-note exam">Ask yourself "Which day belongs to a scientist?" The answer is the Raman effect on 28 February, and the Nobel Prize came two years after the 1928 discovery.</div>
+      <div class="cp-mnemonic">Second of the second month for wetlands, twenty-eighth for science.</div>
+    `
   },
   8: {
-    questext: "World Wetlands Day is observed on which date?",
-    options: ["10 February", "4 February", "8 February", "2 February"],
-    correct: "4",
-    exptext: "✅ World Wetlands Day is on 2 February. 📌 Ramsar was signed on the second day of February. ❌ 4 February is tempting because it is World Cancer Day."
+    questext: "National Science Day is celebrated on 28 February to mark the discovery of which effect?",
+    options: ["Doppler effect", "Compton effect", "Raman effect", "Hall effect"],
+    correct: "3",
+    exptext: "✅ The Raman effect was announced on 28 February 1928 by Chandrasekhara Venkata Raman. 📌 Raman equals Science Day. ❌ The Compton effect is wrong because it is linked to another physicist and another date."
   },
   9: {
-    questext: "International Mother Language Day is observed on which date?",
-    options: ["21 February", "28 February", "1 February", "22 February"],
+    questext: "World Wetlands Day is celebrated on 2 February because the Ramsar Convention was adopted in 1971 in which place?",
+    options: ["Ramsar, Iran", "Geneva, Switzerland", "Paris, France", "Kyoto, Japan"],
     correct: "1",
-    exptext: "✅ International Mother Language Day is on 21 February. 📌 Twenty-one is the day language movement martyrs are recalled. ❌ 22 February is tempting because it is World Thinking Day."
+    exptext: "✅ The convention was adopted in the Iranian city of Ramsar in 1971, which gave it its name. 📌 The city name and the treaty name are the same. ❌ Kyoto is tempting, but it is linked to the climate agreement."
   },
   10: {
-    type: "concept", icon: "🌍", accent: "#14b8a6", pauseTimer: true,
-    title: "March",
-    html: `
-      <p class="cp-lead">March days include <u>International Women's Day, World Water Day, National Safety Day and World Sparrow Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/5.png" alt="International Women's Day march photo" data-caption="Women gather at an International Women's Day event." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/6.png" alt="House sparrow bird photo" data-caption="A house sparrow, the bird that World Sparrow Day protects." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>Zero Discrimination Day</td></tr><tr><td>3</td><td>World Wildlife Day</td></tr><tr><td>4</td><td>National Safety Day</td></tr><tr><td>8</td><td>International Women's Day</td></tr><tr><td>Second Wednesday</td><td>No Smoking Day</td></tr><tr><td>10</td><td>Central Industrial Security Force Raising Day</td></tr><tr><td>14</td><td>Pi Day</td></tr><tr><td>15</td><td>World Consumer Rights Day</td></tr><tr><td>16</td><td>National Vaccination Day</td></tr><tr><td>20</td><td>International Day of Happiness and World Sparrow Day</td></tr><tr><td>21</td><td>World Forestry Day</td></tr><tr><td>22</td><td>World Water Day</td></tr><tr><td>23</td><td>World Meteorological Day</td></tr><tr><td>24</td><td>World Tuberculosis Day</td></tr></tbody></table>
-      <div class="cp-note trap">World Consumer Rights Day is on 15 March, but National Consumer Rights Day of India is on 24 December.</div>
-      <div class="cp-note exam">World Water Day is on 22 March, and World Tuberculosis Day is on 24 March, the day the tuberculosis germ was found in 1882.</div>
-    `
+    questext: "Consider the following statements about days in February:\n1. International Mother Language Day is celebrated on 21 February.\n2. World Cancer Day is celebrated on 4 March.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "2",
+    exptext: "✅ Only statement 1 is correct. World Cancer Day is on 4 February, not 4 March. 📌 Cancer Day is on the fourth day of the second month. ❌ Statement 2 is a trap, because the date is right but the month is wrong."
   },
   11: {
-    questext: "World Water Day is observed on which date?",
-    options: ["21 March", "22 March", "23 March", "24 March"],
-    correct: "2",
-    exptext: "✅ World Water Day is on 22 March. 📌 Water, Meteorological and Tuberculosis follow one by one on 22, 23 and 24. ❌ 21 March is tempting because it is World Forestry Day."
+    questext: "Which day is celebrated on 10 February to highlight the value of lentils, peas and chickpeas?",
+    options: ["World Food Day", "World Milk Day", "World Nutrition Day", "World Pulses Day"],
+    correct: "4",
+    exptext: "✅ World Pulses Day is celebrated on 10 February to spread awareness of pulses as a healthy food. 📌 Pulses are lentils, peas and chickpeas. ❌ World Food Day is on 16 October, so it is not the answer."
   },
   12: {
-    questext: "World Tuberculosis Day is observed on which date?",
-    options: ["22 March", "23 March", "24 March", "10 March"],
-    correct: "3",
-    exptext: "✅ World Tuberculosis Day is on 24 March. 📌 It follows World Meteorological Day on 23 March. ❌ 23 March is tempting because it is the next day."
+    type: "concept", icon: "🌍", accent: "#ec4899", pauseTimer: true,
+    title: "March",
+    html: `
+      <p class="cp-lead">March has many days about the planet: wildlife, forests, water and weather. <u>Most of them were started by the United Nations, so their dates are fixed and easy to learn in order.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/5.png" alt="Earth Hour city skyline lights switched off photo" data-caption="A city skyline during Earth Hour, when people switch off lights for one hour." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/6.png" alt="house sparrow male bird perched photo" data-caption="A male house sparrow, the bird remembered on World Sparrow Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Earth Hour is celebrated on the last Saturday of March, from 8:30 pm to 9:30 pm local time. People are asked to turn off non-essential lights for one hour to raise awareness about environmental issues.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 March</td><td>Zero Discrimination Day</td><td>Calls for equal treatment of every person</td></tr><tr><td>3 March</td><td>World Wildlife Day</td><td>Protects wild animals and plants</td></tr><tr><td>4 March</td><td>National Safety Day</td><td>Spreads awareness about safety at work</td></tr><tr><td>8 March</td><td>International Women's Day</td><td>Honours the achievements of women</td></tr><tr><td>10 March</td><td>Central Industrial Security Force Raising Day</td><td>Marks the raising of this force</td></tr><tr><td>14 March</td><td>Pi Day</td><td>Pi is about 3.14, so the date is 3 and 14</td></tr><tr><td>15 March</td><td>World Consumer Rights Day</td><td>Protects buyers from unfair practices</td></tr><tr><td>16 March</td><td>National Vaccination Day</td><td>Encourages vaccines for children</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>20 March</td><td>International Day of Happiness; World Sparrow Day</td><td>Two days share one date</td></tr><tr><td>21 March</td><td>International Day of Forests</td><td>Protects the forests of the world</td></tr><tr><td>22 March</td><td>World Water Day</td><td>Saves fresh water</td></tr><tr><td>23 March</td><td>World Meteorological Day</td><td>Marks the work of weather scientists</td></tr><tr><td>24 March</td><td>World Tuberculosis Day</td><td>Fights a disease of the lungs</td></tr></tbody></table>
+      <p class="cp-lead">Some days fall on a weekday of the month instead of a fixed date. No Smoking Day is on the second Wednesday of March, and Earth Hour is on the last Saturday of March.</p>
+      <div class="cp-note trap">Do not mix up 21 March and 22 March. Forests belong to 21 March, and water belongs to 22 March.</div>
+      <div class="cp-note exam">Questions often ask for the date of Earth Hour. The answer is the last Saturday of March, not a fixed date like 22 March.</div>
+      <div class="cp-mnemonic">Twenty-one trees, twenty-two taps.</div>
+    `
   },
   13: {
-    questext: "National Safety Day is observed on which date?",
-    options: ["16 March", "8 March", "14 March", "4 March"],
-    correct: "4",
-    exptext: "✅ National Safety Day is on 4 March. 📌 Safety first, and the fourth month begins soon. ❌ 16 March is tempting because it is National Vaccination Day."
+    questext: "Earth Hour, when people turn off non-essential lights for one hour, is celebrated on which day?",
+    options: ["The first Sunday of March", "The second Wednesday of March", "The last Saturday of March", "The twenty-second of March"],
+    correct: "3",
+    exptext: "✅ Earth Hour is held on the last Saturday of March from 8:30 pm to 9:30 pm local time. 📌 Remember: Last Saturday, Lights off. ❌ The second Wednesday is No Smoking Day, so it is the tempting wrong choice."
   },
   14: {
-    type: "concept", icon: "🏛️", accent: "#3b82f6", pauseTimer: true,
-    title: "April",
-    html: `
-      <p class="cp-lead">April has <u>Civil Services Day, Panchayati Raj Day, World Heritage Day and Earth Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/7.png" alt="Panchayat meeting village India photo" data-caption="Villagers attend a panchayat meeting in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/8.png" alt="Earth Day planet climate photo" data-caption="The Earth is protected on World Earth Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>Odisha Foundation Day (Utkal Divas), April Fool's Day and start of Prevention of Blindness Week</td></tr><tr><td>2</td><td>World Autism Awareness Day</td></tr><tr><td>17</td><td>World Haemophilia Day</td></tr><tr><td>18</td><td>World Heritage Day</td></tr><tr><td>21</td><td>National Civil Services Day</td></tr><tr><td>22</td><td>World Earth Day</td></tr><tr><td>24</td><td>National Panchayati Raj Day</td></tr><tr><td>25</td><td>World Malaria Day</td></tr><tr><td>26</td><td>World Intellectual Property Day</td></tr><tr><td>28</td><td>World Day for Safety and Health at Work</td></tr></tbody></table>
-      <div class="cp-note trap">Odisha was formed as a separate province on 1 April 1936, and this is celebrated as Odisha Foundation Day.</div>
-      <div class="cp-note exam">National Panchayati Raj Day on 24 April marks the 73rd Constitutional Amendment, which came into effect in 1993. Civil Services Day on 21 April honours Sardar Vallabhbhai Patel's address of 1947.</div>
-    `
+    questext: "World Water Day is celebrated every year on which date?",
+    options: ["21 March", "22 March", "23 March", "24 March"],
+    correct: "2",
+    exptext: "✅ World Water Day is on 22 March. 📌 Twenty-two taps, one for each drop saved. ❌ 21 March is the Day of Forests, and 23 March is World Meteorological Day."
   },
   15: {
-    questext: "National Panchayati Raj Day is observed on which date?",
-    options: ["24 April", "22 April", "21 April", "25 April"],
+    questext: "Consider the following statements about days in March:\n1. World Tuberculosis Day is celebrated on 24 March.\n2. Pi Day is celebrated on 14 March.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
     correct: "1",
-    exptext: "✅ National Panchayati Raj Day is on 24 April. 📌 It marks the constitutional status given to panchayats in 1993. ❌ 21 April is tempting because it is Civil Services Day."
+    exptext: "✅ Both are correct. Tuberculosis Day is on 24 March, and Pi Day is on 14 March because pi is about 3.14. 📌 Pi is 3.14, so it is 3 and 14. ❌ Choosing only one statement is the common mistake."
   },
   16: {
-    questext: "National Civil Services Day is observed on which date?",
-    options: ["24 April", "21 April", "18 April", "26 April"],
-    correct: "2",
-    exptext: "✅ National Civil Services Day is on 21 April. 📌 Remember 21 for services and 24 for panchayats. ❌ 24 April is tempting because it is also an April day for governance."
+    questext: "Which of the following days is NOT celebrated in the month of March?",
+    options: ["World Environment Day", "World Wildlife Day", "World Consumer Rights Day", "World Meteorological Day"],
+    correct: "1",
+    exptext: "✅ World Environment Day is celebrated on 5 June, not in March. 📌 Environment belongs to June, like Yoga Day. ❌ World Wildlife Day is a March day on 3 March, so it fails as the answer."
   },
   17: {
-    questext: "World Heritage Day is observed on which date?",
-    options: ["22 April", "2 April", "18 April", "25 April"],
-    correct: "3",
-    exptext: "✅ World Heritage Day is on 18 April. 📌 It is a few days before Earth Day on 22 April. ❌ 22 April is tempting because it is World Earth Day."
-  },
-  18: {
-    type: "concept", icon: "🌸", accent: "#10b981", pauseTimer: true,
-    title: "May",
+    type: "concept", icon: "🩺", accent: "#f59e0b", pauseTimer: true,
+    title: "April",
     html: `
-      <p class="cp-lead">May is a busy month with <u>Labour Day, Press Freedom Day, Technology Day and Anti-Tobacco Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/9.png" alt="May Day Labour Day rally photo" data-caption="Workers gather on International Labour Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/10.png" alt="Pokhran nuclear test site photo" data-caption="Pokhran is the site of the nuclear tests that National Technology Day remembers." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>International Labour Day, Maharashtra Day, Gujarat Day</td></tr><tr><td>3</td><td>World Press Freedom Day</td></tr><tr><td>First Tuesday</td><td>World Asthma Day</td></tr><tr><td>7</td><td>World Athletics Day</td></tr><tr><td>8</td><td>World Red Cross Day and World Thalassemia Day</td></tr><tr><td>Second Sunday</td><td>Mother's Day</td></tr><tr><td>9</td><td>Rabindranath Tagore Jayanti</td></tr><tr><td>11</td><td>National Technology Day</td></tr><tr><td>12</td><td>International Nurses Day</td></tr><tr><td>Full moon day</td><td>Buddha Jayanti or Buddha Purnima</td></tr><tr><td>17</td><td>World Telecommunication Day and World Hypertension Day</td></tr><tr><td>18</td><td>International Museum Day</td></tr><tr><td>21</td><td>National Anti-Terrorism Day and International Tea Day</td></tr><tr><td>22</td><td>International Day for Biological Diversity</td></tr><tr><td>25</td><td>World Thyroid Day</td></tr><tr><td>31</td><td>World No Tobacco Day</td></tr></tbody></table>
-      <div class="cp-note trap">Maharashtra and Gujarat were formed on 1 May 1960. Buddha Purnima is not on a fixed date, because it follows the full moon in April or May.</div>
-      <div class="cp-note exam">National Technology Day, on 11 May, marks the Pokhran nuclear tests of 1998. International Nurses Day, on 12 May, is the birthday of Florence Nightingale.</div>
+      <p class="cp-lead">April carries the days of health, heritage, the Earth and village government. <u>Three days here are asked very often: World Health Day, Jallianwala Bagh Massacre Day and Panchayati Raj Day.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/7.png" alt="Jallianwala Bagh memorial Amritsar well gate photo" data-caption="The memorial at Jallianwala Bagh in Amritsar, where the massacre of 1919 took place." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/8.png" alt="World Health Organization headquarters Geneva building photo" data-caption="The headquarters of the World Health Organization in Geneva, Switzerland." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">World Health Day is celebrated on 7 April because the World Health Organization was established on that day in 1948. National Panchayati Raj Day on 24 April remembers the Seventy-third Constitutional Amendment Act, which was passed in 1992 and gave the village panchayats constitutional status.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 April</td><td>Odisha Foundation Day</td><td>The state of Odisha was formed</td></tr><tr><td>2 April</td><td>World Autism Awareness Day</td><td>Spreads awareness about autism</td></tr><tr><td>5 April</td><td>National Maritime Day</td><td>Honours Indian sea trade</td></tr><tr><td>7 April</td><td>World Health Day</td><td>The World Health Organization was established in 1948</td></tr><tr><td>10 April</td><td>World Homoeopathy Day</td><td>Honours the birth of Samuel Hahnemann</td></tr><tr><td>13 April</td><td>Jallianwala Bagh Massacre Day</td><td>The massacre in Amritsar in 1919</td></tr><tr><td>14 April</td><td>Bhimrao Ramji Ambedkar Remembrance Day</td><td>Birth anniversary of Doctor Ambedkar</td></tr><tr><td>17 April</td><td>World Haemophilia Day</td><td>Blood does not clot due to the deficiency of certain clotting factors</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>18 April</td><td>World Heritage Day</td><td>Protects monuments and places of heritage</td></tr><tr><td>21 April</td><td>National Civil Services Day</td><td>Honours government officers</td></tr><tr><td>22 April</td><td>World Earth Day</td><td>Protects the planet</td></tr><tr><td>24 April</td><td>National Panchayati Raj Day</td><td>The Seventy-third Constitutional Amendment Act</td></tr><tr><td>25 April</td><td>World Malaria Day</td><td>Fights a disease spread by mosquitoes</td></tr><tr><td>26 April</td><td>World Intellectual Property Day</td><td>Protects inventions and creative work</td></tr><tr><td>28 April</td><td>World Day for Safety and Health at Work</td><td>Safe workplaces</td></tr></tbody></table>
+      <div class="cp-note trap">The Seventy-third Constitutional Amendment Act was passed in 1992, but it came into force on 24 April 1993. That is why the day is on 24 April.</div>
+      <div class="cp-note exam">Haemophilia is a disease in which blood does not clot properly because some clotting factors are missing.</div>
+      <div class="cp-mnemonic">Seven for health, thirteen for Jallianwala, twenty-four for the panchayats.</div>
     `
   },
+  18: {
+    questext: "World Health Day on 7 April marks the establishment of the World Health Organization in which year?",
+    options: ["1945", "1948", "1950", "1952"],
+    correct: "2",
+    exptext: "✅ The World Health Organization was established on 7 April 1948. 📌 The year 1948 is also the year after Independence. ❌ 1945 is tempting because the United Nations was founded that year, but the health body came later."
+  },
   19: {
-    questext: "National Technology Day is observed on which date?",
-    options: ["31 May", "12 May", "21 May", "11 May"],
-    correct: "4",
-    exptext: "✅ National Technology Day is on 11 May, for the Pokhran tests of 1998. 📌 Eleven May, eleven tests days. ❌ 12 May is tempting because it is International Nurses Day."
+    questext: "National Panchayati Raj Day on 24 April is linked to which Constitutional Amendment Act?",
+    options: ["Forty-second", "Forty-fourth", "Seventy-third", "Seventy-fourth"],
+    correct: "3",
+    exptext: "✅ The Seventy-third Constitutional Amendment Act gave constitutional status to village panchayats. 📌 Seventy-three for the village, seventy-four for the town. ❌ The Seventy-fourth Amendment is about municipalities, which are city bodies."
   },
   20: {
-    questext: "World No Tobacco Day is observed on which date?",
-    options: ["31 May", "21 May", "17 May", "25 May"],
-    correct: "1",
-    exptext: "✅ World No Tobacco Day is on 31 May. 📌 It is the last day of May. ❌ 21 May is tempting because it is National Anti-Terrorism Day."
+    questext: "Consider the following statements about days in April:\n1. Jallianwala Bagh Massacre Day is observed on 13 April.\n2. National Civil Services Day is observed on 24 April.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 2", "Only 1", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Only statement 1 is correct. National Civil Services Day is on 21 April, and 24 April is Panchayati Raj Day. 📌 Civil servants get 21, villages get 24. ❌ Statement 2 is a swap of two nearby dates."
   },
   21: {
-    questext: "Which state came into existence on 1 May 1960 along with Maharashtra?",
-    options: ["Goa", "Gujarat", "Karnataka", "Punjab"],
-    correct: "2",
-    exptext: "✅ Gujarat and Maharashtra were created on 1 May 1960 when the Bombay State was split. 📌 Two states, one day. ❌ Goa is tempting because it is also on the western coast, but it joined India in 1961."
+    questext: "World Haemophilia Day on 17 April is about a disease in which blood does not clot properly. What is the reason?",
+    options: ["The body lacks certain clotting factors", "The body lacks enough haemoglobin", "The body makes too many white cells", "The body lacks insulin"],
+    correct: "1",
+    exptext: "✅ In haemophilia, some clotting factors are missing, so blood does not clot properly. 📌 Think of a cut that keeps bleeding. ❌ Lack of haemoglobin is thalassemia, which is a different blood disease."
   },
   22: {
-    type: "concept", icon: "☀️", accent: "#eab308", pauseTimer: true,
-    title: "June",
+    type: "concept", icon: "🩹", accent: "#14b8a6", pauseTimer: true,
+    title: "May",
     html: `
-      <p class="cp-lead">June is the month of <u>World Environment Day, International Yoga Day and World Blood Donor Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/11.png" alt="International Yoga Day mass yoga photo" data-caption="People perform yoga together on International Yoga Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/12.png" alt="World Environment Day tree planting photo" data-caption="People plant a sapling on World Environment Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>World Milk Day</td></tr><tr><td>2</td><td>International Sex Workers' Day and Telangana Formation Day</td></tr><tr><td>3</td><td>World Bicycle Day</td></tr><tr><td>5</td><td>World Environment Day</td></tr><tr><td>7</td><td>World Food Safety Day</td></tr><tr><td>8</td><td>World Oceans Day</td></tr><tr><td>12</td><td>World Day Against Child Labour</td></tr><tr><td>14</td><td>World Blood Donor Day</td></tr><tr><td>20</td><td>World Refugee Day</td></tr><tr><td>21</td><td>International Yoga Day</td></tr><tr><td>23</td><td>International Olympic Day</td></tr><tr><td>27</td><td>Micro, Small and Medium Enterprises Day</td></tr><tr><td>29</td><td>National Statistics Day</td></tr></tbody></table>
-      <div class="cp-note trap">World Environment Day is on 5 June, and World Oceans Day is on 8 June. They are close, so read the question carefully.</div>
-      <div class="cp-note exam">International Yoga Day, on 21 June, was first held in 2015 after a proposal by India at the United Nations. Telangana became a state on 2 June 2014.</div>
+      <p class="cp-lead">May has the days of workers, nurses, technology and health. <u>Some of its days do not have a fixed date, because they fall on a weekday of the month.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/9.png" alt="Florence Nightingale portrait nurse lamp painting" data-caption="Florence Nightingale, the founder of modern nursing, who is called the Lady with the Lamp." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/10.png" alt="Rabindranath Tagore portrait white beard photo" data-caption="Rabindranath Tagore, the poet whose birth anniversary is remembered on 9 May." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">International Nurses Day is celebrated on 12 May because that is the birth date of Florence Nightingale, the founder of modern nursing. She was called the Lady with the Lamp because she walked through hospital wards at night with a lamp.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 May</td><td>International Labour Day; Maharashtra Day; Gujarat Day</td><td>Honours workers; two states were formed</td></tr><tr><td>3 May</td><td>World Press Freedom Day</td><td>Protects free news reporting</td></tr><tr><td>7 May</td><td>World Athletics Day</td><td>Celebrates track and field sports</td></tr><tr><td>8 May</td><td>World Red Cross Day; World Thalassemia Day</td><td>Thalassemia occurs when the body does not make enough haemoglobin</td></tr><tr><td>9 May</td><td>Rabindranath Tagore Jayanti</td><td>Birth anniversary of the poet</td></tr><tr><td>11 May</td><td>National Technology Day</td><td>Celebrates scientific progress</td></tr><tr><td>12 May</td><td>International Nurses Day</td><td>Birth date of Florence Nightingale</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>16 May</td><td>Buddha Jayanti or Buddha Purnima</td><td>Celebrates the birth of Gautama Buddha</td></tr><tr><td>17 May</td><td>World Telecommunication Day; World Hypertension Day</td><td>Two days share one date</td></tr><tr><td>18 May</td><td>International Museum Day</td><td>Promotes museums</td></tr><tr><td>21 May</td><td>National Anti-Terrorism Day; International Tea Day</td><td>Two days share one date</td></tr><tr><td>25 May</td><td>Thyroid Day</td><td>Spreads awareness about the thyroid gland</td></tr><tr><td>31 May</td><td>World Anti-Tobacco Day</td><td>Protects people from tobacco</td></tr></tbody></table>
+      <p class="cp-lead">Four days follow a weekday rule. World Laughter Day is on the first Sunday of May, World Asthma Day is on the first Tuesday of May, and Mother's Day is on the second Sunday of May.</p>
+      <div class="cp-note trap">Haemoglobin is the red substance in blood that carries oxygen. In thalassemia the body does not make enough of it, but in haemophilia the blood does not clot.</div>
+      <div class="cp-note exam">World Asthma Day is on the first Tuesday of May, and Mother's Day is on the second Sunday. A question may ask for the rule, not the date.</div>
+      <div class="cp-mnemonic">First Tuesday for breath, second Sunday for mother.</div>
     `
   },
   23: {
-    questext: "International Yoga Day is observed on which date?",
-    options: ["14 June", "5 June", "21 June", "23 June"],
-    correct: "3",
-    exptext: "✅ International Yoga Day is on 21 June, the longest day of the year in the north. 📌 It was first observed in 2015. ❌ 23 June is tempting because it is International Olympic Day."
+    questext: "International Nurses Day is celebrated on 12 May in honour of the birth of which person?",
+    options: ["Clara Barton", "Mother Teresa", "Sarojini Naidu", "Florence Nightingale"],
+    correct: "4",
+    exptext: "✅ Florence Nightingale was born on 12 May 1820 and is called the founder of modern nursing. 📌 Nurse and Nightingale both start with N. ❌ Mother Teresa is tempting because she served the poor, but she is not linked to this date."
   },
   24: {
-    questext: "World Blood Donor Day is observed on which date?",
-    options: ["12 June", "8 June", "20 June", "14 June"],
-    correct: "4",
-    exptext: "✅ World Blood Donor Day is on 14 June. 📌 It is the birthday of Karl Landsteiner, who found blood groups. ❌ 12 June is tempting because it is World Day Against Child Labour."
+    questext: "World Anti-Tobacco Day is celebrated every year on which date?",
+    options: ["31 May", "7 April", "5 June", "12 May"],
+    correct: "1",
+    exptext: "✅ World Anti-Tobacco Day is on 31 May. 📌 The last day of May is the day to quit. ❌ 7 April is World Health Day, which is tempting because the topic is also health."
   },
   25: {
-    questext: "Telangana Formation Day is observed on which date?",
-    options: ["2 June", "1 June", "1 November", "26 January"],
-    correct: "1",
-    exptext: "✅ Telangana became a state on 2 June 2014. 📌 It is the newest state of India. ❌ 1 November is tempting because many states were formed on that date."
-  },
-  26: {
-    type: "concept", icon: "⚔️", accent: "#ef4444", pauseTimer: true,
-    title: "July",
-    html: `
-      <p class="cp-lead">July is short on dates, but <u>Doctors' Day, Population Day and Kargil Vijay Diwas</u> are often asked.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/13.png" alt="Kargil War Memorial Dras photo" data-caption="The Kargil War Memorial at Dras honours soldiers of the 1999 war." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/14.png" alt="Bengal tiger photo" data-caption="A Bengal tiger, the animal that International Tiger Day protects." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>National Doctors' Day, National Postal Worker Day and Chartered Accountants Day</td></tr><tr><td>11</td><td>World Population Day</td></tr><tr><td>26</td><td>Kargil Vijay Diwas</td></tr><tr><td>28</td><td>World Hepatitis Day and World Nature Conservation Day</td></tr><tr><td>29</td><td>International Tiger Day</td></tr></tbody></table>
-      <div class="cp-note trap">Doctors' Day on 1 July honours Dr. Bidhan Chandra Roy, who was born and died on the same date.</div>
-      <div class="cp-note exam">Kargil Vijay Diwas, on 26 July, marks the victory in the Kargil War of 1999.</div>
-    `
-  },
-  27: {
-    questext: "Kargil Vijay Diwas is observed on which date?",
-    options: ["15 August", "26 July", "16 December", "15 January"],
-    correct: "2",
-    exptext: "✅ Kargil Vijay Diwas is on 26 July, for the victory of 1999. 📌 Kargil in July and Vijay Diwas in December are two different wars. ❌ 16 December is tempting because it is Vijay Diwas for 1971."
-  },
-  28: {
-    questext: "World Population Day is observed on which date?",
-    options: ["28 July", "1 July", "11 July", "29 July"],
-    correct: "3",
-    exptext: "✅ World Population Day is on 11 July. 📌 It was started in 1989 after the world reached five billion people. ❌ 29 July is tempting because it is International Tiger Day."
-  },
-  29: {
-    questext: "National Doctors' Day in India honours which person?",
-    options: ["Dr. B. R. Ambedkar", "Dr. S. Radhakrishnan", "Dr. A. P. J. Abdul Kalam", "Dr. Bidhan Chandra Roy"],
-    correct: "4",
-    exptext: "✅ National Doctors' Day honours Dr. Bidhan Chandra Roy. 📌 He was a physician and the Chief Minister of West Bengal. ❌ Dr. Radhakrishnan is tempting because of Teachers' Day, but that is on 5 September."
-  },
-  30: {
-    type: "concept", icon: "🇮🇳", accent: "#a855f7", pauseTimer: true,
-    title: "August",
-    html: `
-      <p class="cp-lead">August has <u>Quit India Day, Independence Day, National Sports Day and Handloom Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/15.png" alt="Hiroshima Peace Memorial photo" data-caption="The Hiroshima Peace Memorial stands for those killed by the atomic bomb." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/16.png" alt="Major Dhyan Chand hockey photo" data-caption="Major Dhyan Chand, whose birthday is celebrated as National Sports Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>6</td><td>Hiroshima Day</td></tr><tr><td>First Sunday</td><td>Friendship Day</td></tr><tr><td>7</td><td>National Handloom Day and National Javelin Day</td></tr><tr><td>8</td><td>Quit India Movement Day</td></tr><tr><td>9</td><td>Nagasaki Day and International Day of the World's Indigenous Peoples</td></tr><tr><td>12</td><td>International Youth Day and World Elephant Day</td></tr><tr><td>13</td><td>International Left-Handers Day and World Organ Donation Day</td></tr><tr><td>15</td><td>Independence Day of India</td></tr><tr><td>16</td><td>Parsi New Year</td></tr><tr><td>19</td><td>World Photography Day and World Humanitarian Day</td></tr><tr><td>20</td><td>World Mosquito Day and Sadbhavana Diwas</td></tr><tr><td>26</td><td>Women's Equality Day</td></tr><tr><td>29</td><td>National Sports Day</td></tr></tbody></table>
-      <div class="cp-note trap">The bomb of Hiroshima on 6 August 1945 was called Little Boy, and the bomb of Nagasaki on 9 August was called Fat Man.</div>
-      <div class="cp-note exam">National Sports Day, on 29 August, is the birthday of the hockey wizard Major Dhyan Chand. National Handloom Day, on 7 August, recalls the Swadeshi Movement of 1905.</div>
-    `
-  },
-  31: {
-    questext: "National Sports Day is observed on which date?",
-    options: ["29 August", "20 August", "7 August", "26 August"],
-    correct: "1",
-    exptext: "✅ National Sports Day is on 29 August, the birthday of Major Dhyan Chand. 📌 He was the hockey wizard. ❌ 7 August is tempting because it is National Javelin Day."
-  },
-  32: {
-    questext: "Quit India Movement Day is observed on which date?",
-    options: ["9 August", "8 August", "15 August", "7 August"],
-    correct: "2",
-    exptext: "✅ The Quit India Movement was launched on 8 August 1942. 📌 It began at Gowalia Tank in Mumbai. ❌ 9 August is tempting because Gandhi was arrested on that date."
-  },
-  33: {
-    questext: "Sadbhavana Diwas is observed on which date?",
-    options: ["19 August", "26 August", "20 August", "12 August"],
-    correct: "3",
-    exptext: "✅ Sadbhavana Diwas is on 20 August, the birthday of Rajiv Gandhi. 📌 It is the day of goodwill. ❌ 19 August is tempting because it is World Photography Day."
-  },
-  34: {
-    type: "concept", icon: "🍎", accent: "#84cc16", pauseTimer: true,
-    title: "September",
-    html: `
-      <p class="cp-lead">September's important dates are <u>Teachers' Day, Hindi Diwas, Engineers' Day, Ozone Day and Peace Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/17.png" alt="Sarvepalli Radhakrishnan portrait photo" data-caption="Sarvepalli Radhakrishnan, whose birthday is celebrated as Teachers' Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/18.png" alt="Ozone layer Antarctica NASA photo" data-caption="The ozone layer is protected through World Ozone Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1 to 7</td><td>National Nutrition Week</td></tr><tr><td>5</td><td>International Day of Charity and Teachers' Day in India</td></tr><tr><td>8</td><td>International Literacy Day</td></tr><tr><td>10</td><td>World Suicide Prevention Day</td></tr><tr><td>14</td><td>World First Aid Day and Hindi Diwas</td></tr><tr><td>15</td><td>Engineers' Day in India and International Day of Democracy</td></tr><tr><td>16</td><td>World Ozone Day</td></tr><tr><td>21</td><td>International Day of Peace and World Alzheimer's Day</td></tr><tr><td>22</td><td>Rose Day (Welfare of Cancer Patients) and World Rhino Day</td></tr><tr><td>27</td><td>World Tourism Day</td></tr><tr><td>Last Thursday</td><td>World Maritime Day</td></tr></tbody></table>
-      <div class="cp-note trap">Hindi Diwas is on 14 September, because Hindi was accepted as the official language in 1949. World Hindi Day is on 10 January.</div>
-      <div class="cp-note exam">Teachers' Day, on 5 September, is the birthday of Dr. Sarvepalli Radhakrishnan, and Engineers' Day, on 15 September, is the birthday of Sir M. Visvesvaraya.</div>
-    `
-  },
-  35: {
-    questext: "Teachers' Day is celebrated in India on which date?",
-    options: ["15 September", "5 October", "14 September", "5 September"],
-    correct: "4",
-    exptext: "✅ Teachers' Day is on 5 September, the birthday of Dr. Sarvepalli Radhakrishnan. 📌 World Teachers' Day is on 5 October. ❌ 5 October is tempting because it is the international date."
-  },
-  36: {
-    questext: "Engineers' Day in India is observed on which date?",
-    options: ["15 September", "14 September", "16 September", "5 September"],
-    correct: "1",
-    exptext: "✅ Engineers' Day is on 15 September, to honour Sir M. Visvesvaraya. 📌 It comes the day after Hindi Diwas. ❌ 14 September is tempting because it is Hindi Diwas."
-  },
-  37: {
-    questext: "Consider the following statements about the days of September:\n1. World Ozone Day is observed on 16 September.\n2. International Day of Peace is observed on 21 September.\nWhich of the statements given above is correct?",
+    questext: "Consider the following statements about days in May:\n1. World Red Cross Day and World Thalassemia Day are both celebrated on 8 May.\n2. Mother's Day is celebrated on the second Sunday of May.\nWhich of the statements given above is correct?",
     options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
     correct: "3",
-    exptext: "✅ Both statements are correct. 📌 Ozone is on 16 and Peace is on 21. ❌ \"Only 1\" is tempting because the ozone date is better known."
+    exptext: "✅ Both statements are correct. Two health days share 8 May, and Mother's Day follows the second Sunday rule. 📌 Eight is for the Red Cross. ❌ Choosing only one statement is the common mistake."
   },
-  38: {
-    type: "concept", icon: "🕊️", accent: "#06b6d4", pauseTimer: true,
-    title: "October",
+  26: {
+    questext: "World Asthma Day is celebrated on which day of May?",
+    options: ["The first Sunday", "The first Tuesday", "The second Sunday", "The last Thursday"],
+    correct: "2",
+    exptext: "✅ World Asthma Day is on the first Tuesday of May. 📌 Tuesday, take a breath. ❌ The first Sunday is World Laughter Day, which is tempting because both are early in the month."
+  },
+  27: {
+    type: "concept", icon: "🧘", accent: "#84cc16", pauseTimer: true,
+    title: "June",
     html: `
-      <p class="cp-lead">October holds <u>Gandhi Jayanti, Air Force Day, United Nations Day and National Unity Day</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/19.png" alt="Mahatma Gandhi portrait photo" data-caption="Mahatma Gandhi, whose birthday is celebrated on 2 October." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/20.png" alt="Statue of Unity Gujarat photo" data-caption="The Statue of Unity honours Sardar Vallabhbhai Patel, whose birthday is National Unity Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>International Day of Older Persons</td></tr><tr><td>2</td><td>Gandhi Jayanti and International Day of Non-Violence</td></tr><tr><td>5</td><td>World Teachers' Day</td></tr><tr><td>8</td><td>Indian Air Force Day</td></tr><tr><td>9</td><td>World Postal Day</td></tr><tr><td>10</td><td>World Mental Health Day</td></tr><tr><td>11</td><td>International Day of the Girl Child</td></tr><tr><td>13</td><td>International Day for Disaster Risk Reduction</td></tr><tr><td>16</td><td>World Food Day</td></tr><tr><td>17</td><td>International Day for the Eradication of Poverty</td></tr><tr><td>20</td><td>World Statistics Day</td></tr><tr><td>24</td><td>United Nations Day and World Development Information Day</td></tr><tr><td>30</td><td>World Thrift Day</td></tr><tr><td>31</td><td>National Unity Day and Halloween Day</td></tr></tbody></table>
-      <div class="cp-note trap">World Teachers' Day is on 5 October, but India's Teachers' Day is on 5 September.</div>
-      <div class="cp-note exam">National Unity Day, on 31 October, is the birthday of Sardar Vallabhbhai Patel. Indian Air Force Day, on 8 October, marks the founding in 1932.</div>
+      <p class="cp-lead">June is the month of the environment, yoga, oceans and blood donors. <u>Learn the dates in order, starting with the Environment Day on 5 June.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/11.png" alt="International Yoga Day mass yoga session India photo" data-caption="A mass yoga session on International Yoga Day, which is celebrated on 21 June." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/12.png" alt="Prasanta Chandra Mahalanobis statistician portrait photo" data-caption="Prasanta Chandra Mahalanobis, whose birth anniversary is National Statistics Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">International Yoga Day on 21 June was declared by the United Nations in 2014 and was first celebrated in 2015. National Statistics Day on 29 June is the birth anniversary of Prasanta Chandra Mahalanobis, who is called the father of Indian statistics.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 June</td><td>World Milk Day</td><td>Celebrates milk as a food</td></tr><tr><td>2 June</td><td>Telangana Formation Day; International Sex Workers' Day</td><td>The state of Telangana was formed in 2014</td></tr><tr><td>5 June</td><td>World Environment Day</td><td>Protects nature</td></tr><tr><td>7 June</td><td>World Food Safety Day</td><td>Safe and clean food</td></tr><tr><td>8 June</td><td>World Oceans Day</td><td>Protects the oceans</td></tr><tr><td>12 June</td><td>World Day Against Child Labour</td><td>Stops work by children</td></tr><tr><td>14 June</td><td>World Blood Donor Day</td><td>Thanks the people who give blood</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>20 June</td><td>World Refugee Day</td><td>Supports people who had to leave their homes</td></tr><tr><td>21 June</td><td>International Yoga Day</td><td>Declared by the United Nations in 2014</td></tr><tr><td>23 June</td><td>International Olympic Day</td><td>Promotes sport</td></tr><tr><td>27 June</td><td>Micro, Small and Medium-sized Enterprises Day</td><td>Supports small business</td></tr><tr><td>29 June</td><td>National Statistics Day</td><td>Birth anniversary of Prasanta Chandra Mahalanobis</td></tr></tbody></table>
+      <div class="cp-note trap">Do not mix up 20 June and 21 June. Refugees are on 20 June, and yoga is on 21 June.</div>
+      <div class="cp-note exam">Yoga Day is on 21 June, the longest day of the year in the northern half of the world. That helps to remember the date.</div>
+      <div class="cp-mnemonic">Five for the Earth, twenty-one for the yoga mat.</div>
     `
   },
-  39: {
-    questext: "Indian Air Force Day is observed on which date?",
-    options: ["15 January", "8 October", "4 December", "9 October"],
+  28: {
+    questext: "World Environment Day is celebrated every year on which date?",
+    options: ["5 May", "21 June", "14 June", "5 June"],
+    correct: "4",
+    exptext: "✅ World Environment Day is celebrated on 5 June. 📌 Think of five fingers on a tree. ❌ 21 June is tempting because it is also a June day, but it belongs to yoga."
+  },
+  29: {
+    questext: "National Statistics Day on 29 June is celebrated on the birth anniversary of which scientist?",
+    options: ["Prasanta Chandra Mahalanobis", "Srinivasa Ramanujan", "Satyendra Nath Bose", "Harish-Chandra"],
+    correct: "1",
+    exptext: "✅ Prasanta Chandra Mahalanobis was born on 29 June 1893 and is called the father of Indian statistics. 📌 Mahalanobis equals Statistics. ❌ Srinivasa Ramanujan is tempting because he is linked to mathematics, but his day is 22 December."
+  },
+  30: {
+    questext: "Consider the following statements about days in June:\n1. Telangana Formation Day is celebrated on 2 June.\n2. International Yoga Day is celebrated on 22 June.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
     correct: "2",
-    exptext: "✅ Air Force Day is on 8 October, to mark the force founded in 1932. 📌 Eight for the eighth of October. ❌ 4 December is tempting because it is Navy Day."
+    exptext: "✅ Only statement 1 is correct. Yoga Day is on 21 June, not 22 June. 📌 Yoga on the twenty-first, water on 22 March. ❌ Statement 2 changes one number, which is a typical trap."
+  },
+  31: {
+    questext: "Which of the following days is NOT celebrated in the month of June?",
+    options: ["World Oceans Day", "World Refugee Day", "World Population Day", "World Food Safety Day"],
+    correct: "3",
+    exptext: "✅ World Population Day is celebrated on 11 July. 📌 Population comes in July with the doctors. ❌ World Refugee Day is a June day on 20 June, so it cannot be the answer."
+  },
+  32: {
+    type: "concept", icon: "🐅", accent: "#f97316", pauseTimer: true,
+    title: "July",
+    html: `
+      <p class="cp-lead">July has the days of doctors, population, the Kargil heroes and tigers. <u>Each of these four big days has a clear story, so learn the story and the date will follow.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/13.png" alt="Kargil War Memorial Dras Ladakh photo" data-caption="The Kargil War Memorial at Dras, built to honour the soldiers of 1999." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/14.png" alt="Bengal tiger in forest photo" data-caption="A Bengal tiger, the animal remembered on International Tiger Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Kargil Vijay Diwas on 26 July marks India's victory in the Kargil War of 1999. International Tiger Day on 29 July remembers the Saint Petersburg Declaration on Tiger Conservation, which was made on 29 July 2010 to raise awareness about tigers and the efforts to protect them.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 July</td><td>National Doctors' Day; National Postal Worker Day; Chartered Accountants Day</td><td>Three days share one date</td></tr><tr><td>11 July</td><td>World Population Day</td><td>The world population reached 5 billion on this day in 1987</td></tr><tr><td>26 July</td><td>Kargil Vijay Diwas</td><td>India won the Kargil War in 1999</td></tr><tr><td>28 July</td><td>World Hepatitis Day; Nature Conservation Day</td><td>Two days share one date</td></tr><tr><td>29 July</td><td>International Tiger Day</td><td>Saint Petersburg Declaration on Tiger Conservation, 2010</td></tr></tbody></table>
+      <div class="cp-note trap">World Population Day is on 11 July because the world reached 5 billion people in 1987. The number is 5 billion, not 6 billion, and the year is 1987.</div>
+      <div class="cp-note exam">Questions often ask about the Kargil year. The answer is 1999, and the war was fought in the mountains of Ladakh.</div>
+      <div class="cp-mnemonic">One for doctors, eleven for people, twenty-six for Kargil.</div>
+    `
+  },
+  33: {
+    questext: "Kargil Vijay Diwas is celebrated on 26 July to mark the victory of India in the Kargil War in which year?",
+    options: ["1962", "1965", "1971", "1999"],
+    correct: "4",
+    exptext: "✅ The Kargil War was fought in 1999, and India won it by 26 July. 📌 Kargil came at the end of the century. ❌ 1971 is tempting because it was the victory over Pakistan that created Bangladesh, but that was a different war."
+  },
+  34: {
+    questext: "World Population Day on 11 July marks the day on which the world population reached 5 billion in which year?",
+    options: ["1967", "1977", "1997", "1987"],
+    correct: "4",
+    exptext: "✅ The world reached 5 billion people on 11 July 1987. 📌 Remember: 5 billion in 1987. ❌ 1997 is tempting because it is close, but the number was reached a decade earlier."
+  },
+  35: {
+    questext: "Consider the following statements about days in July:\n1. National Doctors' Day is celebrated on 1 July.\n2. International Tiger Day is celebrated on 29 July.\nWhich of the statements given above is correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Both are correct. Doctors' Day falls on 1 July, and Tiger Day falls on 29 July. 📌 July begins with doctors and ends with tigers. ❌ Choosing only one statement is the common mistake."
+  },
+  36: {
+    questext: "Which of the following days is NOT celebrated in the month of July?",
+    options: ["Kargil Vijay Diwas", "National Sports Day", "World Hepatitis Day", "International Tiger Day"],
+    correct: "2",
+    exptext: "✅ National Sports Day is celebrated on 29 August. 📌 Sports come in August with Major Dhyan Chand. ❌ World Hepatitis Day on 28 July is a July day, so it is not the answer."
+  },
+  37: {
+    type: "concept", icon: "💥", accent: "#ef4444", pauseTimer: true,
+    title: "August",
+    html: `
+      <p class="cp-lead">August is a month of remembrance. It holds the atomic bomb days, the Quit India Movement, Independence Day and National Sports Day. <u>Many questions ask which bomb fell on which city.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/15.png" alt="Hiroshima Atomic Bomb Dome memorial photo" data-caption="The Atomic Bomb Dome in Hiroshima, which stands as a memorial of the bombing of 1945." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/16.png" alt="Major Dhyan Chand hockey player statue photo" data-caption="A statue of Major Dhyan Chand, the hockey wizard whose birth anniversary is National Sports Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Hiroshima Day is on 6 August because on that day in 1945 an atomic bomb named Little Boy was dropped on Hiroshima in Japan. Nagasaki Day is on 9 August because on that day an atomic bomb named Fat Man was dropped on Nagasaki in Japan.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>6 August</td><td>Hiroshima Day</td><td>The bomb named Little Boy was dropped in 1945</td></tr><tr><td>7 August</td><td>National Handloom Day</td><td>Supports weavers</td></tr><tr><td>8 August</td><td>Quit India Movement Day</td><td>The Quit India Movement began in 1942</td></tr><tr><td>9 August</td><td>Nagasaki Day; International Day of the World's Indigenous Peoples</td><td>The bomb named Fat Man was dropped in 1945</td></tr><tr><td>12 August</td><td>International Youth Day; World Elephant Day</td><td>Two days share one date</td></tr><tr><td>13 August</td><td>World Organ Donation Day</td><td>Encourages people to donate organs</td></tr><tr><td>15 August</td><td>Independence Day of India; National Mourning Day of Bangladesh</td><td>Two countries remember on one date</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>16 August</td><td>Parsi New Year (Nowruz)</td><td>The new year of the Parsi community</td></tr><tr><td>19 August</td><td>World Humanitarian Day</td><td>Honours aid workers</td></tr><tr><td>20 August</td><td>World Mosquito Day; Sadbhavana Diwas</td><td>Two days share one date</td></tr><tr><td>26 August</td><td>Women's Equality Day</td><td>Marks equal rights for women</td></tr><tr><td>29 August</td><td>National Sports Day</td><td>Birth anniversary of Major Dhyan Chand</td></tr></tbody></table>
+      <p class="cp-lead">Friendship Day is celebrated on the first Sunday of August, so its date changes every year.</p>
+      <div class="cp-note trap">Do not swap the two bombs. Little Boy fell on Hiroshima on 6 August, and Fat Man fell on Nagasaki on 9 August.</div>
+      <div class="cp-note exam">Sadbhavana Diwas on 20 August is the birth anniversary of Rajiv Gandhi, and it often appears together with World Mosquito Day.</div>
+      <div class="cp-mnemonic">Hiroshima first, the little boy first; Nagasaki next, the fat man next.</div>
+    `
+  },
+  38: {
+    questext: "The atomic bomb dropped on Nagasaki on 9 August 1945 was named",
+    options: ["Fat Man", "Little Boy", "Trinity", "Gadget"],
+    correct: "1",
+    exptext: "✅ The bomb dropped on Nagasaki was named Fat Man. 📌 Little Boy came first on Hiroshima, and Fat Man came second on Nagasaki. ❌ Little Boy is the tempting wrong option because it was the first bomb."
+  },
+  39: {
+    questext: "National Sports Day on 29 August is celebrated on the birth anniversary of which sportsperson?",
+    options: ["Milkha Singh", "Pullela Gopichand", "Major Dhyan Chand", "Abhinav Bindra"],
+    correct: "3",
+    exptext: "✅ Major Dhyan Chand was born on 29 August 1905, and he is remembered as the hockey wizard. 📌 Dhyan Chand equals hockey equals Sports Day. ❌ Milkha Singh is tempting because he is a famous runner, but he is not linked to this date."
   },
   40: {
-    questext: "National Unity Day is observed on the birthday of which leader?",
-    options: ["Jawaharlal Nehru", "Mahatma Gandhi", "Sardar Vallabhbhai Patel", "Subhas Chandra Bose"],
-    correct: "3",
-    exptext: "✅ National Unity Day, on 31 October, honours Sardar Patel. 📌 He united the princely states. ❌ Jawaharlal Nehru is tempting because Children's Day is also in the end of the year."
+    questext: "Consider the following statements about days in August:\n1. Hiroshima Day is celebrated on 9 August.\n2. Nagasaki Day is celebrated on 6 August.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "4",
+    exptext: "✅ Neither is correct. Hiroshima Day is on 6 August, and Nagasaki Day is on 9 August. 📌 Hiroshima comes first, so it gets the earlier date. ❌ Both statements swap the dates, which is a favourite trap."
   },
   41: {
-    questext: "United Nations Day is observed on which date?",
-    options: ["31 October", "24 September", "10 October", "24 October"],
-    correct: "4",
-    exptext: "✅ United Nations Day is on 24 October, for the charter that came into force in 1945. 📌 The twenty-fourth of October. ❌ 31 October is tempting because it is National Unity Day."
+    questext: "National Handloom Day, which supports the weavers of India, is celebrated on which date?",
+    options: ["6 August", "7 August", "8 August", "9 August"],
+    correct: "2",
+    exptext: "✅ National Handloom Day is celebrated on 7 August. 📌 Seven threads for the loom. ❌ 8 August is Quit India Movement Day, so it is the tempting wrong choice."
   },
   42: {
-    type: "concept", icon: "🧒", accent: "#0d9488", pauseTimer: true,
-    title: "November",
+    type: "concept", icon: "🍎", accent: "#8b5cf6", pauseTimer: true,
+    title: "September",
     html: `
-      <p class="cp-lead">November is the month of <u>Children's Day, Education Day, Constitution Day and the formation of many states</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/21.png" alt="Jawaharlal Nehru with children photo" data-caption="Jawaharlal Nehru, whose birthday is celebrated as Children's Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/22.png" alt="Constitution of India Samvidhan Sadan photo" data-caption="The Constitution of India was adopted on 26 November 1949." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>State formation day of Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Haryana, Punjab, Chhattisgarh and Madhya Pradesh</td></tr><tr><td>6</td><td>International Day for Preventing the Exploitation of the Environment in War and Armed Conflict</td></tr><tr><td>7</td><td>Infant Protection Day and National Cancer Awareness Day</td></tr><tr><td>11</td><td>National Education Day</td></tr><tr><td>12</td><td>World Pneumonia Day</td></tr><tr><td>14</td><td>World Diabetes Day and Children's Day</td></tr><tr><td>19</td><td>International Men's Day, World Toilet Day and National Integration Day</td></tr><tr><td>25</td><td>International Day for the Elimination of Violence against Women</td></tr><tr><td>26</td><td>Constitution Day of India</td></tr><tr><td>29</td><td>International Day of Solidarity with the Palestinian People</td></tr></tbody></table>
-      <div class="cp-note trap">Tamil Nadu, Karnataka and Kerala celebrate 1 November as their state day, but each reached its present form at a different time.</div>
-      <div class="cp-note exam">National Education Day, on 11 November, is the birthday of Maulana Abul Kalam Azad. Constitution Day, on 26 November, marks the adoption of the Constitution in 1949.</div>
+      <p class="cp-lead">September has the days of teachers, literacy, Hindi, the ozone layer and tourism. <u>Two days are especially important: Teachers' Day and World Ozone Day.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/17.png" alt="Sarvepalli Radhakrishnan portrait second President of India photo" data-caption="Sarvepalli Radhakrishnan, whose birth anniversary is celebrated as Teachers' Day in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/18.png" alt="ozone hole Antarctica satellite image" data-caption="A satellite picture of the ozone hole above Antarctica." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Teachers' Day is on 5 September because that is the birth anniversary of Doctor Sarvepalli Radhakrishnan, the teacher who later became the President of India. World Ozone Day is on 16 September because the Montreal Protocol was signed on that day in 1987 at Montreal in Canada to protect the ozone layer.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 to 7 September</td><td>National Nutrition Week</td><td>Spreads awareness about healthy food</td></tr><tr><td>5 September</td><td>International Day of Charity; Teachers' Day</td><td>Birth anniversary of Sarvepalli Radhakrishnan</td></tr><tr><td>8 September</td><td>International Literacy Day</td><td>Promotes reading and writing</td></tr><tr><td>10 September</td><td>World Suicide Prevention Day</td><td>Spreads awareness and care</td></tr><tr><td>14 September</td><td>Hindi Diwas</td><td>Hindi was adopted as an official language of India in 1949</td></tr><tr><td>15 September</td><td>Engineer's Day in India; International Day of Democracy</td><td>Two days share one date</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>16 September</td><td>World Ozone Day</td><td>The Montreal Protocol was signed in 1987</td></tr><tr><td>21 September</td><td>International Day of Peace; World Alzheimer's Day</td><td>Two days share one date</td></tr><tr><td>22 September</td><td>Rose Day; World Rhino Day</td><td>Rose Day is for the welfare of cancer patients</td></tr><tr><td>27 September</td><td>World Tourism Day</td><td>Promotes travel</td></tr></tbody></table>
+      <p class="cp-lead">Two days follow a weekday rule. World First Aid Day is on the second Saturday of September, and World Maritime Day is on the last Thursday of September.</p>
+      <div class="cp-note trap">The 1987 agreement is the Montreal Protocol, not the Kyoto Protocol. Kyoto is about climate change, and Montreal is about the ozone layer.</div>
+      <div class="cp-note exam">Hindi Diwas is on 14 September because Hindi was adopted as an official language of India on 14 September 1949, and the Constitution came into force later in 1950.</div>
+      <div class="cp-mnemonic">Teachers on the fifth, Hindi on the fourteenth, ozone on the sixteenth.</div>
     `
   },
   43: {
-    questext: "Children's Day is observed in India on which date?",
-    options: ["14 November", "26 November", "11 November", "19 November"],
+    questext: "Teachers' Day in India is celebrated on 5 September on the birth anniversary of which person?",
+    options: ["Sarvepalli Radhakrishnan", "Rajendra Prasad", "Zakir Husain", "Jawaharlal Nehru"],
     correct: "1",
-    exptext: "✅ Children's Day is on 14 November, the birthday of Jawaharlal Nehru. 📌 Chacha Nehru loved children. ❌ 19 November is tempting because it is National Integration Day."
+    exptext: "✅ Sarvepalli Radhakrishnan was born on 5 September 1888, and he was a great teacher before he became the President. 📌 Radhakrishnan equals Teachers. ❌ Jawaharlal Nehru is tempting because his birth anniversary is Children's Day on 14 November."
   },
   44: {
-    questext: "Constitution Day of India is observed on which date?",
-    options: ["26 January", "26 November", "25 January", "14 November"],
-    correct: "2",
-    exptext: "✅ Constitution Day is on 26 November, for the adoption of the Constitution in 1949. 📌 The Constitution came into force on 26 January 1950. ❌ 26 January is tempting because it is Republic Day."
+    questext: "World Ozone Day on 16 September marks the signing of which agreement in 1987 to protect the ozone layer?",
+    options: ["Kyoto Protocol", "Vienna Convention", "Paris Agreement", "Montreal Protocol"],
+    correct: "4",
+    exptext: "✅ The Montreal Protocol was signed in 1987 to stop the use of substances that harm the ozone layer. 📌 Montreal equals ozone. ❌ The Vienna Convention is tempting because it is also about ozone, but it came earlier, in 1985."
   },
   45: {
-    questext: "National Education Day honours which leader?",
-    options: ["Rajendra Prasad", "Dr. Sarvepalli Radhakrishnan", "Maulana Abul Kalam Azad", "Zakir Husain"],
-    correct: "3",
-    exptext: "✅ National Education Day, on 11 November, honours Maulana Abul Kalam Azad. 📌 He was the first Education Minister. ❌ Dr. Radhakrishnan is tempting because of Teachers' Day."
+    questext: "Consider the following statements about days in September:\n1. Hindi Diwas is celebrated on 14 September.\n2. Hindi was adopted as an official language of India in 1949.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "1",
+    exptext: "✅ Both are correct. Hindi was adopted in 1949, and Hindi Diwas is celebrated on 14 September. 📌 The year 1949 is the year Hindi Diwas began. ❌ Choosing only one statement is the common mistake."
   },
   46: {
-    type: "concept", icon: "🎄", accent: "#be123c", pauseTimer: true,
-    title: "December",
-    html: `
-      <p class="cp-lead">December is full of <u>Navy Day, Armed Forces Flag Day, Human Rights Day, Vijay Diwas and Kisan Diwas</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/23.png" alt="Indian Navy warship photo" data-caption="An Indian Navy warship sails on the sea." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/24.png" alt="Chaudhary Charan Singh farmer Kisan Diwas photo" data-caption="Chaudhary Charan Singh, whose birthday is celebrated as Kisan Diwas." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <table><thead><tr><th>Date</th><th>Day</th></tr></thead><tbody><tr><td>1</td><td>World AIDS Day</td></tr><tr><td>2</td><td>National Pollution Control Day, World Computer Literacy Day and International Day for the Abolition of Slavery</td></tr><tr><td>3</td><td>International Day of Persons with Disabilities</td></tr><tr><td>4</td><td>Indian Navy Day</td></tr><tr><td>5</td><td>International Volunteer Day and World Soil Day</td></tr><tr><td>7</td><td>Armed Forces Flag Day and International Civil Aviation Day</td></tr><tr><td>9</td><td>International Anti-Corruption Day</td></tr><tr><td>10</td><td>Human Rights Day</td></tr><tr><td>11</td><td>International Mountain Day</td></tr><tr><td>14</td><td>National Energy Conservation Day</td></tr><tr><td>16</td><td>Vijay Diwas</td></tr><tr><td>18</td><td>Minorities Rights Day in India and International Migrants Day</td></tr><tr><td>19</td><td>Goa Liberation Day</td></tr><tr><td>20</td><td>International Human Solidarity Day</td></tr><tr><td>22</td><td>National Mathematics Day</td></tr><tr><td>23</td><td>Kisan Diwas</td></tr><tr><td>24</td><td>National Consumer Rights Day</td></tr><tr><td>25</td><td>National Good Governance Day in memory of Atal Bihari Vajpayee's birthday</td></tr><tr><td>26</td><td>Veer Bal Diwas</td></tr><tr><td>31</td><td>New Year's Eve</td></tr></tbody></table>
-      <div class="cp-note trap">Vijay Diwas on 16 December marks the 1971 victory over Pakistan, while Kargil Vijay Diwas is on 26 July.</div>
-      <div class="cp-note exam">Goa was freed from Portuguese rule on 19 December 1961. National Mathematics Day, on 22 December, is the birthday of Srinivasa Ramanujan.</div>
-    `
+    questext: "World Tourism Day is celebrated every year on which date?",
+    options: ["22 September", "21 September", "16 September", "27 September"],
+    correct: "4",
+    exptext: "✅ World Tourism Day is on 27 September. 📌 Think of a holiday on the twenty-seventh. ❌ 22 September is tempting because it is Rose Day and World Rhino Day, which are different days."
   },
   47: {
-    questext: "Indian Navy Day is observed on which date?",
-    options: ["16 December", "8 October", "7 December", "4 December"],
-    correct: "4",
-    exptext: "✅ Navy Day is on 4 December, for the attack on Karachi harbour in 1971. 📌 Navy is four, four December. ❌ 7 December is tempting because it is Armed Forces Flag Day."
+    type: "concept", icon: "🕊️", accent: "#06b6d4", pauseTimer: true,
+    title: "October",
+    html: `
+      <p class="cp-lead">October holds the days of Gandhi, the Air Force, the girl child and national unity. <u>Learn these as a group of four big days: 2 October, 8 October, 24 October and 31 October.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/19.png" alt="Statue of Unity Sardar Vallabhbhai Patel Gujarat photo" data-caption="The Statue of Unity in Gujarat, built to honour Sardar Vallabhbhai Patel." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/20.png" alt="Indian Air Force Day flypast fighter jets photo" data-caption="Fighter jets of the Indian Air Force in formation on Air Force Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Rashtriya Ekta Diwas, also called National Unity Day, is on 31 October because that is the birth anniversary of Sardar Vallabhbhai Patel, the first Home Minister of India. He joined the many princely states into one India.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 October</td><td>International Day of Older Persons</td><td>Honours old people</td></tr><tr><td>2 October</td><td>Gandhi Jayanti; International Day of Non-Violence</td><td>Birth anniversary of Mahatma Gandhi</td></tr><tr><td>5 October</td><td>World Teachers' Day</td><td>Honours teachers across the world</td></tr><tr><td>8 October</td><td>Indian Air Force Day</td><td>Celebrates the Indian Air Force</td></tr><tr><td>9 October</td><td>World Postal Day</td><td>Marks the work of the post</td></tr><tr><td>10 October</td><td>World Mental Health Day</td><td>Spreads awareness about the mind</td></tr><tr><td>11 October</td><td>International Day of the Girl Child</td><td>Protects the rights of girls</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>13 October</td><td>International Day for Disaster Risk Reduction</td><td>Prepares people for disasters</td></tr><tr><td>17 October</td><td>International Day for the Eradication of Poverty</td><td>Fights poverty</td></tr><tr><td>20 October</td><td>World Statistics Day</td><td>Marks the value of data</td></tr><tr><td>24 October</td><td>United Nations Day; World Development Information Day</td><td>The United Nations came into being in 1945</td></tr><tr><td>31 October</td><td>Rashtriya Ekta Diwas</td><td>Birth anniversary of Sardar Vallabhbhai Patel</td></tr></tbody></table>
+      <div class="cp-note trap">World Teachers' Day is on 5 October, but Teachers' Day in India is on 5 September. Only the month is different.</div>
+      <div class="cp-note exam">Gandhi Jayanti on 2 October is also the International Day of Non-Violence, which the United Nations declared in 2007.</div>
+      <div class="cp-mnemonic">Gandhi on the second, Air Force on the eighth, Patel on the thirty-first.</div>
+    `
   },
   48: {
-    questext: "National Mathematics Day honours which mathematician?",
-    options: ["Srinivasa Ramanujan", "Aryabhata", "Brahmagupta", "Bhaskara"],
+    questext: "National Unity Day on 31 October is celebrated on the birth anniversary of which leader?",
+    options: ["Sardar Vallabhbhai Patel", "Jawaharlal Nehru", "Subhas Chandra Bose", "Bhagat Singh"],
     correct: "1",
-    exptext: "✅ National Mathematics Day, on 22 December, is the birthday of Srinivasa Ramanujan. 📌 Ramanujan was born in 1887. ❌ Aryabhata is tempting because he is also a famous mathematician, but he has no national day."
+    exptext: "✅ Sardar Vallabhbhai Patel was born on 31 October 1875 and was the first Home Minister of India. 📌 Patel joined the states, so he is the man of unity. ❌ Jawaharlal Nehru is tempting because he was the first Prime Minister, not the first Home Minister."
   },
   49: {
-    questext: "Kisan Diwas is observed on the birthday of which leader?",
-    options: ["Lal Bahadur Shastri", "Charan Singh", "Atal Bihari Vajpayee", "Rajiv Gandhi"],
-    correct: "2",
-    exptext: "✅ Kisan Diwas, on 23 December, is the birthday of Chaudhary Charan Singh. 📌 He was a leader of farmers. ❌ Atal Bihari Vajpayee is tempting because his birthday is on 25 December, as Good Governance Day."
+    questext: "Indian Air Force Day is celebrated every year on which date?",
+    options: ["15 October", "1 October", "8 November", "8 October"],
+    correct: "4",
+    exptext: "✅ Indian Air Force Day is celebrated on 8 October. 📌 Eight is the shape of a loop in the sky. ❌ 1 October is tempting because it is also an October date, but it belongs to Older Persons."
   },
   50: {
-    questext: "Goa Liberation Day is observed on which date?",
-    options: ["26 December", "16 December", "19 December", "18 December"],
+    questext: "Consider the following statements:\n1. World Teachers' Day is celebrated on 5 October.\n2. Teachers' Day in India is celebrated on 5 October.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "2",
+    exptext: "✅ Only statement 1 is correct. Teachers' Day in India is on 5 September. 📌 The world is in October, India is in September. ❌ Statement 2 is wrong because the month is wrong."
+  },
+  51: {
+    questext: "United Nations Day is celebrated every year on which date?",
+    options: ["31 October", "2 October", "24 October", "1 October"],
     correct: "3",
-    exptext: "✅ Goa Liberation Day is on 19 December, for the freedom from Portuguese rule in 1961. 📌 Operation Vijay freed Goa. ❌ 16 December is tempting because it is Vijay Diwas for the 1971 war."
+    exptext: "✅ United Nations Day is on 24 October, because the organisation came into being on that day in 1945. 📌 Twenty-four for the world body. ❌ 2 October is tempting because it is also a day of peace, but it is the birth anniversary of Gandhi."
+  },
+  52: {
+    type: "concept", icon: "📜", accent: "#d946ef", pauseTimer: true,
+    title: "November",
+    html: `
+      <p class="cp-lead">November has the days of state formation, children, education and the Constitution. <u>The two biggest days are Children's Day on 14 November and Constitution Day on 26 November.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/21.png" alt="Jawaharlal Nehru with children photo" data-caption="Jawaharlal Nehru with children, whose birth anniversary is Children's Day." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/22.png" alt="Samvidhan Sadan Constitution Hall Parliament photo" data-caption="The Constitution Hall in New Delhi, where the Constitution of India was adopted." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Constitution Day is on 26 November because the Constitution of India was adopted on 26 November 1949. It came into force later, on 26 January 1950, which is Republic Day.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 November</td><td>Formation Day of eight states</td><td>Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Punjab, Haryana, Chhattisgarh and Madhya Pradesh</td></tr><tr><td>6 November</td><td>International Day for Preventing the Exploitation of the Environment in War and Armed Conflict</td><td>Protects nature during war</td></tr><tr><td>7 November</td><td>Infant Protection Day; National Cancer Awareness Day</td><td>Two days share one date</td></tr><tr><td>11 November</td><td>National Education Day</td><td>Birth anniversary of Maulana Abul Kalam Azad</td></tr><tr><td>14 November</td><td>World Diabetes Day; Children's Day</td><td>Children's Day honours Jawaharlal Nehru</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>19 November</td><td>International Men's Day; World Toilet Day; National Integration Day</td><td>National Integration Day honours the birth anniversary of Indira Gandhi</td></tr><tr><td>25 November</td><td>International Day for the Elimination of Violence against Women</td><td>Ends violence against women</td></tr><tr><td>26 November</td><td>Constitution Day</td><td>The Constitution of India was adopted in 1949</td></tr><tr><td>29 November</td><td>International Day of Solidarity with the Palestinian People</td><td>Supports the Palestinian people</td></tr></tbody></table>
+      <div class="cp-note trap">The Constitution was adopted on 26 November 1949 but came into force on 26 January 1950. Do not mix up the two years.</div>
+      <div class="cp-note exam">Remember the eight states of 1 November by their regions: four in the south, two in the north and two in the centre.</div>
+      <div class="cp-mnemonic">Fourteen for children, twenty-six for the Constitution.</div>
+    `
+  },
+  53: {
+    questext: "Constitution Day on 26 November marks the day on which the Constitution of India was adopted in which year?",
+    options: ["1946", "1947", "1950", "1949"],
+    correct: "4",
+    exptext: "✅ The Constitution of India was adopted on 26 November 1949. 📌 Adopted in 1949, enforced in 1950. ❌ 1950 is tempting because that is the year it came into force, which is celebrated as Republic Day."
+  },
+  54: {
+    questext: "Children's Day on 14 November is celebrated on the birth anniversary of which person?",
+    options: ["Jawaharlal Nehru", "Mahatma Gandhi", "Sardar Vallabhbhai Patel", "Maulana Abul Kalam Azad"],
+    correct: "1",
+    exptext: "✅ Jawaharlal Nehru was born on 14 November 1889 and loved children. 📌 Nehru is Chacha Nehru for children. ❌ Maulana Abul Kalam Azad is tempting because his day, National Education Day, is on 11 November."
+  },
+  55: {
+    questext: "Consider the following statements about days in November:\n1. World Diabetes Day and Children's Day are both celebrated on 14 November.\n2. International Men's Day is celebrated on 19 December.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "2",
+    exptext: "✅ Only statement 1 is correct. International Men's Day is celebrated on 19 November, not in December. 📌 The nineteenth of November has three days. ❌ Statement 2 is a trap because the date is right but the month is wrong."
+  },
+  56: {
+    questext: "Which of the following states was NOT formed on 1 November?",
+    options: ["Kerala", "Haryana", "Gujarat", "Karnataka"],
+    correct: "3",
+    exptext: "✅ Gujarat was formed on 1 May 1960, which is why 1 May is Gujarat Day. 📌 Gujarat equals May. ❌ Haryana is tempting because it is a newer state, but it was formed on 1 November 1966."
+  },
+  57: {
+    type: "concept", icon: "⚓", accent: "#3b82f6", pauseTimer: true,
+    title: "December",
+    html: `
+      <p class="cp-lead">December has the days of the Navy, human rights, the victory of 1971 and the liberation of Goa. <u>The two most asked dates are 16 December for Vijay Diwas and 19 December for Goa Liberation Day.</u></p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/23.png" alt="Instrument of Surrender 1971 Dhaka Pakistan Army signing photo" data-caption="The surrender of the Pakistani army in Dhaka on 16 December 1971." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Important_Days/24.png" alt="Goa Liberation Day Panaji celebration photo" data-caption="Goa celebrates its liberation from Portuguese rule every year on 19 December." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">Vijay Diwas is on 16 December because on that day in 1971 India won the war against Pakistan, and Bangladesh came into being. Goa Liberation Day is on 19 December because on that day in 1961, Operation Vijay freed Goa, Daman and Diu from Portuguese rule.</p>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>1 December</td><td>World AIDS Day</td><td>Spreads awareness about the disease</td></tr><tr><td>2 December</td><td>National Pollution Control Day; International Day for the Abolition of Slavery</td><td>Two days share one date</td></tr><tr><td>3 December</td><td>International Day of Persons with Disabilities</td><td>Supports people with disabilities</td></tr><tr><td>4 December</td><td>Indian Navy Day</td><td>Honours the Indian Navy</td></tr><tr><td>5 December</td><td>International Volunteer Day; World Soil Day</td><td>Two days share one date</td></tr><tr><td>7 December</td><td>Armed Forces Flag Day; International Civil Aviation Day</td><td>Two days share one date</td></tr><tr><td>9 December</td><td>International Anti-Corruption Day</td><td>Fights bribery</td></tr></tbody></table>
+      <table><thead><tr><th>Date</th><th>Day</th><th>Reason or fact</th></tr></thead><tbody><tr><td>10 December</td><td>Human Rights Day</td><td>Marks human rights for all</td></tr><tr><td>11 December</td><td>International Mountain Day</td><td>Protects mountains</td></tr><tr><td>14 December</td><td>National Energy Conservation Day</td><td>Saves energy</td></tr><tr><td>16 December</td><td>Vijay Diwas</td><td>India won the war of 1971</td></tr><tr><td>18 December</td><td>Minorities Rights Day in India; International Migrants Day</td><td>Two days share one date</td></tr><tr><td>19 December</td><td>Goa Liberation Day</td><td>Operation Vijay in 1961</td></tr><tr><td>20 December</td><td>International Human Solidarity Day</td><td>Unity of all people</td></tr><tr><td>22 December</td><td>National Mathematics Day</td><td>Birth anniversary of Srinivasa Ramanujan</td></tr><tr><td>23 December</td><td>Kisan Diwas</td><td>Honours farmers</td></tr><tr><td>24 December</td><td>National Consumer Rights Day</td><td>Protects buyers</td></tr><tr><td>25 December</td><td>National Good Governance Day</td><td>Birth anniversary of Atal Bihari Vajpayee, who was born in 1924</td></tr><tr><td>26 December</td><td>Veer Bal Diwas</td><td>Honours the four sons of Guru Gobind Singh</td></tr></tbody></table>
+      <div class="cp-note trap">Do not mix up Vijay Diwas on 16 December, which is about the war of 1971, with Kargil Vijay Diwas on 26 July, which is about 1999.</div>
+      <div class="cp-note exam">Operation Vijay in 1961 freed Goa, Daman and Diu from Portuguese rule, and the same word "Vijay" is used for the Kargil operation too.</div>
+      <div class="cp-mnemonic">Sixteen for the victory of 1971, nineteen for Goa, twenty-two for Ramanujan.</div>
+    `
+  },
+  58: {
+    questext: "Vijay Diwas on 16 December commemorates the victory of India over Pakistan in which year?",
+    options: ["1971", "1965", "1962", "1999"],
+    correct: "1",
+    exptext: "✅ The war ended on 16 December 1971, and Bangladesh came into being. 📌 Seventy-one on the sixteenth. ❌ 1999 is tempting because of Kargil Vijay Diwas, but that day is 26 July."
+  },
+  59: {
+    questext: "Goa Liberation Day is celebrated every year on which date?",
+    options: ["16 December", "18 December", "20 December", "19 December"],
+    correct: "4",
+    exptext: "✅ Goa was freed from Portuguese rule through Operation Vijay on 19 December 1961. 📌 Nineteen for Goa. ❌ 16 December is tempting because it is Vijay Diwas, but it belongs to the war of 1971."
+  },
+  60: {
+    questext: "Consider the following statements about days in December:\n1. National Mathematics Day is celebrated on 22 December.\n2. National Consumer Rights Day is celebrated on 23 December.\nWhich of the statements given above is correct?",
+    options: ["Both 1 and 2", "Only 1", "Only 2", "Neither 1 nor 2"],
+    correct: "2",
+    exptext: "✅ Only statement 1 is correct. National Consumer Rights Day is on 24 December, and 23 December is Kisan Diwas. 📌 Consumer on twenty-four, farmer on twenty-three. ❌ Statement 2 is a trap because the dates are next to each other."
+  },
+  61: {
+    questext: "Veer Bal Diwas on 26 December honours the extraordinary sacrifices of the four sons of which Sikh Guru?",
+    options: ["Guru Nanak", "Guru Arjan", "Guru Gobind Singh", "Guru Tegh Bahadur"],
+    correct: "3",
+    exptext: "✅ Veer Bal Diwas honours the four sons of Guru Gobind Singh. 📌 Veer means brave and Bal means child. ❌ Guru Tegh Bahadur is tempting because he was Guru Gobind Singh's father, but the day is about the sons."
   }
 };
 
 window.IMG_PROMPTS = Object.assign(window.IMG_PROMPTS || {}, {
-  "images/General_Awareness/Static_GK/Important_Days/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a clean calendar page with a gold ring binding, a small globe and a subtle Indian flag ribbon" },
-  "images/General_Awareness/Static_GK/Important_Days/1.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Swami Vivekananda statue National Youth Day photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/1.png. a statue of Swami Vivekananda",
-  "images/General_Awareness/Static_GK/Important_Days/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian Army Day parade photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/2.png. soldiers at the Army Day parade",
-  "images/General_Awareness/Static_GK/Important_Days/3.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"C. V. Raman scientist photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/3.png. Sir C. V. Raman",
-  "images/General_Awareness/Static_GK/Important_Days/4.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian Coast Guard ship photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/4.png. a Coast Guard ship",
-  "images/General_Awareness/Static_GK/Important_Days/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"International Women's Day march photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/5.png. women at an International Women's Day event",
-  "images/General_Awareness/Static_GK/Important_Days/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"House sparrow bird photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/6.png. a house sparrow",
-  "images/General_Awareness/Static_GK/Important_Days/7.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Panchayat meeting village India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/7.png. a village panchayat meeting",
-  "images/General_Awareness/Static_GK/Important_Days/8.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Earth Day planet climate photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/8.png. the Earth from space",
-  "images/General_Awareness/Static_GK/Important_Days/9.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"May Day Labour Day rally photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/9.png. workers at a Labour Day rally",
-  "images/General_Awareness/Static_GK/Important_Days/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pokhran nuclear test site photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/10.png. a monument at Pokhran",
-  "images/General_Awareness/Static_GK/Important_Days/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"International Yoga Day mass yoga photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/11.png. people doing yoga together",
-  "images/General_Awareness/Static_GK/Important_Days/12.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"World Environment Day tree planting photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/12.png. people planting a tree",
-  "images/General_Awareness/Static_GK/Important_Days/13.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kargil War Memorial Dras photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/13.png. the Kargil War Memorial",
-  "images/General_Awareness/Static_GK/Important_Days/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bengal tiger photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/14.png. a Bengal tiger",
-  "images/General_Awareness/Static_GK/Important_Days/15.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Hiroshima Peace Memorial photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/15.png. the Hiroshima Peace Memorial",
-  "images/General_Awareness/Static_GK/Important_Days/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Major Dhyan Chand hockey photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/16.png. Major Dhyan Chand",
-  "images/General_Awareness/Static_GK/Important_Days/17.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sarvepalli Radhakrishnan portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/17.png. Sarvepalli Radhakrishnan",
-  "images/General_Awareness/Static_GK/Important_Days/18.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ozone layer Antarctica NASA photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/18.png. the ozone hole",
-  "images/General_Awareness/Static_GK/Important_Days/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mahatma Gandhi portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/19.png. Mahatma Gandhi",
-  "images/General_Awareness/Static_GK/Important_Days/20.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Statue of Unity Gujarat photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/20.png. the Statue of Unity",
-  "images/General_Awareness/Static_GK/Important_Days/21.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Jawaharlal Nehru with children photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/21.png. Jawaharlal Nehru with children",
-  "images/General_Awareness/Static_GK/Important_Days/22.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Constitution of India Samvidhan Sadan photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/22.png. the Constitution of India",
-  "images/General_Awareness/Static_GK/Important_Days/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian Navy warship photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/23.png. an Indian Navy warship",
-  "images/General_Awareness/Static_GK/Important_Days/24.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Chaudhary Charan Singh farmer Kisan Diwas photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/24.png. Chaudhary Charan Singh"
+  "images/General_Awareness/Static_GK/Important_Days/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "an elegant gold-lined wall calendar, a small globe, and a tricolour ribbon" },
+  "images/General_Awareness/Static_GK/Important_Days/1.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Army Day parade Delhi Cantonment 15 January photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/1.png. a parade of soldiers on Army Day",
+  "images/General_Awareness/Static_GK/Important_Days/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Swami Vivekananda Chicago 1893 portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/2.png. the famous portrait of Swami Vivekananda",
+  "images/General_Awareness/Static_GK/Important_Days/3.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Chilika Lake Odisha Ramsar wetland birds photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/3.png. a large wetland with birds",
+  "images/General_Awareness/Static_GK/Important_Days/4.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Chandrasekhara Venkata Raman Nobel Prize physicist portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/4.png. the portrait of the scientist",
+  "images/General_Awareness/Static_GK/Important_Days/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Earth Hour city skyline lights switched off photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/5.png. a city skyline with lights turned off",
+  "images/General_Awareness/Static_GK/Important_Days/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"house sparrow male bird perched photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/6.png. a house sparrow on a branch",
+  "images/General_Awareness/Static_GK/Important_Days/7.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Jallianwala Bagh memorial Amritsar well gate photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/7.png. the memorial garden in Amritsar",
+  "images/General_Awareness/Static_GK/Important_Days/8.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"World Health Organization headquarters Geneva building photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/8.png. the headquarters building",
+  "images/General_Awareness/Static_GK/Important_Days/9.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Florence Nightingale portrait nurse lamp painting\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/9.png. the nurse who carried a lamp",
+  "images/General_Awareness/Static_GK/Important_Days/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Rabindranath Tagore portrait white beard photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/10.png. the poet in his old age",
+  "images/General_Awareness/Static_GK/Important_Days/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"International Yoga Day mass yoga session India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/11.png. thousands of people doing yoga together",
+  "images/General_Awareness/Static_GK/Important_Days/12.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Prasanta Chandra Mahalanobis statistician portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/12.png. the portrait of the statistician",
+  "images/General_Awareness/Static_GK/Important_Days/13.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kargil War Memorial Dras Ladakh photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/13.png. the memorial at Dras",
+  "images/General_Awareness/Static_GK/Important_Days/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bengal tiger in forest photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/14.png. a tiger standing in a forest",
+  "images/General_Awareness/Static_GK/Important_Days/15.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Hiroshima Atomic Bomb Dome memorial photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/15.png. the bombed building in Hiroshima",
+  "images/General_Awareness/Static_GK/Important_Days/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Major Dhyan Chand hockey player statue photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/16.png. the statue of the hockey player",
+  "images/General_Awareness/Static_GK/Important_Days/17.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sarvepalli Radhakrishnan portrait second President of India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/17.png. the portrait of the teacher and President",
+  "images/General_Awareness/Static_GK/Important_Days/18.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"ozone hole Antarctica satellite image\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/18.png. a satellite picture of the ozone layer",
+  "images/General_Awareness/Static_GK/Important_Days/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Statue of Unity Sardar Vallabhbhai Patel Gujarat photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/19.png. the tall statue of Sardar Patel",
+  "images/General_Awareness/Static_GK/Important_Days/20.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian Air Force Day flypast fighter jets photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/20.png. fighter jets flying in formation",
+  "images/General_Awareness/Static_GK/Important_Days/21.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Jawaharlal Nehru with children photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/21.png. the first Prime Minister with children",
+  "images/General_Awareness/Static_GK/Important_Days/22.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Samvidhan Sadan Constitution Hall Parliament photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/22.png. the old Parliament building",
+  "images/General_Awareness/Static_GK/Important_Days/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Instrument of Surrender 1971 Dhaka Pakistan Army signing photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/23.png. the signing of the surrender document",
+  "images/General_Awareness/Static_GK/Important_Days/24.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Goa Liberation Day Panaji celebration photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Important_Days/24.png. a celebration in Goa"
 });
 
 /* CHANGE LOG
-   - National Tourism Day is written for 25 January (the map shows International Tourism Day).
-   - Buddha Purnima is shown on the full moon day because its date changes each year (the map gives 16 May).
-   - The Nagasaki bomb is named Fat Man (the map has Fat Boy).
-   - World Maritime Day is written only as the last Thursday of September.
-   - National Integration Day is placed on 19 November, which is the correct date (the map shows it under December).
-   - National Mourning Day of Bangladesh is left out because it was removed in 2024.
+   - January 10: World Hindi Day marks the first World Hindi Conference held in Nagpur in 1975. The earlier claim linking it to a speech at the United Nations General Assembly in 1949 was removed. Hindi was adopted as the official language of India on 14 September 1949.
+   - December 25: Atal Bihari Vajpayee was born in 1924, not 1954 as printed earlier.
+   - September 16: the 1987 agreement is the Montreal Protocol on Substances that Deplete the Ozone Layer, not a convention. The Vienna Convention is the earlier 1985 agreement.
+   - September 14: World First Aid Day is on the second Saturday of September, so it is not a fixed date.
+   - January 30: World Leprosy Eradication Day is observed in India on 30 January, which is also Martyrs' Day.
+   - December and November: National Integration Day, in honour of the birth anniversary of Indira Gandhi, is celebrated on 19 November and not 19 December. Goa Liberation Day is on 19 December.
 */

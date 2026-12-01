@@ -166,7 +166,9 @@ const PORTAL_DATA = [
           { name: "4. Musical Instruments", file: "General_Awareness/Static_GK/Musical_Instruments" },
           { name: "5. Gharanas", file: "General_Awareness/Static_GK/Gharanas" },
           { name: "6. Important Days", file: "General_Awareness/Static_GK/Important_Days" },
-          { name: "7. Festivals of India", file: "General_Awareness/Static_GK/Festivals_of_India" }
+          { name: "7. Festivals of India", file: "General_Awareness/Static_GK/Festivals_of_India" },
+          { name: "8. Books and Authors", file: "General_Awareness/Static_GK/Books_and_Authors" },
+          { name: "9. Sports", file: "General_Awareness/Static_GK/Sports" },
         ]
       }
     ]

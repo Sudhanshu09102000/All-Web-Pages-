@@ -416,535 +416,633 @@
   add();
 })();
 
-/* Field: General_Awareness · Subject: Static_GK · Chapter: Musical_Instruments · 20 concept pages (+ overview) · 31 questions */
+/* Field: General_Awareness · Subject: Static_GK · Chapter: Musical_Instruments · 24 concept pages (+ overview) · 46 questions */
 
 window.TEST_DATA = {
   1: {
-    type: "concept", icon: "🎵", accent: "#6366f1", pauseTimer: true,
-    title: "Class Overview — Musical Instruments and Musicians",
+    type: "concept", icon: "🎶", accent: "#6366f1", pauseTimer: true,
+    title: "Class Overview — Musical Instruments of India",
     thumb: {
       image: "images/General_Awareness/Static_GK/Musical_Instruments/thumbnail.png",
       banner: "STATIC GK 2026",
-      line1: "MUSICAL",
-      line2: "INSTRUMENTS",
-      line3: "MASTERS AND AWARDS",
+      line1: "MUSICAL INSTRUMENTS",
+      line2: "INSTRUMENT + ARTIST",
+      line3: "ALL PAIRS + MCQ",
       badge: "FULL CLASS",
       ribbon: "SITAR • TABLA • FLUTE • SHEHNAI",
       burst: "",
       mode: "creator"
     },
     yt: {
-      title: "Musical Instruments and Musicians | Static GK for SSC CGL",
-      altTitles: ["Instrument and Musician Match Trick", "Indian Classical Instruments in One Class"],
-      description: "Instrument and musician questions are sure marks in Static GK. In this class we learn each instrument, its great masters and the awards linked with them, with the traps exams use.\n\n📌 IN THIS CLASS\n✅ Four classes of instruments\n✅ Sitar, tabla, flute, shehnai and more\n✅ Awards and Grammy facts\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 Classification\n\n👍 Like, share, subscribe.\n\n#SSCCGL #StaticGK #MusicalInstruments",
-      tags: ["musical instruments", "indian musical instruments", "instruments and musicians", "static gk", "ssc cgl static gk", "ravi shankar sitar", "zakir hussain tabla", "bismillah khan shehnai", "hariprasad chaurasia", "santoor", "sarod", "tantu vadya", "sushir vadya", "avanaddha vadya", "ghana vadya", "art and culture", "gk for competitive exams", "railway exam gk", "banking exam gk", "defence exam gk", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "MCQ", "previous year questions", "Musical Instrumen"],
-      hashtags: ["SSCCGL", "StaticGK", "MusicalInstruments"],
-      thumbText: "INSTRUMENTS AND MUSICIANS",
-      pinnedComment: "📌 Which dance did you find hardest? Write the dance and state below 👇",
-      communityPost: "🎵 New class is live: Musical Instruments and Musicians. Try the questions and tell me your score! 🎯",
-      chapters: "00:00 Class overview\n00:00 Basic idea",
-      playlist: "Static GK — Fast Track Classes"
+      title: "Musical Instruments of India Complete Chapter | Static GK for SSC CGL",
+      altTitles: ["Instrument and Artist Pairs Trick for SSC CGL", "Indian Musical Instruments and Exponents in One Class"],
+      description: "Musical Instruments is a favourite Static GK topic. In this class we learn the four types of Indian instruments and match every instrument with its famous players, awards and Grammys, in simple words.\n\n📌 IN THIS CLASS\n✅ Four types of instruments from the Natya Shastra\n✅ String, wind and percussion instruments\n✅ Famous artists, awards and Grammys\n✅ Practice questions with explanations\n\n⏱️ CHAPTERS\n00:00 Class overview\n\n👍 Like, share, subscribe.\n\n#SSCCGL #MusicalInstruments #StaticGK",
+      tags: ["musical instruments of india", "ssc cgl static gk", "sitar sarod santoor", "tabla zakir hussain", "bismillah khan shehnai", "static gk music", "instrument artist pairs", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "MCQ", "previous year questions", "exam preparation", "important questions", "concept class", "one shot", "static GK", "ical Instruments Static_GK Mus", "l Instruments Static_GK Musica", "nstruments Static_GK Musical I", "ruments Static_GK Musical Inst", "Musical Instrumen"],
+      hashtags: ["SSCCGL", "MusicalInstruments", "StaticGK"],
+      thumbText: "MUSICAL INSTRUMENTS",
+      pinnedComment: "📌 Solve the questions and write your answers below 👇",
+      communityPost: "🎶 New class is live: Musical Instruments of India with all famous artists. Try the questions and tell me your score! 🎯",
+      chapters: "00:00 Class overview",
+      playlist: "Static GK — Full Chapter Classes"
     },
     html: `
-      <p class="cp-lead">A <u>simple class on the musical instruments of India and the great musicians linked with each</u>. Exams ask which musician plays which instrument, and which award or album he or she won.</p>
+      <p class="cp-lead">A <u>simple, step-by-step class on the musical instruments of India</u> and the great artists who played them. We learn the four types of instruments, then each instrument one by one.</p>
       <div class="cp-stats">
-        <div class="cp-stat"><b>20</b><span>Concept pages</span></div>
-        <div class="cp-stat"><b>31</b><span>Questions</span></div>
-        <div class="cp-stat"><b>~71 min</b><span>Time needed</span></div>
+        <div class="cp-stat"><b>24</b><span>Concept pages</span></div>
+        <div class="cp-stat"><b>46</b><span>Questions</span></div>
+        <div class="cp-stat"><b>~94 min</b><span>Time needed</span></div>
       </div>
       <div class="cp-divider">Your roadmap</div>
       <ul class="cp-timeline">
-        <li><b>Classification</b><br>The four groups of instruments and the Indian and scientific names of each.</li>
-        <li><b>String instruments</b><br>Sitar, sarod, sarangi, veena, Rudra Veena, violin, surbahar, guitar and Mohan Veena, with the masters of each.</li>
-        <li><b>Wind instruments</b><br>Flute, shehnai, nadaswaram and harmonium, with famous players and awards.</li>
-        <li><b>Percussion instruments</b><br>Tabla, pakhawaj, mridangam, ghatam and drums, with their masters.</li>
-        <li><b>Awards and albums</b><br>Bharat Ratna, Padma awards and Grammy awards that exams link with these musicians.</li>
+        <li><b>Types of Musical Instruments of India</b><br>How the Natya Shastra divides all instruments into four types, and which instruments belong to each type.</li>
+        <li><b>Percussion and Traditional Instruments</b><br>Idiophones and membranophones, and four traditional instruments from Rajasthan, Madhya Pradesh, Manipur and Assam.</li>
+        <li><b>String Instruments</b><br>Sitar, Sarod, Santoor, Sarangi, Veena, Violin, Guitar and others, with the famous players of each.</li>
+        <li><b>Wind Instruments</b><br>Flute, Shehnai, Nadaswaram and Harmonium, and the artists who made them famous.</li>
+        <li><b>Percussion Instruments</b><br>Tabla, Pakhawaj, Mridangam, Ghatam and Drums, with their best-known players.</li>
+        <li><b>Practice</b><br>Questions after every topic, each with a short explanation in plain words.</li>
       </ul>
-      <div class="cp-note exam"><b>Why it matters:</b> Questions on musicians and instruments appear often in Static General Knowledge, and they are easy marks once the pair of person and instrument is learnt.</div>
+      <div class="cp-note exam"><b>Why it matters:</b> Staff Selection Commission papers often ask which artist is linked to which instrument, and which award or Grammy they won. Learning the pairs once saves many marks.</div>
     `
   },
   2: {
-    type: "concept", icon: "🎼", accent: "#4f46e5", pauseTimer: true,
-    title: "Classification of Musical Instruments",
+    type: "concept", icon: "🎼", accent: "#ef4444", pauseTimer: true,
+    title: "Types of Musical Instruments of India",
     html: `
-      <p class="cp-lead">Indian music divides all instruments into <u>four groups, depending on how the sound is made</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/1.png" alt="Four boxes: Tantu Vadya (string, chordophone), Sushir Vadya (wind, aerophone), Avanaddha V" data-caption="The four classes of instruments, with their Indian and scientific names." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/2.png" alt="Indian classical instruments sitar tabla flute shehnai photo" data-caption="Indian instruments such as the sitar, tabla and flute belong to different classes." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>This system comes from the old Sanskrit text on drama, the Natya Shastra. Each group has an Indian name and a scientific name. A sitar makes sound from a vibrating string, a flute from vibrating air, a tabla from a stretched skin, and a bell or cymbal from its own solid body.</p>
-      <table><thead><tr><th>Indian name</th><th>Scientific name</th><th>Sound comes from</th><th>Example</th></tr></thead><tbody><tr><td>Tantu Vadya</td><td>Chordophone</td><td>Vibrating strings</td><td>Sitar, sarod, veena</td></tr><tr><td>Sushir Vadya</td><td>Aerophone</td><td>Vibrating air</td><td>Flute, shehnai</td></tr><tr><td>Avanaddha Vadya</td><td>Membranophone</td><td>Stretched animal skin that is struck</td><td>Tabla, mridangam</td></tr><tr><td>Ghana Vadya</td><td>Idiophone</td><td>The solid body itself, when struck</td><td>Ghatam, cymbals</td></tr></tbody></table>
-      <div class="cp-note trap">The santoor has strings that are struck with hammers, but it is still a string instrument. Do not call it a percussion instrument because of the hammers.</div>
-      <div class="cp-note exam">Remember the word pairs: Tantu is string, Sushir is wind, Avanaddha is skin drum, and Ghana is solid.</div>
-      <div class="cp-mnemonic">Tantu strings, Sushir sighs, Avanaddha skins, Ghana is solid.</div>
+      <p class="cp-lead">The ancient book <b>Natya Shastra</b>, written by <b>Bharat Muni</b>, divides Indian musical instruments into <u>four types according to how they make sound</u>.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/1.png" alt="Four rounded boxes in a row: Tantu Vadya (strings), Sushira Vadya (air), Avanaddha Vadya (" data-caption="The four types of Indian musical instruments with one example of each." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/2.png" alt="Sitar tabla flute shehnai instruments together photo" data-caption="Sitar, tabla, flute and shehnai: one instrument from each family of Indian music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Type</th><th>Modern name</th><th>Sound is made by</th><th>Examples</th></tr></thead><tbody><tr><td>Tantu Vadya</td><td>Chordophones</td><td>Plucking or bowing stretched strings</td><td>Sitar, Sarod, Santoor, Veena, Rudraveena, Violin, Guitar</td></tr><tr><td>Sushira Vadya</td><td>Aerophones</td><td>Blowing air through the instrument</td><td>Flute, Shehnai, Nadaswaram</td></tr><tr><td>Avanaddha Vadya</td><td>Membranophones</td><td>Striking a stretched skin</td><td>Tabla, Pakhawaj, Mridangam, Drums</td></tr><tr><td>Ghana Vadya</td><td>Idiophones</td><td>Striking or shaking solid materials</td><td>Ghatam, Manjira, Kartal</td></tr></tbody></table>
+      <p class="cp-lead">Tantu means string, sushira means hollow or with holes, avanaddha means covered, and ghana means solid. The name of each type already tells you how its sound is made.</p>
+      <div class="cp-note trap">Tabla is covered with skin, so it is an Avanaddha Vadya. It is not a Ghana Vadya, even though it is a percussion instrument.</div>
+      <div class="cp-mnemonic">Tantu string, Sushira air, Avanaddha skin, Ghana solid.</div>
     `
   },
   3: {
-    questext: "Which group of Indian instruments is called Sushir Vadya?",
-    options: ["String instruments", "Skin drums", "Wind instruments", "Solid instruments"],
-    correct: "3",
-    exptext: "✅ Sushir Vadya means wind instruments, such as the flute and the shehnai. 📌 Sushir sounds like a sigh, which is air. ❌ String instruments is tempting, but those are called Tantu Vadya."
+    questext: "Who wrote the Natya Shastra, which divides Indian instruments into four types?",
+    options: ["Kalidasa", "Panini", "Patanjali", "Bharat Muni"],
+    correct: "4",
+    exptext: "✅ Bharat Muni wrote the Natya Shastra, the ancient book on drama, dance and music. 📌 Bharat means the performing arts here. ❌ Patanjali wrote on yoga and Panini on grammar."
   },
   4: {
-    questext: "Tabla and mridangam belong to which scientific class of instruments?",
-    options: ["Chordophone", "Idiophone", "Aerophone", "Membranophone"],
-    correct: "4",
-    exptext: "✅ They have a stretched animal skin, so they are membranophones, called Avanaddha Vadya. 📌 Membrane means skin. ❌ Idiophone is tempting because the ghatam is also percussion, but it is solid clay without a skin."
+    questext: "Instruments that produce sound by blowing air are called",
+    options: ["Tantu Vadya", "Avanaddha Vadya", "Sushira Vadya", "Ghana Vadya"],
+    correct: "3",
+    exptext: "✅ Sushira Vadya are wind instruments such as the flute and the shehnai. 📌 Sushira means hollow, where air passes. ❌ Tantu Vadya are string instruments."
   },
   5: {
-    type: "concept", icon: "🎸", accent: "#22c55e", pauseTimer: true,
-    title: "Sitar",
-    html: `
-      <p class="cp-lead">The sitar is the <u>best known string instrument of Hindustani music</u>, and its sound made Pandit Ravi Shankar famous across the world.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/3.png" alt="Sitar instrument Indian classical photo" data-caption="A sitar has a long neck, many frets and a large gourd at its base." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/4.png" alt="Pandit Ravi Shankar sitar performance photo" data-caption="Pandit Ravi Shankar plays the sitar on stage in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Pandit Ravi Shankar received the Bharat Ratna in 1999. He was the first Indian to receive a Grammy award, for the album West Meets East, in 1968, and he is known for winning many Grammy awards. Ustad Vilayat Khan and Ustad Imrat Khan belong to the Imdadkhani Gharana, a family style of playing.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Pandit Ravi Shankar</td><td>Bharat Ratna 1999, Grammy for West Meets East in 1968</td></tr><tr><td>Anushka Shankar</td><td>Daughter of Ravi Shankar</td></tr><tr><td>Vilayat Khan</td><td>Great sitar master of the Imdadkhani Gharana</td></tr><tr><td>Nikhil Banerjee</td><td>Famous sitar player of the Maihar style</td></tr><tr><td>Rajeeva Janardan</td><td>Player of the Imdadkhani Gharana</td></tr></tbody></table>
-      <div class="cp-note trap">Ravi Shankar is linked with the sitar, but his guru, Ustad Alauddin Khan, is linked with the sarod.</div>
-      <div class="cp-note exam">Ravi Shankar received the Bharat Ratna in 1999, and his Grammy was for the album West Meets East.</div>
-      <div class="cp-note tip">Other sitar players on the list: Imrat Khan, Shahid Parvez, Budhaditya Mukherjee, Harishankar Bhattacharya, Arvind Parikh and Anupama Bhagwat.</div>
-    `
+    questext: "Which one of the following is an Avanaddha Vadya?",
+    options: ["Sitar", "Mridangam", "Ghatam", "Shehnai"],
+    correct: "2",
+    exptext: "✅ The mridangam has a stretched skin, so it is an Avanaddha Vadya. 📌 Skin means Avanaddha. ❌ The ghatam is a clay pot, so it belongs to the solid Ghana Vadya type."
   },
   6: {
-    questext: "Pandit Ravi Shankar is famous for playing which instrument?",
-    options: ["Sarod", "Shehnai", "Santoor", "Sitar"],
-    correct: "4",
-    exptext: "✅ Ravi Shankar was a sitar player and received the Bharat Ratna in 1999. 📌 Shankar and sitar both start with S. ❌ Sarod is tempting because his guru Alauddin Khan played it."
+    type: "concept", icon: "🥁", accent: "#f97316", pauseTimer: true,
+    title: "Percussion instruments are of two types",
+    html: `
+      <p class="cp-lead">Percussion instruments make sound when they are <u>struck</u>. They are of two types: <b>idiophones</b> and <b>membranophones</b>.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/3.png" alt="Xylophone and bells percussion instruments photo" data-caption="A xylophone and bells, which make sound from their own solid body." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/4.png" alt="Tabla and mridangam stretched skin drums photo" data-caption="The tabla and the mridangam, drums whose sound comes from a stretched skin." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Type</th><th>How it makes sound</th><th>Examples</th></tr></thead><tbody><tr><td>Idiophone</td><td>The body of the instrument itself vibrates, without air flow, strings, membranes or electricity</td><td>Xylophones, bells</td></tr><tr><td>Membranophone</td><td>A stretched membrane (skin) is struck or vibrated</td><td>Tabla, Pakhawaj, Mridangam</td></tr></tbody></table>
+      <p class="cp-lead">In an idiophone, the whole body gives the sound, like a bell. In a membranophone, only the stretched skin on top gives the sound, like a drum.</p>
+      <div class="cp-note trap">Do not mix up the two names. Idio means self, so the instrument itself makes the sound. Membrane means skin.</div>
+    `
   },
   7: {
-    questext: "Ravi Shankar was the first Indian to receive a Grammy award for which album?",
-    options: ["Planet Drum", "A Meeting by the River", "West Meets East", "Call of the Valley"],
-    correct: "3",
-    exptext: "✅ West Meets East, made with violinist Yehudi Menuhin, won the Grammy in 1968. 📌 East and West met, so it was a world first. ❌ A Meeting by the River is tempting, but it won the Grammy for Vishwa Mohan Bhatt."
+    questext: "An instrument that makes sound by the vibration of its own body is called a/an",
+    options: ["Aerophone", "Chordophone", "Membranophone", "Idiophone"],
+    correct: "4",
+    exptext: "✅ An idiophone vibrates by itself when struck. 📌 Idio means self. ❌ A membranophone needs a stretched skin to make sound."
   },
   8: {
-    type: "concept", icon: "🥁", accent: "#f59e0b", pauseTimer: true,
-    title: "Tabla",
-    html: `
-      <p class="cp-lead">The tabla is a <u>pair of hand drums, the dayan and the bayan, and it is the main drum of Hindustani music</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/5.png" alt="Tabla pair dayan bayan Indian drums photo" data-caption="A tabla set has a smaller right drum and a larger left drum." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/6.png" alt="Zakir Hussain tabla performance photo" data-caption="Ustad Zakir Hussain plays the tabla at a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Ustad Zakir Hussain is the son of the tabla master Ustad Alla Rakha. He received the Padma Shri, the Padma Bhushan in 2002 and the Padma Vibhushan in 2023. At the Grammy awards of 2024 he won three awards, for the works Pashto, As We Speak and This Moment.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Ustad Alla Rakha</td><td>Father of Zakir Hussain, great tabla master</td></tr><tr><td>Zakir Hussain</td><td>Padma Bhushan 2002, Padma Vibhushan 2023, three Grammys in 2024</td></tr><tr><td>Nikhil Ghosh</td><td>Padma Bhushan awardee, father of Bickram Ghosh</td></tr><tr><td>Bickram Ghosh</td><td>Music composer and Indian classical player</td></tr><tr><td>Ananda Gopal Bandopadhyay</td><td>Benaras Gharana</td></tr></tbody></table>
-      <div class="cp-note trap">Zakir Hussain is a tabla player, not a sitar player. Questions often swap the two famous names, Ravi Shankar and Zakir Hussain.</div>
-      <div class="cp-note exam">Remember Padma Bhushan in 2002 and Padma Vibhushan in 2023 for Zakir Hussain.</div>
-      <div class="cp-note tip">Other tabla players on the list: Anokhelal Mishra and Swapan Chaudhuri.</div>
-    `
+    questext: "Which of the following is a membranophone?",
+    options: ["Bell", "Xylophone", "Tabla", "Kartal"],
+    correct: "3",
+    exptext: "✅ The tabla has stretched skin. 📌 Skin equals membrane. ❌ Bell, xylophone and kartal produce sound from solid bodies, so they are idiophones."
   },
   9: {
-    questext: "Zakir Hussain, a famous tabla player, was awarded the Padma Vibhushan in which year?",
-    options: ["2002", "2018", "2023", "2024"],
-    correct: "3",
-    exptext: "✅ Zakir Hussain received the Padma Vibhushan in 2023. 📌 The Padma Bhushan came first in 2002. ❌ 2002 is tempting because it is the year of his Padma Bhushan."
+    type: "concept", icon: "🪕", accent: "#f59e0b", pauseTimer: true,
+    title: "Some Traditional Instruments",
+    html: `
+      <p class="cp-lead">Many regions keep their own <u>folk instruments</u>. Four are asked often: Kamaicha, Kartal, Chinkara and Pena.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/5.png" alt="Kamaicha Manganiar Rajasthan folk musician photo" data-caption="A Manganiar musician playing the kamaicha in the desert of Rajasthan." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/6.png" alt="Kartal wooden clappers Rajasthan folk music photo" data-caption="Kartal, a pair of wooden clappers used in Rajasthani folk music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Instrument</th><th>Kind</th><th>Region</th></tr></thead><tbody><tr><td>Kamaicha</td><td>Bowed string instrument played by the Manganiar community</td><td>West Rajasthan</td></tr><tr><td>Kartal</td><td>Wooden clapper, an idiophone</td><td>Rajasthan</td></tr><tr><td>Chinkara</td><td>Stringed instrument</td><td>Madhya Pradesh</td></tr><tr><td>Pena</td><td>Traditional stringed instrument</td><td>Manipur and Assam</td></tr></tbody></table>
+      <div class="cp-note trap">Kartal is an idiophone because it is a solid clapper. Do not call it a wind or string instrument.</div>
+    `
   },
   10: {
-    questext: "Ustad Alla Rakha is the father of which famous musician?",
-    options: ["Ravi Shankar", "Hariprasad Chaurasia", "Amjad Ali Khan", "Zakir Hussain"],
-    correct: "4",
-    exptext: "✅ Alla Rakha was the father of Zakir Hussain. 📌 Both are tabla masters. ❌ Amjad Ali Khan is tempting because he is also a son of a famous musician, but his father was Hafiz Ali Khan."
+    questext: "The Kamaicha is played by the community of",
+    options: ["Bhils of Gujarat", "Manganiars of West Rajasthan", "Santhals of Jharkhand", "Nagas of Nagaland"],
+    correct: "2",
+    exptext: "✅ The Manganiars of western Rajasthan play the kamaicha. 📌 Kamaicha equals Manganiar. ❌ The other communities are known for other folk arts."
   },
   11: {
-    type: "concept", icon: "🎶", accent: "#ef4444", pauseTimer: true,
-    title: "Flute",
-    html: `
-      <p class="cp-lead">The Indian bamboo flute, called the bansuri, is <u>played by Lord Krishna in stories</u> and is the most famous wind instrument of Indian classical music.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/7.png" alt="Bansuri bamboo flute Indian photo" data-caption="A bansuri is a simple bamboo flute with six or seven holes." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/8.png" alt="Hariprasad Chaurasia flute performance photo" data-caption="Pandit Hariprasad Chaurasia plays the long bamboo flute in concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Pandit Hariprasad Chaurasia received the Padma Bhushan in 1992 and the Padma Vibhushan in 2000. Pandit Pannalal Ghosh, whose other name was Amal Jyoti Ghosh, is seen as the pioneer who made the flute a concert instrument.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Hariprasad Chaurasia</td><td>Padma Bhushan 1992, Padma Vibhushan 2000</td></tr><tr><td>Pannalal Ghosh</td><td>Also known as Amal Jyoti Ghosh</td></tr><tr><td>Rakesh Chaurasia</td><td>Nephew and student of Hariprasad Chaurasia</td></tr><tr><td>Rajendra Prasanna</td><td>Flute and shehnai player</td></tr><tr><td>Prabhat Sharma</td><td>Flute player</td></tr></tbody></table>
-      <div class="cp-note trap">Hariprasad Chaurasia and Ravi Shankar are both Pandits, but Chaurasia plays the flute and Shankar plays the sitar.</div>
-      <div class="cp-note exam">Remember Padma Bhushan 1992 and Padma Vibhushan 2000 for the flute master.</div>
-      <div class="cp-note tip">Other flute players on the list: Rajendra Kulkarni.</div>
-    `
+    questext: "Pena is a traditional stringed instrument of",
+    options: ["Manipur and Assam", "Gujarat and Goa", "Kerala and Tamil Nadu", "Punjab and Haryana"],
+    correct: "1",
+    exptext: "✅ The pena is played in Manipur and Assam. 📌 Pena belongs to the North East. ❌ The chinkara is the one linked to Madhya Pradesh."
   },
   12: {
-    questext: "Pandit Pannalal Ghosh, a pioneer of the concert flute, was also known by which name?",
-    options: ["Nikhil Ghosh", "Bickram Ghosh", "Amal Jyoti Ghosh", "Tarun Ghosh"],
-    correct: "3",
-    exptext: "✅ Pannalal Ghosh was also called Amal Jyoti Ghosh. 📌 Pannalal is his well known name, and Amal Jyoti is the other. ❌ Nikhil Ghosh is tempting because he is also a Ghosh, but he is a tabla player."
+    type: "concept", icon: "🎸", accent: "#eab308", pauseTimer: true,
+    title: "Sitar",
+    html: `
+      <p class="cp-lead">The sitar is a <u>plucked string instrument</u> and the best-known instrument of Hindustani classical music.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/7.png" alt="Pandit Ravi Shankar playing sitar photo" data-caption="Pandit Ravi Shankar playing the sitar, which made him famous across the world." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/8.png" alt="Sitar instrument close up photo" data-caption="A sitar with its long neck, frets and many strings." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Type</td><td>Plucked string instrument (Tantu Vadya)</td></tr><tr><td>Music</td><td>Hindustani classical</td></tr><tr><td>Greatest exponent</td><td>Pandit Ravi Shankar</td></tr><tr><td>Other exponents</td><td>Anoushka Shankar, Vilayat Khan, Imrat Khan, Nikhil Banerjee, Budhaditya Mukherjee, Harashankar Bhattacharya, Arvind Parikh, Anupama Bhagwat, Rajeeva Janardhan</td></tr></tbody></table>
+      <p class="cp-lead">Pandit Ravi Shankar was the first Indian to win a Grammy, for the album <b>West Meets East</b> in 1968. He received the Bharat Ratna in 1999, as the second Indian musician to get India's highest civilian award.</p>
+      <div class="cp-note trap">West Meets East is the album, and Ravi Shankar is the artist. His brother was the dancer Uday Shankar.</div>
+      <div class="cp-mnemonic">Sitar equals Shankar.</div>
+    `
   },
   13: {
-    questext: "Hariprasad Chaurasia received the Padma Vibhushan in which year?",
-    options: ["1992", "2023", "2002", "2000"],
+    questext: "Who was the first Indian to win a Grammy Award, for the album West Meets East?",
+    options: ["Zakir Hussain", "Ustad Bismillah Khan", "Hariprasad Chaurasia", "Pandit Ravi Shankar"],
     correct: "4",
-    exptext: "✅ He received the Padma Vibhushan in 2000. 📌 His Padma Bhushan was in 1992. ❌ 1992 is tempting because it is the year of his earlier award."
+    exptext: "✅ Pandit Ravi Shankar won the Grammy in 1968 for West Meets East. 📌 Shankar played sitar and led the way. ❌ Zakir Hussain won Grammys much later, in 2009 and 2024."
   },
   14: {
-    type: "concept", icon: "🎺", accent: "#8b5cf6", pauseTimer: true,
-    title: "Shehnai",
-    html: `
-      <p class="cp-lead">The shehnai is a reed wind instrument, also called <u>Mangal Vadya</u> because it is played at weddings and auspicious events.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/9.png" alt="Shehnai instrument photo" data-caption="A shehnai is a pipe with a flared end and a double reed at the top." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/10.png" alt="Ustad Bismillah Khan shehnai performance photo" data-caption="Ustad Bismillah Khan plays the shehnai in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Ustad Bismillah Khan made the shehnai famous. He played the shehnai at the Red Fort on the first Independence Day. He received all four of the highest civilian awards of India: the Padma Shri, the Padma Bhushan, the Padma Vibhushan in 1980 and the Bharat Ratna in 2001.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Bismillah Khan</td><td>Played at the Red Fort on first Independence Day, Bharat Ratna 2001</td></tr><tr><td>Raghunath Prasanna</td><td>Also plays the flute</td></tr><tr><td>S. Ballesh</td><td>Shehnai player</td></tr><tr><td>Ali Ahmed</td><td>Shehnai player</td></tr><tr><td>Bageswari Quamar and Krishna Chaudhary</td><td>Shehnai players</td></tr></tbody></table>
-      <div class="cp-note trap">Mangal Vadya is the other name of the shehnai, and its group is Sushir Vadya, which means wind instrument.</div>
-      <div class="cp-note exam">Bismillah Khan: Padma Vibhushan 1980 and Bharat Ratna 2001. He was born in Bihar and was linked with Varanasi.</div>
-    `
+    questext: "Pandit Ravi Shankar received the Bharat Ratna in which year?",
+    options: ["1991", "2001", "1999", "2008"],
+    correct: "3",
+    exptext: "✅ He received the Bharat Ratna in 1999. 📌 Second musician after M. S. Subbulakshmi. ❌ 2001 is the year of the Bharat Ratna to Ustad Bismillah Khan."
   },
   15: {
-    questext: "Which musician played the shehnai at the Red Fort on the first Independence Day?",
-    options: ["Ravi Shankar", "Zakir Hussain", "Bismillah Khan", "Amjad Ali Khan"],
-    correct: "3",
-    exptext: "✅ Ustad Bismillah Khan played the shehnai at the Red Fort. 📌 Shehnai means celebration. ❌ Ravi Shankar is tempting because he is more famous abroad, but he played the sitar."
+    questext: "Which of the following is a sitar player?",
+    options: ["Hariprasad Chaurasia", "Nikhil Banerjee", "Shivkumar Sharma", "Amjad Ali Khan"],
+    correct: "2",
+    exptext: "✅ Nikhil Banerjee was a famous sitar player. 📌 Nikhil is sitar. ❌ Chaurasia plays the flute, Shivkumar Sharma the santoor, and Amjad Ali Khan the sarod."
   },
   16: {
-    questext: "Bismillah Khan received the Bharat Ratna in which year?",
-    options: ["1999", "2001", "1980", "2014"],
-    correct: "2",
-    exptext: "✅ Bismillah Khan received the Bharat Ratna in 2001. 📌 Ravi Shankar got it in 1999, so the shehnai master came two years later. ❌ 1980 is tempting because it is the year of his Padma Vibhushan."
-  },
-  17: {
-    type: "concept", icon: "❄️", accent: "#14b8a6", pauseTimer: true,
-    title: "Santoor",
-    html: `
-      <p class="cp-lead">The santoor is a <u>hammered string instrument with about a hundred strings</u>, and it is linked with the valley of Kashmir.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/11.png" alt="Santoor instrument Kashmir photo" data-caption="A santoor is a wooden box with many strings that are struck with two light hammers." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/12.png" alt="Pandit Shivkumar Sharma santoor performance photo" data-caption="Pandit Shivkumar Sharma plays the santoor on stage in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Pandit Shivkumar Sharma brought the santoor to the world stage as a classical instrument. His son Rahul Sharma also plays it. The player strikes the strings with two small curved hammers, so the instrument looks like percussion but is a string instrument.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Shivkumar Sharma</td><td>Made the santoor famous as a classical instrument</td></tr><tr><td>Rahul Sharma</td><td>Son of Shivkumar Sharma</td></tr><tr><td>Bhajan Sopori</td><td>Santoor player from Kashmir</td></tr><tr><td>Tarun Bhattacharya</td><td>Sangeet Natak Akademi Award in 2018</td></tr><tr><td>Ulhas Bapat</td><td>Santoor player</td></tr></tbody></table>
-      <div class="cp-note trap">The santoor is struck with hammers, but it is a string instrument, so its class is Tantu Vadya.</div>
-      <div class="cp-note exam">Shivkumar Sharma and Rahul Sharma are a famous father and son pair of the santoor.</div>
-    `
-  },
-  18: {
-    questext: "Rahul Sharma is a famous player of which instrument?",
-    options: ["Flute", "Sarod", "Santoor", "Tabla"],
-    correct: "3",
-    exptext: "✅ Rahul Sharma plays the santoor, like his father Shivkumar Sharma. 📌 Sharma family means santoor. ❌ Tabla is tempting because Zakir Hussain also follows his father, but Rahul Sharma plays the santoor."
-  },
-  19: {
-    questext: "Tarun Bhattacharya, who received the Sangeet Natak Akademi Award in 2018, plays which instrument?",
-    options: ["Sitar", "Santoor", "Shehnai", "Sarangi"],
-    correct: "2",
-    exptext: "✅ Tarun Bhattacharya is a santoor player. 📌 T for Tarun and T for the hammer tune of the santoor. ❌ Sitar is tempting because many Bengali musicians play it, but this artist plays the santoor."
-  },
-  20: {
-    type: "concept", icon: "🪕", accent: "#ec4899", pauseTimer: true,
+    type: "concept", icon: "🎻", accent: "#84cc16", pauseTimer: true,
     title: "Sarod",
     html: `
-      <p class="cp-lead">The sarod is a <u>fretless string instrument with a metal fingerboard</u>, and its great masters belong to the Maihar and Gwalior Bangash styles.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/13.png" alt="Sarod instrument photo" data-caption="A sarod has no frets and a shiny metal fingerboard." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/14.png" alt="Ustad Amjad Ali Khan sarod performance photo" data-caption="Ustad Amjad Ali Khan plays the sarod in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Ustad Alauddin Khan founded the Maihar Gharana and taught Ravi Shankar and his own son, Ustad Ali Akbar Khan. Ustad Amjad Ali Khan is the son of Ustad Hafiz Ali Khan. Rajeev Taranath was a disciple of Ali Akbar Khan.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Alauddin Khan</td><td>Founder of the Maihar Gharana</td></tr><tr><td>Ali Akbar Khan</td><td>Son and student of Alauddin Khan</td></tr><tr><td>Amjad Ali Khan</td><td>Son of Hafiz Ali Khan</td></tr><tr><td>Hafiz Ali Khan</td><td>Father of Amjad Ali Khan</td></tr><tr><td>Rajeev Taranath</td><td>Disciple of Ali Akbar Khan</td></tr></tbody></table>
-      <div class="cp-note trap">The sarod has no frets, while the sitar has many frets. Questions use this difference.</div>
-      <div class="cp-note exam">The Maihar Gharana is linked with Alauddin Khan, and he taught both Ravi Shankar and Ali Akbar Khan.</div>
-      <div class="cp-note tip">Other sarod players on the list: Buddhadev Dasgupta.</div>
+      <p class="cp-lead">The sarod is a <u>stringed instrument known for its deep, resonant sound</u>. Its greatest name is Ustad Amjad Ali Khan.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/9.png" alt="Amjad Ali Khan sarod performance photo" data-caption="Ustad Amjad Ali Khan playing the sarod on stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/10.png" alt="Sarod instrument metal fingerboard photo" data-caption="A sarod, a fretless stringed instrument with a smooth metal fingerboard." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Artist</th><th>Fact</th></tr></thead><tbody><tr><td>Amjad Ali Khan</td><td>Known as Sarod Samrat; known for fast and clear ekhara taan; Padma Bhushan 1991 and Padma Vibhushan 2001</td></tr><tr><td>Allauddin Khan</td><td>Maihar Gharana</td></tr><tr><td>Ali Akbar Khan</td><td>Maihar Gharana</td></tr><tr><td>Others</td><td>Hafiz Ali Khan, Rajeev Taranath (disciple of Ali Akbar Khan), Buddhadev Dasgupta</td></tr></tbody></table>
+      <p class="cp-lead">Samrat means emperor. So Sarod Samrat means the emperor of the sarod.</p>
+      <div class="cp-note trap">Amjad Ali Khan is a sarod player, not a sitar player. Ravi Shankar is the sitar name to remember.</div>
     `
+  },
+  17: {
+    questext: "Who is known as Sarod Samrat?",
+    options: ["Amjad Ali Khan", "Ali Akbar Khan", "Rajeev Taranath", "Hafiz Ali Khan"],
+    correct: "1",
+    exptext: "✅ Ustad Amjad Ali Khan is called Sarod Samrat. 📌 Samrat equals Amjad. ❌ Ali Akbar Khan is also a great sarod player, but the title belongs to Amjad Ali Khan."
+  },
+  18: {
+    questext: "Allauddin Khan and Ali Akbar Khan belong to which gharana?",
+    options: ["Agra Gharana", "Jaipur Gharana", "Benaras Gharana", "Maihar Gharana"],
+    correct: "4",
+    exptext: "✅ They belong to the Maihar Gharana. 📌 Maihar and sarod go together. ❌ Benaras Gharana is linked to the tabla player Ananda Gopal Bandopadhyay."
+  },
+  19: {
+    type: "concept", icon: "🔔", accent: "#22c55e", pauseTimer: true,
+    title: "Santoor",
+    html: `
+      <p class="cp-lead">The santoor is a <u>hammered string instrument</u>. In Sanskrit it is called <b>Shatatantri Veena</b>, meaning the veena of a hundred strings.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/11.png" alt="Pandit Shivkumar Sharma santoor photo" data-caption="Pandit Shivkumar Sharma, who made the santoor famous in classical music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/12.png" alt="Santoor instrument trapezoid wooden hammers photo" data-caption="A santoor with its two light wooden mallets used to strike the strings." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Sanskrit name</td><td>Shatatantri Veena</td></tr><tr><td>Strings</td><td>About 72</td></tr><tr><td>Popularised by</td><td>Pandit Shivkumar Sharma</td></tr><tr><td>Awards of Shivkumar Sharma</td><td>Sangeet Natak Akademi Award 1986 and Padma Vibhushan 2001</td></tr><tr><td>Other exponents</td><td>Rahul Sharma, Ulhas Bapat, Bhajan Sopori, Tarun Bhattacharya</td></tr></tbody></table>
+      <p class="cp-lead">Tarun Bhattacharya won the Sangeet Natak Akademi Award in 2018. Rahul Sharma is the son of Shivkumar Sharma.</p>
+      <div class="cp-note trap">The santoor is struck with mallets, not plucked with a plectrum. The sitar is the plucked one.</div>
+    `
+  },
+  20: {
+    questext: "By what Sanskrit name is the Santoor known?",
+    options: ["Rudra Veena", "Vichitra Veena", "Shatatantri Veena", "Saraswati Veena"],
+    correct: "3",
+    exptext: "✅ Shatatantri Veena means veena of a hundred strings. 📌 Shata means hundred. ❌ Saraswati Veena is the name for the South Indian veena."
   },
   21: {
-    questext: "The Maihar Gharana was founded by which musician?",
-    options: ["Hafiz Ali Khan", "Ali Akbar Khan", "Alauddin Khan", "Bundu Khan"],
-    correct: "3",
-    exptext: "✅ Ustad Alauddin Khan founded the Maihar Gharana. 📌 Maihar and Alauddin both have a strong sound. ❌ Ali Akbar Khan is tempting because he is his son and student, but not the founder."
+    questext: "Which musician popularised the Santoor in classical music?",
+    options: ["Hariprasad Chaurasia", "Shivkumar Sharma", "Amjad Ali Khan", "Zakir Hussain"],
+    correct: "2",
+    exptext: "✅ Pandit Shivkumar Sharma made the santoor famous. 📌 Santoor equals Shivkumar. ❌ Chaurasia plays the flute and Zakir Hussain the tabla."
   },
   22: {
-    questext: "Rajeev Taranath was a disciple of which sarod master?",
-    options: ["Amjad Ali Khan", "Ali Akbar Khan", "Buddhadev Dasgupta", "Hafiz Ali Khan"],
-    correct: "2",
-    exptext: "✅ Rajeev Taranath learnt from Ustad Ali Akbar Khan. 📌 Taranath means a student of the Ali Akbar style. ❌ Amjad Ali Khan is tempting because he is also a famous sarod player."
-  },
-  23: {
-    type: "concept", icon: "🎻", accent: "#3b82f6", pauseTimer: true,
+    type: "concept", icon: "🎻", accent: "#10b981", pauseTimer: true,
     title: "Sarangi",
     html: `
-      <p class="cp-lead">The sarangi is a <u>bowed string instrument whose sound is close to the human voice</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/15.png" alt="Sarangi instrument Indian bowed photo" data-caption="A sarangi is played with a bow and has many strings under its main strings." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/16.png" alt="Pandit Ram Narayan sarangi performance photo" data-caption="Pandit Ram Narayan plays the sarangi in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Pandit Ram Narayan brought the sarangi from the role of a supporting instrument to the concert stage as a solo instrument. He received the Padma Vibhushan in 2005. Ustad Sultan Khan was another very famous player.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Ram Narayan</td><td>Padma Vibhushan 2005, took the sarangi to solo concerts</td></tr><tr><td>Sultan Khan</td><td>Famous sarangi master</td></tr><tr><td>Sabri Khan</td><td>Famous sarangi master</td></tr><tr><td>Bundu Khan</td><td>Sarangi master of the early period</td></tr></tbody></table>
-      <div class="cp-note trap">The sarangi is played with a bow, like a violin, not with fingers on the strings like the sitar.</div>
-      <div class="cp-note exam">Remember the pair: Pandit Ram Narayan and the Padma Vibhushan in 2005.</div>
-      <div class="cp-note tip">Other sarangi players on the list: Shakoor Khan and Abdul Latif Khan.</div>
+      <p class="cp-lead">The sarangi is a <u>bowed, short-necked instrument</u> often used in both classical and folk music.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/13.png" alt="Pandit Ram Narayan sarangi photo" data-caption="Pandit Ram Narayan, who brought the sarangi to the concert stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/14.png" alt="Sarangi instrument bowed short neck photo" data-caption="A sarangi with its short neck and bow, used in classical and folk music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Artist</th><th>Fact</th></tr></thead><tbody><tr><td>Pandit Ram Narayan</td><td>Padma Vibhushan 2005</td></tr><tr><td>Other exponents</td><td>Ustad Sabri Khan, Bundu Khan, Binda Khan, Shakoor Khan, Abdul Latif Khan, Ustad Sultan Khan</td></tr></tbody></table>
+      <p class="cp-lead">The sarangi is played with a bow, so it is a bowed string instrument, not a plucked one. The sitar and the sarod are plucked.</p>
+      <div class="cp-note trap">Sarangi is bowed. Sitar, sarod and santoor are plucked or struck.</div>
     `
+  },
+  23: {
+    questext: "Which musician is famous for playing the Sarangi?",
+    options: ["Ram Narayan", "Nikhil Banerjee", "Brij Bhushan Kabra", "Lalgudi Jayaraman"],
+    correct: "1",
+    exptext: "✅ Pandit Ram Narayan is the leading sarangi player. 📌 Ram is sarangi. ❌ Lalgudi Jayaraman played the violin."
   },
   24: {
-    questext: "Pandit Ram Narayan is a famous player of which instrument?",
-    options: ["Violin", "Flute", "Santoor", "Sarangi"],
+    questext: "The sarangi is played",
+    options: ["By blowing air", "By striking with mallets", "By shaking", "With a bow"],
     correct: "4",
-    exptext: "✅ Ram Narayan was a master of the sarangi. 📌 Ram and sarangi both have R and S sounds that go together. ❌ Violin is tempting because both are bowed, but he played the sarangi."
+    exptext: "✅ The sarangi is a bowed instrument. 📌 Short neck, bow. ❌ Mallets are used for the santoor."
   },
   25: {
-    questext: "Ram Narayan received the Padma Vibhushan in which year?",
-    options: ["2023", "2001", "2000", "2005"],
-    correct: "4",
-    exptext: "✅ Ram Narayan received the Padma Vibhushan in 2005. 📌 Think of five in 2005 for the sarangi's many strings. ❌ 2001 is tempting because several musicians received awards that year."
-  },
-  26: {
-    type: "concept", icon: "🪔", accent: "#f97316", pauseTimer: true,
+    type: "concept", icon: "🪕", accent: "#14b8a6", pauseTimer: true,
     title: "Veena",
     html: `
-      <p class="cp-lead">The veena is an <u>ancient string instrument of India</u>, and the South Indian Saraswati Veena is linked with the Goddess of learning.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/17.png" alt="Saraswati Veena instrument photo" data-caption="A Saraswati Veena has a long neck and two gourds." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/18.png" alt="Samudragupta veena coin Gupta photo" data-caption="A coin of the Gupta king Samudragupta shows him playing the veena." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The king Samudragupta of the Gupta dynasty is shown playing the veena on his coins. The Mughal emperor Aurangzeb is said to have played it too, and so did the scientist and former President A. P. J. Abdul Kalam. Jayanthi Kumaresh plays the Saraswati Veena.</p>
-      <table><thead><tr><th>Person</th><th>What to remember</th></tr></thead><tbody><tr><td>Samudragupta</td><td>Shown with a veena on his coins</td></tr><tr><td>Aurangzeb</td><td>Also played the veena</td></tr><tr><td>A. P. J. Abdul Kalam</td><td>Played the veena</td></tr><tr><td>S. Balachander</td><td>Famous veena player</td></tr><tr><td>Chitti Babu</td><td>Famous veena player</td></tr><tr><td>Jayanthi Kumaresh</td><td>Plays the Saraswati Veena</td></tr></tbody></table>
-      <div class="cp-note trap">Samudragupta is known as the Napoleon of India, but his coins show him as a lover of music with a veena.</div>
-      <div class="cp-note exam">The veena coin of Samudragupta is an important point in questions about the Gupta period.</div>
+      <p class="cp-lead">The veena is an <u>ancient, revered stringed instrument</u> and a symbol of knowledge and music.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/15.png" alt="Saraswati Veena South Indian classical instrument photo" data-caption="A Saraswati Veena, the South Indian form of the ancient instrument." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/16.png" alt="Samudragupta coin playing veena Gupta gold coin photo" data-caption="A Gupta gold coin showing Emperor Samudragupta playing the veena." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Ruler shown on coins playing it</td><td>Samudragupta (Gupta Dynasty)</td></tr><tr><td>Famous players</td><td>Mughal Emperor Aurangzeb and former President A. P. J. Abdul Kalam</td></tr><tr><td>Wood used for Saraswati Veena</td><td>Jackfruit</td></tr><tr><td>Exponents</td><td>S. Balachander, Jayanthi Kumaresh, Chitti Babu, E. Sankara Sastry, Doraiswamy Iyengar</td></tr></tbody></table>
+      <p class="cp-lead">Jayanthi Kumaresh plays the Saraswati Veena. The coins of Samudragupta prove that the veena was played in India about 1600 years ago.</p>
+      <div class="cp-note trap">Samudragupta of the Gupta Dynasty is linked with the veena on coins. Do not connect it with the flute of Krishna.</div>
     `
+  },
+  26: {
+    questext: "Which Gupta ruler is shown playing the Veena on his coins?",
+    options: ["Chandragupta II", "Skandagupta", "Samudragupta", "Kumaragupta"],
+    correct: "3",
+    exptext: "✅ Samudragupta is shown playing the veena on some of his coins. 📌 Samudra plays Veena. ❌ Chandragupta II is famous for his title Vikramaditya."
   },
   27: {
-    questext: "Which Gupta king is shown playing the veena on his coins?",
-    options: ["Chandragupta Maurya", "Samudragupta", "Ashoka", "Harsha"],
+    questext: "The Saraswati Veena is made from the wood of which tree?",
+    options: ["Teak", "Jackfruit", "Rosewood", "Sandalwood"],
     correct: "2",
-    exptext: "✅ Samudragupta is shown playing the veena. 📌 Samudragupta is the Gupta king, and the veena coin is his. ❌ Harsha is tempting because he supported arts, but he did not rule in the Gupta period."
+    exptext: "✅ The body is made from jackfruit wood. 📌 Veena from jackfruit. ❌ Rosewood is used for many other instruments."
   },
   28: {
-    questext: "Which former President of India played the veena?",
-    options: ["Rajendra Prasad", "Pranab Mukherjee", "Sarvepalli Radhakrishnan", "A. P. J. Abdul Kalam"],
-    correct: "4",
-    exptext: "✅ A. P. J. Abdul Kalam played the veena. 📌 The scientist President played a string instrument. ❌ Sarvepalli Radhakrishnan is tempting because he was a scholar, but he was not a veena player."
-  },
-  29: {
-    type: "concept", icon: "🌀", accent: "#84cc16", pauseTimer: true,
-    title: "Rudra Veena",
+    type: "concept", icon: "🪕", accent: "#06b6d4", pauseTimer: true,
+    title: "Rudraveena",
     html: `
-      <p class="cp-lead">The Rudra Veena is a large and deep-sounding string instrument, and it is mainly used for <u>Dhrupad, the oldest style of Hindustani music</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/19.png" alt="Rudra Veena instrument Dhrupad photo" data-caption="A Rudra Veena has a long tube with two large gourds." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/20.png" alt="Zia Mohiuddin Dagar Rudra Veena photo" data-caption="Ustad Zia Mohiuddin Dagar plays the Rudra Veena." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The Rudra Veena is called the instrument of Lord Shiva, and its low tone suits the slow, serious notes of Dhrupad. Ustad Zia Mohiuddin Dagar of the Dagar family is the most famous player, and Ustad Asad Ali Khan was another great master.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Zia Mohiuddin Dagar</td><td>Great master of the Dagar family</td></tr><tr><td>Sadik Ali Khan</td><td>Rudra Veena player</td></tr><tr><td>Asad Ali Khan</td><td>Famous Rudra Veena master</td></tr></tbody></table>
-      <div class="cp-note trap">The Rudra Veena is a Hindustani instrument, while the Saraswati Veena belongs to South India.</div>
-      <div class="cp-note exam">The Dagar family is linked with Dhrupad and the Rudra Veena.</div>
+      <p class="cp-lead">The rudraveena is a <u>large string instrument used in Dhrupad music</u>, the oldest style of Hindustani music.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/17.png" alt="Rudra Veena Zia Mohiuddin Dagar photo" data-caption="A musician playing the rudraveena, the instrument of Dhrupad music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/18.png" alt="Rudra Veena instrument two large gourds photo" data-caption="A rudraveena with its two large gourds at each end." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Music</td><td>Dhrupad</td></tr><tr><td>Exponents</td><td>Asad Ali Khan, Zia Mohiuddin Dagar, Sadik Ali Khan</td></tr></tbody></table>
+      <div class="cp-note trap">Rudraveena is a Dhrupad instrument, while Saraswati Veena belongs to South Indian music.</div>
     `
   },
+  29: {
+    questext: "The rudraveena is mainly used in",
+    options: ["Dhrupad music", "Qawwali", "Thumri", "Folk music"],
+    correct: "1",
+    exptext: "✅ The rudraveena is the main string instrument of Dhrupad. 📌 Rudra and Dhrupad, both deep and serious. ❌ Qawwali is Sufi devotional music."
+  },
   30: {
-    questext: "The Rudra Veena is mainly used in which style of music?",
-    options: ["Qawwali", "Thumri", "Ghazal", "Dhrupad"],
+    questext: "Who is an exponent of the Rudraveena?",
+    options: ["Pandit Ram Narayan", "Hariprasad Chaurasia", "Zakir Hussain", "Zia Mohiuddin Dagar"],
     correct: "4",
-    exptext: "✅ The Rudra Veena is used for Dhrupad. 📌 Rudra means Shiva, and Dhrupad is the oldest style. ❌ Thumri is tempting because it is also classical, but it is a light style."
+    exptext: "✅ Zia Mohiuddin Dagar was a great rudraveena player. 📌 Dagar and Dhrupad. ❌ Ram Narayan plays the sarangi."
   },
   31: {
-    type: "concept", icon: "🎷", accent: "#06b6d4", pauseTimer: true,
-    title: "Nadaswaram",
+    type: "concept", icon: "🎼", accent: "#0ea5e9", pauseTimer: true,
+    title: "Surbahar",
     html: `
-      <p class="cp-lead">The nadaswaram is a <u>very loud wind instrument of South India</u>, played at temples and weddings.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/21.png" alt="Nadaswaram instrument South India temple photo" data-caption="A nadaswaram is a long wooden pipe with a flared end." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/22.png" alt="Nadaswaram thavil wedding performance photo" data-caption="Nadaswaram and thavil players perform at a South Indian temple festival." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The nadaswaram is played with the thavil, a drum, and it is a symbol of auspicious events. It is the South Indian match of the north Indian shehnai, and it is longer and louder. T. N. Rajarathinam Pillai and Neeruswami Pillai were great masters.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>T. N. Rajarathinam Pillai</td><td>Great nadaswaram master</td></tr><tr><td>Neeruswami Pillai</td><td>Famous nadaswaram master</td></tr><tr><td>Sheikh Chinna Maulana</td><td>Famous nadaswaram master</td></tr></tbody></table>
-      <div class="cp-note trap">The nadaswaram is a South Indian instrument, and the shehnai is North Indian. Both are played at weddings.</div>
-      <div class="cp-note exam">Remember the pair: nadaswaram and thavil.</div>
+      <p class="cp-lead">The surbahar is a <u>plucked string instrument also known as the bass sitar</u>.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/19.png" alt="Surbahar instrument bass sitar photo" data-caption="A surbahar, a large bass sitar with deep sound." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/20.png" alt="Annapurna Devi surbahar musician photo" data-caption="Annapurna Devi, a legendary surbahar player." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Other name</td><td>Bass sitar</td></tr><tr><td>Exponents</td><td>Annapurna Devi, Ustad Imrat Khan, Wahid Khan, Imdad Khan</td></tr></tbody></table>
+      <div class="cp-note trap">Surbahar is the bass sitar. It is not the sarod, even though both are plucked.</div>
     `
   },
   32: {
-    questext: "The nadaswaram is a traditional wind instrument of which region?",
-    options: ["North India", "South India", "Kashmir", "Bengal"],
-    correct: "2",
-    exptext: "✅ The nadaswaram belongs to South India. 📌 It is the South Indian shehnai. ❌ North India is tempting because the shehnai is there."
+    questext: "Which instrument is also known as the bass sitar?",
+    options: ["Sarod", "Santoor", "Surbahar", "Sarangi"],
+    correct: "3",
+    exptext: "✅ The surbahar is the bass sitar. 📌 Sur bahar means a spring of notes, deep like a bass. ❌ The sarod has a metal fingerboard and is not called a bass sitar."
   },
   33: {
-    type: "concept", icon: "🏺", accent: "#a855f7", pauseTimer: true,
-    title: "Ghatam",
-    html: `
-      <p class="cp-lead">The ghatam is a <u>percussion instrument made from a clay pot</u>, and it is used in the music of South India.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/23.png" alt="Ghatam clay pot instrument photo" data-caption="A ghatam is a round clay pot played with the fingers and palms." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/24.png" alt="Vikku Vinayakram ghatam performance photo" data-caption="Vikku Vinayakram plays the ghatam in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The player hits the clay pot with fingers and palms. Because the pot has no skin on it, the ghatam belongs to the Ghana Vadya, the solid instruments. Vikku Vinayakram received the Padma Bhushan in 2014, and he also won a Grammy with the group Planet Drum in 1992.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Vikku Vinayakram</td><td>Padma Bhushan 2014</td></tr><tr><td>T. H. Vinayakram</td><td>Father of Vikku Vinayakram</td></tr><tr><td>E. M. Subramaniam</td><td>Kalaimamani 2000, Sangeet Natak Akademi Award 2011</td></tr></tbody></table>
-      <div class="cp-note trap">The ghatam is a percussion instrument but it has no skin, so it is an idiophone and not a membranophone.</div>
-      <div class="cp-note exam">Vikku Vinayakram is the best known ghatam player.</div>
-    `
+    questext: "Annapurna Devi is known for playing the",
+    options: ["Sarod", "Surbahar", "Santoor", "Flute"],
+    correct: "2",
+    exptext: "✅ Annapurna Devi was a famous surbahar player. 📌 Annapurna Devi, the lady of the bass sitar. ❌ The flute is linked with Hariprasad Chaurasia."
   },
   34: {
-    questext: "The ghatam is made of which material?",
-    options: ["Wood", "Clay", "Brass", "Bamboo"],
-    correct: "2",
-    exptext: "✅ A ghatam is a clay pot. 📌 Ghata means pot. ❌ Brass is tempting because many instruments are metal, but the ghatam is made of clay."
-  },
-  35: {
-    questext: "Vikku Vinayakram, a master of the ghatam, received the Padma Bhushan in which year?",
-    options: ["2000", "2011", "2014", "1992"],
-    correct: "3",
-    exptext: "✅ He received the Padma Bhushan in 2014. 📌 Think of the number 14 with the pot. ❌ 2011 is tempting because it is the year of E. M. Subramaniam's Sangeet Natak Akademi Award."
-  },
-  36: {
-    type: "concept", icon: "🛢️", accent: "#e11d48", pauseTimer: true,
-    title: "Pakhawaj",
-    html: `
-      <p class="cp-lead">The pakhawaj is a <u>barrel-shaped drum</u> that is used with Dhrupad and is seen as the older cousin of the tabla.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/25.png" alt="Pakhawaj drum instrument photo" data-caption="A pakhawaj is a long barrel-shaped drum with two faces." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/26.png" alt="Pakhawaj Dhrupad performance photo" data-caption="A pakhawaj player accompanies a Dhrupad singer on stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The pakhawaj has a deep, strong tone, and it was the main drum for old music styles before the tabla became common. It is played with both hands, and the tone is rich and low.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Pandit Bhavani Shankar</td><td>Famous pakhawaj player</td></tr><tr><td>Tota Ram Sharma</td><td>Famous pakhawaj player</td></tr><tr><td>Ustad Rahman Khan</td><td>Pakhawaj player</td></tr><tr><td>Kunal Patil</td><td>Pakhawaj player</td></tr><tr><td>Kelucharan Mohapatra</td><td>Odissi guru who also played the pakhawaj</td></tr></tbody></table>
-      <div class="cp-note trap">The tabla is a pair of drums, but the pakhawaj is one long drum.</div>
-      <div class="cp-note exam">The pakhawaj goes with Dhrupad, and Kelucharan Mohapatra is a great Odissi guru.</div>
-    `
-  },
-  37: {
-    questext: "Which drum is closely linked with the Dhrupad style?",
-    options: ["Tabla", "Pakhawaj", "Dholak", "Ghatam"],
-    correct: "2",
-    exptext: "✅ The pakhawaj goes with Dhrupad. 📌 Pakhawaj is the old and deep drum. ❌ Tabla is tempting because it is more famous, but it goes with later styles."
-  },
-  38: {
-    type: "concept", icon: "🥁", accent: "#10b981", pauseTimer: true,
-    title: "Mridangam",
-    html: `
-      <p class="cp-lead">The mridangam is the <u>main drum of Carnatic music, the music of South India</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/27.png" alt="Mridangam drum instrument photo" data-caption="A mridangam is a barrel-shaped drum with two different ends." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/28.png" alt="Umayalpuram Sivaraman mridangam performance photo" data-caption="Umayalpuram Sivaraman plays the mridangam in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The mridangam looks like the pakhawaj, but it is lighter and is used with Carnatic music. Umayalpuram K. Sivaraman is a great master, and he is a Padma Vibhushan awardee.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Umayalpuram K. Sivaraman</td><td>Padma Vibhushan awardee</td></tr><tr><td>Guruvayur Dorai</td><td>Famous mridangam master</td></tr><tr><td>R. V. Raghavan</td><td>Mridangam player</td></tr><tr><td>Rajna Swaminathan</td><td>Mridangam player of the new generation</td></tr><tr><td>V. K. Sivaraman</td><td>Mridangam player</td></tr></tbody></table>
-      <div class="cp-note trap">The mridangam belongs to South India, and the tabla belongs to North India.</div>
-      <div class="cp-note exam">Mridangam, ghatam, violin and veena are used in Carnatic music.</div>
-    `
-  },
-  39: {
-    questext: "The mridangam is the main percussion instrument of which music style?",
-    options: ["Hindustani", "Carnatic", "Folk of Punjab", "Ghazal"],
-    correct: "2",
-    exptext: "✅ The mridangam is the main drum of Carnatic music. 📌 Carnatic is of the south, like the mridangam. ❌ Hindustani is tempting because the tabla is its drum."
-  },
-  40: {
-    type: "concept", icon: "🎻", accent: "#eab308", pauseTimer: true,
+    type: "concept", icon: "🎻", accent: "#3b82f6", pauseTimer: true,
     title: "Violin",
     html: `
-      <p class="cp-lead">The violin came from Europe but became <u>a major instrument of both Carnatic and Hindustani music</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/29.png" alt="Indian violin Carnatic performance photo" data-caption="A Carnatic violinist plays seated on the floor in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/30.png" alt="Lalgudi Jayaraman violin performance photo" data-caption="A famous violin master plays in a Carnatic concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>In India the violin is played while sitting, with its end resting near the foot. Dwaram Venkataswamy Naidu, V. G. Jog and Lalgudi Gopala Iyer are famous names. N. Rajam, Ragini Shankar and Nandini Shankar belong to a famous violin family.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Dwaram Venkataswamy Naidu</td><td>Famous violinist of South India</td></tr><tr><td>V. G. Jog</td><td>Famous violinist of Hindustani music</td></tr><tr><td>N. Rajam</td><td>Hindustani violin master</td></tr><tr><td>Ragini Shankar and Nandini Shankar</td><td>Violin sisters</td></tr><tr><td>T. N. Krishnan</td><td>Carnatic violin master</td></tr></tbody></table>
-      <div class="cp-note trap">The violin is a foreign instrument, but both Indian styles use it, so do not call it only Carnatic.</div>
-      <div class="cp-note exam">V. G. Jog is linked with the Hindustani violin.</div>
-      <div class="cp-note tip">Other violin players on the list: Nagai Muralidharan and Mohanan Chandrashekhar.</div>
+      <p class="cp-lead">The violin is a stringed instrument with <u>four strings</u>, held against the shoulder under the chin and <b>played with a bow</b>.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/21.png" alt="T N Krishnan violin concert photo" data-caption="T. N. Krishnan playing the violin in a Carnatic concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/22.png" alt="Violin and bow close up photo" data-caption="A violin with its four strings and its bow." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Artist</th><th>Award</th></tr></thead><tbody><tr><td>T. N. Krishnan</td><td>Padma Bhushan 1992</td></tr><tr><td>Lalgudi Jayaraman</td><td>Padma Bhushan 2001</td></tr><tr><td>M. S. Gopalakrishnan</td><td>Padma Bhushan 2012</td></tr><tr><td>Others</td><td>Nagai Muralidharan, M. Chandrasekaran (Madras Music Academy's Kalanidhi), Dwaram Venkataswamy Naidu, Mysore Nagaraj and Manjunath (Mysore Brothers)</td></tr></tbody></table>
+      <div class="cp-note trap">Violin has four strings and is bowed. Guitar has six strings and is plucked or strummed.</div>
+    `
+  },
+  35: {
+    questext: "How many strings does a violin have?",
+    options: ["4", "3", "5", "6"],
+    correct: "1",
+    exptext: "✅ A violin has four strings. 📌 Four for violin, six for guitar. ❌ Six is the number of strings on a guitar."
+  },
+  36: {
+    questext: "Lalgudi Jayaraman was a famous exponent of which instrument?",
+    options: ["Flute", "Veena", "Tabla", "Violin"],
+    correct: "4",
+    exptext: "✅ Lalgudi Jayaraman was a great violinist who received the Padma Bhushan in 2001. 📌 Lalgudi equals violin. ❌ Flute and veena have other well-known players."
+  },
+  37: {
+    type: "concept", icon: "🎸", accent: "#8b5cf6", pauseTimer: true,
+    title: "Mandolin",
+    html: `
+      <p class="cp-lead">A mandolin is a <u>stringed instrument of the lute family</u>, generally plucked with a pick.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/23.png" alt="U Srinivas mandolin concert photo" data-caption="U. Srinivas, who brought the mandolin into Carnatic music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/24.png" alt="Mandolin instrument close up photo" data-caption="A mandolin with its small round body and plectrum." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Family</td><td>Lute family</td></tr><tr><td>Played with</td><td>A pick</td></tr><tr><td>Exponents</td><td>U. Srinivas, Nagen Dey, Khagen Dey</td></tr></tbody></table>
+    `
+  },
+  38: {
+    questext: "Which musician is famous for playing the mandolin?",
+    options: ["T. N. Krishnan", "Tulsidas Borkar", "U. Srinivas", "Kelucharan Mohapatra"],
+    correct: "3",
+    exptext: "✅ U. Srinivas made the mandolin famous in Indian classical music. 📌 Srinivas, small lute. ❌ Tulsidas Borkar is known for the harmonium."
+  },
+  39: {
+    questext: "The mandolin is generally played by",
+    options: ["Bowing", "Plucking with a pick", "Blowing", "Striking with hands"],
+    correct: "2",
+    exptext: "✅ A mandolin is plucked with a pick. 📌 Mandolin pick. ❌ Bowing is for violin and sarangi."
+  },
+  40: {
+    type: "concept", icon: "🎸", accent: "#a855f7", pauseTimer: true,
+    title: "Guitar",
+    html: `
+      <p class="cp-lead">The guitar is a stringed instrument with <u>six strings</u>, played by plucking or strumming.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/25.png" alt="Brij Bhushan Kabra Hawaiian guitar photo" data-caption="Brij Bhushan Kabra, who played classical Indian music on the guitar." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/26.png" alt="Acoustic guitar six strings close up photo" data-caption="An acoustic guitar with six strings." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Strings</td><td>6</td></tr><tr><td>Played by</td><td>Plucking or strumming</td></tr><tr><td>Exponents</td><td>Brij Bhushan Kabra (Sangeet Natak Akademi Award 2005), Thakur Chakrapani Singh</td></tr></tbody></table>
     `
   },
   41: {
-    questext: "V. G. Jog is a famous player of which instrument?",
-    options: ["Violin", "Sitar", "Santoor", "Flute"],
+    questext: "Brij Bhushan Kabra is associated with which instrument?",
+    options: ["Guitar", "Tabla", "Shehnai", "Sarod"],
     correct: "1",
-    exptext: "✅ V. G. Jog was a famous violin player of Hindustani music. 📌 Jog plays with a bow. ❌ Sitar is tempting because many Hindustani musicians play it."
+    exptext: "✅ Brij Bhushan Kabra is known for playing classical music on the guitar. 📌 Kabra, guitar. ❌ Bismillah Khan is the shehnai name."
   },
   42: {
-    type: "concept", icon: "🥁", accent: "#64748b", pauseTimer: true,
-    title: "Drums",
+    type: "concept", icon: "🎸", accent: "#d946ef", pauseTimer: true,
+    title: "Mohan Veena",
     html: `
-      <p class="cp-lead">The drum set, brought from the West, is played in Indian music by <u>modern musicians</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/31.png" alt="Sivamani drummer performance photo" data-caption="Sivamani plays a drum set on stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/32.png" alt="Indian fusion drum kit concert photo" data-caption="A drum kit is used in Indian fusion and film music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Sivamani is one of the best known drummers of India. Ananda Gopal Bandopadhyay and Shubhankar Banerjee are also linked with drums on the list of musicians.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Sivamani</td><td>Famous drummer</td></tr><tr><td>Ananda Gopal Bandopadhyay</td><td>Musician linked with drums</td></tr><tr><td>Shubhankar Banerjee</td><td>Drummer and percussion player</td></tr></tbody></table>
-      <div class="cp-note trap">Do not confuse a drum kit with the tabla. The drum kit is a Western instrument.</div>
-      <div class="cp-note exam">Sivamani is the best known name for drums.</div>
+      <p class="cp-lead">The Mohan Veena is a <u>modified Hawaiian guitar with 20 strings</u>, created for Indian classical music.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/27.png" alt="Vishwa Mohan Bhatt Mohan Veena photo" data-caption="Pandit Vishwa Mohan Bhatt playing the Mohan Veena." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/28.png" alt="Mohan Veena instrument close up photo" data-caption="A Mohan Veena, a modified guitar with many strings." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Type</td><td>Modified Hawaiian guitar with 20 strings</td></tr><tr><td>Exponent</td><td>Pandit Vishwa Mohan Bhatt</td></tr><tr><td>Grammy</td><td>1994, album A Meeting by the River</td></tr><tr><td>Other awards</td><td>Sangeet Natak Akademi Award, Padma Bhushan 2017</td></tr></tbody></table>
+      <p class="cp-lead">The Grammy was won for the album A Meeting by the River in 1994.</p>
+      <div class="cp-note trap">Do not mix the Mohan Veena with the Saraswati Veena. The Mohan Veena is based on the guitar.</div>
     `
   },
   43: {
-    questext: "Sivamani is a famous musician in which field?",
-    options: ["Drums", "Flute", "Shehnai", "Sarod"],
-    correct: "1",
-    exptext: "✅ Sivamani is a famous drummer. 📌 Sivamani and drums go together. ❌ Shehnai is tempting because it is also a famous instrument, but the player is a drummer."
+    questext: "Pandit Vishwa Mohan Bhatt won a Grammy in 1994 for which album?",
+    options: ["West Meets East", "Pashto", "This Moment", "A Meeting by the River"],
+    correct: "4",
+    exptext: "✅ He won for A Meeting by the River in 1994. 📌 River and Mohan Veena. ❌ West Meets East is the album of Ravi Shankar."
   },
   44: {
-    type: "concept", icon: "🎵", accent: "#c026d3", pauseTimer: true,
-    title: "Surbahar",
-    html: `
-      <p class="cp-lead">The surbahar is a <u>large bass sitar</u> that is used to play slow, deep alap.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/33.png" alt="Surbahar instrument photo" data-caption="A surbahar is a large string instrument with a deep sound." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/34.png" alt="Ustad Imrat Khan surbahar performance photo" data-caption="Ustad Imrat Khan plays the surbahar in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Ustad Imrat Khan is the master of the surbahar. Annapurna Devi, the daughter of Alauddin Khan, also played it. Ustad Wahid Khan and Ustad Imdad Khan are other great names.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Imrat Khan</td><td>Master of the surbahar</td></tr><tr><td>Annapurna Devi</td><td>Daughter of Alauddin Khan</td></tr><tr><td>Wahid Khan</td><td>Surbahar player</td></tr><tr><td>Imdad Khan</td><td>Great master of the Imdadkhani Gharana</td></tr></tbody></table>
-      <div class="cp-note trap">The surbahar looks like the sitar, but it is larger and has a deeper tone.</div>
-      <div class="cp-note exam">Surbahar master: Ustad Imrat Khan.</div>
-    `
+    questext: "The Mohan Veena is a modified form of the",
+    options: ["Violin", "Sitar", "Hawaiian guitar", "Harmonium"],
+    correct: "3",
+    exptext: "✅ It is a modified Hawaiian guitar with 20 strings. 📌 Mohan equals guitar. ❌ The surbahar is the bass sitar."
   },
   45: {
-    questext: "Who is known as the master of the surbahar?",
-    options: ["Imrat Khan", "Vilayat Khan", "Amjad Ali Khan", "Bismillah Khan"],
-    correct: "1",
-    exptext: "✅ Ustad Imrat Khan is the surbahar master. 📌 Imrat and Surbahar both are linked. ❌ Vilayat Khan is tempting because he is his brother, but he played the sitar."
+    type: "concept", icon: "🌾", accent: "#ec4899", pauseTimer: true,
+    title: "Ektara",
+    html: `
+      <p class="cp-lead">The ektara is a <u>single-string instrument</u> made using bamboo and a gourd, played mostly by traditional folk singers in Maharashtra.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/29.png" alt="Ektara folk instrument gourd bamboo photo" data-caption="An ektara, a folk instrument with a single string." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/30.png" alt="Baul singer playing ektara photo" data-caption="A folk singer playing an ektara while singing." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Strings</td><td>One</td></tr><tr><td>Made of</td><td>Bamboo and a gourd</td></tr><tr><td>Used by</td><td>Traditional folk singers</td></tr></tbody></table>
+    `
   },
   46: {
-    type: "concept", icon: "🎸", accent: "#fb7185", pauseTimer: true,
-    title: "Guitar",
-    html: `
-      <p class="cp-lead">The guitar was adopted into Indian classical music as <u>a slide guitar played in the Hindustani style</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/35.png" alt="Brij Bhushan Kabra slide guitar photo" data-caption="Brij Bhushan Kabra plays the Hawaiian guitar in the Indian style." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/36.png" alt="Indian slide guitar classical photo" data-caption="A slide guitar is played flat on the lap with a steel bar." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Pandit Brij Bhushan Kabra introduced the guitar to Hindustani classical music. He received the Sangeet Natak Akademi Award in 2005.</p>
-      <table><thead><tr><th>Player</th><th>What to remember</th></tr></thead><tbody><tr><td>Brij Bhushan Kabra</td><td>Sangeet Natak Akademi Award 2005</td></tr><tr><td>Thakur Chakrapani Singh</td><td>Guitar player</td></tr><tr><td>Tanmoy Mondal</td><td>Guitar player</td></tr></tbody></table>
-      <div class="cp-note trap">The Indian classical guitar is played flat on the lap, not held like a Western guitar.</div>
-      <div class="cp-note exam">Brij Bhushan Kabra is the key name for the guitar.</div>
-    `
+    questext: "How many strings does an ektara have?",
+    options: ["2", "1", "3", "4"],
+    correct: "2",
+    exptext: "✅ Ektara means one string. 📌 Ek means one. ❌ The violin has four."
   },
   47: {
-    questext: "Brij Bhushan Kabra is linked with which instrument?",
-    options: ["Sitar", "Guitar", "Sarod", "Mridangam"],
-    correct: "2",
-    exptext: "✅ Brij Bhushan Kabra brought the guitar into Indian classical music. 📌 K for Kabra and K for the guitar's keys. ❌ Sitar is tempting because the guitar sounds like it."
+    type: "concept", icon: "🪈", accent: "#f43f5e", pauseTimer: true,
+    title: "Flute (Bansuri)",
+    html: `
+      <p class="cp-lead">The bansuri is a <u>wind instrument made of a tube</u> with 6 or 7 fingerholes. Its greatest name is Pandit Hariprasad Chaurasia.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/31.png" alt="Hariprasad Chaurasia bansuri flute concert photo" data-caption="Pandit Hariprasad Chaurasia playing the bansuri on stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/32.png" alt="Bansuri bamboo flute fingerholes photo" data-caption="A bamboo bansuri showing its fingerholes." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Type</td><td>Wind instrument (Sushira Vadya)</td></tr><tr><td>Fingerholes</td><td>6 or 7</td></tr><tr><td>Hariprasad Chaurasia</td><td>Born in Prayagraj; Padma Bhushan 1992; Padma Vibhushan 2000</td></tr><tr><td>Other exponents</td><td>Pannalal Ghosh (original name Amal Jyoti Ghosh), Rajendra Prasanna, Rajendra Kulkarni, Rakesh Chaurasiya, Prabhat Sharma</td></tr></tbody></table>
+      <div class="cp-note trap">Pannalal Ghosh also plays the flute. Do not link him with the sitar.</div>
+    `
   },
   48: {
-    type: "concept", icon: "🌿", accent: "#2dd4bf", pauseTimer: true,
-    title: "Mohan Veena",
-    html: `
-      <p class="cp-lead">The Mohan Veena is <u>a modified slide guitar created by Pandit Vishwa Mohan Bhatt</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/37.png" alt="Mohan Veena Vishwa Mohan Bhatt photo" data-caption="Pandit Vishwa Mohan Bhatt plays the Mohan Veena in a concert." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/38.png" alt="Mohan Veena instrument photo" data-caption="A Mohan Veena has many strings and a steel slide bar." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Pandit Vishwa Mohan Bhatt won a Grammy in 1994 for the album A Meeting by the River. He received the Sangeet Natak Akademi Award in 1998 and the Padma Bhushan in 2017.</p>
-      <table><thead><tr><th>Detail</th><th>Year</th></tr></thead><tbody><tr><td>Grammy for A Meeting by the River</td><td>1994</td></tr><tr><td>Sangeet Natak Akademi Award</td><td>1998</td></tr><tr><td>Padma Bhushan</td><td>2017</td></tr></tbody></table>
-      <div class="cp-note trap">A Meeting by the River is the album of Vishwa Mohan Bhatt, and West Meets East is the album of Ravi Shankar.</div>
-      <div class="cp-note exam">Remember 1994, 1998 and 2017 for Vishwa Mohan Bhatt.</div>
-    `
+    questext: "Which musician is famous for playing the Bansuri?",
+    options: ["Hariprasad Chaurasia", "Ravi Shankar", "Ram Narayan", "Zakir Hussain"],
+    correct: "1",
+    exptext: "✅ Pandit Hariprasad Chaurasia is the most famous bansuri player. 📌 Chaurasia, bamboo flute. ❌ Ravi Shankar plays the sitar."
   },
   49: {
-    questext: "Which instrument was created by Pandit Vishwa Mohan Bhatt?",
-    options: ["Mohan Veena", "Rudra Veena", "Surbahar", "Santoor"],
-    correct: "1",
-    exptext: "✅ He created the Mohan Veena. 📌 Mohan is in both names. ❌ Rudra Veena is tempting because it is also a veena, but it is a very old instrument."
+    questext: "Hariprasad Chaurasia received the Padma Vibhushan in which year?",
+    options: ["1992", "2010", "2018", "2000"],
+    correct: "4",
+    exptext: "✅ He received the Padma Vibhushan in 2000. 📌 Padma Bhushan 1992, Padma Vibhushan 2000. ❌ 1992 is the year of his Padma Bhushan."
   },
   50: {
-    questext: "Vishwa Mohan Bhatt won a Grammy for which album?",
-    options: ["West Meets East", "A Meeting by the River", "Planet Drum", "Pashto"],
-    correct: "2",
-    exptext: "✅ He won the Grammy in 1994 for A Meeting by the River. 📌 The river was a meeting place for two cultures. ❌ West Meets East is tempting because it is also a famous album, but it is by Ravi Shankar."
-  },
-  51: {
-    type: "concept", icon: "🎹", accent: "#0ea5e9", pauseTimer: true,
-    title: "Harmonium",
+    type: "concept", icon: "🎺", accent: "#0d9488", pauseTimer: true,
+    title: "Shehnai",
     html: `
-      <p class="cp-lead">The harmonium is <u>a free-reed keyboard instrument that came to India from Europe</u> and became common in Indian music.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/39.png" alt="Harmonium instrument Indian photo" data-caption="A harmonium is a small box with keys, played with a hand bellows." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/40.png" alt="Harmonium accompaniment ghazal bhajan performance photo" data-caption="A singer plays a harmonium in a concert of devotional songs." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Tulsidas Borkar is the best known harmonium master. All India Radio did not allow the harmonium on its programmes from 1940 until 1971.</p>
-      <table><thead><tr><th>Detail</th><th>Fact</th></tr></thead><tbody><tr><td>Master</td><td>Tulsidas Borkar</td></tr><tr><td>Class</td><td>Wind instrument, Sushir Vadya</td></tr><tr><td>Origin</td><td>Europe</td></tr></tbody></table>
-      <div class="cp-note trap">The harmonium has keys, but it makes sound with air, so it belongs to the wind class.</div>
-      <div class="cp-note exam">Tulsidas Borkar is the main name linked with the harmonium.</div>
+      <p class="cp-lead">The shehnai is a <u>wooden wind instrument</u> with about 7 fingerholes, also known as <b>Mangala Vadya</b>, the auspicious instrument.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/33.png" alt="Ustad Bismillah Khan shehnai photo" data-caption="Ustad Bismillah Khan playing the shehnai." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/34.png" alt="Shehnai wind instrument photo" data-caption="A shehnai, the wooden reed instrument played at weddings and festivals." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Birthplace of Bismillah Khan</td><td>Dumraon, Bihar</td></tr><tr><td>Historic event</td><td>Played at Red Fort on the first Independence Day, 15 August 1947</td></tr><tr><td>Awards</td><td>Padma Shri 1961, Padma Bhushan 1968, Padma Vibhushan 1980, Bharat Ratna 2001</td></tr><tr><td>Honour</td><td>An auditorium in Tehran, Iran is named after him</td></tr><tr><td>Bharat Ratna rank</td><td>Third Indian musician to receive it</td></tr><tr><td>Other exponents</td><td>Raghunath Prasanna, S. Ballesh, Ali Ahmed Hussain, Krishna Chaudhary, Bageswari Qamar</td></tr></tbody></table>
+      <p class="cp-lead">Bismillah Khan is the only instrument player in this chapter who has received all four civilian awards, from Padma Shri to the Bharat Ratna.</p>
+      <div class="cp-note trap">The Bharat Ratna to Bismillah Khan came in 2001, after Ravi Shankar's in 1999. Do not reverse the order.</div>
     `
   },
+  51: {
+    questext: "Who played the Shehnai at the Red Fort on the first Independence Day?",
+    options: ["Hariprasad Chaurasia", "Ustad Vilayat Khan", "Ustad Bismillah Khan", "Pandit Ravi Shankar"],
+    correct: "3",
+    exptext: "✅ Ustad Bismillah Khan played the shehnai on 15 August 1947. 📌 Independence and shehnai. ❌ Ravi Shankar is a sitar player."
+  },
   52: {
-    questext: "Tulsidas Borkar is a famous player of which instrument?",
-    options: ["Harmonium", "Sarangi", "Tabla", "Sitar"],
+    questext: "Ustad Bismillah Khan was born in",
+    options: ["Prayagraj", "Dumraon, Bihar", "Lucknow", "Mysore"],
+    correct: "2",
+    exptext: "✅ He was born in Dumraon in Bihar. 📌 Dumraon equals Bismillah. ❌ Prayagraj is the birthplace of Hariprasad Chaurasia."
+  },
+  53: {
+    questext: "Consider the following statements about Ustad Bismillah Khan:\n1. He received the Bharat Ratna in 2001.\n2. He was the second Indian musician to receive the Bharat Ratna.\nWhich of the statements given above is/are correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
     correct: "1",
-    exptext: "✅ Tulsidas Borkar was a master of the harmonium. 📌 H for harmonium and for the hand bellows. ❌ Sarangi is tempting because it is also played in accompaniment."
+    exptext: "✅ Only statement 1 is correct. He was the third musician, after M. S. Subbulakshmi and Ravi Shankar. 📌 Ravi Shankar was second. ❌ Statement 2 is wrong because the second was Ravi Shankar."
+  },
+  54: {
+    type: "concept", icon: "🎷", accent: "#7c3aed", pauseTimer: true,
+    title: "Nadaswaram",
+    html: `
+      <p class="cp-lead">The nadaswaram is <u>similar to the shehnai but larger in size</u>, and it is mostly played in South Indian temples.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/35.png" alt="Nadaswaram temple musicians South India photo" data-caption="Nadaswaram players performing at a South Indian temple." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/36.png" alt="Nadaswaram instrument close up photo" data-caption="A nadaswaram, a long wind instrument larger than the shehnai." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Compared with shehnai</td><td>Larger</td></tr><tr><td>Played in</td><td>South Indian temples</td></tr><tr><td>Exponents</td><td>T. N. Rajarathinam Pillai, Rajaratna Pillai, Neeru Swami Pillai, Sheikh Chinna Maulana</td></tr></tbody></table>
+    `
+  },
+  55: {
+    questext: "The nadaswaram is mostly played in",
+    options: ["South Indian temples", "North Indian courts", "Bengal villages", "Punjab fairs"],
+    correct: "1",
+    exptext: "✅ It is a temple instrument of South India. 📌 Nadaswaram means south and temple. ❌ The shehnai is the one more linked with the north."
+  },
+  56: {
+    type: "concept", icon: "🎹", accent: "#dc2626", pauseTimer: true,
+    title: "Harmonium",
+    html: `
+      <p class="cp-lead">A harmonium is a <u>keyboard instrument</u> that produces sound by blowing air through metal reeds.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/37.png" alt="Harmonium keyboard instrument photo" data-caption="A harmonium with its keys and bellows." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/38.png" alt="Tulsidas Borkar harmonium player photo" data-caption="Tulsidas Borkar, a well-known harmonium player." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Type</td><td>Keyboard instrument</td></tr><tr><td>Sound</td><td>Air through metal reeds</td></tr><tr><td>Exponent</td><td>Tulsidas Borkar</td></tr></tbody></table>
+    `
+  },
+  57: {
+    questext: "Tulsidas Borkar is a famous exponent of",
+    options: ["Mridangam", "Shehnai", "Sarod", "Harmonium"],
+    correct: "4",
+    exptext: "✅ Tulsidas Borkar is a renowned harmonium player. 📌 Tulsidas and harmonium. ❌ The mridangam belongs to Umayalpuram Sivaraman."
+  },
+  58: {
+    type: "concept", icon: "🥁", accent: "#ea580c", pauseTimer: true,
+    title: "Tabla",
+    html: `
+      <p class="cp-lead">The tabla is a <u>pair of drums</u> and the leading percussion instrument of Hindustani music. Its most famous name is Ustad Zakir Hussain.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/39.png" alt="Zakir Hussain tabla performance photo" data-caption="Ustad Zakir Hussain playing the tabla on stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/40.png" alt="Tabla pair drums close up photo" data-caption="A pair of tabla drums with their stretched skins." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Type</td><td>Membranophone (Avanaddha Vadya)</td></tr><tr><td>Total Grammys of Zakir Hussain</td><td>4</td></tr><tr><td>Grammy in 2009</td><td>Global Drum Project, 4th Grammy</td></tr><tr><td>Grammys in 2024</td><td>Pashto, As We Speak, This Moment (3 awards)</td></tr><tr><td>Fusion group</td><td>Shakti</td></tr><tr><td>Padma awards</td><td>Padma Bhushan 2002, Padma Vibhushan 2023</td></tr><tr><td>Other exponents</td><td>Nikhil Ghosh (Padma Bhushan 1990), Bickram Ghosh, Ananda Gopal Bandopadhyay (Benaras Gharana), Anokhelal Mishra, Swapan Chaudhary, Shubhankar Banerjee, Shreya Bhattacharjee</td></tr></tbody></table>
+      <p class="cp-lead">Zakir Hussain won three Grammys in 2024. Together with the earlier Grammy of 2009, this made a total of four.</p>
+      <div class="cp-note trap">Zakir Hussain received the Padma Bhushan in 2002 and the Padma Vibhushan in 2023. Do not swap the years.</div>
+    `
+  },
+  59: {
+    questext: "How many Grammy Awards in total has Zakir Hussain won?",
+    options: ["2", "3", "4", "5"],
+    correct: "3",
+    exptext: "✅ He won one Grammy in 2009 and three in 2024, so four in total. 📌 One plus three. ❌ Three is the number won in 2024 alone."
+  },
+  60: {
+    questext: "Zakir Hussain is associated with the fusion music group",
+    options: ["Euphoria", "Shakti", "Indian Ocean", "Agnee"],
+    correct: "2",
+    exptext: "✅ He is a member of Shakti, a fusion group. 📌 Shakti and Zakir. ❌ The other bands are not linked with him."
+  },
+  61: {
+    questext: "Nikhil Ghosh received the Padma Bhushan in which year?",
+    options: ["1990", "1995", "2002", "2012"],
+    correct: "1",
+    exptext: "✅ Nikhil Ghosh received the Padma Bhushan in 1990. 📌 Nineteen-ninety, Nikhil. ❌ 2002 is the Padma Bhushan year of Zakir Hussain."
+  },
+  62: {
+    type: "concept", icon: "🥁", accent: "#ca8a04", pauseTimer: true,
+    title: "Pakhawaj",
+    html: `
+      <p class="cp-lead">The pakhawaj is a <u>barrel-shaped drum used in Dhrupad music</u>.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/41.png" alt="Pakhawaj drum Dhrupad performance photo" data-caption="A musician playing the pakhawaj in Dhrupad music." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/42.png" alt="Pakhawaj instrument close up photo" data-caption="A pakhawaj, a long barrel-shaped drum." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Music</td><td>Dhrupad</td></tr><tr><td>Exponents</td><td>Kunal Patil, Tota Ram Sharma, Bhavani Shankar, Ustad Rahman Khan, Kelucharan Mohapatra</td></tr></tbody></table>
+    `
+  },
+  63: {
+    questext: "The pakhawaj is used in",
+    options: ["Qawwali", "Carnatic music", "Bollywood songs only", "Dhrupad music"],
+    correct: "4",
+    exptext: "✅ The pakhawaj goes with Dhrupad. 📌 Pakhawaj and Dhrupad. ❌ Carnatic music uses the mridangam."
+  },
+  64: {
+    type: "concept", icon: "🥁", accent: "#65a30d", pauseTimer: true,
+    title: "Mridangam",
+    html: `
+      <p class="cp-lead">The mridangam is a <u>double-headed drum</u> used in South Indian classical music.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/43.png" alt="Umayalpuram K Sivaraman mridangam photo" data-caption="Umayalpuram K. Sivaraman, a great mridangam player." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/44.png" alt="Mridangam double headed drum photo" data-caption="A mridangam, a double-headed drum from South India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Artist</th><th>Awards</th></tr></thead><tbody><tr><td>Umayalpuram K. Sivaraman</td><td>Sangeet Natak Akademi 1992; Padma Bhushan 2003; Padma Vibhushan 2010</td></tr><tr><td>Other exponents</td><td>Guruvayur Dorai, Rajna Swaminathan, R. V. Raghavan</td></tr></tbody></table>
+    `
+  },
+  65: {
+    questext: "Umayalpuram K. Sivaraman is famous for playing the",
+    options: ["Ghatam", "Tabla", "Mridangam", "Violin"],
+    correct: "3",
+    exptext: "✅ He is a famous mridangam player. 📌 Sivaraman and mridangam. ❌ The ghatam is linked with E. M. Subramaniyam."
+  },
+  66: {
+    questext: "Mridangam is used in",
+    options: ["Hindustani classical music", "South Indian classical music", "Folk music of Punjab", "Western orchestra"],
+    correct: "2",
+    exptext: "✅ The mridangam is the main drum of South Indian music. 📌 South, mridangam. ❌ Hindustani music uses the tabla and pakhawaj."
+  },
+  67: {
+    type: "concept", icon: "🏺", accent: "#16a34a", pauseTimer: true,
+    title: "Ghatam",
+    html: `
+      <p class="cp-lead">The ghatam is a <u>clay pot used as a percussion instrument</u>.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/45.png" alt="Ghatam clay pot percussion instrument photo" data-caption="A ghatam, a clay pot used as a percussion instrument." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/46.png" alt="Vikku Vinayakram ghatam player photo" data-caption="Vikku Vinayakram, a famous ghatam player." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Artist</th><th>Fact</th></tr></thead><tbody><tr><td>E. M. Subramaniyam</td><td>Title Kalaimamani 2000; Sangeet Natak Akademi Award 2011</td></tr><tr><td>T. H. Vinayakram (Vikku Vinayakram)</td><td>Padma Bhushan 2014</td></tr><tr><td>Related instrument</td><td>Pudukkottai Dakshinamurthi Pillai is renowned for the kanjira</td></tr></tbody></table>
+      <div class="cp-note trap">The ghatam is a clay pot, so it is an idiophone, not a membranophone.</div>
+    `
+  },
+  68: {
+    questext: "Which instrument is a clay pot used for percussion?",
+    options: ["Ghatam", "Tabla", "Pakhawaj", "Mridangam"],
+    correct: "1",
+    exptext: "✅ The ghatam is made of clay and struck with the hands. 📌 Ghatam equals pot. ❌ The tabla, pakhawaj and mridangam have skin."
+  },
+  69: {
+    questext: "Vikku Vinayakram is associated with the",
+    options: ["Sitar", "Flute", "Guitar", "Ghatam"],
+    correct: "4",
+    exptext: "✅ T. H. Vinayakram is a famous ghatam player who received the Padma Bhushan in 2014. 📌 Vikku, pot. ❌ The sitar belongs to Ravi Shankar."
+  },
+  70: {
+    type: "concept", icon: "🥁", accent: "#059669", pauseTimer: true,
+    title: "Drums",
+    html: `
+      <p class="cp-lead">Drums <u>make sound when they are struck</u>. In Indian music, the best-known modern drummer is Sivamani.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/47.png" alt="Sivamani drummer live concert photo" data-caption="Sivamani playing a drum kit on stage." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Musical_Instruments/48.png" alt="Drum kit close up photo" data-caption="A drum kit with its drums and cymbals." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Type</td><td>Percussion</td></tr><tr><td>Exponent</td><td>Sivamani</td></tr></tbody></table>
+    `
+  },
+  71: {
+    questext: "Which musician is a well-known exponent of the drums?",
+    options: ["Zakir Hussain", "Ravi Shankar", "Sivamani", "Ram Narayan"],
+    correct: "3",
+    exptext: "✅ Sivamani is the famous drummer. 📌 Sivamani, the drummer. ❌ Zakir Hussain plays the tabla."
   }
 };
 
 window.IMG_PROMPTS = Object.assign(window.IMG_PROMPTS || {}, {
-  "images/General_Awareness/Static_GK/Musical_Instruments/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a gold-lined sitar, a tabla pair and a bamboo flute arranged elegantly with subtle musical notes" },
-  "images/General_Awareness/Static_GK/Musical_Instruments/1.png": { t: "fig", about: "Four boxes: Tantu Vadya (string, chordophone), Sushir Vadya (wind, aerophone), Avanaddha Vadya (skin drum, membranophone), Ghana Vadya (solid, idiophone)." },
-  "images/General_Awareness/Static_GK/Musical_Instruments/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian classical instruments sitar tabla flute shehnai photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/2.png. a group of Indian instruments",
-  "images/General_Awareness/Static_GK/Musical_Instruments/3.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sitar instrument Indian classical photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/3.png. a sitar",
-  "images/General_Awareness/Static_GK/Musical_Instruments/4.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pandit Ravi Shankar sitar performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/4.png. Ravi Shankar playing sitar",
-  "images/General_Awareness/Static_GK/Musical_Instruments/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Tabla pair dayan bayan Indian drums photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/5.png. a pair of tabla",
-  "images/General_Awareness/Static_GK/Musical_Instruments/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Zakir Hussain tabla performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/6.png. Zakir Hussain playing tabla",
-  "images/General_Awareness/Static_GK/Musical_Instruments/7.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bansuri bamboo flute Indian photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/7.png. a bamboo flute",
-  "images/General_Awareness/Static_GK/Musical_Instruments/8.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Hariprasad Chaurasia flute performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/8.png. Hariprasad Chaurasia with flute",
-  "images/General_Awareness/Static_GK/Musical_Instruments/9.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Shehnai instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/9.png. a shehnai",
-  "images/General_Awareness/Static_GK/Musical_Instruments/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ustad Bismillah Khan shehnai performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/10.png. Bismillah Khan playing shehnai",
-  "images/General_Awareness/Static_GK/Musical_Instruments/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Santoor instrument Kashmir photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/11.png. a santoor",
-  "images/General_Awareness/Static_GK/Musical_Instruments/12.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pandit Shivkumar Sharma santoor performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/12.png. Shivkumar Sharma playing santoor",
-  "images/General_Awareness/Static_GK/Musical_Instruments/13.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sarod instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/13.png. a sarod",
-  "images/General_Awareness/Static_GK/Musical_Instruments/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ustad Amjad Ali Khan sarod performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/14.png. Amjad Ali Khan with sarod",
-  "images/General_Awareness/Static_GK/Musical_Instruments/15.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sarangi instrument Indian bowed photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/15.png. a sarangi",
-  "images/General_Awareness/Static_GK/Musical_Instruments/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pandit Ram Narayan sarangi performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/16.png. Ram Narayan playing sarangi",
-  "images/General_Awareness/Static_GK/Musical_Instruments/17.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Saraswati Veena instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/17.png. a Saraswati Veena",
-  "images/General_Awareness/Static_GK/Musical_Instruments/18.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Samudragupta veena coin Gupta photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/18.png. a Samudragupta coin",
-  "images/General_Awareness/Static_GK/Musical_Instruments/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Rudra Veena instrument Dhrupad photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/19.png. a Rudra Veena",
-  "images/General_Awareness/Static_GK/Musical_Instruments/20.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Zia Mohiuddin Dagar Rudra Veena photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/20.png. Zia Mohiuddin Dagar with Rudra Veena",
-  "images/General_Awareness/Static_GK/Musical_Instruments/21.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Nadaswaram instrument South India temple photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/21.png. a nadaswaram",
-  "images/General_Awareness/Static_GK/Musical_Instruments/22.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Nadaswaram thavil wedding performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/22.png. nadaswaram and thavil players",
-  "images/General_Awareness/Static_GK/Musical_Instruments/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ghatam clay pot instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/23.png. a ghatam",
-  "images/General_Awareness/Static_GK/Musical_Instruments/24.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Vikku Vinayakram ghatam performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/24.png. Vikku Vinayakram playing ghatam",
-  "images/General_Awareness/Static_GK/Musical_Instruments/25.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pakhawaj drum instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/25.png. a pakhawaj",
-  "images/General_Awareness/Static_GK/Musical_Instruments/26.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pakhawaj Dhrupad performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/26.png. a pakhawaj player",
-  "images/General_Awareness/Static_GK/Musical_Instruments/27.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mridangam drum instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/27.png. a mridangam",
-  "images/General_Awareness/Static_GK/Musical_Instruments/28.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Umayalpuram Sivaraman mridangam performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/28.png. Umayalpuram Sivaraman playing mridangam",
-  "images/General_Awareness/Static_GK/Musical_Instruments/29.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian violin Carnatic performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/29.png. an Indian violinist",
-  "images/General_Awareness/Static_GK/Musical_Instruments/30.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Lalgudi Jayaraman violin performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/30.png. a famous violin master",
-  "images/General_Awareness/Static_GK/Musical_Instruments/31.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sivamani drummer performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/31.png. Sivamani drumming",
-  "images/General_Awareness/Static_GK/Musical_Instruments/32.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian fusion drum kit concert photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/32.png. a drum kit on stage",
-  "images/General_Awareness/Static_GK/Musical_Instruments/33.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Surbahar instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/33.png. a surbahar",
-  "images/General_Awareness/Static_GK/Musical_Instruments/34.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ustad Imrat Khan surbahar performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/34.png. Imrat Khan with surbahar",
-  "images/General_Awareness/Static_GK/Musical_Instruments/35.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Brij Bhushan Kabra slide guitar photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/35.png. Brij Bhushan Kabra with guitar",
-  "images/General_Awareness/Static_GK/Musical_Instruments/36.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian slide guitar classical photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/36.png. a slide guitar",
-  "images/General_Awareness/Static_GK/Musical_Instruments/37.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mohan Veena Vishwa Mohan Bhatt photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/37.png. Vishwa Mohan Bhatt with Mohan Veena",
-  "images/General_Awareness/Static_GK/Musical_Instruments/38.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mohan Veena instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/38.png. a Mohan Veena",
-  "images/General_Awareness/Static_GK/Musical_Instruments/39.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Harmonium instrument Indian photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/39.png. a harmonium",
-  "images/General_Awareness/Static_GK/Musical_Instruments/40.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Harmonium accompaniment ghazal bhajan performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/40.png. a harmonium player"
+  "images/General_Awareness/Static_GK/Musical_Instruments/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a gold-lined sitar, a pair of tabla drums, a bamboo flute and a shehnai arranged elegantly with soft musical notes" },
+  "images/General_Awareness/Static_GK/Musical_Instruments/1.png": { t: "fig", about: "Four rounded boxes in a row: Tantu Vadya (strings), Sushira Vadya (air), Avanaddha Vadya (stretched skin), Ghana Vadya (solid), each with one example below." },
+  "images/General_Awareness/Static_GK/Musical_Instruments/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sitar tabla flute shehnai instruments together photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/2.png. four Indian instruments placed together",
+  "images/General_Awareness/Static_GK/Musical_Instruments/3.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Xylophone and bells percussion instruments photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/3.png. a xylophone and bells",
+  "images/General_Awareness/Static_GK/Musical_Instruments/4.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Tabla and mridangam stretched skin drums photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/4.png. tabla and mridangam",
+  "images/General_Awareness/Static_GK/Musical_Instruments/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kamaicha Manganiar Rajasthan folk musician photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/5.png. a Manganiar musician playing the kamaicha",
+  "images/General_Awareness/Static_GK/Musical_Instruments/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kartal wooden clappers Rajasthan folk music photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/6.png. wooden clappers in a performer's hands",
+  "images/General_Awareness/Static_GK/Musical_Instruments/7.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pandit Ravi Shankar playing sitar photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/7.png. Ravi Shankar seated with his sitar",
+  "images/General_Awareness/Static_GK/Musical_Instruments/8.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sitar instrument close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/8.png. the neck and strings of a sitar",
+  "images/General_Awareness/Static_GK/Musical_Instruments/9.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Amjad Ali Khan sarod performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/9.png. Ustad Amjad Ali Khan playing the sarod",
+  "images/General_Awareness/Static_GK/Musical_Instruments/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sarod instrument metal fingerboard photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/10.png. a sarod with a metal fingerboard",
+  "images/General_Awareness/Static_GK/Musical_Instruments/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pandit Shivkumar Sharma santoor photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/11.png. Shivkumar Sharma playing the santoor",
+  "images/General_Awareness/Static_GK/Musical_Instruments/12.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Santoor instrument trapezoid wooden hammers photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/12.png. a santoor with two wooden mallets",
+  "images/General_Awareness/Static_GK/Musical_Instruments/13.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pandit Ram Narayan sarangi photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/13.png. Pandit Ram Narayan playing the sarangi",
+  "images/General_Awareness/Static_GK/Musical_Instruments/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sarangi instrument bowed short neck photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/14.png. a sarangi lying with its bow",
+  "images/General_Awareness/Static_GK/Musical_Instruments/15.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Saraswati Veena South Indian classical instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/15.png. a Saraswati Veena",
+  "images/General_Awareness/Static_GK/Musical_Instruments/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Samudragupta coin playing veena Gupta gold coin photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/16.png. a gold coin showing a king with a veena",
+  "images/General_Awareness/Static_GK/Musical_Instruments/17.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Rudra Veena Zia Mohiuddin Dagar photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/17.png. a musician with a rudraveena",
+  "images/General_Awareness/Static_GK/Musical_Instruments/18.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Rudra Veena instrument two large gourds photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/18.png. a rudraveena with two gourds",
+  "images/General_Awareness/Static_GK/Musical_Instruments/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Surbahar instrument bass sitar photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/19.png. a surbahar",
+  "images/General_Awareness/Static_GK/Musical_Instruments/20.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Annapurna Devi surbahar musician photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/20.png. Annapurna Devi playing the surbahar",
+  "images/General_Awareness/Static_GK/Musical_Instruments/21.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"T N Krishnan violin concert photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/21.png. T. N. Krishnan playing the violin",
+  "images/General_Awareness/Static_GK/Musical_Instruments/22.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Violin and bow close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/22.png. a violin and bow",
+  "images/General_Awareness/Static_GK/Musical_Instruments/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"U Srinivas mandolin concert photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/23.png. U. Srinivas playing the mandolin",
+  "images/General_Awareness/Static_GK/Musical_Instruments/24.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mandolin instrument close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/24.png. a mandolin with its pick",
+  "images/General_Awareness/Static_GK/Musical_Instruments/25.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Brij Bhushan Kabra Hawaiian guitar photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/25.png. Brij Bhushan Kabra with his guitar",
+  "images/General_Awareness/Static_GK/Musical_Instruments/26.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Acoustic guitar six strings close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/26.png. an acoustic guitar",
+  "images/General_Awareness/Static_GK/Musical_Instruments/27.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Vishwa Mohan Bhatt Mohan Veena photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/27.png. Pandit Vishwa Mohan Bhatt with the Mohan Veena",
+  "images/General_Awareness/Static_GK/Musical_Instruments/28.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mohan Veena instrument close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/28.png. a Mohan Veena",
+  "images/General_Awareness/Static_GK/Musical_Instruments/29.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ektara folk instrument gourd bamboo photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/29.png. an ektara",
+  "images/General_Awareness/Static_GK/Musical_Instruments/30.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Baul singer playing ektara photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/30.png. a folk singer with an ektara",
+  "images/General_Awareness/Static_GK/Musical_Instruments/31.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Hariprasad Chaurasia bansuri flute concert photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/31.png. Hariprasad Chaurasia playing the bansuri",
+  "images/General_Awareness/Static_GK/Musical_Instruments/32.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Bansuri bamboo flute fingerholes photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/32.png. a bamboo bansuri",
+  "images/General_Awareness/Static_GK/Musical_Instruments/33.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ustad Bismillah Khan shehnai photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/33.png. Ustad Bismillah Khan playing the shehnai",
+  "images/General_Awareness/Static_GK/Musical_Instruments/34.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Shehnai wind instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/34.png. a shehnai",
+  "images/General_Awareness/Static_GK/Musical_Instruments/35.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Nadaswaram temple musicians South India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/35.png. musicians playing nadaswaram",
+  "images/General_Awareness/Static_GK/Musical_Instruments/36.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Nadaswaram instrument close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/36.png. a nadaswaram",
+  "images/General_Awareness/Static_GK/Musical_Instruments/37.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Harmonium keyboard instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/37.png. a harmonium",
+  "images/General_Awareness/Static_GK/Musical_Instruments/38.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Tulsidas Borkar harmonium player photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/38.png. Tulsidas Borkar playing the harmonium",
+  "images/General_Awareness/Static_GK/Musical_Instruments/39.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Zakir Hussain tabla performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/39.png. Zakir Hussain playing the tabla",
+  "images/General_Awareness/Static_GK/Musical_Instruments/40.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Tabla pair drums close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/40.png. a pair of tabla drums",
+  "images/General_Awareness/Static_GK/Musical_Instruments/41.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pakhawaj drum Dhrupad performance photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/41.png. a musician playing the pakhawaj",
+  "images/General_Awareness/Static_GK/Musical_Instruments/42.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Pakhawaj instrument close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/42.png. a pakhawaj",
+  "images/General_Awareness/Static_GK/Musical_Instruments/43.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Umayalpuram K Sivaraman mridangam photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/43.png. Umayalpuram K. Sivaraman playing the mridangam",
+  "images/General_Awareness/Static_GK/Musical_Instruments/44.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mridangam double headed drum photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/44.png. a mridangam",
+  "images/General_Awareness/Static_GK/Musical_Instruments/45.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Ghatam clay pot percussion instrument photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/45.png. a ghatam",
+  "images/General_Awareness/Static_GK/Musical_Instruments/46.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Vikku Vinayakram ghatam player photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/46.png. Vikku Vinayakram playing the ghatam",
+  "images/General_Awareness/Static_GK/Musical_Instruments/47.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sivamani drummer live concert photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/47.png. Sivamani playing the drums",
+  "images/General_Awareness/Static_GK/Musical_Instruments/48.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Drum kit close up photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Musical_Instruments/48.png. a drum kit"
 });
 
 /* CHANGE LOG
-   - The Maihar Gharana is linked with Alauddin Khan and Ali Akbar Khan only; Amjad Ali Khan belongs to the Gwalior Bangash style, and Hafiz Ali Khan was his father.
-   - The surname spelling Vishwa Mohan Bhatt is used (the map has Vishwa Mohan Bhat).
-   - Name spellings are standardised: Dwaram Venkataswamy Naidu, Neeruswami Pillai, T. N. Rajarathinam Pillai and E. M. Subramaniam.
-   - Tabla, flute and violin entries keep the awards given on the map; only the well-checked years are used.
+   - The Kamaicha is a bowed string instrument played by the Manganiar community of western Rajasthan; it is not a flute.
+   - Pandit Ravi Shankar was the first Indian to win a Grammy (for West Meets East, 1968); the claim that he won the most Grammys among Indians is left out because Zakir Hussain also holds several and counts differ.
+   - The Santoor is traced to the ancient hundred-stringed Shatatantri Veena; the modern instrument usually has about 72 strings.
+   - The captions in the printed pages that show Jayanthi Kumaresh beside the Sarangi belong to the Veena, so she is listed under the Veena.
+   - Raghunath Prasanna is listed as a Shehnai player only; the printed remark that he also plays the flute was left out as unclear.
+   - Padma Vibhushan year for Ali Akbar Khan was left out because the printed year was doubtful.
 */

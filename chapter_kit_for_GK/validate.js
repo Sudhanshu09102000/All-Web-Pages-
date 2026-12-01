@@ -27,7 +27,9 @@ for (const k of keys) {
     if (acc[e.accent]) E(k + ": accent repeats entry " + acc[e.accent]); acc[e.accent] = k;
     if (/cp-hl/.test(e.html)) E(k + ": cp-hl used");
     banCheck(k, e.title); banCheck(k, e.html);
-    if (k > 1 && !/<img\s/i.test(e.html)) E(k + ": concept page has no image (add 2-3 I: lines)");
+    const nimg = (e.html.match(/<img\s/gi) || []).length;
+    if (k > 1 && nimg === 0) E(k + ": concept page has no image (add 1-2 I: lines)");
+    if (k > 1 && nimg > 2) E(k + ": too many images (" + nimg + "); keep at most 2 per concept page");
     for (const m of e.html.matchAll(/<img\b[^>]*>/gi)) {   // every image needs a short caption (shown under the image in the portal)
       const c = (m[0].match(/data-caption="([^"]*)"/i) || [])[1];
       if (!c) E(k + ": image without data-caption");

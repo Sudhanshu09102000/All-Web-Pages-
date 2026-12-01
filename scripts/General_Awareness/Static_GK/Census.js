@@ -416,335 +416,670 @@
   add();
 })();
 
-/* Field: General_Awareness · Subject: Static_GK · Chapter: Census_of_India · 9 concept pages (+ overview) · 24 questions */
+/* Field: General_Awareness · Subject: Static_GK · Chapter: Census · 18 concept pages (+ overview) · 57 questions */
 
 window.TEST_DATA = {
   1: {
-    type: "concept", icon: "🧮", accent: "#6366f1", pauseTimer: true,
+    type: "concept", icon: "🎯", accent: "#6366f1", pauseTimer: true,
     title: "Class Overview — Census of India",
     thumb: {
-      image: "images/General_Awareness/Static_GK/Census_of_India/thumbnail.png",
+      image: "images/General_Awareness/Static_GK/Census/thumbnail.png",
       banner: "STATIC GK 2026",
-      line1: "CENSUS 2011",
-      line2: "HIGHEST • LOWEST",
-      line3: "ALL KEY DATA",
+      line1: "CENSUS OF INDIA",
+      line2: "CENSUS 2011",
+      line3: "ALL FACTS + MCQ",
       badge: "FULL CLASS",
-      ribbon: "POPULATION • SEX RATIO • LITERACY",
+      ribbon: "HISTORY • DATA • TRICKS • PRACTICE",
       burst: "",
       mode: "creator"
     },
     yt: {
-      title: "Census of India 2011 | Highest and Lowest Tricks | Static GK",
-      altTitles: ["Census 2011 Complete Static GK in One Class", "Census Tricks: Population, Sex Ratio, Literacy"],
-      description: "Census questions are sure marks in Static GK. In this class we learn the data of Census 2011 with a simple order for each topic, so you can answer highest and lowest questions in seconds.\n\n📌 IN THIS CLASS\n✅ Population and growth rate\n✅ Sex ratio and child sex ratio\n✅ Literacy, density and rural-urban data\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 Basic idea\n\n👍 Like, share, subscribe.\n\n#SSCCGL #StaticGK #Census",
-      tags: ["census 2011", "census of india", "census 2011 static gk", "census tricks", "population of india", "sex ratio 2011", "literacy rate 2011", "population density india", "ssc cgl static gk", "static gk", "india census data", "highest lowest census", "child sex ratio", "growth rate 2011", "rural urban population", "census 2027", "gk for competitive exams", "railway exam gk", "banking exam gk", "defence exam gk", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "MCQ", "Census of India Static_GK Cens"],
-      hashtags: ["SSCCGL", "StaticGK", "Census"],
-      thumbText: "CENSUS 2011 TRICKS",
-      pinnedComment: "📌 Which dance did you find hardest? Write the dance and state below 👇",
-      communityPost: "🧮 New class is live: Census of India with highest and lowest tricks. Try the questions and tell me your score! 🎯",
-      chapters: "00:00 Class overview\n00:00 Basic idea",
-      playlist: "Static GK — Fast Track Classes"
+      title: "Census of India Complete Chapter | Census 2011 Static GK for SSC CGL",
+      altTitles: ["Census 2011 All Highest Lowest Facts in One Class", "Census of India Tricks for SSC CGL Static GK"],
+      description: "The Census of India is one of the most repeated chapters in Static GK. In this class we learn every important fact about the Census in simple words, from its history to Census 2011 data.\n\n📌 IN THIS CLASS\n✅ History of the Census from 1830 to 1951\n✅ Population, growth rate, sex ratio and literacy\n✅ Rural, urban, caste, religion and language facts\n✅ Practice questions with explanations\n\n⏱️ CHAPTERS\n00:00 Class overview\n\n👍 Like, share, subscribe.\n\n#SSCCGL #Census #StaticGK",
+      tags: ["census of india", "census 2011", "census static gk", "ssc cgl static gk", "census highest lowest", "sex ratio 2011", "literacy rate 2011", "population of india", "census tricks", "SSC CGL", "UPSC", "Banking", "Railways", "Defence", "competitive exams", "full class", "tricks", "questions", "MCQ", "previous year questions", "exam preparation", "important questions", "concept class", "one shot", "static GK", "Census Static_GK for all exams", "Census Static_GK Census exam p", "sus Static_GK Census exam prep", "Static_GK Census exam preparat", "Census class"],
+      hashtags: ["SSCCGL", "Census", "StaticGK"],
+      thumbText: "CENSUS OF INDIA",
+      pinnedComment: "📌 Solve the questions and write your answers below 👇",
+      communityPost: "📊 New class is live: Census of India with all Census 2011 facts. Try the questions and tell me your score! 🎯",
+      chapters: "00:00 Class overview",
+      playlist: "Static GK — Full Chapter Classes"
     },
     html: `
-      <p class="cp-lead">A <u>simple class on the Census of India, based on the figures of Census 2011</u>. Exams ask which state is highest or lowest in each measure, so we learn the numbers and the order in an easy way.</p>
+      <p class="cp-lead">A <u>simple, step-by-step class on the Census of India</u>. We learn what a Census is, how it began, and every important figure of Census 2011 that Staff Selection Commission papers repeat.</p>
       <div class="cp-stats">
-        <div class="cp-stat"><b>9</b><span>Concept pages</span></div>
-        <div class="cp-stat"><b>24</b><span>Questions</span></div>
-        <div class="cp-stat"><b>~42 min</b><span>Time needed</span></div>
+        <div class="cp-stat"><b>18</b><span>Concept pages</span></div>
+        <div class="cp-stat"><b>57</b><span>Questions</span></div>
+        <div class="cp-stat"><b>~93 min</b><span>Time needed</span></div>
       </div>
       <div class="cp-divider">Your roadmap</div>
       <ul class="cp-timeline">
-        <li><b>The Basic Idea</b><br>What a census is, who conducts it, and the main dates, including Census 2027.</li>
-        <li><b>Population and Growth Rate</b><br>The total population, the most and least populous places, and how fast the population grew.</li>
-        <li><b>Children and Sex Ratio</b><br>The population aged 0 to 6 years, the sex ratio and the child sex ratio.</li>
-        <li><b>Literacy</b><br>How many people can read and write, and which places lead or lag.</li>
-        <li><b>Density and Rural-Urban Divide</b><br>How crowded each place is, and how many people live in villages and in towns.</li>
+        <li><b>Census — Meaning and Legal Framework</b><br>What a Census is, how often it is held, who conducts it and which law governs it.</li>
+        <li><b>History of Census in India</b><br>How the Census began in 1830, when the first full Census was held in 1881 and which Census was the first after Independence.</li>
+        <li><b>Census 2011 — Basic Facts</b><br>The officers, the motto, the two phases and the special terms of Census 2011.</li>
+        <li><b>Population, Growth Rate and Density</b><br>India's size, which states are biggest and smallest, how fast the population grew and how crowded each region is.</li>
+        <li><b>Sex Ratio and Child Population</b><br>How many females live for every 1000 males, and the same figure for children aged 0 to 6 years.</li>
+        <li><b>Literacy, Rural and Urban Divide</b><br>Who is counted as literate, the best and weakest states, and how people are divided between villages and cities.</li>
+        <li><b>Caste, Religion and Language</b><br>Scheduled Caste and Scheduled Tribe numbers, the share and growth of each religion, and the main languages.</li>
+        <li><b>Workforce, Migration and Other Facts</b><br>Working-age people, why people move, the Census of 1951 and the digital Census.</li>
+        <li><b>Practice</b><br>Questions after every topic, each with a short explanation in plain words.</li>
       </ul>
-      <div class="cp-note exam"><b>Why it matters:</b> Census questions are asked in almost every Static General Knowledge paper, and most of them ask for the highest or the lowest place, which is easy to learn.</div>
+      <div class="cp-note exam"><b>Why it matters:</b> Census facts such as highest and lowest states, sex ratio and literacy are asked in almost every Staff Selection Commission paper, and the same ideas help in Banking, Railways and Defence exams.</div>
     `
   },
   2: {
-    type: "concept", icon: "🧮", accent: "#4f46e5", pauseTimer: true,
-    title: "Census — The Basic Idea",
+    type: "concept", icon: "🧾", accent: "#ef4444", pauseTimer: true,
+    title: "Census — Meaning and Legal Framework",
     html: `
-      <p class="cp-lead">A census is the official head count of all the people of a country. In India it is held <u>once every ten years</u>, and it gives the numbers that the government uses to plan schools, hospitals, jobs and seats in Parliament.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/1.png" alt="Census enumerator visiting house India photo" data-caption="A census enumerator records the details of a family at their home." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/2.png" alt="Timeline: 1872 first attempt, 1881 first regular census, 1951 first after Independence, 20" data-caption="The main dates in the history of the census of India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The first attempt to count the people was made in 1872 during the time of Lord Mayo. The first regular census, in which the whole country was counted on the same date, was held in 1881 during the time of Lord Ripon. Since then it has been held every ten years.</p>
-      <table><thead><tr><th>Point</th><th>Fact</th></tr></thead><tbody><tr><td>Authority</td><td>Registrar General and Census Commissioner of India, under the Ministry of Home Affairs</td></tr><tr><td>Law</td><td>Census Act, 1948</td></tr><tr><td>First after Independence</td><td>1951</td></tr><tr><td>Census 2011</td><td>Fifteenth census and seventh after Independence</td></tr><tr><td>Census 2027</td><td>Sixteenth census, first digital census, with caste counted</td></tr></tbody></table>
-      <div class="cp-note trap">The year 2011 is the fifteenth census of India but only the seventh census after Independence. Do not mix the two counts.</div>
-      <div class="cp-note exam">The next census is Census 2027. Its reference date is 1 March 2027, and 1 October 2026 for snow-bound areas such as Ladakh. The census of 2021 was delayed because of the Covid-19 pandemic.</div>
-      <div class="cp-mnemonic">Remember the order of 2011 numbers: population, growth, literacy, sex ratio, density.</div>
+      <p class="cp-lead">A Census is the <u>official counting of all the people of a country</u>, done again and again after a fixed gap of time by the government.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/1.png" alt="Census enumerator visiting house India photo" data-caption="A census enumerator records the details of a family at their home in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/2.png" alt="Simple flow diagram: Government - Ministry of Home Affairs - Registrar General and Census " data-caption="The chain of authority that carries out the Census, from the government down to every household." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <p class="cp-lead">In India the Census is held once in every <b>10 years</b>. Counting every person takes a very large team, so one office is made responsible for the whole work.</p>
+      <table><thead><tr><th>Point</th><th>Fact</th></tr></thead><tbody><tr><td>Meaning</td><td>Official counting of the population</td></tr><tr><td>Gap between two Censuses</td><td>Every 10 years</td></tr><tr><td>Conducting authority</td><td>Registrar General and Census Commissioner of India</td></tr><tr><td>Parent ministry</td><td>Ministry of Home Affairs</td></tr><tr><td>Governing law</td><td>Census Act, 1948</td></tr></tbody></table>
+      <p class="cp-lead">For example, if one Census is held in 2001, the next one is due in 2011. The office of the Registrar General plans the work, and the Ministry of Home Affairs supervises it.</p>
+      <div class="cp-note trap">Do not confuse the Census Act, 1948 with the year of the first Census. The law is from 1948, but India has been counting people since 1872.</div>
+      <div class="cp-note exam">Remember the two key words: <b>every 10 years</b> and <b>Registrar General and Census Commissioner of India</b>.</div>
+      <div class="cp-mnemonic">Ten years, Home Affairs, Act of 1948.</div>
     `
   },
   3: {
-    questext: "Which authority conducts the census of India?",
-    options: ["Registrar General and Census Commissioner of India", "Reserve Bank of India", "Election Commission of India", "National Sample Survey Office"],
-    correct: "1",
-    exptext: "✅ The Registrar General and Census Commissioner works under the Ministry of Home Affairs and runs the census. 📌 Census means head count, and home affairs keeps the records. ❌ The National Sample Survey Office is tempting because it also collects data, but it only runs sample surveys."
+    questext: "Which law governs the conduct of the Census in India?",
+    options: ["Registration Act, 1908", "Statistics Act, 1950", "Population Control Act, 1952", "Census Act, 1948"],
+    correct: "4",
+    exptext: "✅ The Census Act, 1948 governs how the Census is carried out. 📌 Census and 1948 go together, the year after Independence. ❌ The Registration Act, 1908 is about registering property documents, not counting people."
   },
   4: {
-    questext: "Consider the following statements about the census of India:\n1. The first regular census of India was held in 1881.\n2. Census 2011 was the seventh census after Independence.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "3",
-    exptext: "✅ Both statements are correct. 📌 Count 1951, 1961, 1971, 1981, 1991, 2001, 2011 to get seven. ❌ \"Only 1\" is tempting because 2011 is called the fifteenth census, but it is the seventh after Independence."
+    questext: "The Census in India is conducted under the Ministry of",
+    options: ["Finance", "Home Affairs", "Statistics and Programme Implementation", "Health and Family Welfare"],
+    correct: "2",
+    exptext: "✅ The Registrar General and Census Commissioner of India works under the Ministry of Home Affairs. 📌 Counting every citizen is treated as a matter of internal administration. ❌ The Ministry of Statistics collects other surveys, but it does not run the Census."
   },
   5: {
-    type: "concept", icon: "👥", accent: "#22c55e", pauseTimer: true,
-    title: "Population",
-    html: `
-      <p class="cp-lead">India had <u>1210.2 million people (1.21 billion) in 2011</u>, which was 17.5 percent of the population of the whole world.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/3.png" alt="Crowded street India population photo" data-caption="A crowded street in India shows the size of its population." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/4.png" alt="A bar picture: Male 623.7 million (51.54 percent) and Female 586.5 million (48.46 percent)" data-caption="Males formed a little more than half of the people of India in 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Of the 1210.2 million people, 623.7 million were males and 586.5 million were females. Uttar Pradesh is the most populous state, and it has more people than most countries of the world. Sikkim has the fewest people among the states.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Uttar Pradesh, then Maharashtra, then Bihar</td><td>Sikkim, then Mizoram, then Arunachal Pradesh</td></tr><tr><td>Union Territory</td><td>Delhi</td><td>Lakshadweep</td></tr><tr><td>District</td><td>Thane (Maharashtra)</td><td>Dibang Valley (Arunachal Pradesh)</td></tr><tr><td>City</td><td>Mumbai</td><td>Kapurthala (Punjab)</td></tr></tbody></table>
-      <div class="cp-note trap">Delhi is the biggest Union Territory (a region run directly by the central government), but it is not a state. Do not choose it as a state.</div>
-      <div class="cp-note exam">The three most populous states, Uttar Pradesh, Maharashtra and Bihar, are asked often. Thane is the most populous district of India.</div>
-    `
+    questext: "Consider the following statements about the Census in India:\n1. The Census is carried out once in every 10 years.\n2. It is conducted by the Registrar General and Census Commissioner of India.\nWhich of the statements given above is/are correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Both statements are correct. The gap is ten years and the Registrar General runs the work. 📌 Ten years and Registrar General are the two anchor facts. ❌ Choosing only one statement ignores that both facts are standard."
   },
   6: {
-    questext: "Which state has the lowest population in India?",
-    options: ["Sikkim", "Goa", "Mizoram", "Arunachal Pradesh"],
-    correct: "1",
-    exptext: "✅ Sikkim has the lowest population among the states. 📌 The order from the bottom is Sikkim, Mizoram, Arunachal Pradesh. ❌ Goa is tempting because it is small in area, but it has more people than Sikkim."
+    type: "concept", icon: "📜", accent: "#f97316", pauseTimer: true,
+    title: "History of Census in India",
+    html: `
+      <p class="cp-lead">India's Census story has three steps: <u>a city count in 1830, a partial Census in 1872 and the first full Census in 1881</u>.</p>
+      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/3.png" alt="Dhaka Bangladesh old city historic photo" data-caption="The old city of Dhaka, where the first Census of a city was held in 1830." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/4.png" alt="Timeline with four dots labelled 1830 Dacca (Henry Walter), 1872 first Census (Lord Mayo)," data-caption="A timeline of the four key steps in the history of the Indian Census." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/5.png" alt="Lord Ripon Viceroy portrait photo" data-caption="Lord Ripon, the Viceroy of India during the first complete Census of 1881." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Year</th><th>Event</th><th>Person</th></tr></thead><tbody><tr><td>1830</td><td>First city Census, at Dacca (now Dhaka in Bangladesh)</td><td>Henry Walter, called the Father of the Indian Census</td></tr><tr><td>1872</td><td>First Census, not held on one date everywhere</td><td>Viceroy Lord Mayo (1869 to 1872)</td></tr><tr><td>1881</td><td>First complete Census, held on one date everywhere</td><td>W. C. Plowden, with Viceroy Lord Ripon (1880 to 1884)</td></tr><tr><td>1951</td><td>First Census after Independence</td><td>Independent India</td></tr></tbody></table>
+      <p class="cp-lead">A Census is called <b>synchronous</b> when the whole country is counted on the same date. The Census of 1872 was not like this, so it is called incomplete. From 1881 the counting was done together, so it is complete.</p>
+      <p class="cp-lead">The Census of 2011 was the 15th Census counted from 1872 and the 7th Census after Independence. The Census planned for 2021 was postponed because of the pandemic.</p>
+      <div class="cp-note trap">The first Census (1872) and the first complete Census (1881) are different. Mayo goes with 1872, and Ripon with 1881.</div>
+      <div class="cp-note exam">In 1830 only the city of Dacca was counted. It was not a Census of the whole country.</div>
+      <div class="cp-mnemonic">Walter 1830, Mayo 1872, Plowden 1881.</div>
+    `
   },
   7: {
-    questext: "Which is the most populous district of India according to Census 2011?",
-    options: ["Mumbai", "Pune", "North 24 Parganas", "Thane"],
+    questext: "Who is known as the Father of the Indian Census?",
+    options: ["W. C. Plowden", "Lord Mayo", "Lord Ripon", "Henry Walter"],
     correct: "4",
-    exptext: "✅ Thane in Maharashtra is the most populous district. 📌 Mumbai is the top city, and Thane is the top district. ❌ Mumbai is tempting because it is a city, but the city and the district are different things."
+    exptext: "✅ Henry Walter conducted the first city Census at Dacca in 1830. 📌 Walter is the Father, Plowden is the first complete Census. ❌ W. C. Plowden is tempting, but he led the Census of 1881."
   },
   8: {
-    questext: "Consider the following statements about the population of India in 2011:\n1. India had about 17.5 percent of the world population.\n2. Lakshadweep is the Union Territory with the highest population.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Delhi has the highest and Lakshadweep has the lowest population among Union Territories. ❌ Statement 2 is wrong because it reverses this fact."
+    questext: "In which year was the first complete (synchronous) Census of India conducted?",
+    options: ["1872", "1881", "1891", "1951"],
+    correct: "2",
+    exptext: "✅ The first complete Census was held in 1881, when the whole country was counted on one date. 📌 Eighty-one means all one. ❌ 1872 was the first Census, but it was not held on the same date everywhere."
   },
   9: {
-    type: "concept", icon: "📈", accent: "#f59e0b", pauseTimer: true,
-    title: "Growth Rate",
-    html: `
-      <p class="cp-lead">The population of India grew by <u>17.64 percent between 2001 and 2011</u>, which added about 18.1 crore people.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/5.png" alt="A line chart of decadal growth with two points: 2001 about 21.5 percent and 2011 17.64 per" data-caption="Population growth slowed down in the ten years up to 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/6.png" alt="Nagaland hills village photo" data-caption="A hill village in Nagaland, the state where the population fell between 2001 and 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>The growth rate is how fast the population rises in a period. The yearly rate was 1.64 percent. For men the ten-year growth was 17.19 percent, and for women it was 18.12 percent, so women grew faster than men.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Meghalaya (27.8 percent), then Arunachal Pradesh, then Bihar</td><td>Nagaland (minus 0.47 percent), then Kerala, then Goa</td></tr><tr><td>Union Territory</td><td>Dadra and Nagar Haveli (55.5 percent)</td><td>Not asked often</td></tr><tr><td>District</td><td>Kurung Kumey, Arunachal Pradesh (111 percent)</td><td>Longleng, Nagaland</td></tr></tbody></table>
-      <div class="cp-note trap">Nagaland is the only state with a negative growth rate. Do not choose Kerala, which is the second lowest and still positive.</div>
-      <div class="cp-note exam">Meghalaya has the fastest growth among states, and Dadra and Nagar Haveli is fastest among Union Territories.</div>
-    `
-  },
-  10: {
-    questext: "Which state had the highest decadal population growth rate in Census 2011?",
-    options: ["Bihar", "Meghalaya", "Arunachal Pradesh", "Uttar Pradesh"],
-    correct: "2",
-    exptext: "✅ Meghalaya grew by 27.8 percent, the highest among states. 📌 The order is Meghalaya, Arunachal Pradesh, Bihar. ❌ Bihar is tempting because it is a populous state, but its growth rate was lower."
-  },
-  11: {
-    questext: "Which state recorded a negative population growth rate between 2001 and 2011?",
-    options: ["Kerala", "Goa", "Sikkim", "Nagaland"],
-    correct: "4",
-    exptext: "✅ Nagaland had a growth rate of minus 0.47 percent. 📌 Remember N for Negative and N for Nagaland. ❌ Kerala is tempting because it grows slowly, but its growth stayed positive."
-  },
-  12: {
-    questext: "Consider the following statements about the growth rate in Census 2011:\n1. The decadal growth rate of India was 17.64 percent.\n2. Male growth was higher than female growth.\nWhich of the statements given above is correct?",
-    options: ["Only 2", "Neither 1 nor 2", "Only 1", "Both 1 and 2"],
-    correct: "3",
-    exptext: "✅ Only statement 1 is correct. 📌 Males grew by 17.19 percent and females by 18.12 percent. ❌ Statement 2 is wrong because female growth was higher."
-  },
-  13: {
-    type: "concept", icon: "👶", accent: "#ef4444", pauseTimer: true,
-    title: "Population Aged 0 to 6 Years",
-    html: `
-      <p class="cp-lead">Children between 0 and 6 years numbered <u>158.8 million in 2011, which was 13.1 percent of the total population</u>.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/7.png" alt="A donut picture: 13.1 percent children aged 0 to 6 years, with 86.9 percent others." data-caption="Children up to six years of age formed about one in eight Indians." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/8.png" alt="Anganwadi children India photo" data-caption="Young children in an Anganwadi centre, the village centre for children up to six years." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Census counts the young children separately because the literacy rate and many schemes for children use this group. Bihar has the largest number of such children, because its overall population is large and its families are big. Lakshadweep has the fewest.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State or Union Territory</td><td>Bihar</td><td>Lakshadweep</td></tr><tr><td>District</td><td>Kupwara (Jammu and Kashmir)</td><td>Kolkata</td></tr></tbody></table>
-      <div class="cp-note trap">Highest in number is not the same as highest in share. Questions here ask for the largest number of children.</div>
-      <div class="cp-note exam">The share of children fell from 15.9 percent in 2001 to 13.1 percent in 2011.</div>
-    `
-  },
-  14: {
-    questext: "Which state has the highest population in the age group 0 to 6 years?",
-    options: ["Uttar Pradesh", "Bihar", "Maharashtra", "Rajasthan"],
-    correct: "2",
-    exptext: "✅ Bihar has the highest child population of ages 0 to 6 as its share is the largest. 📌 Bihar is first in children, but Uttar Pradesh is first in total people. ❌ Uttar Pradesh is tempting because it is the largest state."
-  },
-  15: {
-    questext: "Which district has the lowest child population aged 0 to 6 years?",
-    options: ["Dibang Valley", "Kolkata", "Kupwara", "Thane"],
-    correct: "2",
-    exptext: "✅ Kolkata has the lowest child population among districts. 📌 Kupwara is the highest and Kolkata is the lowest. ❌ Dibang Valley is tempting because it has the fewest people, but Kolkata is the answer in this list."
-  },
-  16: {
-    type: "concept", icon: "⚖️", accent: "#8b5cf6", pauseTimer: true,
-    title: "Sex Ratio",
-    html: `
-      <p class="cp-lead">The sex ratio is <u>the number of females for every 1000 males</u>. In India it rose from 933 in 2001 to 943 in 2011.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/9.png" alt="A simple balance scale: 1000 males on one side and 943 females on the other, labelled Sex " data-caption="The sex ratio of 943 means 943 women for every 1000 men." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/10.png" alt="Kerala backwaters village women photo" data-caption="Kerala is the state with the highest sex ratio in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>A ratio below 1000 means fewer women than men. Kerala is the only large state with more women than men. Haryana has the lowest ratio among the states, which is why it is often asked in exams.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Kerala (1084), then Tamil Nadu (996)</td><td>Haryana (879), then Jammu and Kashmir (889)</td></tr><tr><td>Union Territory</td><td>Puducherry (1037)</td><td>Daman and Diu (618)</td></tr><tr><td>District</td><td>Mahe (Puducherry)</td><td>Daman</td></tr></tbody></table>
-      <div class="cp-note trap">Do not mix the sex ratio with the share of women. The sex ratio is measured per 1000 males.</div>
-      <div class="cp-note exam">The ratio of 943 in 2011 is the highest since 1971, and Kerala has led the list for many censuses.</div>
-      <div class="cp-mnemonic">Kerala is the Queen, Haryana is the Lowest.</div>
-    `
-  },
-  17: {
-    questext: "Which state has the highest sex ratio according to Census 2011?",
-    options: ["Tamil Nadu", "Puducherry", "Odisha", "Kerala"],
-    correct: "4",
-    exptext: "✅ Kerala has 1084 females per 1000 males. 📌 Kerala is first and Tamil Nadu is second. ❌ Puducherry is tempting because it has 1037, but that is a Union Territory and not a state."
-  },
-  18: {
-    questext: "Which Union Territory has the lowest sex ratio in India?",
-    options: ["Daman and Diu", "Delhi", "Chandigarh", "Lakshadweep"],
-    correct: "1",
-    exptext: "✅ Daman and Diu has a ratio of 618, the lowest. 📌 Puducherry is highest and Daman and Diu is lowest. ❌ Delhi is tempting because its ratio is also low, but it is higher than 618."
-  },
-  19: {
-    questext: "Consider the following statements about the sex ratio in 2011:\n1. The sex ratio of India was 943.\n2. Haryana has the lowest sex ratio among the states.\nWhich of the statements given above is correct?",
+    questext: "Consider the following statements about the history of the Census in India:\n1. The first Census of India was conducted in 1872 during the time of Lord Mayo.\n2. The first complete Census was conducted in 1881 under W. C. Plowden.\nWhich of the statements given above is/are correct?",
     options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
     correct: "3",
-    exptext: "✅ Both statements are correct. 📌 India stands at 943 and Haryana at 879. ❌ \"Only 1\" is tempting because India's number is better known, but the Haryana fact is also true."
+    exptext: "✅ Both statements are true. Mayo was Viceroy in 1872 and Plowden led the Census of 1881. 📌 Remember the pairs: Mayo 1872 and Plowden 1881. ❌ Rejecting statement 1 mixes up the first Census with the first complete Census."
   },
-  20: {
-    type: "concept", icon: "🍼", accent: "#14b8a6", pauseTimer: true,
-    title: "Child Sex Ratio (0 to 6 Years)",
+  10: {
+    questext: "Which Census was the first one conducted after India became independent?",
+    options: ["1951", "1941", "1961", "1971"],
+    correct: "1",
+    exptext: "✅ The Census of 1951 was the first after Independence in 1947. 📌 Independence 1947, first Census 1951. ❌ The Census of 1941 was held under British rule."
+  },
+  11: {
+    type: "concept", icon: "🗂️", accent: "#f59e0b", pauseTimer: true,
+    title: "Census 2011 — Basic Facts",
     html: `
-      <p class="cp-lead">The child sex ratio is the <u>number of girls for every 1000 boys aged 0 to 6 years</u>. It fell from 927 in 2001 to 919 in 2011.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/11.png" alt="Two bars: 2001 child sex ratio 927 and 2011 child sex ratio 919, with a downward arrow." data-caption="The number of girls per 1000 boys fell between 2001 and 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/12.png" alt="Haryana girl child Beti Bachao Beti Padhao campaign photo" data-caption="A campaign encourages families to protect and educate the girl child." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>This is the only major measure in which India went down. The overall sex ratio improved, but the number of young girls fell. This is why the government started campaigns to save and educate the girl child.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Arunachal Pradesh (972), then Mizoram (970)</td><td>Haryana (834), then Punjab (846)</td></tr><tr><td>Union Territory</td><td>Andaman and Nicobar Islands (968)</td><td>Delhi (871)</td></tr><tr><td>District</td><td>Lahaul and Spiti, Himachal Pradesh (1013)</td><td>Jhajjar, Haryana (774)</td></tr></tbody></table>
-      <div class="cp-note trap">Kerala leads the overall sex ratio, but Arunachal Pradesh leads the child sex ratio. Do not mix them.</div>
-      <div class="cp-note exam">Haryana is lowest in both the overall and the child sex ratio among the states.</div>
+      <p class="cp-lead">Census 2011 was the <u>15th Census of India</u> and the 7th Census after Independence. It had its own officer, its own motto and was held in two phases.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/6.png" alt="Census 2011 India logo enumeration photo" data-caption="Census 2011 materials used during the population enumeration across India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/7.png" alt="Two-step flow: Phase 1 House Listing (April to September 2010) - Phase 2 Population Enumer" data-caption="The two phases of Census 2011 with their dates." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Point</th><th>Fact</th></tr></thead><tbody><tr><td>Registrar General of Census 2011</td><td>C. Chandramouli</td></tr><tr><td>Registrar General at present</td><td>Mritunjay Kumar Narayan</td></tr><tr><td>Motto</td><td>Our Census, Our Future</td></tr><tr><td>Phase 1</td><td>House Listing, April to September 2010</td></tr><tr><td>Phase 2</td><td>Population Enumeration, 9 to 28 February 2011</td></tr><tr><td>Questions in Phase 2</td><td>29</td></tr><tr><td>Areas covered</td><td>35 States and Union Territories, 640 districts</td></tr></tbody></table>
+      <p class="cp-lead">In the first phase, every building and house was listed. In the second phase, officers visited each home and asked the people living there 29 questions.</p>
+      <div class="cp-note tip">The Standard Urban Area concept was introduced in the Census of 1971. Maharashtra has the highest slum population among states, and Delhi has the highest among Union Territories.</div>
+      <div class="cp-note trap">The count of 640 districts and 35 States and Union Territories belongs to Census 2011. Do not mix it with the older Censuses.</div>
+      <div class="cp-mnemonic">Our Census, Our Future.</div>
     `
   },
-  21: {
-    questext: "Which state has the highest child sex ratio in Census 2011?",
-    options: ["Kerala", "Arunachal Pradesh", "Haryana", "Tamil Nadu"],
+  12: {
+    questext: "What was the motto of Census 2011?",
+    options: ["Count Every Citizen", "Know Your India", "Together We Count", "Our Census, Our Future"],
+    correct: "4",
+    exptext: "✅ The motto of Census 2011 was Our Census, Our Future. 📌 Census and Future go together in the line. ❌ The other lines sound natural, but they were not the official motto."
+  },
+  13: {
+    questext: "The date of enumeration in Census 2011 was",
+    options: ["1 to 15 March 2011", "9 to 28 February 2011", "1 to 28 February 2010", "9 to 28 March 2011"],
     correct: "2",
-    exptext: "✅ Arunachal Pradesh has 972 girls per 1000 boys aged 0 to 6. 📌 The leaders are Arunachal Pradesh, then Mizoram. ❌ Kerala is tempting because it leads in the overall sex ratio, but not in the child ratio."
+    exptext: "✅ Population enumeration was carried out from 9 to 28 February 2011. 📌 Nine to twenty-eight, in February. ❌ The house listing phase happened earlier, in 2010, so 2010 options are wrong."
+  },
+  14: {
+    questext: "Which one of the following was the Registrar General and Census Commissioner for Census 2011?",
+    options: ["C. Chandramouli", "R. K. Gupta", "A. R. Nanda", "J. K. Banthia"],
+    correct: "1",
+    exptext: "✅ C. Chandramouli was the Registrar General for Census 2011. 📌 Chandramouli, 2011. ❌ J. K. Banthia was Registrar General for Census 2001, so he is the tempting wrong answer."
+  },
+  15: {
+    type: "concept", icon: "👥", accent: "#eab308", pauseTimer: true,
+    title: "India's Population in 2011",
+    html: `
+      <p class="cp-lead">According to Census 2011, India had <u>about 1.21 billion people</u>, which is the sum of 623.7 million males and 586.46 million females.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/8.png" alt="Pie chart: Male 51.54 percent (blue) and Female 48.46 percent (pink), with the centre labe" data-caption="The share of males and females in the population of India in Census 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/9.png" alt="Two bars: India 17.5 percent and China 19.4 percent of world population, with the title Sh" data-caption="India held 17.5 percent of the world population and China held 19.4 percent." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Figure</th></tr></thead><tbody><tr><td>Total population</td><td>1.21 billion (1210.2 million)</td></tr><tr><td>Male population</td><td>623.7 million (51.54 percent)</td></tr><tr><td>Female population</td><td>586.46 million (48.46 percent)</td></tr><tr><td>India's share of world population</td><td>17.5 percent</td></tr><tr><td>China's share of world population</td><td>19.4 percent</td></tr></tbody></table>
+      <p class="cp-lead">Males are more than females, so the sex ratio is below 1000. China was still bigger than India in 2011, so India ranked second in the world.</p>
+      <div class="cp-note trap">India's share of world population is 17.5 percent, not 19.4 percent. The 19.4 percent figure is for China.</div>
+      <div class="cp-note exam">Total population: 121 crore. Males: about 62 crore. Females: about 59 crore.</div>
+    `
+  },
+  16: {
+    questext: "What was the total population of India according to Census 2011?",
+    options: ["1.31 billion", "1.12 billion", "1.02 billion", "1.21 billion"],
+    correct: "4",
+    exptext: "✅ The total population was 1210.2 million, which is about 1.21 billion. 📌 Think 121 crore. ❌ 1.02 billion is the figure near Census 2001."
+  },
+  17: {
+    questext: "What was the share of India in the world population in Census 2011?",
+    options: ["15.5 percent", "17.5 percent", "16.5 percent", "19.4 percent"],
+    correct: "2",
+    exptext: "✅ India held 17.5 percent of the world population. 📌 Remember seventeen and a half out of every hundred people in the world. ❌ 19.4 percent was China's share."
+  },
+  18: {
+    questext: "Consider the following statements about the population of India in Census 2011:\n1. The male population was 623.7 million.\n2. The female population was more than the male population.\nWhich of the statements given above is/are correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "1",
+    exptext: "✅ Only statement 1 is correct. Males were 51.54 percent and females 48.46 percent. 📌 In India males always outnumber females in the Census count. ❌ Statement 2 is wrong because females were fewer."
+  },
+  19: {
+    type: "concept", icon: "📍", accent: "#84cc16", pauseTimer: true,
+    title: "Highest and Lowest Population",
+    html: `
+      <p class="cp-lead">Every Census question about population asks one thing: <u>which place is the biggest and which is the smallest</u>. Learn the pairs once and they are easy.</p>
+      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/10.png" alt="Mumbai skyline crowded city aerial photo" data-caption="Mumbai, the most populous city of India in Census 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/11.png" alt="Dibang Valley Arunachal Pradesh landscape photo" data-caption="The Dibang Valley in Arunachal Pradesh, the least populated district of India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/12.png" alt="Comparison picture: left column Highest (Uttar Pradesh, Delhi, Thane, Mumbai), right colum" data-caption="Highest and lowest population at the level of state, Union Territory, district and city." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Category</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Uttar Pradesh (about 16 percent of India), then Maharashtra, then Bihar</td><td>Sikkim, then Mizoram, then Arunachal Pradesh</td></tr><tr><td>Union Territory</td><td>Delhi</td><td>Lakshadweep</td></tr><tr><td>District</td><td>Thane (Maharashtra)</td><td>Dibang Valley (Arunachal Pradesh)</td></tr><tr><td>City</td><td>Mumbai</td><td>Kapurthala (Punjab)</td></tr></tbody></table>
+      <p class="cp-lead">Uttar Pradesh alone holds about one out of every six Indians. Mizoram and Sikkim are small hill states, so their populations are small.</p>
+      <div class="cp-note tip">By area, the largest Union Territory is Andaman and Nicobar Islands, and the smallest is Lakshadweep.</div>
+      <div class="cp-note trap">Maharashtra is second in population, not first. Thane is a district of Maharashtra, while Mumbai is a city.</div>
+      <div class="cp-mnemonic">Uttar Pradesh up, Sikkim small.</div>
+    `
+  },
+  20: {
+    questext: "Which state has the highest population in India according to Census 2011?",
+    options: ["Uttar Pradesh", "Maharashtra", "Bihar", "West Bengal"],
+    correct: "1",
+    exptext: "✅ Uttar Pradesh has about 16 percent of India's people. 📌 Uttar Pradesh first, Maharashtra second, Bihar third. ❌ Maharashtra is tempting because of its big cities, but its total is lower."
+  },
+  21: {
+    questext: "Which Union Territory has the lowest population?",
+    options: ["Daman and Diu", "Puducherry", "Andaman and Nicobar Islands", "Lakshadweep"],
+    correct: "4",
+    exptext: "✅ Lakshadweep has the lowest population among the Union Territories. 📌 Tiny islands, tiny count. ❌ Andaman and Nicobar Islands is far larger in area, but not the least populated."
   },
   22: {
-    questext: "Which district has the lowest child sex ratio in India?",
-    options: ["Jhajjar", "Lahaul and Spiti", "Kupwara", "Mahe"],
-    correct: "1",
-    exptext: "✅ Jhajjar in Haryana has the lowest child sex ratio. 📌 J for Jhajjar and J for the lowest. ❌ Lahaul and Spiti is tempting because it is a Himachal district, but it has the highest ratio."
+    questext: "Which district is the most populous district of India?",
+    options: ["Mumbai", "Thane", "Kolkata", "Bengaluru Urban"],
+    correct: "2",
+    exptext: "✅ Thane in Maharashtra is the most populous district. 📌 Thane is the biggest district, Mumbai the biggest city. ❌ Mumbai is the largest city, so many learners choose it wrongly."
   },
   23: {
-    questext: "The child sex ratio of India changed from 927 in 2001 to what in 2011?",
-    options: ["919", "943", "933", "927"],
+    questext: "Which of the following states has the lowest population in India?",
+    options: ["Sikkim", "Mizoram", "Arunachal Pradesh", "Goa"],
     correct: "1",
-    exptext: "✅ The child sex ratio fell to 919 in 2011. 📌 The overall ratio rose to 943 but the child ratio fell. ❌ 943 is tempting because it is the overall ratio."
+    exptext: "✅ Sikkim is the least populated state. 📌 Sikkim, then Mizoram, then Arunachal Pradesh. ❌ Mizoram is second lowest, so it is the tempting wrong option."
   },
   24: {
-    type: "concept", icon: "📚", accent: "#3b82f6", pauseTimer: true,
-    title: "Literacy Rate",
+    type: "concept", icon: "📈", accent: "#22c55e", pauseTimer: true,
+    title: "Growth Rate",
     html: `
-      <p class="cp-lead">The literacy rate of India rose from 64.83 percent in 2001 to <u>74.04 percent in 2011</u>, an increase of about 9.2 percentage points.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/13.png" alt="Three bars: Total 74.04 percent, Male 82.14 percent, Female 65.46 percent, with a gap labe" data-caption="Male literacy is higher than female literacy by 16.68 points." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/14.png" alt="Kerala school children classroom photo" data-caption="School children in a Kerala classroom, in the most literate state of India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>A person is called literate if he or she is aged seven or above and can read and write with understanding in any language. The gap between male literacy (82.14 percent) and female literacy (65.46 percent) was 16.68 points.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Kerala (94 percent), then Mizoram (91.33 percent)</td><td>Bihar (61.8 percent), then Arunachal Pradesh (65.38 percent)</td></tr><tr><td>Union Territory</td><td>Lakshadweep (91.85 percent)</td><td>Dadra and Nagar Haveli (77.24 percent)</td></tr><tr><td>District</td><td>Serchhip, Mizoram</td><td>Alirajpur, Madhya Pradesh</td></tr></tbody></table>
-      <div class="cp-note trap">Literacy is counted for people aged seven and above, not for the whole population.</div>
-      <div class="cp-note exam">Kerala is first, and Bihar is last among the states. Serchhip in Mizoram is the most literate district.</div>
-      <div class="cp-mnemonic">Kerala is Top, Bihar is Bottom.</div>
+      <p class="cp-lead">Growth rate tells us <u>how fast the population grew in ten years</u>. A negative rate means the population became smaller.</p>
+      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/13.png" alt="Line chart of India's population: 1901 238 million, 1951 361 million, 2011 1210 million, w" data-caption="India's population from 1901 to 2011, with 1921 marked as the Year of the Great Divide." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/14.png" alt="Famine 1918 India influenza epidemic historical photo" data-caption="People affected by the 1918 influenza and famine, which cut the population in 1911 to 1921." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/15.png" alt="Bar chart: highest decadal growth 1961 to 1971 24.8 percent (green) and lowest 1911 to 192" data-caption="The highest and lowest decadal growth rates recorded in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Decadal growth rate 2001 to 2011</td><td>17.64 percent (male 17.19, female 18.12)</td></tr><tr><td>People added in the decade</td><td>About 181 million (18.19 crore)</td></tr><tr><td>Population in 1901</td><td>238 million</td></tr><tr><td>Population in 1951</td><td>361 million</td></tr><tr><td>Highest decadal growth rate</td><td>24.8 percent (1961 to 1971)</td></tr><tr><td>Lowest decadal growth rate</td><td>Minus 0.31 percent (1911 to 1921)</td></tr></tbody></table>
+      <p class="cp-lead">The year <b>1921</b> is called the Year of the Great Divide. Before 1921 many people died of famine and disease, so the population stayed unstable. After 1921 the death rate fell and the population began to rise steadily.</p>
+      <table><thead><tr><th>Category</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State, 2001 to 2011</td><td>Meghalaya (27.8 percent), then Arunachal Pradesh, then Bihar</td><td>Nagaland (minus 0.47 percent), then Kerala, then Goa</td></tr><tr><td>Union Territory</td><td>Dadra and Nagar Haveli (55.5 percent)</td><td>Lakshadweep (6.23 percent)</td></tr><tr><td>District</td><td>Kurung Kumey, Arunachal Pradesh</td><td>Longleng, Nagaland</td></tr></tbody></table>
+      <div class="cp-note trap">Do not mix the highest growth decade (1961 to 1971) with the Great Divide (1921). The lowest growth decade, 1911 to 1921, was caused by famine.</div>
     `
   },
   25: {
-    questext: "Which state has the highest literacy rate according to Census 2011?",
-    options: ["Mizoram", "Goa", "Tripura", "Kerala"],
+    questext: "Which year is known as the Year of the Great Divide in the population history of India?",
+    options: ["1901", "1911", "1931", "1921"],
     correct: "4",
-    exptext: "✅ Kerala has the highest literacy rate, about 94 percent. 📌 The order is Kerala, then Mizoram. ❌ Mizoram is tempting because it is a close second, but it is not first."
+    exptext: "✅ After 1921 the death rate fell and the population started rising steadily. 📌 Great Divide equals 1921. ❌ 1911 is tempting because that decade had the lowest growth, but the turning point is 1921."
   },
   26: {
-    questext: "Which district of India has the highest literacy rate?",
-    options: ["Alirajpur", "Kolkata", "Thane", "Serchhip"],
-    correct: "4",
-    exptext: "✅ Serchhip in Mizoram has the highest literacy among districts. 📌 Serchhip is the top and Alirajpur is the bottom. ❌ Alirajpur is tempting because it is also asked often, but it has the lowest."
+    questext: "In which decade did India record the highest decadal growth rate of population?",
+    options: ["1951 to 1961", "1961 to 1971", "1971 to 1981", "1981 to 1991"],
+    correct: "2",
+    exptext: "✅ The decade 1961 to 1971 recorded the highest growth rate of 24.8 percent. 📌 Sixty-one to seventy-one, nearly 25. ❌ 1951 to 1961 had lower growth, near 21.5 percent."
   },
   27: {
-    questext: "Consider the following statements about literacy in Census 2011:\n1. The literacy rate of India was 74.04 percent.\n2. Female literacy was higher than male literacy.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    questext: "Which state recorded negative decadal growth in the population between 2001 and 2011?",
+    options: ["Nagaland", "Kerala", "Goa", "Mizoram"],
     correct: "1",
-    exptext: "✅ Only statement 1 is correct. 📌 Male literacy was 82.14 percent and female was 65.46 percent. ❌ Statement 2 is wrong because the gap was 16.68 points in favour of men."
+    exptext: "✅ Nagaland recorded a decline of 0.47 percent. 📌 Nagaland is the only state with a fall. ❌ Kerala and Goa have the lowest growth after Nagaland, but they still grew."
   },
   28: {
-    type: "concept", icon: "🏙️", accent: "#f97316", pauseTimer: true,
-    title: "Population Density",
-    html: `
-      <p class="cp-lead">Population density is <u>the number of people living in one square kilometre</u>. India's density rose from 325 in 2001 to 382 in 2011.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/15.png" alt="Two bars: 2001 density 325 and 2011 density 382 persons per square kilometre." data-caption="India's density rose from 325 to 382 people per square kilometre." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/16.png" alt="Delhi crowded market Chandni Chowk photo" data-caption="A crowded market in Delhi, the most densely populated Union Territory." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>A high density means that many people share a small area. Bihar is the most densely populated state, and Arunachal Pradesh is the least densely populated. Delhi is far ahead of every other region.</p>
-      <table><thead><tr><th>Level</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Bihar (1106), then West Bengal, then Kerala</td><td>Arunachal Pradesh (17), then Mizoram (52)</td></tr><tr><td>Union Territory</td><td>Delhi (11320)</td><td>Andaman and Nicobar Islands (46)</td></tr><tr><td>District</td><td>North East Delhi</td><td>Dibang Valley</td></tr></tbody></table>
-      <div class="cp-note trap">Uttar Pradesh has the most people, but Bihar has the highest density. The two are different measures.</div>
-      <div class="cp-note exam">Bihar is first in density, and Arunachal Pradesh is the lowest, with only 17 people per square kilometre.</div>
-    `
+    questext: "Consider the following statements about growth rate in Census 2011:\n1. The decadal growth rate of India between 2001 and 2011 was 17.64 percent.\n2. Meghalaya had the highest decadal growth rate among the states.\nWhich of the statements given above is/are correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Both statements are correct. Meghalaya grew by 27.8 percent. 📌 Meghalaya is the fast mover, Nagaland the one that fell. ❌ Doubting statement 2 mixes up Meghalaya with Bihar."
   },
   29: {
+    type: "concept", icon: "🧒", accent: "#10b981", pauseTimer: true,
+    title: "Child Population",
+    html: `
+      <p class="cp-lead">Child population means the number of children aged <u>0 to 6 years</u>. It shows how many young people are growing up.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/16.png" alt="Indian school children primary classroom photo" data-caption="Young children of the age group 0 to 6 years form the child population." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/17.png" alt="Donut chart: Children 0 to 6 years 13.1 percent (orange) and rest of population 86.9 perce" data-caption="Children aged 0 to 6 years were 13.1 percent of the total population in 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Age group</td><td>0 to 6 years</td></tr><tr><td>Child population</td><td>About 158.8 million</td></tr><tr><td>Share of total population</td><td>13.1 percent</td></tr><tr><td>Highest child population (state)</td><td>Uttar Pradesh</td></tr><tr><td>Lowest child population (Union Territory)</td><td>Lakshadweep</td></tr></tbody></table>
+      <p class="cp-lead">Uttar Pradesh has the most children because it has the largest population. Lakshadweep has the fewest because it has the smallest.</p>
+      <div class="cp-note trap">Child population is for ages 0 to 6, but literacy is counted from age 7. This is why children below seven are not included in literacy.</div>
+    `
+  },
+  30: {
+    questext: "What is the age group of child population in the Census of India?",
+    options: ["0 to 14 years", "5 to 12 years", "0 to 10 years", "0 to 6 years"],
+    correct: "4",
+    exptext: "✅ The Census counts children from birth up to six years. 📌 Child is zero to six, literate is seven and above. ❌ 0 to 14 years is used for labour laws, not for the Census child population."
+  },
+  31: {
+    questext: "Which state has the highest child population in India according to Census 2011?",
+    options: ["Bihar", "Maharashtra", "Uttar Pradesh", "Rajasthan"],
+    correct: "3",
+    exptext: "✅ Uttar Pradesh has the highest child population. 📌 Largest population means the most children. ❌ Bihar has more children per family, but fewer in total."
+  },
+  32: {
+    type: "concept", icon: "⚖️", accent: "#14b8a6", pauseTimer: true,
+    title: "Sex Ratio",
+    html: `
+      <p class="cp-lead">Sex ratio means the <u>number of females for every 1000 males</u> in a place at a given time.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/18.png" alt="Balance scale with 1000 male icons on one side and 943 female icons on the other, labelled" data-caption="A balance showing 943 females for every 1000 males in Census 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/19.png" alt="Kerala women farmers village photo" data-caption="Women in Kerala, the state with the highest sex ratio in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Sex ratio 1951</td><td>946</td></tr><tr><td>Sex ratio 2001</td><td>933</td></tr><tr><td>Sex ratio 2011</td><td>943</td></tr><tr><td>Highest state</td><td>Kerala (1084), then Tamil Nadu, then Andhra Pradesh</td></tr><tr><td>Lowest state</td><td>Haryana (879), then Jammu and Kashmir</td></tr><tr><td>Highest Union Territory</td><td>Puducherry (1037)</td></tr><tr><td>Lowest Union Territory</td><td>Daman and Diu (618)</td></tr><tr><td>Highest district</td><td>Mahe (Puducherry)</td></tr><tr><td>Lowest district</td><td>Daman</td></tr></tbody></table>
+      <p class="cp-lead">A sex ratio above 1000 means there are more females than males. Kerala and Puducherry are the only ones above 1000 in the Census 2011 list.</p>
+      <div class="cp-note trap">Sex ratio is females per 1000 males, not males per 1000 females. The value 943 is for all ages.</div>
+      <div class="cp-mnemonic">Kerala king, Haryana low.</div>
+    `
+  },
+  33: {
+    questext: "What was the sex ratio of India in Census 2011?",
+    options: ["933", "943", "946", "927"],
+    correct: "2",
+    exptext: "✅ India had 943 females for every 1000 males in 2011. 📌 Census 2001 was 933, and 2011 went up by ten. ❌ 933 is the Census 2001 figure."
+  },
+  34: {
+    questext: "Which state has the highest sex ratio in India according to Census 2011?",
+    options: ["Kerala", "Tamil Nadu", "Andhra Pradesh", "Odisha"],
+    correct: "1",
+    exptext: "✅ Kerala has 1084 females per 1000 males. 📌 Kerala is the only major state above 1000. ❌ Tamil Nadu is second with 996, which is below 1000."
+  },
+  35: {
+    questext: "Which state has the lowest sex ratio according to Census 2011?",
+    options: ["Punjab", "Jammu and Kashmir", "Delhi", "Haryana"],
+    correct: "4",
+    exptext: "✅ Haryana has the lowest sex ratio with 879. 📌 Haryana is lowest, Kerala is highest. ❌ Jammu and Kashmir is second lowest with 889."
+  },
+  36: {
+    questext: "Consider the following statements about the sex ratio:\n1. The sex ratio of India in 2011 was higher than in 2001.\n2. The Union Territory with the highest sex ratio is Puducherry.\nWhich of the statements given above is/are correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Both are correct. The ratio rose from 933 to 943, and Puducherry has 1037. 📌 933 became 943. ❌ Choosing only one ignores that both facts are standard."
+  },
+  37: {
+    type: "concept", icon: "👧", accent: "#06b6d4", pauseTimer: true,
+    title: "Child Sex Ratio",
+    html: `
+      <p class="cp-lead">Child sex ratio is the number of girls for every 1000 boys in the age group <u>0 to 6 years</u>. It is a warning signal for how a society treats girls.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/20.png" alt="Two bars: Census 2001 927 (teal) and Census 2011 919 (red), arrow pointing down labelled f" data-caption="The child sex ratio fell from 927 in 2001 to 919 in 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/21.png" alt="Haryana girl child Beti Bachao Beti Padhao campaign photo" data-caption="A campaign encouraging families to protect and educate girls in Haryana." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Child sex ratio 2001</td><td>927</td></tr><tr><td>Child sex ratio 2011</td><td>919</td></tr><tr><td>Provisional figure of 2011</td><td>914</td></tr><tr><td>Highest state</td><td>Arunachal Pradesh (972), then Mizoram</td></tr><tr><td>Lowest state</td><td>Haryana (834)</td></tr><tr><td>Highest Union Territory</td><td>Andaman and Nicobar Islands (968)</td></tr><tr><td>Lowest Union Territory</td><td>Daman and Diu</td></tr><tr><td>Highest district</td><td>Lahaul and Spiti (Himachal Pradesh)</td></tr><tr><td>Lowest district</td><td>Jhajjar (Haryana)</td></tr></tbody></table>
+      <p class="cp-lead">The overall sex ratio rose from 933 to 943, but the child sex ratio fell. This means the number of girls among small children became lower, even as the total count of females improved.</p>
+      <div class="cp-note trap">Provisional means early figures that can still change. The provisional child sex ratio was 914, while the final figure is 919.</div>
+      <div class="cp-note exam">In Census 2011, Maharashtra recorded a negative growth in the child sex ratio.</div>
+    `
+  },
+  38: {
+    questext: "What was the child sex ratio of India in Census 2011?",
+    options: ["927", "914", "919", "943"],
+    correct: "3",
+    exptext: "✅ The child sex ratio in 2011 was 919 girls per 1000 boys. 📌 Down by eight from 927. ❌ 914 was only the provisional figure."
+  },
+  39: {
+    questext: "Which state has the lowest child sex ratio?",
+    options: ["Punjab", "Haryana", "Rajasthan", "Delhi"],
+    correct: "2",
+    exptext: "✅ Haryana has the lowest child sex ratio of 834. 📌 Haryana is lowest in both sex ratio and child sex ratio. ❌ Punjab is also low, but it is above Haryana."
+  },
+  40: {
+    questext: "Which state has the highest child sex ratio according to Census 2011?",
+    options: ["Arunachal Pradesh", "Kerala", "Mizoram", "Chhattisgarh"],
+    correct: "1",
+    exptext: "✅ Arunachal Pradesh has the highest child sex ratio of 972. 📌 Here the highest is not Kerala. ❌ Kerala leads overall sex ratio, so it is the tempting wrong answer."
+  },
+  41: {
+    type: "concept", icon: "📖", accent: "#0ea5e9", pauseTimer: true,
+    title: "Literacy Rate",
+    html: `
+      <p class="cp-lead">In Census a person is literate if they <u>can read and write with understanding in any language</u>. Only people aged <b>7 years and above</b> are counted.</p>
+      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/22.png" alt="Bar chart: Literacy 2001 64.83 percent and 2011 74.04 percent with the label Increase 9.2 " data-caption="Literacy rose from 64.83 percent in 2001 to 74.04 percent in 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/23.png" alt="Kerala school students classroom photo" data-caption="Students in a Kerala classroom, in the state with the highest literacy rate." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/24.png" alt="Serchhip Mizoram town photo" data-caption="Serchhip town in Mizoram, the district with the highest literacy rate." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>2001</th><th>2011</th></tr></thead><tbody><tr><td>Overall literacy</td><td>64.83 percent</td><td>74.04 percent</td></tr><tr><td>Male literacy</td><td>75.85 percent</td><td>82.14 percent</td></tr><tr><td>Female literacy</td><td>54.16 percent</td><td>65.46 percent</td></tr></tbody></table>
+      <p class="cp-lead">The gap between male and female literacy in 2011 was 16.68 percentage points. Rajasthan had the largest gap, then Jharkhand. Meghalaya had the smallest gap, then Kerala. The biggest improvement in the last decade was among rural females.</p>
+      <table><thead><tr><th>Category</th><th>Highest</th><th>Lowest</th></tr></thead><tbody><tr><td>State</td><td>Kerala (94 percent), then Mizoram</td><td>Bihar (61.8 percent), then Arunachal Pradesh</td></tr><tr><td>Union Territory</td><td>Lakshadweep</td><td>Dadra and Nagar Haveli</td></tr><tr><td>District</td><td>Serchhip (Mizoram)</td><td>Alirajpur (Madhya Pradesh)</td></tr></tbody></table>
+      <p class="cp-lead">By gender, Kerala is highest for males and Lakshadweep or Kerala for females. Bihar is lowest for both. By category, literacy of Scheduled Castes was 66.1 percent and of Scheduled Tribes was 59 percent.</p>
+      <div class="cp-note trap">The Census counts literacy from age 7, not from birth. A child below seven is never counted as illiterate.</div>
+      <div class="cp-mnemonic">Seven and above, Kerala on top, Bihar at the bottom.</div>
+    `
+  },
+  42: {
+    questext: "From what age are people considered for calculating the literacy rate in the Census?",
+    options: ["5 years", "6 years", "10 years", "7 years"],
+    correct: "4",
+    exptext: "✅ Only people aged 7 years and above are counted for literacy. 📌 Child is 0 to 6, literacy starts at 7. ❌ Six years is tempting because the child group ends at six."
+  },
+  43: {
+    questext: "What was the literacy rate of India in Census 2011?",
+    options: ["64.83 percent", "72.98 percent", "74.04 percent", "82.14 percent"],
+    correct: "3",
+    exptext: "✅ The literacy rate in 2011 was 74.04 percent. 📌 Seventy-four, up 9.2 points from 2001. ❌ 72.98 percent was the provisional figure."
+  },
+  44: {
+    questext: "Which state has the highest literacy rate in India as per Census 2011?",
+    options: ["Mizoram", "Kerala", "Goa", "Tripura"],
+    correct: "2",
+    exptext: "✅ Kerala is at the top with 94 percent. 📌 Kerala is first, Mizoram is second. ❌ Mizoram is close with 91.33 percent, but it is second."
+  },
+  45: {
+    questext: "Which state has the lowest literacy rate in Census 2011?",
+    options: ["Bihar", "Arunachal Pradesh", "Rajasthan", "Jharkhand"],
+    correct: "1",
+    exptext: "✅ Bihar has the lowest literacy rate of 61.8 percent. 📌 Bihar is at the bottom. ❌ Arunachal Pradesh is next lowest, so it is a tempting wrong option."
+  },
+  46: {
+    questext: "Consider the following statements about literacy in Census 2011:\n1. The state with the largest gap between male and female literacy is Rajasthan.\n2. Meghalaya has the smallest gap between male and female literacy.\nWhich of the statements given above is/are correct?",
+    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    correct: "3",
+    exptext: "✅ Both are correct. Rajasthan has a gap of 27.85 percentage points and Meghalaya the least gap. 📌 Rajasthan widest, Meghalaya narrowest. ❌ Statement 2 can look wrong because Kerala is more famous, but it is second."
+  },
+  47: {
+    type: "concept", icon: "🏘️", accent: "#3b82f6", pauseTimer: true,
+    title: "Population Density",
+    html: `
+      <p class="cp-lead">Population density is the <u>number of people living in one square kilometre</u>. A high density means a crowded place.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/25.png" alt="Two crowded squares: left square dense dots labelled Bihar, right square few dots labelled" data-caption="A picture comparing a crowded square and an almost empty square to explain density." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/26.png" alt="Delhi crowded street market photo" data-caption="A crowded street in Delhi, which has the highest density among Union Territories." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Density in 1951</td><td>117</td></tr><tr><td>Density in 2001</td><td>325</td></tr><tr><td>Density in 2011</td><td>382</td></tr><tr><td>Highest state</td><td>Bihar, then West Bengal, then Kerala</td></tr><tr><td>Lowest state</td><td>Arunachal Pradesh (17), then Mizoram (52)</td></tr><tr><td>Highest Union Territory</td><td>Delhi (above 11,000), then Chandigarh</td></tr><tr><td>Lowest Union Territory</td><td>Andaman and Nicobar Islands (46)</td></tr><tr><td>Highest district</td><td>North East Delhi</td></tr><tr><td>Lowest district</td><td>Dibang Valley (Arunachal Pradesh)</td></tr></tbody></table>
+      <p class="cp-lead">Density depends on the size of the land as well as the people. Arunachal Pradesh has a very low density because its hills are large but few people live there.</p>
+      <div class="cp-note trap">Uttar Pradesh has the most people but not the highest density. Bihar tops the list among states.</div>
+    `
+  },
+  48: {
+    questext: "What was the population density of India as per Census 2011?",
+    options: ["325", "117", "412", "382"],
+    correct: "4",
+    exptext: "✅ The density was 382 persons per square kilometre. 📌 325 became 382 in ten years. ❌ 325 was the density in Census 2001."
+  },
+  49: {
     questext: "Which state has the highest population density?",
     options: ["Uttar Pradesh", "West Bengal", "Bihar", "Kerala"],
     correct: "3",
-    exptext: "✅ Bihar has a density of 1106 people per square kilometre. 📌 Remember the order Bihar, West Bengal, Kerala. ❌ Uttar Pradesh is tempting because it has the most people, but its area is larger."
+    exptext: "✅ Bihar has the highest density among states. 📌 Bihar crowded, Arunachal empty. ❌ West Bengal is second, and Uttar Pradesh has more people but more land."
   },
-  30: {
-    questext: "Which state has the lowest population density in India?",
-    options: ["Mizoram", "Sikkim", "Arunachal Pradesh", "Nagaland"],
-    correct: "3",
-    exptext: "✅ Arunachal Pradesh has only 17 people per square kilometre. 📌 It is mountainous and thinly populated. ❌ Mizoram is tempting because it is the second lowest, with 52."
+  50: {
+    questext: "Which state has the lowest density of population?",
+    options: ["Mizoram", "Arunachal Pradesh", "Sikkim", "Nagaland"],
+    correct: "2",
+    exptext: "✅ Arunachal Pradesh has only 17 persons per square kilometre. 📌 Seventeen in the hills. ❌ Mizoram is next with 52."
   },
-  31: {
-    type: "concept", icon: "🏡", accent: "#84cc16", pauseTimer: true,
+  51: {
+    type: "concept", icon: "🏙️", accent: "#8b5cf6", pauseTimer: true,
     title: "Rural and Urban Divide",
     html: `
-      <p class="cp-lead">About <u>68.8 percent of Indians lived in rural areas and 31.2 percent in urban areas</u> in 2011, which means that two out of three Indians lived in villages.</p>
-      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/17.png" alt="A split bar: Rural 833.1 million (68.8 percent) and Urban 377.1 million (31.2 percent)." data-caption="Rural people were about twice as many as urban people in 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census_of_India/18.png" alt="Goa urban town street photo" data-caption="Goa is the most urbanised state, with more than 62 percent of its people in towns." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
-      <p>Rural means people living in villages, and urban means people living in towns and cities. The rural population was 833.1 million and the urban population was 377.1 million.</p>
-      <table><thead><tr><th>Group</th><th>Top 3</th><th>Bottom 3</th></tr></thead><tbody><tr><td>Rural population</td><td>Uttar Pradesh, Bihar, West Bengal</td><td>Sikkim, Mizoram, Goa</td></tr><tr><td>Urban population</td><td>Maharashtra, Uttar Pradesh, Tamil Nadu</td><td>Sikkim, Arunachal Pradesh, Mizoram</td></tr><tr><td>Rural share</td><td>Himachal Pradesh (89.9 percent), Bihar (88.7 percent), Assam (85.92 percent)</td><td>Not asked often</td></tr><tr><td>Urban share</td><td>Goa (62.17 percent), Tamil Nadu (48.3 percent), Kerala (47.7 percent)</td><td>Not asked often</td></tr></tbody></table>
-      <div class="cp-note trap">Uttar Pradesh is first in rural numbers, but Maharashtra is first in urban numbers.</div>
-      <div class="cp-note exam">Himachal Pradesh has the highest rural share, and Goa has the highest urban share.</div>
+      <p class="cp-lead">The Census divides India into <u>villages and towns</u>. About two out of three Indians still lived in villages in 2011.</p>
+      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/27.png" alt="Split pie chart: Rural 68.8 percent (green) with 833.1 million, Urban 31.2 percent (blue) " data-caption="The share of rural and urban population of India in Census 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/28.png" alt="Goa Panaji city aerial photo" data-caption="Panaji in Goa, the state with the highest share of urban population." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/29.png" alt="Himachal Pradesh village terraced fields photo" data-caption="A village in Himachal Pradesh, the state with the highest share of rural population." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Rural population</td><td>833.1 million (68.8 percent)</td></tr><tr><td>Urban population</td><td>377.1 million (31.2 percent)</td></tr><tr><td>Top rural states by number</td><td>Uttar Pradesh, Bihar, West Bengal</td></tr><tr><td>Top urban states by number</td><td>Maharashtra, Uttar Pradesh, Tamil Nadu</td></tr><tr><td>Highest rural share (state)</td><td>Himachal Pradesh, then Bihar, then Assam</td></tr><tr><td>Highest urban share (state)</td><td>Goa, then Tamil Nadu, then Kerala</td></tr><tr><td>Highest urban share (Union Territory)</td><td>Delhi</td></tr><tr><td>Highest rural share (Union Territory)</td><td>Dadra and Nagar Haveli</td></tr></tbody></table>
+      <p class="cp-lead">Number and share are different ideas. Uttar Pradesh has the most rural people, but Himachal Pradesh has the highest share of rural people.</p>
+      <div class="cp-note trap">Do not mix the largest number with the highest share. Maharashtra has the largest urban population, but Goa has the highest urban share.</div>
     `
   },
-  32: {
+  52: {
+    questext: "What was the share of rural population in India in Census 2011?",
+    options: ["68.8 percent", "61.8 percent", "72.2 percent", "31.2 percent"],
+    correct: "1",
+    exptext: "✅ Rural people were 68.8 percent of the population. 📌 Rural 68.8, urban 31.2, which add up to 100. ❌ 31.2 percent is the urban share."
+  },
+  53: {
     questext: "Which state has the highest percentage of urban population?",
-    options: ["Tamil Nadu", "Kerala", "Maharashtra", "Goa"],
+    options: ["Maharashtra", "Tamil Nadu", "Kerala", "Goa"],
     correct: "4",
-    exptext: "✅ Goa has 62.17 percent urban population. 📌 The order is Goa, Tamil Nadu, Kerala. ❌ Maharashtra is tempting because it has the highest urban number, but not the highest share."
+    exptext: "✅ Goa has 62.17 percent urban people. 📌 Goa is share, Maharashtra is number. ❌ Maharashtra has the largest urban number, so it is tempting."
   },
-  33: {
-    questext: "Which state has the highest rural population in numbers?",
-    options: ["Bihar", "Uttar Pradesh", "West Bengal", "Himachal Pradesh"],
+  54: {
+    questext: "Which state has the highest percentage of rural population?",
+    options: ["Bihar", "Assam", "Himachal Pradesh", "Uttar Pradesh"],
+    correct: "3",
+    exptext: "✅ Himachal Pradesh has about 90 percent rural people. 📌 Hills mean villages. ❌ Bihar is second, and Uttar Pradesh has the largest number but not the highest share."
+  },
+  55: {
+    type: "concept", icon: "🏛️", accent: "#a855f7", pauseTimer: true,
+    title: "Caste-Based Population",
+    html: `
+      <p class="cp-lead">The Census counts the <u>Scheduled Caste and Scheduled Tribe</u> populations separately, because the government plans special help for them.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/30.png" alt="Two donut charts: Scheduled Caste 16.6 percent (201 million) and Scheduled Tribe 8.6 perce" data-caption="The share of Scheduled Castes and Scheduled Tribes in India in Census 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/31.png" alt="Santhal tribal dance Jharkhand photo" data-caption="Tribal dancers in traditional dress, a sample of India's Scheduled Tribe communities." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Scheduled Caste</th><th>Scheduled Tribe</th></tr></thead><tbody><tr><td>Population</td><td>201 million (16.6 percent)</td><td>104.3 million (8.6 percent)</td></tr><tr><td>Highest population</td><td>Uttar Pradesh</td><td>Madhya Pradesh</td></tr><tr><td>Highest share</td><td>Punjab</td><td>Lakshadweep</td></tr><tr><td>Lowest population</td><td>Mizoram</td><td>Union Territories and states with none</td></tr><tr><td>Zero population</td><td>Nagaland, Arunachal Pradesh, Andaman and Nicobar Islands, Lakshadweep</td><td>Haryana, Punjab, Delhi, Puducherry, Chandigarh</td></tr></tbody></table>
+      <p class="cp-lead">Notice that the highest Scheduled Caste share is in Punjab, while the highest number is in Uttar Pradesh. The same difference holds for the Scheduled Tribe numbers.</p>
+      <div class="cp-note trap">Highest number and highest share are different. Madhya Pradesh has the most Scheduled Tribe people, but Lakshadweep has the highest share.</div>
+    `
+  },
+  56: {
+    questext: "Which state has the highest Scheduled Caste population?",
+    options: ["Bihar", "Uttar Pradesh", "West Bengal", "Punjab"],
     correct: "2",
-    exptext: "✅ Uttar Pradesh has the largest rural population. 📌 The order is Uttar Pradesh, Bihar, West Bengal. ❌ Himachal Pradesh is tempting because it has the highest rural share, but its numbers are small."
+    exptext: "✅ Uttar Pradesh has the largest number of Scheduled Caste people. 📌 Number goes with the largest state. ❌ Punjab has the highest share, not the highest number."
   },
-  34: {
-    questext: "Consider the following statements about rural and urban population:\n1. The rural population of India was about 68.8 percent in 2011.\n2. Maharashtra has the highest urban population in numbers.\nWhich of the statements given above is correct?",
+  57: {
+    questext: "Which state has the highest Scheduled Tribe population?",
+    options: ["Madhya Pradesh", "Odisha", "Jharkhand", "Chhattisgarh"],
+    correct: "1",
+    exptext: "✅ Madhya Pradesh has the largest Scheduled Tribe population. 📌 Madhya Pradesh is in the middle of tribal India. ❌ Odisha is second, so it is the tempting option."
+  },
+  58: {
+    questext: "Which state has the highest percentage of Scheduled Caste population?",
+    options: ["Uttar Pradesh", "Himachal Pradesh", "West Bengal", "Punjab"],
+    correct: "4",
+    exptext: "✅ Punjab has the highest percentage of Scheduled Caste people. 📌 Share is Punjab, number is Uttar Pradesh. ❌ Himachal Pradesh is second but below Punjab."
+  },
+  59: {
+    type: "concept", icon: "🕊️", accent: "#d946ef", pauseTimer: true,
+    title: "Religion Based",
+    html: `
+      <p class="cp-lead">Census 2011 counted every major religious group. <u>Hindus were about 79.8 percent and Muslims about 14.2 percent</u> of the population.</p>
+      <div class="cp-figrow n3"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/32.png" alt="Pie chart of religions in 2011: Hindu 79.8, Muslim 14.2, Christian 2.3, Sikh 1.7, Buddhist" data-caption="The share of each religious group in the population of India in 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/33.png" alt="Lakshadweep islands beach aerial photo" data-caption="Lakshadweep islands, where Muslims form the highest share of the population." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/34.png" alt="Kerala church backwaters photo" data-caption="An old church in Kerala, the state with the largest Christian population." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Group</th><th>Change from 2001 to 2011</th></tr></thead><tbody><tr><td>Hindu</td><td>Share fell by about 0.7 percentage points</td></tr><tr><td>Muslim</td><td>Share rose by about 0.8 percentage points</td></tr><tr><td>Sikh</td><td>Share fell by about 0.2 percentage points</td></tr><tr><td>Buddhist</td><td>Share fell by about 0.1 percentage points</td></tr></tbody></table>
+      <p class="cp-lead">Muslims had the highest decadal growth rate, 24.6 percent. Jains had the lowest growth rate and the highest literacy among all communities.</p>
+      <table><thead><tr><th>Item</th><th>State</th></tr></thead><tbody><tr><td>Largest Hindu population</td><td>Uttar Pradesh</td></tr><tr><td>Largest Muslim population</td><td>Uttar Pradesh</td></tr><tr><td>Largest Christian population</td><td>Kerala</td></tr><tr><td>Largest Buddhist and Jain population</td><td>Maharashtra</td></tr><tr><td>Highest percentage of Hindus</td><td>Himachal Pradesh</td></tr><tr><td>Highest percentage of Muslims</td><td>Lakshadweep (96.58 percent) among all, Jammu and Kashmir among states</td></tr></tbody></table>
+      <div class="cp-note trap">A percentage point is the simple gap between two percentages. A fall of 0.7 percentage points is not the same as a fall of 0.7 percent.</div>
+      <div class="cp-note exam">Highest growth: Muslims. Lowest growth: Jains. Highest literacy: Jains.</div>
+    `
+  },
+  60: {
+    questext: "Which religious group had the highest decadal growth rate from 2001 to 2011?",
+    options: ["Hindus", "Christians", "Muslims", "Sikhs"],
+    correct: "3",
+    exptext: "✅ Muslims grew by 24.6 percent in the decade. 📌 Muslims highest, Jains lowest. ❌ Hindus grew by 16.8 percent, which is lower."
+  },
+  61: {
+    questext: "Which religious group has the lowest decadal growth rate and the highest literacy rate?",
+    options: ["Sikhs", "Jains", "Buddhists", "Christians"],
+    correct: "2",
+    exptext: "✅ Jains grew the slowest and are the most literate. 📌 Jain equals small and learned. ❌ Sikhs are near the bottom, but Jains are lowest."
+  },
+  62: {
+    questext: "Which state has the largest Christian population?",
+    options: ["Kerala", "Nagaland", "Meghalaya", "Goa"],
+    correct: "1",
+    exptext: "✅ Kerala has the largest number of Christians. 📌 Number goes with Kerala, share goes with Nagaland. ❌ Nagaland has the highest share, not the highest number."
+  },
+  63: {
+    questext: "Consider the following statements about religion in Census 2011:\n1. Uttar Pradesh has the largest Hindu population.\n2. Lakshadweep has the highest percentage of Muslim population.\nWhich of the statements given above is/are correct?",
     options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
     correct: "3",
-    exptext: "✅ Both statements are correct. 📌 Rural is 68.8 percent and Maharashtra leads in urban numbers. ❌ \"Only 1\" is tempting because the rural figure is better known."
+    exptext: "✅ Both are correct. Uttar Pradesh is the largest state and Lakshadweep is 96.58 percent Muslim. 📌 Big state, big count. ❌ Neither is wrong, so options excluding one fail."
+  },
+  64: {
+    type: "concept", icon: "💼", accent: "#ec4899", pauseTimer: true,
+    title: "Demographic Dividend and Work Force",
+    html: `
+      <p class="cp-lead">A demographic dividend is a period of <u>economic growth that comes when many people are of working age</u> compared with the very young and the old.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/35.png" alt="Age pyramid with the middle band 15 to 64 years highlighted and labelled Working-age group" data-caption="A population pyramid with the working-age group of 15 to 64 years highlighted." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/36.png" alt="Indian workers factory production line photo" data-caption="Working-age people in a factory, who create the demographic dividend." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Working age group in India</td><td>15 to 64 years (some use 15 to 59)</td></tr><tr><td>Male work force participation</td><td>53.26 percent</td></tr><tr><td>Female work force participation</td><td>25.5 percent</td></tr><tr><td>Highest female participation in rural India</td><td>Himachal Pradesh (47.4 percent)</td></tr><tr><td>Highest female participation in urban India</td><td>Tamil Nadu</td></tr></tbody></table>
+      <p class="cp-lead">When many young adults work, the country earns more and saves more. It is a chance for faster growth, but only if those people have education and jobs.</p>
+      <div class="cp-note trap">Female work force participation is far lower than male. Do not reverse the two numbers.</div>
+    `
+  },
+  65: {
+    questext: "What is the working age group of India?",
+    options: ["0 to 14 years", "18 to 70 years", "5 to 59 years", "15 to 64 years"],
+    correct: "4",
+    exptext: "✅ The working age group is 15 to 64 years, though some use 15 to 59. 📌 Working begins at 15. ❌ 0 to 14 years is the child group."
+  },
+  66: {
+    questext: "Which state has the highest female work force participation rate in rural India?",
+    options: ["Tamil Nadu", "Kerala", "Himachal Pradesh", "Maharashtra"],
+    correct: "3",
+    exptext: "✅ Himachal Pradesh has 47.4 percent in rural areas. 📌 Hills women work in farms. ❌ Tamil Nadu leads urban India, not rural."
+  },
+  67: {
+    type: "concept", icon: "🚆", accent: "#f43f5e", pauseTimer: true,
+    title: "Migration Trends",
+    html: `
+      <p class="cp-lead">Migration means <u>people moving from one place to another to live</u>. Some states send out people and some receive them.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/37.png" alt="Map-style schematic, not a map: arrows from boxes Uttar Pradesh and Bihar pointing toward " data-caption="A simple picture of people leaving Uttar Pradesh and Bihar for Maharashtra." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/38.png" alt="Mumbai railway station crowd commuters photo" data-caption="A crowded railway station in Mumbai, where many migrants arrive from other states." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Highest out-migration states</td><td>Uttar Pradesh, then Bihar</td></tr><tr><td>Highest in-migration state</td><td>Maharashtra</td></tr><tr><td>Main reason for men</td><td>Work and employment</td></tr><tr><td>Main reason for women</td><td>Marriage</td></tr><tr><td>Migrants from Nepal</td><td>15.1 percent of total migrants</td></tr><tr><td>Migrants from Sri Lanka</td><td>2.9 percent of total migrants</td></tr></tbody></table>
+      <p class="cp-lead">Men move mainly for jobs, so they travel to big cities. Women move mainly because of marriage, as they join the home of their husband.</p>
+      <div class="cp-note trap">Do not reverse the reasons. Work is for men and marriage is for women.</div>
+    `
+  },
+  68: {
+    questext: "Which state has the highest in-migration in India?",
+    options: ["Delhi", "Maharashtra", "Gujarat", "Karnataka"],
+    correct: "2",
+    exptext: "✅ Maharashtra receives the most migrants. 📌 Mumbai attracts the most. ❌ Delhi is a big destination, but its total is lower."
+  },
+  69: {
+    questext: "What is the main reason for migration of women in India?",
+    options: ["Marriage", "Work", "Education", "Business"],
+    correct: "1",
+    exptext: "✅ Most women migrate because of marriage. 📌 Women marry, men work. ❌ Work is the main reason for men, not women."
+  },
+  70: {
+    type: "concept", icon: "🗣️", accent: "#0d9488", pauseTimer: true,
+    title: "Language",
+    html: `
+      <p class="cp-lead">India has hundreds of mother tongues. In Census 2011, <u>Hindi was the most spoken language</u>, followed by Bengali, Marathi and Telugu.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/39.png" alt="Horizontal bars ranked: Hindi, Bengali, Marathi, Telugu, Tamil, with the label Sanskrit le" data-caption="A ranking of the most spoken languages of India in Census 2011." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/40.png" alt="Sanskrit manuscript palm leaf photo" data-caption="A Sanskrit manuscript, a language spoken by the fewest people in the Census." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Rank</th><th>Language</th></tr></thead><tbody><tr><td>1</td><td>Hindi</td></tr><tr><td>2</td><td>Bengali</td></tr><tr><td>3</td><td>Marathi</td></tr><tr><td>4</td><td>Telugu</td></tr><tr><td>5</td><td>Tamil</td></tr><tr><td>Least spoken</td><td>Sanskrit</td></tr></tbody></table>
+      <p class="cp-lead">Hindi is spoken by the largest part of the people. Sanskrit is rich in history but spoken in daily life by very few people.</p>
+      <div class="cp-note trap">English is widely used in offices, but it is not among the top mother tongues.</div>
+    `
+  },
+  71: {
+    questext: "Which language is spoken by the largest number of people in India?",
+    options: ["English", "Bengali", "Marathi", "Hindi"],
+    correct: "4",
+    exptext: "✅ Hindi has the largest number of speakers. 📌 Hindi first, Bengali second. ❌ English is a common second language, not a mother tongue for most."
+  },
+  72: {
+    questext: "Which language has the lowest number of speakers in the Census?",
+    options: ["Maithili", "Assamese", "Sanskrit", "Punjabi"],
+    correct: "3",
+    exptext: "✅ Sanskrit has the fewest speakers. 📌 Old and rare. ❌ Maithili has more speakers than Sanskrit."
+  },
+  73: {
+    type: "concept", icon: "📚", accent: "#7c3aed", pauseTimer: true,
+    title: "Census 1951 and Miscellaneous Facts",
+    html: `
+      <p class="cp-lead">Census 1951 was the <u>first Census after Independence</u>, and it gives the starting point for many later comparisons.</p>
+      <div class="cp-figrow n2"><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/41.png" alt="Dashboard with four boxes: Population 361 million, Literacy 18.33 percent, Sex ratio 946, " data-caption="The main figures of Census 1951 in one picture." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div><div class="cp-figcell"><div class="cp-fig"><img src="images/General_Awareness/Static_GK/Census/42.png" alt="Census India digital tablet enumerator photo" data-caption="A digital device used for the Census in India." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div></div></div>
+      <table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Population 1951</td><td>361 million</td></tr><tr><td>Literacy 1951</td><td>18.33 percent (male 27.16, female 5.56)</td></tr><tr><td>Sex ratio 1951</td><td>946</td></tr><tr><td>Density 1951</td><td>117</td></tr><tr><td>National Population Policy 2000</td><td>Aims at a stable population by 2045</td></tr><tr><td>Disabled people in 2011</td><td>2.21 percent (26.8 million)</td></tr><tr><td>Adolescent population (10 to 19 years)</td><td>21 percent</td></tr><tr><td>Next Census</td><td>Digital, through the Census Management and Monitoring System</td></tr></tbody></table>
+      <p class="cp-lead">The Socio-Economic and Caste Census of 2011 was the first caste Census since 1931. The next Census will be done digitally and include caste.</p>
+      <div class="cp-note trap">Do not mix the dates. The Census of 1951 had literacy of 18.33 percent, and Census 2011 had 74.04 percent.</div>
+    `
+  },
+  74: {
+    questext: "What was the sex ratio of India in Census 1951?",
+    options: ["933", "946", "943", "927"],
+    correct: "2",
+    exptext: "✅ The sex ratio in 1951 was 946. 📌 Nine four six. ❌ 933 is the figure of 2001."
+  },
+  75: {
+    questext: "The National Population Policy 2000 aims to achieve a stable population by",
+    options: ["2045", "2025", "2035", "2055"],
+    correct: "1",
+    exptext: "✅ The aim is a stable population by 2045. 📌 Policy 2000, goal 2045. ❌ 2035 is tempting, but it is not the target year."
+  },
+  76: {
+    questext: "What percentage of India's population was disabled according to Census 2011?",
+    options: ["1.21 percent", "3.21 percent", "4.21 percent", "2.21 percent"],
+    correct: "4",
+    exptext: "✅ Disabled people were 2.21 percent, which is 26.8 million. 📌 Twenty-two point one. ❌ 1.21 is just the population in billions."
   }
 };
 
 window.IMG_PROMPTS = Object.assign(window.IMG_PROMPTS || {}, {
-  "images/General_Awareness/Static_GK/Census_of_India/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a crowd of tiny people figures forming the outline of India, a magnifying glass and a rising bar chart" },
-  "images/General_Awareness/Static_GK/Census_of_India/1.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Census enumerator visiting house India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/1.png. an enumerator noting details at a doorstep",
-  "images/General_Awareness/Static_GK/Census_of_India/2.png": { t: "fig", about: "Timeline: 1872 first attempt, 1881 first regular census, 1951 first after Independence, 2011 fifteenth census, 2027 sixteenth census." },
-  "images/General_Awareness/Static_GK/Census_of_India/3.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Crowded street India population photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/3.png. a crowded Indian street",
-  "images/General_Awareness/Static_GK/Census_of_India/4.png": { t: "fig", about: "A bar picture: Male 623.7 million (51.54 percent) and Female 586.5 million (48.46 percent), with total 1210.2 million." },
-  "images/General_Awareness/Static_GK/Census_of_India/5.png": { t: "fig", about: "A line chart of decadal growth with two points: 2001 about 21.5 percent and 2011 17.64 percent, and an arrow showing a fall." },
-  "images/General_Awareness/Static_GK/Census_of_India/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Nagaland hills village photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/6.png. a hill village in Nagaland",
-  "images/General_Awareness/Static_GK/Census_of_India/7.png": { t: "fig", about: "A donut picture: 13.1 percent children aged 0 to 6 years, with 86.9 percent others." },
-  "images/General_Awareness/Static_GK/Census_of_India/8.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Anganwadi children India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/8.png. young children at a village centre",
-  "images/General_Awareness/Static_GK/Census_of_India/9.png": { t: "fig", about: "A simple balance scale: 1000 males on one side and 943 females on the other, labelled Sex ratio 2011 = 943." },
-  "images/General_Awareness/Static_GK/Census_of_India/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kerala backwaters village women photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/10.png. women in Kerala",
-  "images/General_Awareness/Static_GK/Census_of_India/11.png": { t: "fig", about: "Two bars: 2001 child sex ratio 927 and 2011 child sex ratio 919, with a downward arrow." },
-  "images/General_Awareness/Static_GK/Census_of_India/12.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Haryana girl child Beti Bachao Beti Padhao campaign photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/12.png. a campaign poster for girls",
-  "images/General_Awareness/Static_GK/Census_of_India/13.png": { t: "fig", about: "Three bars: Total 74.04 percent, Male 82.14 percent, Female 65.46 percent, with a gap labelled 16.68." },
-  "images/General_Awareness/Static_GK/Census_of_India/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kerala school children classroom photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/14.png. school children in Kerala",
-  "images/General_Awareness/Static_GK/Census_of_India/15.png": { t: "fig", about: "Two bars: 2001 density 325 and 2011 density 382 persons per square kilometre." },
-  "images/General_Awareness/Static_GK/Census_of_India/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Delhi crowded market Chandni Chowk photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/16.png. a crowded market in Delhi",
-  "images/General_Awareness/Static_GK/Census_of_India/17.png": { t: "fig", about: "A split bar: Rural 833.1 million (68.8 percent) and Urban 377.1 million (31.2 percent)." },
-  "images/General_Awareness/Static_GK/Census_of_India/18.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Goa urban town street photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census_of_India/18.png. a town street in Goa"
+  "images/General_Awareness/Static_GK/Census/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a stylised map outline of India made of tiny people icons, a clipboard with a census form, and a subtle rising population bar chart" },
+  "images/General_Awareness/Static_GK/Census/1.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Census enumerator visiting house India photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/1.png. an enumerator noting down details of a family at their door",
+  "images/General_Awareness/Static_GK/Census/2.png": { t: "fig", about: "Simple flow diagram: Government -> Ministry of Home Affairs -> Registrar General and Census Commissioner of India -> Enumerators -> Households, each in a rounded box." },
+  "images/General_Awareness/Static_GK/Census/3.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Dhaka Bangladesh old city historic photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/3.png. a historic view of Dhaka, where the first city Census was held",
+  "images/General_Awareness/Static_GK/Census/4.png": { t: "fig", about: "Timeline with four dots labelled 1830 Dacca (Henry Walter), 1872 first Census (Lord Mayo), 1881 first complete Census (W. C. Plowden, Lord Ripon), 1951 first after Independence." },
+  "images/General_Awareness/Static_GK/Census/5.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Lord Ripon Viceroy portrait photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/5.png. a portrait of Lord Ripon, Viceroy of India",
+  "images/General_Awareness/Static_GK/Census/6.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Census 2011 India logo enumeration photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/6.png. the Census 2011 logo or an enumeration scene",
+  "images/General_Awareness/Static_GK/Census/7.png": { t: "fig", about: "Two-step flow: Phase 1 House Listing (April to September 2010) -> Phase 2 Population Enumeration (9 to 28 February 2011, 29 questions)." },
+  "images/General_Awareness/Static_GK/Census/8.png": { t: "fig", about: "Pie chart: Male 51.54 percent (blue) and Female 48.46 percent (pink), with the centre label India 1210.2 million." },
+  "images/General_Awareness/Static_GK/Census/9.png": { t: "fig", about: "Two bars: India 17.5 percent and China 19.4 percent of world population, with the title Share in world population." },
+  "images/General_Awareness/Static_GK/Census/10.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mumbai skyline crowded city aerial photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/10.png. a crowded Mumbai skyline",
+  "images/General_Awareness/Static_GK/Census/11.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Dibang Valley Arunachal Pradesh landscape photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/11.png. a green mountain valley with few houses",
+  "images/General_Awareness/Static_GK/Census/12.png": { t: "fig", about: "Comparison picture: left column Highest (Uttar Pradesh, Delhi, Thane, Mumbai), right column Lowest (Sikkim, Lakshadweep, Dibang Valley, Kapurthala)." },
+  "images/General_Awareness/Static_GK/Census/13.png": { t: "fig", about: "Line chart of India's population: 1901 238 million, 1951 361 million, 2011 1210 million, with a bold marker at 1921 labelled Great Divide." },
+  "images/General_Awareness/Static_GK/Census/14.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Famine 1918 India influenza epidemic historical photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/14.png. a historic photo of the 1918 influenza epidemic in India",
+  "images/General_Awareness/Static_GK/Census/15.png": { t: "fig", about: "Bar chart: highest decadal growth 1961 to 1971 24.8 percent (green) and lowest 1911 to 1921 minus 0.31 percent (red)." },
+  "images/General_Awareness/Static_GK/Census/16.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian school children primary classroom photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/16.png. young children in a primary classroom",
+  "images/General_Awareness/Static_GK/Census/17.png": { t: "fig", about: "Donut chart: Children 0 to 6 years 13.1 percent (orange) and rest of population 86.9 percent (grey)." },
+  "images/General_Awareness/Static_GK/Census/18.png": { t: "fig", about: "Balance scale with 1000 male icons on one side and 943 female icons on the other, labelled Sex ratio 2011 = 943." },
+  "images/General_Awareness/Static_GK/Census/19.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kerala women farmers village photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/19.png. women in a Kerala village",
+  "images/General_Awareness/Static_GK/Census/20.png": { t: "fig", about: "Two bars: Census 2001 927 (teal) and Census 2011 919 (red), arrow pointing down labelled fall of 8." },
+  "images/General_Awareness/Static_GK/Census/21.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Haryana girl child Beti Bachao Beti Padhao campaign photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/21.png. a campaign poster for girls",
+  "images/General_Awareness/Static_GK/Census/22.png": { t: "fig", about: "Bar chart: Literacy 2001 64.83 percent and 2011 74.04 percent with the label Increase 9.2 percentage points; small male and female sub-bars." },
+  "images/General_Awareness/Static_GK/Census/23.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kerala school students classroom photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/23.png. students in a Kerala classroom",
+  "images/General_Awareness/Static_GK/Census/24.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Serchhip Mizoram town photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/24.png. a hill town in Mizoram",
+  "images/General_Awareness/Static_GK/Census/25.png": { t: "fig", about: "Two crowded squares: left square dense dots labelled Bihar, right square few dots labelled Arunachal Pradesh 17." },
+  "images/General_Awareness/Static_GK/Census/26.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Delhi crowded street market photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/26.png. a busy market street in Delhi",
+  "images/General_Awareness/Static_GK/Census/27.png": { t: "fig", about: "Split pie chart: Rural 68.8 percent (green) with 833.1 million, Urban 31.2 percent (blue) with 377.1 million." },
+  "images/General_Awareness/Static_GK/Census/28.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Goa Panaji city aerial photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/28.png. a green coastal city",
+  "images/General_Awareness/Static_GK/Census/29.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Himachal Pradesh village terraced fields photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/29.png. a hill village",
+  "images/General_Awareness/Static_GK/Census/30.png": { t: "fig", about: "Two donut charts: Scheduled Caste 16.6 percent (201 million) and Scheduled Tribe 8.6 percent (104.3 million) of total population." },
+  "images/General_Awareness/Static_GK/Census/31.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Santhal tribal dance Jharkhand photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/31.png. tribal dancers in traditional dress",
+  "images/General_Awareness/Static_GK/Census/32.png": { t: "fig", about: "Pie chart of religions in 2011: Hindu 79.8, Muslim 14.2, Christian 2.3, Sikh 1.7, Buddhist 0.7, Jain 0.4, others 0.9 percent." },
+  "images/General_Awareness/Static_GK/Census/33.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Lakshadweep islands beach aerial photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/33.png. tropical islands",
+  "images/General_Awareness/Static_GK/Census/34.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Kerala church backwaters photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/34.png. an old church in Kerala",
+  "images/General_Awareness/Static_GK/Census/35.png": { t: "fig", about: "Age pyramid with the middle band 15 to 64 years highlighted and labelled Working-age group, with children at the bottom and elders at the top." },
+  "images/General_Awareness/Static_GK/Census/36.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Indian workers factory production line photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/36.png. workers in a factory",
+  "images/General_Awareness/Static_GK/Census/37.png": { t: "fig", about: "Map-style schematic, not a map: arrows from boxes Uttar Pradesh and Bihar pointing toward a box Maharashtra, with labels out-migration and in-migration." },
+  "images/General_Awareness/Static_GK/Census/38.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Mumbai railway station crowd commuters photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/38.png. a busy railway station",
+  "images/General_Awareness/Static_GK/Census/39.png": { t: "fig", about: "Horizontal bars ranked: Hindi, Bengali, Marathi, Telugu, Tamil, with the label Sanskrit least spoken at the bottom." },
+  "images/General_Awareness/Static_GK/Census/40.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Sanskrit manuscript palm leaf photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/40.png. an old Sanskrit manuscript",
+  "images/General_Awareness/Static_GK/Census/41.png": { t: "fig", about: "Dashboard with four boxes: Population 361 million, Literacy 18.33 percent, Sex ratio 946, Density 117." },
+  "images/General_Awareness/Static_GK/Census/42.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Census India digital tablet enumerator photo\". Download a clear, suitable photo and save it as images/General_Awareness/Static_GK/Census/42.png. an enumerator using a tablet"
 });
 
 /* CHANGE LOG
-   - The fourth lowest urban population state is written as Arunachal Pradesh (the map shows Andhra Pradesh).
-   - The spelling Anual is corrected to annual and Dibang Valley uses the standard spelling.
-   - Figures for density, literacy and child sex ratio follow the commonly used Census 2011 tables; a few values differ slightly between provisional and final releases.
-   - Census 2027 details are added: sixteenth census, first digital census, caste counted, reference date 1 March 2027.
+   - Muslim population share rose by about 0.8 percentage points between 2001 and 2011; it did not decline. Hindu, Sikh and Buddhist shares fell.
+   - The state with the largest Muslim population is Uttar Pradesh; Jammu and Kashmir has the highest percentage of Muslims among states.
+   - The Socio-Economic and Caste Census 2011 was the first caste census since 1931; it was conducted by the Ministry of Rural Development and the Ministry of Housing and Urban Poverty Alleviation, not in 1931 by that ministry.
+   - The current Registrar General and Census Commissioner is Mritunjay Kumar Narayan.
+   - Census 2021 was postponed because of the pandemic; the next Census has 1 March 2027 as its reference date and is being conducted digitally in two phases, with caste enumeration included.
+   - Mother-tongue figures of Census 2011: Hindi about 44 percent, Bengali about 8 percent, Marathi about 7 percent; the printed table of speakers mixed in second-language speakers, so only the ranking is used.
+   - Printed figures for density, literacy and sex ratio tables were replaced with the widely published Census 2011 values or with rankings where the printed figures differed.
 */
