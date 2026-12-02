@@ -482,7 +482,7 @@ window.TEST_DATA = {
   3: {
     questext: "Which mutiny of 1806 was caused when the turban was replaced by a leather cockade?",
     options: ["Barrackpore Mutiny", "Vellore Mutiny", "Sholapur Mutiny", "Meerut Mutiny"],
-    correct: "4",
+    correct: "2",
     exptext: "The mutiny at Vellore in 1806 began over the new turban and the leather cockade, which hurt religious feelings. Remember Vellore with the turban. Meerut was the outbreak of 1857, so the Meerut option is wrong."
   },
   4: {
@@ -550,7 +550,7 @@ window.TEST_DATA = {
   12: {
     questext: "The Post Office Act, which withdrew the free postal facility of sepoys, was passed in which year?",
     options: ["1850", "1854", "1856", "1861"],
-    correct: "3",
+    correct: "2",
     exptext: "The Post Office Act of 1854 withdrew the free postal facility. Remember 1850 for religion, 1854 for the post and 1856 for overseas service. The year 1856 is the tempting wrong option."
   },
   13: {
@@ -592,13 +592,13 @@ window.TEST_DATA = {
   18: {
     questext: "Mangal Pandey attacked British officers at which place on 29 March 1857?",
     options: ["Meerut", "Delhi", "Barrackpore", "Kanpur"],
-    correct: "4",
+    correct: "3",
     exptext: "Mangal Pandey acted at Barrackpore near Calcutta. Remember Barrackpore for 29 March. Meerut is the tempting wrong option, because the real outbreak was there on 10 May."
   },
   19: {
     questext: "The revolt actually began at which place on 10 May 1857?",
     options: ["Barrackpore", "Delhi", "Meerut", "Jhansi"],
-    correct: "2",
+    correct: "3",
     exptext: "The revolt began at Meerut on 10 May 1857, when sepoys rose and marched to Delhi. Remember the order Meerut, then Delhi. Barrackpore is the tempting wrong option as it was only an early incident."
   },
   20: {
@@ -628,13 +628,13 @@ window.TEST_DATA = {
   23: {
     questext: "Who was the real leader of the rebels at Delhi?",
     options: ["Bahadur Shah II", "Bakht Khan", "Nana Sahib", "Khan Bahadur Khan"],
-    correct: "3",
+    correct: "2",
     exptext: "Bakht Khan was the real leader at Delhi from 3 July 1857, while Bahadur Shah II was only the symbolic head. Remember Zafar as the symbol and Bakht as the force. Zafar is the tempting wrong option."
   },
   24: {
     questext: "Who led the revolt at Lucknow, and made her son Birjis Qadr Nawab?",
     options: ["Rani Lakshmibai", "Begum Hazrat Mahal", "Maulvi Ahmadullah", "Nana Sahib"],
-    correct: "4",
+    correct: "2",
     exptext: "Begum Hazrat Mahal led the revolt at Lucknow and made her son Birjis Qadr the Nawab. Remember Hazrat Mahal with Lucknow. Lakshmibai led at Jhansi, so she is the tempting wrong option."
   },
   25: {
@@ -694,7 +694,7 @@ window.TEST_DATA = {
   33: {
     questext: "Which of the following was NOT a reason for the failure of the revolt?",
     options: ["Lack of a capable leader", "Inferior arms", "Support of moneylenders for the rebels", "Localised nature"],
-    correct: "2",
+    correct: "3",
     exptext: "Moneylenders backed the British and not the rebels, so option 3 is the false reason. The other three were real reasons. Remember that mahajans were targets of the rebels."
   },
   34: {
@@ -713,7 +713,7 @@ window.TEST_DATA = {
   35: {
     questext: "The Queen's Proclamation was announced at Allahabad in which year?",
     options: ["1857", "1858", "1861", "1862"],
-    correct: "1",
+    correct: "2",
     exptext: "The Queen's Proclamation was announced on 1 November 1858. Remember 1858 for the Government of India Act and the Proclamation. The year 1857 is the revolt itself, and 1861 is the Councils Act, so they are wrong."
   },
   36: {
