@@ -11651,9 +11651,13 @@ window.cpCaptionImages = function (body) {
             setTimeout(() => translateStickyPanelBody(qid), 80);
           }
 
-          // Smooth scroll to hint panel
+          // Keep the QUESTION + options in view (box auto-fits, explanation sits below it)
           setTimeout(() => {
-            mPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const qb = document.getElementById('questionBox');
+            if (qb) {
+              qb.style.scrollMarginTop = 'calc(var(--topbar-h, 0px) + 6px)';
+              qb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
           }, 80);
 
           // Close buttons
@@ -31722,6 +31726,46 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
 })();
 </script>
 
+
+<style id="stickyExpAutoFitCss">
+/* ═══ Phone: while "Stick On" explanation is showing, the question box grows to fit ALL its content
+   (question + options + buttons + explanation below). No tiny inner scroll area — the page scrolls instead. ═══ */
+@media (max-width: 767px) {
+  #questionBox.test-resizable-box.exp-stuck {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #questionBox.exp-stuck .question-scroll-area {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #questionBox.exp-stuck #mobileHintSlot { display: block !important; }
+  #questionBox.exp-stuck #mobileHintPanel { margin-top: .75rem; }
+}
+</style>
+<script id="stickyExpAutoFitJs">
+(function () {
+  function sync() {
+    var qb = document.getElementById('questionBox');
+    var p  = document.getElementById('mobileHintPanel');
+    if (!qb) return;
+    var on = !!(p && qb.contains(p) && p.classList.contains('visible') && p.style.display !== 'none');
+    if (qb.classList.contains('exp-stuck') !== on) qb.classList.toggle('exp-stuck', on);
+  }
+  function init() {
+    var qb = document.getElementById('questionBox');
+    if (!qb || !window.MutationObserver) return;
+    new MutationObserver(sync).observe(qb, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
+    sync();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
 </body>
 
 
