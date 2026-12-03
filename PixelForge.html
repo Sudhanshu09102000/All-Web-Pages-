@@ -2007,6 +2007,9 @@ const plat=(()=>{const u=navigator.userAgent||'';return/Android/i.test(u)?'Andro
 const nm3=rnd(3),myName=v=>v?v+' · '+plat:plat+' · '+nm3,savedName=(()=>{try{return localStorage.getItem('pfname')||''}catch(e){return''}})(),me={u:rnd(6),n:myName(savedName)};
 let peer=null,role='',conns=[],others=[],code='',draft='',state='off',pending=null,msg='',rx=[],tx=[],chain=Promise.resolve(),seen=0,libP=null,timer=null,gen=0,n=0,rn=0,diag='',tries=0,LOG=[],att=0,want='',net=null,fbL=null,fbHello=0,fbTimer=0,fbSpd=0,fbT=0,fbR=0,fbX=0,lastCnt=null,lt=null,t0=Date.now();
 let offl=0,rkey='',rpw='',rmode='',tab='create',pw1='',pw2='',ncode='',roll=0,msgBad=0,fails=[];
+let medH=null;
+async function holdMedia(){relMedia();try{medH=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{medH=await navigator.mediaDevices.getUserMedia({video:true})}catch(e2){plog('Microphone permission not given, so the devices may not find each other on this Wi-Fi. Allow it and try again.')}}}
+function relMedia(){try{medH&&medH.getTracks().forEach(t=>t.stop())}catch(e){}medH=null}
 const plog=m=>{LOG.push(((Date.now()-t0)/1000).toFixed(1)+'s '+String(m).slice(0,160));if(LOG.length>40)LOG.shift();clearTimeout(lt);lt=setTimeout(()=>{try{draw()}catch(e){}},200)};
 const LOCALK='pflocal',localOnly=()=>{try{return localStorage.getItem(LOCALK)==='1'}catch(e){return false}};
 const getTurn=()=>{try{return JSON.parse(localStorage.getItem('pfturn')||'{}')}catch(e){return{}}};
@@ -2023,7 +2026,7 @@ async function loadIce(){if(localOnly()){iceCache=[];relayInfo='Local-only: file
  else if(!t.url){L.push({urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'});L.push({urls:['turn:freestun.net:3478','turn:freestun.net:5349','turns:freestun.net:5349'],username:'free',credential:'free'},{urls:['turn:freeturn.net:3478','turn:freeturn.net:5349','turns:freeturn.net:5349'],username:'free',credential:'free'});relayInfo='Relay: built-in public relays (best effort, shared)'}
  plog(relayInfo);plog('ICE servers loaded: '+L.length+' groups');
  iceCache=L}
-const lcl=()=>`<label class="rm-row" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div class="rm-rt" style="flex:1"><span>Local-only transfer</span><b style="letter-spacing:0;font-size:.82em;font-weight:500">Files go straight between devices on the same Wi-Fi or hotspot, never through the internet. Applies the next time you connect.</b></div><input type="checkbox" id="px_loc" ${localOnly()?'checked':''} style="width:22px;height:22px;flex:none"></label><button type="button" class="rm-sec" id="px_off" style="width:100%;margin:8px 0">📴 Pair without internet (QR)</button>`;
+const lcl=()=>`<label class="rm-row" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div class="rm-rt" style="flex:1"><span>Connect locally without internet consumption</span><b style="letter-spacing:0;font-size:.82em;font-weight:500">Devices on the same Wi-Fi or hotspot send files straight to each other, so no mobile data is used for the files. Tap Allow if the browser asks for the microphone: it only helps the devices find each other, nothing is recorded.</b></div><input type="checkbox" id="px_loc" ${localOnly()?'checked':''} style="width:22px;height:22px;flex:none"></label>`;
 const el=$('#px'),box=$('#pxb'),dev=$('#dev'),zmap={},origs={},origin={},pendRelay={};
 const norm=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const pid=c=>'pixelforge-'+c.toLowerCase();
@@ -2137,7 +2140,7 @@ function lib(){if(window.Peer)return Promise.resolve();if(libP)return libP;
  const U=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
  libP=(async()=>{for(const u of U){try{await new Promise((ok,no)=>{const s=document.createElement('script'),to=setTimeout(()=>{s.remove();no()},6000);s.src=u;s.onload=()=>{clearTimeout(to);ok()};s.onerror=()=>{clearTimeout(to);s.remove();no()};document.head.appendChild(s)});if(window.Peer)return}catch(e){}}libP=null;throw new Error('lib')})();return libP}
 function fbStop(){clearInterval(fbSpd);fbSpd=0;clearInterval(fbHello);clearTimeout(fbTimer);fbHello=fbTimer=0;fbL=null;if(net){try{net.close()}catch(e){}net=null}}
-function reset(m){offl=0;clearTimeout(timer);gen++;const cs=conns,p=peer;conns=[];peer=null;role='';others=[];state='off';msg=m||'';msgBad=m?1:0;
+function reset(m){relMedia();offl=0;clearTimeout(timer);gen++;const cs=conns,p=peer;conns=[];peer=null;role='';others=[];state='off';msg=m||'';msgBad=m?1:0;
  cs.forEach(c=>{try{c.close()}catch(e){}});fbStop();try{p&&p.destroy()}catch(e){}tx.forEach(o=>{if(o.st=='queue'||o.st=='send'||o.st=='wait')o.st=o.acks?'done':'fail'});badge();draw()}
 const mk=id=>new Promise(res=>{let ok=0;const o={config:{iceServers:iceCache||[{urls:'stun:stun.l.google.com:19302'}],sdpSemantics:'unified-plan',iceCandidatePoolSize:4},debug:0},p=id?new Peer(id,o):new Peer(o);
  const to=setTimeout(()=>{if(ok)return;ok=1;plog('Signalling server did not answer in time');try{p.destroy()}catch(_){}res({err:{type:'timeout'}})},6000);
@@ -2150,7 +2153,7 @@ async function connect(raw,keep){
  reset();const my=gen;code=c;want=c;draft=c;diag='';LOG=[];lastCnt=null;t0=Date.now();plog('Start · '+plat+' · '+(navigator.onLine?'online':'OFFLINE')+' · '+location.protocol);state='wait';msg=rkey?'Connecting to the network…':'Securing the room…';msgBad=0;draw();
  if(!rkey){await tick();try{rkey=await derive(rpw,c)}catch(e){if(my==gen)leaveRoom('This browser could not secure the room. Try again.');return}if(my!=gen)return;msg='Connecting to the network…';draw()}
  let libOk=true;try{await lib()}catch(e){libOk=false;plog('Connection library not reachable, using the encrypted relay only')}
- await loadIce();if(my!=gen)return;
+ await loadIce();if(my!=gen)return;if(localOnly()){await holdMedia();if(my!=gen){relMedia();return}}
  let r=null,viaRelay=!libOk,relayJoin=false;
  if(libOk){r=await mk(pid(c));if(my!=gen){r&&r.destroy&&r.destroy();return}
   if(!r&&rmode=='create'){for(let i=0;i<4&&!r;i++){c=rnd(8);code=want=ncode=c;rkey=await derive(rpw,c);if(my!=gen)return;r=await mk(pid(c));if(my!=gen){r&&r.destroy&&r.destroy();return}}
@@ -2226,13 +2229,13 @@ function attach(cn){cn.cx={cur:null,p:null,up:0,last:Date.now()};conns.push(cn);
   if(role=='host'){cn.cx.hn=hex(rbytes(16));try{cn.send(JSON.stringify({t:'chal',n:cn.cx.hn}))}catch(e){}}});
  cn.on('data',d=>onData(cn,d));cn.on('close',()=>gone(cn));cn.on('error',e=>{diag='Link error: '+((e&&e.type)||'error');plog(diag+' '+((e&&e.message)||'').slice(0,80));gone(cn)});watch(cn)}
 /* ---- room check: nothing is shown, sent or accepted until both sides prove they hold the room key ---- */
-function welcome(cn){try{OFF.done()}catch(e){}clearTimeout(cn.cx.at);cn.cx.up=1;cn.cx.last=Date.now();if(!cn.fb)att=0;if(!cn.fb&&role=='guest'&&net){plog('Direct link opened, closing fallback');const l=fbL;fbStop();if(l)drop(l)}clearTimeout(fbTimer);clearTimeout(timer);
+function welcome(cn){try{OFF.done()}catch(e){}if(role=='guest')relMedia();clearTimeout(cn.cx.at);cn.cx.up=1;cn.cx.last=Date.now();if(!cn.fb)att=0;if(!cn.fb&&role=='guest'&&net){plog('Direct link opened, closing fallback');const l=fbL;fbStop();if(l)drop(l)}clearTimeout(fbTimer);clearTimeout(timer);
  cn.cx.kt=Date.now();cn.cx.ka=setInterval(()=>{if(!conns.includes(cn)||!cn.cx.up){clearInterval(cn.cx.ka);return}const now=Date.now(),gap=now-cn.cx.kt;cn.cx.kt=now;if(gap>15000)cn.cx.last=now;if(!document.hidden&&now-cn.cx.last>75000){plog('Link went silent, closing it');try{cn.close()}catch(e){}gone(cn);return}try{cn.send(JSON.stringify({t:'ping'}))}catch(e){}},5000);
  try{cn.send(JSON.stringify({t:'hi',u:me.u,n:me.n}))}catch(e){}refresh();toast(cn.fb?'Device connected (via fallback server)':'Device connected'+(localOnly()?' · local transfer, no internet data used':''))}
 function authFail(cn,why){
  if(role=='host'){drop(cn);refresh();return}
  const inv=!rpw;
- if(why=='deny'||why=='host'){leaveRoom(why=='deny'?(inv?'This invite link does not match the room any more. Ask for a new one.':'Wrong password. Check it and try again.'):'Could not verify this room. The code may belong to a different room.');tab='join';return}
+ if(why=='deny'||why=='host'){leaveRoom(why=='deny'?(inv?'This invite link does not match the room any more. Ask for a new one.':'Wrong room code. Check it and try again.'):'Could not verify this room. The code may belong to a different room.');tab='join';return}
  reset('The room did not answer. Make sure the host still has PixelForge open and is on the latest version, then try again.')}
 function authMsg(cn,m){const x=cn.cx;
  if(role=='guest'&&m.t=='chal'&&typeof m.n=='string'&&/^[0-9a-f]{32}$/.test(m.n)&&!x.gn){x.hn=m.n;x.gn=hex(rbytes(16));try{cn.send(JSON.stringify({t:'auth',g:x.gn,u:me.u,p:proof('a',x.hn,x.gn,me.u)}))}catch(e){}}
@@ -2444,21 +2447,16 @@ function draw(){if(!isOpen())return;const ae=document.activeElement;if(ae&&ae.ta
  let h=`<div class="rm"><div class="rm-top"><div class="rm-badge">${ic(IC.pair,25)}</div><div class="rm-ttl"><b>Device rooms</b><span>${live?'Files go straight between the devices in this room':'Private, direct file transfer between your devices'}</span></div><button class="rm-x" id="px_x" aria-label="Close">${ic(IC.x,18)}</button></div>`;
  h+=wait;
  if(!live){
-  h+=`${note}${qrHome()}<div class="qc-or"><span>or use a room code</span></div><div class="rm-forms" data-t="${tab}"><div class="rm-tabs" data-t="${tab}" role="tablist"><i></i><button type="button" role="tab" data-tab="create" aria-selected="${tab=='create'}">${ic(IC.plus,16)}Create a room</button><button type="button" role="tab" data-tab="join" aria-selected="${tab=='join'}">${ic(IC.enter,16)}Join a room</button></div>
-<div class="rm-pan c"><div class="rm-ticket"><div class="rm-tk"><span class="rm-lab">Your room code · made for you</span><div class="rm-code">${tiles(ncode,roll)}</div></div><div class="rm-stub"><button type="button" class="rm-sb" id="px_g" title="Get a different room code"><b>${ic(IC.refresh,19)}</b>New code</button></div></div>
-<div><label class="rm-fl" for="px_p1">Set a room password</label><div class="rm-inp">${ic(IC.lock,19)}<input id="px_p1" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="At least 6 characters" value="${esc(pw1)}"><button type="button" class="rm-eye" data-eye="px_p1" aria-label="Show password">${ic(IC.eye,18)}</button></div><div class="rm-meter" id="rm_m" data-s="${strength(pw1)}"><i></i><i></i><i></i><i></i></div><div class="rm-mt" id="rm_mt">${SL[strength(pw1)]}</div></div>
-<button type="button" class="rm-cta" id="px_create">${ic(IC.plus,19)}Create room</button>
-<p class="rm-hint">After creating, you get an invite link to share. People with the link join instantly. Everyone else needs the room code and this password.</p></div>
-<div class="rm-pan j"><div><label class="rm-fl" for="px_c">Room code</label><div class="rm-inp">${ic(IC.hash,19)}<input id="px_c" class="rm-ci" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="K7M2 QX9P" value="${esc(draft)}"></div></div>
-<div><label class="rm-fl" for="px_p2">Room password</label><div class="rm-inp">${ic(IC.lock,19)}<input id="px_p2" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ask the person who made the room" value="${esc(pw2)}"><button type="button" class="rm-eye" data-eye="px_p2" aria-label="Show password">${ic(IC.eye,18)}</button></div></div>
+  h+=`${note}<button type="button" class="rm-cta" id="px_create">${ic(IC.plus,19)}Create a room</button><p class="rm-hint">You get one QR code, one room code and one link. Share any of them.</p>
+<div class="qc-or"><span>or join a room</span></div>
+<div><label class="rm-fl" for="px_c">Room code or invite link</label><div class="rm-inp">${ic(IC.hash,19)}<input id="px_c" class="rm-ci" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="Paste the link or type the code" value="${esc(draft)}" style="letter-spacing:0"></div></div>
 <button type="button" class="rm-cta" id="px_join">${ic(IC.enter,19)}Join room</button>
-<p class="rm-hint">Got an invite link? Just open it, or paste it into the room code box. You will not need the password.</p></div></div>
-${lcl()}${chkHtml()}${adv}<div class="rm-foot">${ic(IC.shield,16)}Encrypted from device to device. Nothing is stored on a server.</div>`}
+<button type="button" class="rm-sec" id="qr_scan" style="width:100%;margin-top:8px">${ic(IC.qr,19)}Scan a QR code to join</button>
+${lcl()}<div class="rm-foot">${ic(IC.shield,16)}Encrypted from device to device. Nothing is stored on a server.</div>`}
  else{
   const lab=on?(oth.length?'Connected · '+(oth.length+1)+' devices':'Connected'):role=='host'?'Room is open · waiting for others':state=='wait'?(role=='guest'?'Joining room…':'Connecting…'):'Not connected',cls=on||role=='host'?'ok':state=='wait'?'wait':'';
   h+=`<div class="rm-bar"><div class="rm-pill ${cls}" role="status"><span class="d"></span><span>${esc(lab)}</span></div><button type="button" class="rm-leave" id="px_d">${ic(IC.out,15)}Leave room</button></div>${note}${role=='host'||on?qrRoom(oth.length+1,on):''}
-<div class="rm-ticket"><div class="rm-tk"><span class="rm-lab">Room code</span><div class="rm-code">${tiles(code)}</div></div><div class="rm-stub"><button type="button" class="rm-sb cp" id="px_cc" title="Copy the room code"><b>${ic(IC.copy,19)}</b>Copy code</button></div></div>
-${rpw?`<div class="rm-row">${ic(IC.lock,19)}<div class="rm-rt"><span>Room password</span><b id="rm_pw">••••••••••</b></div><button type="button" class="rm-eye" id="px_pv" aria-label="Show password">${ic(IC.eye,18)}</button><button type="button" class="rm-eye" id="px_cp" aria-label="Copy password">${ic(IC.copy,18)}</button></div>`:`<div class="rm-row">${ic(IC.link,19)}<div class="rm-rt"><span>How you joined</span><b style="letter-spacing:0">With an invite link</b></div></div>`}
+${rpw?`<div class="rm-ticket"><div class="rm-tk"><span class="rm-lab">Room code · type it on the other device</span><div class="rm-code">${tiles(code)}</div><div class="rm-code" style="margin-top:6px">${tiles(rpw)}</div></div><div class="rm-stub"><button type="button" class="rm-sb cp" id="px_cc" title="Copy the room code"><b>${ic(IC.copy,19)}</b>Copy code</button></div></div>`:''}
 <div class="rm-inv"><div class="rm-invb"><button type="button" class="rm-cta" id="px_link">${ic(IC.link,19)}Copy invite link</button>${navigator.share?`<button type="button" class="rm-sec" id="px_share" aria-label="Share the invite link">${ic(IC.share,19)}Share</button>`:''}</div><p class="rm-hint">Anyone with this link lands straight in this room, no password needed. Every device in the room can share it, so send it only to people you trust.</p></div>
 <div class="rm-ppl"><div class="rm-sh"><b>In this room</b><span>${1+oth.length}</span></div>${person(me.n,1)}${oth.map(p=>person(p.n,0)).join('')}${on||role!='host'?'':'<div class="rm-empty">Nobody else is here yet. Send the invite link, or share the room code and password.</div>'}</div>
 ${on&&up().some(c=>c.fb)?'<div class="rm-note">🔁 Connected through the encrypted fallback server. A direct link was not possible on this network, so files are slower but still end-to-end encrypted with your room key.<br><b id="px_spd"></b></div>':''}
@@ -2489,7 +2487,7 @@ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=k=>b.dat
  else if(b.id=='px_join')doJoin();
  else if(b.id=='px_link')copyText(inviteLink(),'Invite link copied · it opens this room without a password');
  else if(b.id=='px_share'){const u=inviteLink();if(navigator.share)navigator.share({title:'Join my PixelForge room',text:'Tap to join my PixelForge room and send files between our devices.',url:u}).catch(()=>{});else copyText(u,'Invite link copied')}
- else if(b.id=='px_cc')copyText(code,'Room code copied');
+ else if(b.id=='px_cc')copyText(code+rpw,'Room code copied');
  else if(b.id=='px_cp')copyText(rpw,'Password copied');
  else if(b.id=='px_pv'){const e=document.getElementById('rm_pw');if(e){const sh=e.dataset.s=='1';e.dataset.s=sh?'':'1';e.textContent=sh?'••••••••••':rpw;b.innerHTML=ic(sh?IC.eye:IC.eyeoff,18);b.setAttribute('aria-label',sh?'Show password':'Hide password')}}
  else if(b.id=='px_retry')connect(code,1);
@@ -2638,12 +2636,12 @@ const wake=()=>{if(!want||document.hidden)return;conns.forEach(c=>{if(c.cx)c.cx.
  if(state!='wait'&&!up().length){plog('Back online or visible, reconnecting');connect(want,1)}};
 document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);
 box.onchange=e=>{if(e.target.id=='px_loc'){try{localStorage.setItem(LOCALK,e.target.checked?'1':'0')}catch(_){}toast(e.target.checked?'Local-only on · files never use the internet':'Local-only off · internet relays allowed as a fallback',3200)}else if(/^px_t/.test(e.target.id))saveTurn();else if(e.target.id=='px_name')rename(e.target.value)};
-function doCreate(){blurNow();const p=(document.getElementById('px_p1')||{}).value||pw1;pw1=p;if(p.length<6){msg='Choose a password with at least 6 characters.';msgBad=1;draw();return}rkey='';rpw=p;rmode='create';pw1='';connect(ncode)}
+function doCreate(){blurNow();rkey='';rpw=rnd(8);rmode='create';connect(ncode)}
 function joinInvite(inv){if(role&&code===inv.code&&rkey===inv.key){show();return}rkey=inv.key;rpw='';rmode='auto';tab='join';pw2='';connect(inv.code)}
-function doJoin(){blurNow();const v=(document.getElementById('px_c')||{}).value||draft,p=(document.getElementById('px_p2')||{}).value||pw2;draft=v;pw2=p;const inv=parseInvite(v);if(inv){joinInvite(inv);return}const c=norm(v);
- if(c.length<6){msg='Enter the full room code.';msgBad=1;draw();return}if(!p){msg='Enter the room password, or open the invite link instead.';msgBad=1;draw();return}rkey='';rpw=p;rmode='join';pw2='';connect(c)}
+function doJoin(){blurNow();const v=(document.getElementById('px_c')||{}).value||draft;draft=v;const inv=parseInvite(v);if(inv){joinInvite(inv);return}const c=norm(v);
+ if(c.length<16){msg='Enter the full 16-character room code, or paste the invite link.';msgBad=1;draw();return}rkey='';rpw=c.slice(8,16);rmode='join';pw2='';connect(c.slice(0,8))}
 box.onkeydown=e=>{if(e.key!='Enter')return;const id=e.target.id;
- if(id=='px_c'){e.preventDefault();if(parseInvite(e.target.value))doJoin();else{const p=document.getElementById('px_p2');p&&p.focus()}}
+ if(id=='px_c'){e.preventDefault();doJoin()}
  else if(id=='px_p1'){e.preventDefault();doCreate()}
  else if(id=='px_p2'){e.preventDefault();doJoin()}};
 box.oninput=e=>{const t=e.target;
