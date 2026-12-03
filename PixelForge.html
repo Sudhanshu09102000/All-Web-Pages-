@@ -2369,7 +2369,7 @@ function onData(cn,d){const x=cn.cx;x.last=Date.now();
   if(m.t=='hi'){x.p=who(m);if(role=='host')for(const c of conns.slice()){if(c!==cn&&c.cx&&c.cx.p&&c.cx.p.u===x.p.u){const v=c.fb?c:(cn.fb?cn:null);if(v){plog('Same device linked twice, keeping the direct link');drop(v)}}}if(conns.includes(cn))refresh();else refresh()}
   else if(m.t=='peers'&&role=='guest'&&Array.isArray(m.list)){others=m.list.map(who).filter(p=>p.u!==me.u);draw()}
   else if(m.t=='file'){const size=+m.size;if(!isFinite(size)||size<0)return;
-   x.cur={rid:String(m.id),name:String(m.name||'file').slice(0,200),type:SAFE.test(m.type)?m.type:'application/octet-stream',size,got:0,parts:[],role:m.role=='orig'?'orig':'',from:m.from?who(m.from):null,card:(m.card&&typeof m.card=='object'&&m.card.s&&typeof m.card.s=='object')?{s:m.card.s,orig:String(m.card.orig),raw:!!m.card.raw}:null};
+   x.cur={rid:String(m.id),name:String(m.name||'file').slice(0,200),type:SAFE.test(m.type)?m.type:'application/octet-stream',size,got:0,t0:Date.now(),parts:[],role:m.role=='orig'?'orig':'',from:m.from?who(m.from):null,card:(m.card&&typeof m.card=='object'&&m.card.s&&typeof m.card.s=='object')?{s:m.card.s,orig:String(m.card.orig),raw:!!m.card.raw}:null};
    if(x.cur.role!='orig')toast('Receiving '+x.cur.name+'…');if(isOpen())draw()}
   else if(m.t=='end'&&x.cur&&x.cur.rid===String(m.id)){const c=x.cur;x.cur=null;const b=new Blob(c.parts,{type:c.type}),ok=b.size===c.size;
    if(c.role=='orig'){if(ok){const ob={name:c.name,blob:b};let used=0;rx.forEach(r=>{if(r.card&&!r.card.orig&&r.card.oid===c.rid){r.card.orig=ob;used=1}});const pr=pendRelay[c.rid];if(pr){delete pendRelay[c.rid];used=1;pr.rf.card={s:pr.s,orig:ob,raw:false};relay(conns.filter(k=>k!==pr.cn&&k.cx.up),pr.rf,pr.id)}if(used)toast('Original ready · you can copy it to your PixelForge');else origs[c.rid]=ob}}
@@ -2384,7 +2384,7 @@ function onData(cn,d){const x=cn.cx;x.last=Date.now();
    const o=tx.find(t=>t.id===id);if(o){if(m.ok){if(!o.acks)toast('Delivered · '+o.name);o.acks++;o.st='done';o.dAt=Date.now()}else if(!o.acks)o.st='fail';draw()}}
   return}
  const c=x.cur;if(!c)return;const u=d instanceof ArrayBuffer?d:(d&&d.buffer?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):null);if(!u)return;
- c.parts.push(u);c.got+=u.byteLength;c.buf=(c.buf||0)+u.byteLength;if(c.buf>=33554432){c.parts=[new Blob(c.parts)];c.buf=0}const b=box.querySelector('[data-pb="in'+conns.indexOf(cn)+'"]');if(b)b.style.width=Math.min(100,Math.round(c.got/(c.size||1)*100))+'%'}
+ c.parts.push(u);c.got+=u.byteLength;c.buf=(c.buf||0)+u.byteLength;if(c.buf>=33554432){c.parts=[new Blob(c.parts)];c.buf=0}const nw=Date.now();if(!c.pt||nw-c.pt>120){c.pt=nw;const sp=box.querySelector('[data-sp="in'+conns.indexOf(cn)+'"]');if(sp)sp.textContent=(c.got/1048576/Math.max(.05,(nw-c.t0)/1000)).toFixed(1)+' MB/s · '+Math.min(100,Math.round(c.got/(c.size||1)*100))+'%';const b=box.querySelector('[data-pb="in'+conns.indexOf(cn)+'"]');if(b)b.style.width=Math.min(100,Math.round(c.got/(c.size||1)*100))+'%'}}
 /* ---- sending: every transfer goes through one queue so chunks of different files never mix ---- */
 let wl=null,wlN=0;const wlGet=async()=>{wlN++;try{if(!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}},wlPut=()=>{if(--wlN<=0){wlN=0;try{wl&&wl.release()}catch(e){}wl=null}};
 function send(files){if(!files||!files.length)return;files.forEach(f=>{if(!f.raw)LIB.keep(f.name,f.blob)});
@@ -2395,14 +2395,24 @@ function send(files){if(!files||!files.length)return;files.forEach(f=>{if(!f.raw
 const fpick=document.createElement('input');fpick.type='file';fpick.multiple=true;fpick.hidden=true;document.body.appendChild(fpick);
 fpick.onchange=()=>{const L=[...fpick.files].map(f=>({name:f.name,blob:f,raw:1}));fpick.value='';if(L.length)send(L)};
 function flush(){if(pending){const p=pending;pending=null;send(p)}}
+/* wait until the link has drained (event driven, so it is not throttled in background tabs); returns null when there is room to send */
+const HI=4194304,LO=1048576;
+function drain(c){const dc=c.dataChannel;if(!dc)return null;const real=typeof dc.addEventListener=='function'&&'bufferedAmountLowThreshold' in dc;
+ if(dc.bufferedAmount<=(real?HI:4194304))return null;
+ if(!real||dc.readyState!='open')return new Promise(r=>setTimeout(r,8));
+ return new Promise(res=>{let iv=0,done=0;const fin=()=>{if(done)return;done=1;clearInterval(iv);dc.removeEventListener('bufferedamountlow',fin);dc.removeEventListener('close',fin);res()};
+  dc.bufferedAmountLowThreshold=LO;dc.addEventListener('bufferedamountlow',fin);dc.addEventListener('close',fin);iv=setInterval(()=>{if(dc.bufferedAmount<=LO||dc.readyState!='open')fin()},250)})}
 async function xfer(c,id,name,blob,extra,o){c.send(JSON.stringify({t:'file',id,name,type:blob.type,size:blob.size,...extra}));
- const sm=c.peerConnection&&c.peerConnection.sctp&&c.peerConnection.sctp.maxMessageSize,ch=c.fb?32768:(sm&&sm>=65536?65536:CH),SEG=ch*64;for(let off=0,k=0;off<blob.size;off+=SEG){
-  const ab=await blob.slice(off,off+SEG).arrayBuffer();
-  for(let i=0;i<ab.byteLength;i+=ch,k++){
-   while(c.dataChannel&&c.dataChannel.bufferedAmount>4194304){await new Promise(r=>setTimeout(r,8));if(!c.cx.up||!conns.includes(c))throw 0}
+ const sm=c.peerConnection&&c.peerConnection.sctp&&c.peerConnection.sctp.maxMessageSize,ch=c.fb?32768:(sm&&sm>=65536?Math.min(sm,262144):CH),SEG=ch*Math.max(1,Math.floor(4194304/ch));
+ let nxt=blob.size?blob.slice(0,SEG).arrayBuffer():null,lp=0;const T0=performance.now();
+ for(let off=0;off<blob.size;off+=SEG){
+  const ab=await nxt,no=off+SEG;if(no<blob.size)nxt=blob.slice(no,no+SEG).arrayBuffer();/* read the next block while this one is sent */
+  for(let i=0;i<ab.byteLength;i+=ch){
+   const w=drain(c);if(w)await w;
    if(!c.cx.up||!conns.includes(c))throw 0;
-   c.send(ab.slice(i,i+ch));
-   if(o&&k%(c.fb?8:32)==0){const b=box.querySelector('[data-pb="'+o.id+'"]');if(b)b.style.width=Math.round((off+i)/blob.size*100)+'%'}}}
+   c.send(c.fb?ab.slice(i,i+ch):new Uint8Array(ab,i,Math.min(ch,ab.byteLength-i)));
+   const t=performance.now();if(o&&t-lp>120){lp=t;const b=box.querySelector('[data-pb="'+o.id+'"]');if(b)b.style.width=Math.round((off+i)/blob.size*100)+'%';const sp=box.querySelector('[data-sp="'+o.id+'"]');if(sp)sp.textContent=((off+i)/1048576/Math.max(.05,(t-T0)/1000)).toFixed(1)+' MB/s · '+Math.round((off+i)/blob.size*100)+'%'}}}
+ plog('Sent '+name+' · '+(blob.size/1048576).toFixed(1)+' MB in '+((performance.now()-T0)/1000).toFixed(1)+' s · '+(blob.size/1048576/Math.max(.05,(performance.now()-T0)/1000)).toFixed(1)+' MB/s · chunk '+(ch>>10)+' KB');
  c.send(JSON.stringify({t:'end',id}))}
 async function fanout(targets,f,id,o){let sent=0;
  for(const c of targets){if(!conns.includes(c)||!c.cx.up)continue;
@@ -2500,7 +2510,7 @@ const libSt=x=>{if(pending&&pending.some(p=>p.blob===x.blob))return{c:'wait',t:'
 const libCard=x=>{const s=libSt(x),can=!!kindOf(x.name);
  return`<div class="fc" data-lid="${x.id}">${ftile(x.name)}<div class="fc-b"><div class="fc-n" title="${esc(x.name)}">${esc(x.name)}</div><div class="fc-m">${fk(x.size)} · Made ${fmtT(x.at)}</div>${s?`<span class="chip ${s.c}">${esc(s.t)}</span>`:''}</div>
 <div class="fc-a">${pbtn('pri','down','Download',`data-ld="${x.id}"`)}${can?pbtn(x.added?'add done':'add','plus',x.added?'Added ✓ · add again':'Add to my PixelForge',`data-la="${x.id}"`):''}${pbtn('','send','Send to device',`data-ls="${x.id}"`)}${x.type=='application/pdf'?pbtn('','open','Open',`data-lo="${x.id}"`):''}${pbtn('dng','trash','Delete',`data-lx="${x.id}"`)}</div></div>`};
-const sentCard=o=>`<div class="fc">${ftile(o.name)}<div class="fc-b"><div class="fc-n" title="${esc(o.name)}">${esc(o.name)}</div><div class="fc-m">${fk(o.size)} · Sent ${fmtT(o.at)}</div>${o.dAt?`<div class="fc-m">Delivered ${fmtT(o.dAt)}</div>`:''}<span class="chip ${o.st=='done'?'ok':o.st=='fail'?'bad':'wait'}">${esc(ST(o))}</span></div>${o.st=='send'?`<div class="px-bar fc-w"><i data-pb="${o.id}"></i></div>`:''}${o.st=='send'||o.st=='queue'?'':`<div class="fc-a">${pbtn('dng sm','x','Clear this',`data-xt="${esc(o.id)}"`)}</div>`}</div>`;
+const sentCard=o=>`<div class="fc">${ftile(o.name)}<div class="fc-b"><div class="fc-n" title="${esc(o.name)}">${esc(o.name)}</div><div class="fc-m">${fk(o.size)} · Sent ${fmtT(o.at)}</div>${o.dAt?`<div class="fc-m">Delivered ${fmtT(o.dAt)}</div>`:''}<span class="chip ${o.st=='done'?'ok':o.st=='fail'?'bad':'wait'}">${esc(ST(o))}</span>${o.st=='send'?`<div class="fc-m" data-sp="${o.id}"></div>`:''}</div>${o.st=='send'?`<div class="px-bar fc-w"><i data-pb="${o.id}"></i></div>`:''}${o.st=='send'||o.st=='queue'?'':`<div class="fc-a">${pbtn('dng sm','x','Clear this',`data-xt="${esc(o.id)}"`)}</div>`}</div>`;
 const rcvCard=f=>{const t=f.blob.type,im=/^image\/(jpeg|png|webp|bmp)$/.test(t),zp=/\.zip$/i.test(f.name),wt=!!(f.card&&!f.card.orig),can=f.card?true:!!kindOf(f.name);
  return`<div class="fc" data-fid="${f.id}">${ftile(f.name)}<div class="fc-b"><div class="fc-n" title="${esc(f.name)}">${esc(f.name)}</div><div class="fc-m">${fk(f.blob.size)} · from ${esc(f.from)}</div><div class="fc-m">Received ${fmtT(f.at)}</div>${f.card?`<div class="fc-m">Settings: ${esc(sum(f.card.s))}</div>`:''}</div>${im?`<img class="fc-i" src="${url(f)}" alt="">`:''}
 <div class="fc-a">${pbtn('pri','down','Download',`data-dl="${f.id}"`)}${can?pbtn(f.added&&!wt?'add done':'add','plus',wt?'Original arriving…':f.added?'Added ✓ · add again':'Add to my PixelForge',`data-cq="${f.id}"`,wt?' disabled':''):''}${t=='application/pdf'?pbtn('','open','Open',`data-op="${f.id}"`):''}${zp?pbtn('','box','Contents',`data-zp="${f.id}"`):''}${pbtn('dng','x','Clear this',`data-xr="${f.id}"`)}</div><div class="fc-z" data-zc="${f.id}"></div></div>`};
@@ -2537,7 +2547,7 @@ ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="w
  if(tx.length||rx.length)h+=`<div class="px-clrrow"><button type="button" class="pb dng sm" id="px_clr" title="Remove every sent and received file from these lists. Documents made on this device stay.">${ic(IC.x,14)}<span>Clear transfers</span></button></div>`;
  if(tx.length)h+=`<div class="rm-grp"><div class="rm-sh"><b>Sent</b><span>${tx.length}</span></div>${tx.map(sentCard).join('')}</div>`;
  let rr='';
- conns.forEach((c,i)=>{const q=c.cx.cur;if(q&&q.role!='orig')rr+=`<div class="fc">${ftile(q.name)}<div class="fc-b"><div class="fc-n" title="${esc(q.name)}">${esc(q.name)}</div><div class="fc-m">${fk(q.size)}</div><span class="chip wait">Receiving…</span></div><div class="px-bar fc-w"><i data-pb="in${i}" style="width:${Math.min(100,Math.round(q.got/(q.size||1)*100))}%"></i></div></div>`});
+ conns.forEach((c,i)=>{const q=c.cx.cur;if(q&&q.role!='orig')rr+=`<div class="fc">${ftile(q.name)}<div class="fc-b"><div class="fc-n" title="${esc(q.name)}">${esc(q.name)}</div><div class="fc-m">${fk(q.size)}</div><span class="chip wait">Receiving…</span><div class="fc-m" data-sp="in${i}"></div></div><div class="px-bar fc-w"><i data-pb="in${i}" style="width:${Math.min(100,Math.round(q.got/(q.size||1)*100))}%"></i></div></div>`});
  const addable=rx.filter(x=>x.card?!!x.card.orig:!!kindOf(x.name));
  if(rx.length>1)rr+=`<div class="rm-bulk">${addable.length>1?pbtn('add','plus','Add all to my PixelForge','id="px_cqa"'):''}${pbtn('','down','Download all received','id="px_all"')}</div>`;
  rr+=rx.length?rx.map(rcvCard).join(''):(live?'<div class="rm-empty">Files sent from other devices appear here. You can download them or add them to your PixelForge.</div>':'');
