@@ -263,6 +263,29 @@ input.px-code{font:800 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spa
 .rm-on{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(18,167,122,.18)}
 .rm-empty{padding:16px;border-radius:17px;border:1.5px dashed var(--bd);color:var(--mut);font-size:12.5px;line-height:1.6;text-align:center}
 .rm-note{padding:12px 14px;border-radius:15px;border:1px solid var(--bd);background:var(--in);color:var(--mut);font-size:12.5px;line-height:1.55}
+/* ===== Connection path card: local Wi-Fi vs internet ===== */
+.rm-path{--pc:var(--ok);--pr:18,167,122;position:relative;overflow:hidden;display:grid;gap:13px;padding:18px 16px 16px;border-radius:22px;border:1px solid rgba(var(--pr),.42);background:radial-gradient(120% 85% at 50% -10%,rgba(var(--pr),.2),transparent 70%),var(--in);box-shadow:0 14px 34px -18px rgba(var(--pr),.7);animation:rpIn .55s cubic-bezier(.2,.8,.2,1)}
+.rm-path.net{--pc:var(--b);--pr:24,198,232}.rm-path.rel{--pc:var(--warn);--pr:224,138,0}.rm-path.chk{--pc:var(--a);--pr:109,94,252}
+@keyframes rpIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.rp-vis{display:flex;align-items:center}
+.rp-n{display:grid;justify-items:center;gap:7px;width:90px;flex:none;font:700 11.5px Inter,sans-serif;color:var(--mut)}
+.rp-n>div{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--bd);color:var(--tx)}
+.rp-n.you>div{border:0;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 8px 20px -6px var(--glow),inset 0 1px 0 rgba(255,255,255,.4)}
+.rp-n span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-ln{position:relative;flex:1;height:48px;min-width:60px;margin-bottom:20px}
+.rp-ln:before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--pr),.15),rgba(var(--pr),.7),rgba(var(--pr),.15))}
+.rm-path.net .rp-ln:before,.rm-path.rel .rp-ln:before{background:repeating-linear-gradient(90deg,rgba(var(--pr),.75) 0 7px,transparent 7px 13px)}
+.rp-ln i{position:absolute;top:50%;left:0;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--pc);box-shadow:0 0 12px 3px rgba(var(--pr),.65);opacity:0;animation:rpFlow 2.4s linear infinite}
+.rp-ln i:nth-child(2){animation-delay:.8s}.rp-ln i:nth-child(3){animation-delay:1.6s}
+@keyframes rpFlow{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.rp-mid{position:absolute;left:50%;top:50%;z-index:1;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,rgb(var(--pr)),rgba(var(--pr),.72));box-shadow:0 0 0 6px rgba(var(--pr),.16),0 10px 24px -8px rgba(var(--pr),.9),inset 0 1px 0 rgba(255,255,255,.45)}
+.rp-mid:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgb(var(--pr));animation:rmPing 2.2s ease-out infinite}
+.rm-path.chk .rp-mid svg{animation:rpSpin 1.1s linear infinite}@keyframes rpSpin{to{transform:rotate(360deg)}}
+.rp-tx{text-align:center;display:grid;gap:3px}.rp-tx b{font:800 17px Manrope,Inter,sans-serif;letter-spacing:-.02em}.rp-tx span{color:var(--mut);font-size:12.5px;line-height:1.55}
+.rp-tags,.rp-dev{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.rp-tags em,.rp-dev em{font:700 11px Inter,sans-serif;font-style:normal;padding:4px 10px;border-radius:99px;background:rgba(var(--pr),.14);border:1px solid rgba(var(--pr),.32);color:var(--tx)}
+.rp-dev em{background:var(--in);border-color:var(--bd);color:var(--mut)}
+@media(prefers-reduced-motion:reduce){.rm-path,.rp-ln i,.rp-mid:after,.rm-path.chk .rp-mid svg{animation:none!important}.rp-ln i:first-child{opacity:1;left:calc(50% - 4px)}}
 #px .px-adv{border:1px solid var(--bd);border-radius:17px;background:var(--in);padding:0 15px}
 #px .px-adv summary{padding:13px 0;font:600 12.5px Inter,sans-serif;list-style-position:inside}
 #px .px-adv[open]{padding-bottom:14px}
@@ -2209,6 +2232,31 @@ function sigErr(e,my){if(my!=gen)return;const t=(e&&e.type)||'error';diag='Signa
  if(t=='peer-unavailable'&&tries<6){tries++;const c=code;reset('Looking for the other device… (try '+tries+' of 6)');const g=gen;setTimeout(()=>{if(gen===g)connect(c,1)},1200+tries*700);return}
  reset(t=='peer-unavailable'?'The room is not reachable. Make sure the host still has the room open, then try again.':'Connection problem ('+t+'). Try again.')}
 /* shows how the direct link is progressing, so a failure has a visible reason */
+/* ---- which road the link takes: same Wi-Fi or hotspot (local) or the internet ---- */
+const PRIV=/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|169\.254\.|127\.|f[cd][0-9a-f]{2}:|fe80:)/i;
+async function probe(cn){
+ if(!cn||!cn.cx||!cn.cx.up)return;
+ let k='',rtt=null;
+ if(offl)k='local';
+ else if(cn.fb)k='server';
+ else{
+  const pc=cn.peerConnection;if(!pc||!pc.getStats)return;
+  try{
+   const st=await pc.getStats(),m={};let pair=null;
+   st.forEach(r=>{m[r.id]=r});
+   st.forEach(r=>{if(r.type=='transport'&&r.selectedCandidatePairId&&m[r.selectedCandidatePairId])pair=m[r.selectedCandidatePairId]});
+   if(!pair)st.forEach(r=>{if(r.type=='candidate-pair'&&r.state=='succeeded'&&(r.nominated||r.selected))pair=r});
+   if(!pair)return;
+   const a=m[pair.localCandidateId],b=m[pair.remoteCandidateId];if(!a||!b)return;
+   const ad=x=>String(x.address||x.ip||''),lan=x=>/\.local$/i.test(ad(x))||PRIV.test(ad(x))||(x.candidateType=='host'&&!ad(x));
+   k=(a.candidateType=='relay'||b.candidateType=='relay')?'relay':(lan(a)&&lan(b)?'local':'direct');
+   if(typeof pair.currentRoundTripTime=='number')rtt=Math.max(1,Math.round(pair.currentRoundTripTime*1000));
+  }catch(e){return}
+ }
+ if(!conns.includes(cn))return;
+ const ch=cn.cx.kind!==k;cn.cx.kind=k;cn.cx.rtt=rtt;
+ if(ch){plog('Link path: '+k+(rtt!=null?' · '+rtt+' ms':''));draw()}
+}
 function watch(cn){const iv=setInterval(()=>{if(!conns.includes(cn)||cn.cx.up){clearInterval(iv);return}const pc=cn.peerConnection;if(!pc)return;hook(cn);
  const st=pc.iceConnectionState;diag='Link: '+st+(pc.connectionState?' · '+pc.connectionState:'');
  if(st=='failed'){clearInterval(iv);plog('Link failed, retrying with a fresh link');const g=gen,c=code;
@@ -2230,6 +2278,7 @@ function attach(cn){cn.cx={cur:null,p:null,up:0,last:Date.now()};conns.push(cn);
  cn.on('data',d=>onData(cn,d));cn.on('close',()=>gone(cn));cn.on('error',e=>{diag='Link error: '+((e&&e.type)||'error');plog(diag+' '+((e&&e.message)||'').slice(0,80));gone(cn)});watch(cn)}
 /* ---- room check: nothing is shown, sent or accepted until both sides prove they hold the room key ---- */
 function welcome(cn){try{OFF.done()}catch(e){}if(role=='guest')relMedia();clearTimeout(cn.cx.at);cn.cx.up=1;cn.cx.last=Date.now();if(!cn.fb)att=0;if(!cn.fb&&role=='guest'&&net){plog('Direct link opened, closing fallback');const l=fbL;fbStop();if(l)drop(l)}clearTimeout(fbTimer);clearTimeout(timer);
+ setTimeout(()=>probe(cn),300);setTimeout(()=>probe(cn),2500);cn.cx.pi=setInterval(()=>{if(!conns.includes(cn)||!cn.cx.up){clearInterval(cn.cx.pi);return}probe(cn)},6000);
  cn.cx.kt=Date.now();cn.cx.ka=setInterval(()=>{if(!conns.includes(cn)||!cn.cx.up){clearInterval(cn.cx.ka);return}const now=Date.now(),gap=now-cn.cx.kt;cn.cx.kt=now;if(gap>15000)cn.cx.last=now;if(!document.hidden&&now-cn.cx.last>75000){plog('Link went silent, closing it');try{cn.close()}catch(e){}gone(cn);return}try{cn.send(JSON.stringify({t:'ping'}))}catch(e){}},5000);
  try{cn.send(JSON.stringify({t:'hi',u:me.u,n:me.n}))}catch(e){}refresh();toast(cn.fb?'Device connected (via fallback server)':'Device connected'+(localOnly()?' · local transfer, no internet data used':''))}
 function authFail(cn,why){
@@ -2390,6 +2439,9 @@ function dbg(){const c=lastCnt;let hint='';
  if(c&&/failed|disconnected/.test(diag)){hint=c.relay?'A relay was reachable but the link still failed. Try the same Wi-Fi on both devices.':c.srflx?'A direct link is not possible on this network. The encrypted fallback server link is being used instead; give it up to 30 seconds. Make sure BOTH devices have PixelForge open with the same code.':'No internet route candidates were found (STUN and relay both blocked). Check this device has working internet and no VPN or Private DNS blocking.'}
  return`<div style="border:1px solid #c9cbe0;border-radius:10px;padding:8px;margin:6px 0"><div class="mt"><b>🛠 Diagnostics (screenshot this)</b></div>${c?`<div class="mt">Candidates · host ${c.host} (mDNS ${c.mdns}) · srflx ${c.srflx} · relay ${c.relay}</div>`:''}${hint?`<div class="mt" style="color:#c2410c"><b>${esc(hint)}</b></div>`:''}<pre style="white-space:pre-wrap;word-break:break-all;font-size:10.5px;line-height:1.35;margin:4px 0 0;max-height:220px;overflow:auto">${esc(LOG.join('\n'))}</pre></div>`}
 const IC={
+ wifi:'<path d="M2.5 9.2a14 14 0 0 1 19 0"/><path d="M5.6 12.6a9.6 9.6 0 0 1 12.8 0"/><path d="M8.7 16a5.2 5.2 0 0 1 6.6 0"/><path d="M12 19.5h.01"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9Z"/>',
+ relay:'<rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.2h.01M8 16.8h.01"/>',
  lock:'<rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
@@ -2422,6 +2474,23 @@ const tiles=(c,r)=>{const a=String(c||'').split('');return a.map((ch,i)=>(a.leng
 const strength=p=>{if(!p)return 0;if(p.length<6)return 1;let k=2;if(p.length>=10)k++;if((/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.test(p))||(/[^A-Za-z0-9]/.test(p)&&p.length>=8))k++;return Math.min(k,4)};
 const SL=['','Too short · use at least 6 characters','Okay','Good','Strong'];
 const isPh=n=>/Android|iPhone|iPad/i.test(n||'');
+const KD={
+ local:{c:'loc',i:'wifi',t:'Connected locally',s:'Both devices are on the same Wi-Fi or hotspot. Files travel straight across your own network.',g:['No internet data used','Encrypted']},
+ direct:{c:'net',i:'globe',t:'Connected over the internet',s:'A direct, private link between the two devices through the internet. No server sees your files.',g:['Direct link','Encrypted']},
+ relay:{c:'rel',i:'relay',t:'Internet · through a relay',s:'A direct path was blocked, so an encrypted relay carries the link. Large files may be slower.',g:['Via relay','Encrypted']},
+ server:{c:'rel',i:'relay',t:'Internet · fallback server',s:'A direct link was not possible on this network, so the encrypted fallback server carries the link.',g:['Via fallback server','Encrypted']}};
+const KS={local:'Local',direct:'Internet',relay:'Internet',server:'Internet'};
+const kinds=()=>up().map(c=>c.cx.kind||''),worst=ks=>ks.length&&!ks.some(k=>!k)?(['server','relay','direct','local'].find(z=>ks.includes(z))||''):'';
+const kSuf=()=>{const w=worst(kinds());return w?' · '+(offl?'Direct':KS[w]):''};
+const pathCard=o=>{const u=up();if(!u.length)return'';const ks=kinds(),w=worst(ks);
+ if(!o||!o.length)o=u.map(c=>c.cx.p).filter(Boolean);
+ const K=w?Object.assign({},KD[w]):{c:'chk',i:'refresh',t:'Checking the route…',s:'Finding out whether you are linked over local Wi-Fi or the internet.',g:[]};
+ if(offl&&w){K.t='Paired directly';K.s='Linked in person with QR codes. No server and no internet involved at all.';K.g=['No internet','Encrypted']}
+ else if(w=='local'&&localOnly())K.g=['Local-only mode','No internet data used'];
+ const rt=u.map(c=>c.cx.rtt).filter(x=>x!=null),tag=rt.length?['≈ '+Math.round(rt.reduce((a,b)=>a+b,0)/rt.length)+' ms']:[];
+ const one=o.length==1?o[0].n:o.length>1?o.length+' devices':'Device',pic=o.length==1?(isPh(o[0].n)?IC.phone:IC.laptop):o.length>1?IC.pair:IC.laptop;
+ const mix=w&&u.length>1&&new Set(ks).size>1?`<div class="rp-dev">${u.map(c=>`<em>${esc(c.cx.p?c.cx.p.n:'Device')} · ${KS[c.cx.kind]||'…'}</em>`).join('')}</div>`:'';
+ return`<div class="rm-path ${K.c}" role="status" aria-live="polite"><div class="rp-vis"><div class="rp-n you"><div>${ic(isPh(me.n)?IC.phone:IC.laptop,22)}</div><span>You</span></div><div class="rp-ln"><i></i><i></i><i></i><div class="rp-mid">${ic(IC[K.i],22)}</div></div><div class="rp-n"><div>${ic(pic,22)}</div><span>${esc(one)}</span></div></div><div class="rp-tx"><b>${K.t}</b><span>${K.s}</span></div>${K.g.length||tag.length?`<div class="rp-tags">${K.g.concat(tag).map(x=>`<em>${esc(x)}</em>`).join('')}</div>`:''}${mix}</div>`};
 const person=(n,you)=>`<div class="rm-pers"><div class="rm-av${you?' you':''}">${ic(isPh(n)?IC.phone:IC.laptop,19)}</div><div class="rm-pn"><b>${esc(n)}</b><span>${you?'This device':'In the room'}</span></div>${you?'<em>You</em>':'<i class="rm-on" title="Connected"></i>'}</div>`;
 const EXT=n=>{const m=/\.([a-z0-9]+)$/i.exec(n||'');return m?m[1].toUpperCase().slice(0,4):'FILE'};
 const TONE=n=>{const e=EXT(n);return e=='PDF'?'pdf':/^(ZIP|RAR|7Z|TAR|GZ|TGZ|BZ2|XZ|ZST)$/.test(e)?'zip':/^(CSS|SCSS|LESS|JS|MJS|CJS|JSX|TS|TSX|JSON|XML|SVG|MD|YML|YAML|PHP|PY|JAVA|C|CPP|H|SH|SQL|MAP)$/.test(e)?'code':/^(JPG|JPEG|PNG|WEBP|BMP|GIF)$/.test(e)?'img':/^PPT/.test(e)?'ppt':/^(XLS|XLSX|CSV|ODS)$/.test(e)?'xls':/^(DOC|DOCX|TXT|RTF|HTML|HTM)$/.test(e)?'doc':'oth'};
@@ -2454,8 +2523,8 @@ function draw(){if(!isOpen())return;const ae=document.activeElement;if(ae&&ae.ta
 <button type="button" class="rm-sec" id="qr_scan" style="width:100%;margin-top:8px">${ic(IC.qr,19)}Scan a QR code to join</button>
 ${lcl()}<div class="rm-foot">${ic(IC.shield,16)}Encrypted from device to device. Nothing is stored on a server.</div>`}
  else{
-  const lab=on?(oth.length?'Connected · '+(oth.length+1)+' devices':'Connected'):role=='host'?'Room is open · waiting for others':state=='wait'?(role=='guest'?'Joining room…':'Connecting…'):'Not connected',cls=on||role=='host'?'ok':state=='wait'?'wait':'';
-  h+=`<div class="rm-bar"><div class="rm-pill ${cls}" role="status"><span class="d"></span><span>${esc(lab)}</span></div><button type="button" class="rm-leave" id="px_d">${ic(IC.out,15)}Leave room</button></div>${note}${role=='host'||on?qrRoom(oth.length+1,on):''}
+  const lab=on?((oth.length?'Connected · '+(oth.length+1)+' devices':'Connected')+kSuf()):role=='host'?'Room is open · waiting for others':state=='wait'?(role=='guest'?'Joining room…':'Connecting…'):'Not connected',cls=on||role=='host'?'ok':state=='wait'?'wait':'';
+  h+=`<div class="rm-bar"><div class="rm-pill ${cls}" role="status"><span class="d"></span><span>${esc(lab)}</span></div><button type="button" class="rm-leave" id="px_d">${ic(IC.out,15)}Leave room</button></div>${note}${on?pathCard(oth):''}${role=='host'||on?qrRoom(oth.length+1,on):''}
 ${rpw?`<div class="rm-ticket"><div class="rm-tk"><span class="rm-lab">Room code · type it on the other device</span><div class="rm-code">${tiles(code)}</div><div class="rm-code" style="margin-top:6px">${tiles(rpw)}</div></div><div class="rm-stub"><button type="button" class="rm-sb cp" id="px_cc" title="Copy the room code"><b>${ic(IC.copy,19)}</b>Copy code</button></div></div>`:''}
 <div class="rm-inv"><div class="rm-invb"><button type="button" class="rm-cta" id="px_link">${ic(IC.link,19)}Copy invite link</button>${navigator.share?`<button type="button" class="rm-sec" id="px_share" aria-label="Share the invite link">${ic(IC.share,19)}Share</button>`:''}</div><p class="rm-hint">Anyone with this link lands straight in this room, no password needed. Every device in the room can share it, so send it only to people you trust.</p></div>
 <div class="rm-ppl"><div class="rm-sh"><b>In this room</b><span>${1+oth.length}</span></div>${person(me.n,1)}${oth.map(p=>person(p.n,0)).join('')}${on||role!='host'?'':'<div class="rm-empty">Nobody else is here yet. Send the invite link, or share the room code and password.</div>'}</div>
