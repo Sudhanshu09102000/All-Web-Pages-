@@ -2008,12 +2008,14 @@ const nm3=rnd(3),myName=v=>v?v+' · '+plat:plat+' · '+nm3,savedName=(()=>{try{r
 let peer=null,role='',conns=[],others=[],code='',draft='',state='off',pending=null,msg='',rx=[],tx=[],chain=Promise.resolve(),seen=0,libP=null,timer=null,gen=0,n=0,rn=0,diag='',tries=0,LOG=[],att=0,want='',net=null,fbL=null,fbHello=0,fbTimer=0,fbSpd=0,fbT=0,fbR=0,fbX=0,lastCnt=null,lt=null,t0=Date.now();
 let rkey='',rpw='',rmode='',tab='create',pw1='',pw2='',ncode='',roll=0,msgBad=0,fails=[];
 const plog=m=>{LOG.push(((Date.now()-t0)/1000).toFixed(1)+'s '+String(m).slice(0,160));if(LOG.length>40)LOG.shift();clearTimeout(lt);lt=setTimeout(()=>{try{draw()}catch(e){}},200)};
+const LOCALK='pflocal',localOnly=()=>{try{return localStorage.getItem(LOCALK)!=='0'}catch(e){return true}};
 const getTurn=()=>{try{return JSON.parse(localStorage.getItem('pfturn')||'{}')}catch(e){return{}}};
 const saveTurn=()=>{const g=i=>($('#'+i)||{}).value;if(g('px_tu')===undefined)return;try{localStorage.setItem('pfturn',JSON.stringify({url:g('px_tu').trim(),user:g('px_tn').trim(),pass:g('px_tp').trim(),app:g('px_ta').trim(),key:g('px_tk').trim()}))}catch(e){}};
 /* STUN finds a direct route. When none exists (phone on mobile data, Wi-Fi that isolates devices, strict firewalls) a TURN relay is required.
    Free no-signup public relays no longer exist, so the relay comes from the user's own free Metered account (or any TURN server). */
 let iceCache=null,relayInfo='';
-async function loadIce(){const L=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}],t=getTurn();relayInfo='';
+async function loadIce(){if(localOnly()){iceCache=[];relayInfo='Local-only: files travel only between the two devices';plog(relayInfo);return}
+ const L=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}],t=getTurn();relayInfo='';
  if(t.url){L.unshift({urls:t.url.split(/[\s,]+/).filter(Boolean),username:t.user||undefined,credential:t.pass||undefined});relayInfo='Relay: your TURN server is in use'}
  const app=(t.app||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\.metered\.live.*$/,'').replace(/[^a-z0-9-]/g,''),key=(t.key||'').trim();
  if(app&&key){try{const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);const r=await fetch('https://'+app+'.metered.live/api/v1/turn/credentials?apiKey='+encodeURIComponent(key),{signal:ctl.signal});clearTimeout(to);if(!r.ok)throw 0;const j=await r.json();if(!Array.isArray(j)||!j.length)throw 0;L.push(...j);relayInfo='Relay: Metered relay ready ('+j.length+' servers)'}
@@ -2021,6 +2023,7 @@ async function loadIce(){const L=[{urls:['stun:stun.l.google.com:19302','stun:st
  else if(!t.url){L.push({urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp','turns:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'});L.push({urls:['turn:freestun.net:3478','turn:freestun.net:5349','turns:freestun.net:5349'],username:'free',credential:'free'},{urls:['turn:freeturn.net:3478','turn:freeturn.net:5349','turns:freeturn.net:5349'],username:'free',credential:'free'});relayInfo='Relay: built-in public relays (best effort, shared)'}
  plog(relayInfo);plog('ICE servers loaded: '+L.length+' groups');
  iceCache=L}
+const lcl=()=>`<label class="rm-row" style="cursor:pointer;display:flex;align-items:center;gap:12px"><div class="rm-rt" style="flex:1"><span>Local-only transfer</span><b style="letter-spacing:0;font-size:.82em;font-weight:500">Files go straight between devices on the same Wi-Fi or hotspot, never through the internet. Applies the next time you connect.</b></div><input type="checkbox" id="px_loc" ${localOnly()?'checked':''} style="width:22px;height:22px;flex:none"></label>`;
 const el=$('#px'),box=$('#pxb'),dev=$('#dev'),zmap={},origs={},origin={},pendRelay={};
 const norm=c=>(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 const pid=c=>'pixelforge-'+c.toLowerCase();
@@ -2162,6 +2165,7 @@ async function connect(raw,keep){
   peer.on('error',e=>sigErr(e,my));
   fbStart(my)}                                   /* the relay listens from the start, so a guest whose direct service is blocked can still get in */
  else if(viaRelay||relayJoin){
+  if(localOnly())return leaveRoom(relayJoin?'No open room matches that code. Check the code, and make sure the host still has the room open.':'Could not reach the pairing service. Pairing needs the internet for a moment (a few KB); the files themselves never use it.');
   if(mode0=='create'){role='host';peer=null;persist();refresh();fbStart(my);return}
   plog('Joining through the encrypted relay');role='guest';peer=null;persist();msg='Joining the room…';msgBad=0;draw();
   fbStart(my,relayJoin?20000:45000,relayJoin?'No open room matches that code. Check the code, and make sure the host still has the room open.':'');return}
@@ -2172,7 +2176,8 @@ async function connect(raw,keep){
   peer.on('disconnected',()=>{plog('Signalling lost, reconnecting');try{peer&&peer.reconnect()}catch(e){}});
   att=0;dial(my,c)}}
 /* ---- fallback: when no direct link can be made, talk through encrypted public relay servers ---- */
-function fbStart(my,tmo,failMsg){if(net||my!=gen||!code)return;plog('Direct link not working, starting the encrypted fallback server link');
+function fbStart(my,tmo,failMsg){if(net||my!=gen||!code)return;if(localOnly()){plog('Local-only: internet fallback is off');return}
+ plog('Direct link not working, starting the encrypted fallback server link');
  if(code.length<8)plog('Tip: use “Make a code” (8+ random characters) for better privacy on the fallback server');
  try{net=new FB.Net(code,me.u,(k,from,body,bk)=>fbMsg(my,k,from,body,bk),plog,null,rkey)}catch(e){plog('Fallback failed to start: '+e);net=null;return}
  fbT=Date.now();fbR=fbX=0;fbSpd=setInterval(()=>{if(!net)return;const e=document.getElementById('px_spd'),now=Date.now(),dt=(now-fbT)/1000||1,rx=(net.rxB-fbR)/dt,tx=(net.txB-fbX)/dt;fbT=now;fbR=net.rxB;fbX=net.txB;if(e)e.textContent='Speed: down '+(rx/1024).toFixed(0)+' KB/s · up '+(tx/1024).toFixed(0)+' KB/s · '+net.okCount()+' of '+net.bs.length+' server links up'},1000);
@@ -2191,7 +2196,7 @@ function fbMsg(my,k,from,body,bk){if(my!=gen||!net)return;
 /* guest: every attempt has its own timeout; a failed or silent attempt is dropped and retried with a fresh link (up to 6 times) */
 function drop(cn){const i=conns.indexOf(cn);if(i>=0)conns.splice(i,1);if(cn.cx){clearTimeout(cn.cx.at);clearInterval(cn.cx.ka)}try{cn.close()}catch(e){}}
 function dial(my,c){if(my!=gen||!peer||up().length||fbL)return;if(att==0)setTimeout(()=>{if(my==gen&&!up().length)fbStart(my)},3500);if(att>=1)fbStart(my);
- if(att>=6){if(net)return;reset('Could not connect after 6 tries. Make sure the room code is right and the host still has PixelForge open. If the devices are on different networks, add a free relay under “Phone will not connect?” below on every device.');return}
+ if(att>=6){if(net)return;reset(localOnly()?'Could not connect directly. Local-only mode needs both devices on the same Wi-Fi or hotspot (with device isolation / guest mode off). Turn Local-only off to allow internet relays.':'Could not connect after 6 tries. Make sure the room code is right and the host still has PixelForge open. If the devices are on different networks, add a free relay under “Phone will not connect?” below on every device.');return}
  att++;plog('Dial attempt '+att+'/6');let cn;
  try{cn=peer.connect(pid(c),{reliable:true,serialization:'raw'})}catch(e){plog('connect() threw: '+e);setTimeout(()=>dial(my,c),1500);return}
  attach(cn);cn.cx.dial=1;cn.cx.at=setTimeout(()=>{if(my==gen&&conns.includes(cn)&&!cn.cx.up){plog('Attempt '+att+' timed out');drop(cn);setTimeout(()=>dial(my,c),500+Math.random()*700)}},att==1?8000:15000)}
@@ -2223,7 +2228,7 @@ function attach(cn){cn.cx={cur:null,p:null,up:0,last:Date.now()};conns.push(cn);
 /* ---- room check: nothing is shown, sent or accepted until both sides prove they hold the room key ---- */
 function welcome(cn){clearTimeout(cn.cx.at);cn.cx.up=1;cn.cx.last=Date.now();if(!cn.fb)att=0;if(!cn.fb&&role=='guest'&&net){plog('Direct link opened, closing fallback');const l=fbL;fbStop();if(l)drop(l)}clearTimeout(fbTimer);clearTimeout(timer);
  cn.cx.kt=Date.now();cn.cx.ka=setInterval(()=>{if(!conns.includes(cn)||!cn.cx.up){clearInterval(cn.cx.ka);return}const now=Date.now(),gap=now-cn.cx.kt;cn.cx.kt=now;if(gap>15000)cn.cx.last=now;if(!document.hidden&&now-cn.cx.last>75000){plog('Link went silent, closing it');try{cn.close()}catch(e){}gone(cn);return}try{cn.send(JSON.stringify({t:'ping'}))}catch(e){}},5000);
- try{cn.send(JSON.stringify({t:'hi',u:me.u,n:me.n}))}catch(e){}refresh();toast(cn.fb?'Device connected (via fallback server)':'Device connected')}
+ try{cn.send(JSON.stringify({t:'hi',u:me.u,n:me.n}))}catch(e){}refresh();toast(cn.fb?'Device connected (via fallback server)':'Device connected'+(localOnly()?' · local transfer, no internet data used':''))}
 function authFail(cn,why){
  if(role=='host'){drop(cn);refresh();return}
  const inv=!rpw;
@@ -2384,7 +2389,7 @@ function draw(){if(!isOpen())return;const ae=document.activeElement;if(ae&&ae.ta
 <div><label class="rm-fl" for="px_p2">Room password</label><div class="rm-inp">${ic(IC.lock,19)}<input id="px_p2" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ask the person who made the room" value="${esc(pw2)}"><button type="button" class="rm-eye" data-eye="px_p2" aria-label="Show password">${ic(IC.eye,18)}</button></div></div>
 <button type="button" class="rm-cta" id="px_join">${ic(IC.enter,19)}Join room</button>
 <p class="rm-hint">Got an invite link? Just open it, or paste it into the room code box. You will not need the password.</p></div></div>
-${chkHtml()}${adv}<div class="rm-foot">${ic(IC.shield,16)}Encrypted from device to device. Nothing is stored on a server.</div>`}
+${lcl()}${chkHtml()}${adv}<div class="rm-foot">${ic(IC.shield,16)}Encrypted from device to device. Nothing is stored on a server.</div>`}
  else{
   const lab=on?(oth.length?'Connected · '+(oth.length+1)+' devices':'Connected'):role=='host'?'Room is open · waiting for others':state=='wait'?(role=='guest'?'Joining room…':'Connecting…'):'Not connected',cls=on||role=='host'?'ok':state=='wait'?'wait':'';
   h+=`<div class="rm-bar"><div class="rm-pill ${cls}" role="status"><span class="d"></span><span>${esc(lab)}</span></div><button type="button" class="rm-leave" id="px_d">${ic(IC.out,15)}Leave room</button></div>${note}${role=='host'||on?qrRoom(oth.length+1,on):''}
@@ -2565,7 +2570,7 @@ const chkHtml=()=>{const rows=chk?chk.rows:[],ok=k=>rows.some(r=>r.k==k&&r.ok),r
 const wake=()=>{if(!want||document.hidden)return;conns.forEach(c=>{if(c.cx)c.cx.last=Date.now()});try{if(peer&&peer.disconnected)peer.reconnect()}catch(e){}
  if(state!='wait'&&!up().length){plog('Back online or visible, reconnecting');connect(want,1)}};
 document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);
-box.onchange=e=>{if(/^px_t/.test(e.target.id))saveTurn();else if(e.target.id=='px_name')rename(e.target.value)};
+box.onchange=e=>{if(e.target.id=='px_loc'){try{localStorage.setItem(LOCALK,e.target.checked?'1':'0')}catch(_){}toast(e.target.checked?'Local-only on · files never use the internet':'Local-only off · internet relays allowed as a fallback',3200)}else if(/^px_t/.test(e.target.id))saveTurn();else if(e.target.id=='px_name')rename(e.target.value)};
 function doCreate(){blurNow();const p=(document.getElementById('px_p1')||{}).value||pw1;pw1=p;if(p.length<6){msg='Choose a password with at least 6 characters.';msgBad=1;draw();return}rkey='';rpw=p;rmode='create';pw1='';connect(ncode)}
 function joinInvite(inv){if(role&&code===inv.code&&rkey===inv.key){show();return}rkey=inv.key;rpw='';rmode='auto';tab='join';pw2='';connect(inv.code)}
 function doJoin(){blurNow();const v=(document.getElementById('px_c')||{}).value||draft,p=(document.getElementById('px_p2')||{}).value||pw2;draft=v;pw2=p;const inv=parseInvite(v);if(inv){joinInvite(inv);return}const c=norm(v);
