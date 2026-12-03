@@ -264,7 +264,9 @@ input.px-code{font:800 22px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spa
 .rm-empty{padding:16px;border-radius:17px;border:1.5px dashed var(--bd);color:var(--mut);font-size:12.5px;line-height:1.6;text-align:center}
 .rm-note{padding:12px 14px;border-radius:15px;border:1px solid var(--bd);background:var(--in);color:var(--mut);font-size:12.5px;line-height:1.55}
 /* ===== Connection path card: local Wi-Fi vs internet ===== */
-.rm-path{--pc:var(--ok);--pr:18,167,122;position:relative;overflow:hidden;display:grid;gap:13px;padding:18px 16px 16px;border-radius:22px;border:1px solid rgba(var(--pr),.42);background:radial-gradient(120% 85% at 50% -10%,rgba(var(--pr),.2),transparent 70%),var(--in);box-shadow:0 14px 34px -18px rgba(var(--pr),.7);animation:rpIn .55s cubic-bezier(.2,.8,.2,1)}
+.rm-path{--pc:var(--ok);--pr:18,167,122;position:relative;overflow:hidden;display:grid;gap:13px;padding:18px 16px 16px;border-radius:22px;border:1px solid rgba(var(--pr),.42);background:radial-gradient(120% 85% at 50% -10%,rgba(var(--pr),.2),transparent 70%),var(--in);box-shadow:0 14px 34px -18px rgba(var(--pr),.7)}
+.rm-path.nw{animation:rpIn .55s cubic-bezier(.2,.8,.2,1)}
+.rr .qc-img{animation:none!important}
 .rm-path.net{--pc:var(--b);--pr:24,198,232}.rm-path.rel{--pc:var(--warn);--pr:224,138,0}.rm-path.chk{--pc:var(--a);--pr:109,94,252}
 @keyframes rpIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .rp-vis{display:flex;align-items:center}
@@ -2263,7 +2265,7 @@ function watch(cn){const iv=setInterval(()=>{if(!conns.includes(cn)||cn.cx.up){c
   if(cn.cx.dial){drop(cn);setTimeout(()=>dial(g,c),700+Math.random()*700)}
   else if(role=='host'){fbStart(g);drop(cn);refresh()}}draw()},700)}
 function hook(cn){if(cn.cx.hk)return;const pc=cn.peerConnection;if(!pc)return;cn.cx.hk=1;const cnt={host:0,srflx:0,relay:0,prflx:0,mdns:0};lastCnt=cnt;plog('Direct link started as '+role);
- pc.addEventListener('icecandidate',e=>{const c=e.candidate;if(!c){plog('Candidate search finished · host '+cnt.host+' srflx '+cnt.srflx+' relay '+cnt.relay);return}const m=/ typ (\w+)/.exec(c.candidate||''),t=m?m[1]:'?';if(t in cnt)cnt[t]++;if(/\.local/.test(c.candidate||''))cnt.mdns++;draw()});
+ pc.addEventListener('icecandidate',e=>{const c=e.candidate;if(!c){plog('Candidate search finished · host '+cnt.host+' srflx '+cnt.srflx+' relay '+cnt.relay);return}const m=/ typ (\w+)/.exec(c.candidate||''),t=m?m[1]:'?';if(t in cnt)cnt[t]++;if(/\.local/.test(c.candidate||''))cnt.mdns++;drawSoon()});
  pc.addEventListener('icecandidateerror',e=>plog('ICE server error '+(e.errorCode||'')+' '+String(e.url||'').slice(0,40)+' '+(e.errorText||'')));
  pc.addEventListener('iceconnectionstatechange',()=>plog('ICE state: '+pc.iceConnectionState));
  pc.addEventListener('icegatheringstatechange',()=>plog('ICE gathering: '+pc.iceGatheringState));
@@ -2500,7 +2502,7 @@ const pathCard=o=>{const u=up();if(!u.length)return'';const ks=kinds(),w=worst(k
  const rt=u.map(c=>c.cx.rtt).filter(x=>x!=null),tag=rt.length?['≈ '+Math.round(rt.reduce((a,b)=>a+b,0)/rt.length)+' ms']:[];
  const one=o.length==1?o[0].n:o.length>1?o.length+' devices':'Device',pic=o.length==1?(isPh(o[0].n)?IC.phone:IC.laptop):o.length>1?IC.pair:IC.laptop;
  const mix=w&&u.length>1&&new Set(ks).size>1?`<div class="rp-dev">${u.map(c=>`<em>${esc(c.cx.p?c.cx.p.n:'Device')} · ${KS[c.cx.kind]||'…'}</em>`).join('')}</div>`:'';
- return`<div class="rm-path ${K.c}" role="status" aria-live="polite"><div class="rp-vis"><div class="rp-n you"><div>${ic(isPh(me.n)?IC.phone:IC.laptop,22)}</div><span>You</span></div><div class="rp-ln"><i></i><i></i><i></i><div class="rp-mid">${ic(IC[K.i],22)}</div></div><div class="rp-n"><div>${ic(pic,22)}</div><span>${esc(one)}</span></div></div><div class="rp-tx"><b>${K.t}</b><span>${K.s}</span></div>${K.g.length||tag.length?`<div class="rp-tags">${K.g.concat(tag).map(x=>`<em>${esc(x)}</em>`).join('')}</div>`:''}${mix}</div>`};
+ return`<div class="rm-path ${K.c}${pcShown?'':' nw'}" role="status" aria-live="polite"><div class="rp-vis"><div class="rp-n you"><div>${ic(isPh(me.n)?IC.phone:IC.laptop,22)}</div><span>You</span></div><div class="rp-ln"><i></i><i></i><i></i><div class="rp-mid">${ic(IC[K.i],22)}</div></div><div class="rp-n"><div>${ic(pic,22)}</div><span>${esc(one)}</span></div></div><div class="rp-tx"><b>${K.t}</b><span>${K.s}</span></div>${K.g.length||tag.length?`<div class="rp-tags">${K.g.concat(tag).map(x=>`<em>${esc(x)}</em>`).join('')}</div>`:''}${mix}</div>`};
 const person=(n,you)=>`<div class="rm-pers"><div class="rm-av${you?' you':''}">${ic(isPh(n)?IC.phone:IC.laptop,19)}</div><div class="rm-pn"><b>${esc(n)}</b><span>${you?'This device':'In the room'}</span></div>${you?'<em>You</em>':'<i class="rm-on" title="Connected"></i>'}</div>`;
 const EXT=n=>{const m=/\.([a-z0-9]+)$/i.exec(n||'');return m?m[1].toUpperCase().slice(0,4):'FILE'};
 const TONE=n=>{const e=EXT(n);return e=='PDF'?'pdf':/^(ZIP|RAR|7Z|TAR|GZ|TGZ|BZ2|XZ|ZST)$/.test(e)?'zip':/^(CSS|SCSS|LESS|JS|MJS|CJS|JSX|TS|TSX|JSON|XML|SVG|MD|YML|YAML|PHP|PY|JAVA|C|CPP|H|SH|SQL|MAP)$/.test(e)?'code':/^(JPG|JPEG|PNG|WEBP|BMP|GIF)$/.test(e)?'img':/^PPT/.test(e)?'ppt':/^(XLS|XLSX|CSV|ODS)$/.test(e)?'xls':/^(DOC|DOCX|TXT|RTF|HTML|HTM)$/.test(e)?'doc':'oth'};
@@ -2552,7 +2554,9 @@ ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="w
  if(rx.length>1)rr+=`<div class="rm-bulk">${addable.length>1?pbtn('add','plus','Add all to my PixelForge','id="px_cqa"'):''}${pbtn('','down','Download all received','id="px_all"')}</div>`;
  rr+=rx.length?rx.map(rcvCard).join(''):(live?'<div class="rm-empty">Files sent from other devices appear here. You can download them or add them to your PixelForge.</div>':'');
  if(live||rx.length)h+=`<div class="rm-grp"><div class="rm-sh"><b>Received</b><span>${rx.length}</span></div>${rr}</div>`;
- const st0=box.scrollTop;box.innerHTML=h+'</div>';box.scrollTop=st0;roll=0}
+ h+='</div>';const hasP=h.includes('class="rm-path'),keep=prevLive&&live;prevLive=live;box.classList.toggle('rr',!!keep);
+ if(h===lastH&&!roll){return}lastH=h;const st0=box.scrollTop;box.innerHTML=h;box.scrollTop=st0;roll=0;pcShown=hasP?1:0}
+let lastH='',prevLive=false,pcShown=0,ds=0;const drawSoon=()=>{if(ds)return;ds=setTimeout(()=>{ds=0;draw()},300)};
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=k=>b.dataset[k],F=id=>rx.find(x=>x.id==id);
  if(b.id=='px_x')hide();
  else if(g('tab'))setTab(g('tab'));
