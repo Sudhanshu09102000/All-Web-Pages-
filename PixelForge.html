@@ -2008,7 +2008,7 @@ const nm3=rnd(3),myName=v=>v?v+' · '+plat:plat+' · '+nm3,savedName=(()=>{try{r
 let peer=null,role='',conns=[],others=[],code='',draft='',state='off',pending=null,msg='',rx=[],tx=[],chain=Promise.resolve(),seen=0,libP=null,timer=null,gen=0,n=0,rn=0,diag='',tries=0,LOG=[],att=0,want='',net=null,fbL=null,fbHello=0,fbTimer=0,fbSpd=0,fbT=0,fbR=0,fbX=0,lastCnt=null,lt=null,t0=Date.now();
 let offl=0,rkey='',rpw='',rmode='',tab='create',pw1='',pw2='',ncode='',roll=0,msgBad=0,fails=[];
 const plog=m=>{LOG.push(((Date.now()-t0)/1000).toFixed(1)+'s '+String(m).slice(0,160));if(LOG.length>40)LOG.shift();clearTimeout(lt);lt=setTimeout(()=>{try{draw()}catch(e){}},200)};
-const LOCALK='pflocal',localOnly=()=>{try{return localStorage.getItem(LOCALK)!=='0'}catch(e){return true}};
+const LOCALK='pflocal',localOnly=()=>{try{return localStorage.getItem(LOCALK)==='1'}catch(e){return false}};
 const getTurn=()=>{try{return JSON.parse(localStorage.getItem('pfturn')||'{}')}catch(e){return{}}};
 const saveTurn=()=>{const g=i=>($('#'+i)||{}).value;if(g('px_tu')===undefined)return;try{localStorage.setItem('pfturn',JSON.stringify({url:g('px_tu').trim(),user:g('px_tn').trim(),pass:g('px_tp').trim(),app:g('px_ta').trim(),key:g('px_tk').trim()}))}catch(e){}};
 /* STUN finds a direct route. When none exists (phone on mobile data, Wi-Fi that isolates devices, strict firewalls) a TURN relay is required.
@@ -2249,7 +2249,7 @@ const offKey=c=>hex(FB.sha256(enc('pfoff|'+c))).slice(0,32);
 const gather=p=>new Promise(r=>{if(p.iceGatheringState=='complete')return r();const t=setTimeout(r,3000);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState=='complete'){clearTimeout(t);r()}})});
 function pack(p){const s=p.localDescription.sdp,g=r=>(new RegExp(r).exec(s)||[])[1],a=[];
  s.split(/\r?\n/).forEach(l=>{const m=/^a=candidate:\S+ 1 udp \d+ (\S+) (\d+) typ host/.exec(l);if(m&&a.length<2&&!/:.*:/.test(m[1]))a.push(m[1]+'|'+m[2])});
- return{u:g('a=ice-ufrag:(\\S+)'),p:g('a=ice-pwd:(\\S+)'),f:b64(g('a=fingerprint:sha-256 (\\S+)')),a}}
+ if(a.length&&a.every(x=>/\.local\|/.test(x)))plog('Warning: this browser hides its local IP (mDNS). If pairing hangs, use the internet room instead, or a hotspot that allows device-to-device traffic.');return{u:g('a=ice-ufrag:(\\S+)'),p:g('a=ice-pwd:(\\S+)'),f:b64(g('a=fingerprint:sha-256 (\\S+)')),a}}
 function sdp(o,t){const L=['v=0','o=- 1 2 IN IP4 127.0.0.1','s=-','t=0 0','a=group:BUNDLE 0','m=application 9 UDP/DTLS/SCTP webrtc-datachannel','c=IN IP4 0.0.0.0','a=ice-ufrag:'+o.u,'a=ice-pwd:'+o.p,'a=fingerprint:sha-256 '+unb(o.f),'a=setup:'+(t=='offer'?'actpass':'active'),'a=mid:0','a=sctp-port:5000','a=max-message-size:262144'];
  (o.a||[]).forEach((c,i)=>{const[ip,pt]=c.split('|');L.push('a=candidate:'+(i+1)+' 1 udp '+(2113937151-i)+' '+ip+' '+pt+' typ host')});L.push('a=end-of-candidates');return L.join('\r\n')+'\r\n'}
 function wrap(ch,p){let op=0;const h={},w={dataChannel:ch,peerConnection:p,on(e,f){(h[e]=h[e]||[]).push(f);return w},emit(e,a){(h[e]||[]).slice().forEach(f=>f(a))},send(d){ch.send(d)},close(){try{ch.close()}catch(e){}try{p.close()}catch(e){}}};
