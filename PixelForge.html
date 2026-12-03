@@ -2001,7 +2001,7 @@ S.def=cfg();ui();look();render();
 <script>
 /* ===== Send to connected devices (peer-to-peer, any number of devices sharing one code) ===== */
 const PX=(()=>{
-const CH=16384,MAXG=8,AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',SAFE=/^(image\/(jpeg|png|webp|bmp)|application\/(pdf|zip|rtf|epub\+zip|octet-stream|vnd\.[\w.+-]+)|text\/(plain|csv|rtf))$/;
+const CH=16384,MAXG=8,AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789',SAFE=/^(video\/[\w.+-]+|audio\/[\w.+-]+|image\/(jpeg|png|webp|bmp)|application\/(pdf|zip|rtf|epub\+zip|octet-stream|vnd\.[\w.+-]+)|text\/(plain|csv|rtf))$/;
 const rnd=k=>{const a=new Uint32Array(k);crypto.getRandomValues(a);return[...a].map(v=>AL[v%AL.length]).join('')};
 const plat=(()=>{const u=navigator.userAgent||'';return/Android/i.test(u)?'Android':/iPhone|iPad|iPod/i.test(u)?'iPhone/iPad':/Windows/i.test(u)?'Windows':/Mac/i.test(u)?'Mac':/Linux/i.test(u)?'Linux':'Device'})();
 const nm3=rnd(3),myName=v=>v?v+' · '+plat:plat+' · '+nm3,savedName=(()=>{try{return localStorage.getItem('pfname')||''}catch(e){return''}})(),me={u:rnd(6),n:myName(savedName)};
@@ -2243,7 +2243,8 @@ function authMsg(cn,m){const x=cn.cx;
  else if(role=='guest'&&m.t=='ok'&&x.gn&&!x.done){x.done=1;if(typeof m.p=='string'&&same(m.p,proof('h',x.gn,x.hn,'')))welcome(cn);else authFail(cn,'host')}
  else if(role=='guest'&&m.t=='deny')authFail(cn,'deny')}
 /* ===== Offline pairing: two QR codes swapped in person. No server, no internet, no relay of any kind ===== */
-const OFF=(()=>{let ov=null,hp=null,hw=null,mine='',step='menu',gone_=0;
+const OFF=(()=>{let ov=null,hp=null,hw=null,mine='',step='menu',gone_=0,stepAt=0,stuckT=0;
+function setStep(x){step=x;stepAt=Date.now();clearTimeout(stuckT);if(x=='answer'||x=='link')stuckT=setTimeout(()=>{if(ov&&(step=='answer'||step=='link'))render()},15000);render()}
 const b64=h=>btoa(String.fromCharCode(...h.split(':').map(x=>parseInt(x,16)))),unb=s=>[...atob(s)].map(c=>c.charCodeAt(0).toString(16).padStart(2,'0').toUpperCase()).join(':');
 const offKey=c=>hex(FB.sha256(enc('pfoff|'+c))).slice(0,32);
 const gather=p=>new Promise(r=>{if(p.iceGatheringState=='complete')return r();const t=setTimeout(r,3000);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState=='complete'){clearTimeout(t);r()}})});
@@ -2261,27 +2262,45 @@ const mediaIp=async()=>{try{return await navigator.mediaDevices.getUserMedia({vi
 const relIp=m=>{try{m&&m.getTracks().forEach(t=>t.stop())}catch(e){}};
 async function offer(){if(!(offl&&role=='host')){reset();role='host';code=rnd(8);rkey=offKey(code);rpw='';want='';offl=1;state='wait';msg='';badge();draw()}
  if(hp){try{hp.close()}catch(e){}}hp=mkPc();const ch=hp.createDataChannel('pf');hw=wrap(ch,hp);const ms=await mediaIp();try{await hp.setLocalDescription(await hp.createOffer());await gather(hp)}finally{relIp(ms)}
- mine='PFO1'+JSON.stringify({c:code,...pack(hp)});step='offer';render()}
+ mine='PFO1'+JSON.stringify({c:code,...pack(hp)});setStep('offer')}
 async function onOffer(t){let o;try{o=JSON.parse(t.slice(4))}catch(e){return}if(!o||!/^[A-Z0-9]{8}$/.test(o.c||'')||typeof o.u!='string'||typeof o.f!='string')return;
- reset();role='guest';code=o.c;rkey=offKey(code);rpw='';want='';offl=1;state='wait';badge();draw();open();step='wait';render();
+ reset();role='guest';code=o.c;rkey=offKey(code);rpw='';want='';offl=1;state='wait';badge();draw();open();setStep('wait');
  const p=mkPc();p.ondatachannel=e=>attach(wrap(e.channel,p));
- let ms=null;try{ms=await mediaIp();await p.setRemoteDescription({type:'offer',sdp:sdp(o,'offer')});await p.setLocalDescription(await p.createAnswer());await gather(p);relIp(ms);const a=pack(p);mine='PFA1'+JSON.stringify({u:a.u,p:a.p,f:a.f,a:a.a});step='answer';render()}
- catch(e){relIp(ms);plog('Offline pairing failed: '+e);step='menu';mine='';render();toast('Could not read that code. Start again on both devices.',4000)}}
+ let ms=null;try{ms=await mediaIp();await p.setRemoteDescription({type:'offer',sdp:sdp(o,'offer')});await p.setLocalDescription(await p.createAnswer());await gather(p);relIp(ms);const a=pack(p);mine='PFA1'+JSON.stringify({u:a.u,p:a.p,f:a.f,a:a.a});setStep('answer')}
+ catch(e){relIp(ms);plog('Offline pairing failed: '+e);mine='';setStep('menu');toast('Could not read that code. Tap Start over on both devices.',4000)}}
 async function onAnswer(t){let o;try{o=JSON.parse(t.slice(4))}catch(e){return}if(!hp||!hw||!o||typeof o.u!='string')return;
- const w=hw;hw=null;attach(w);try{await hp.setRemoteDescription({type:'answer',sdp:sdp(o,'answer')});step='link';render()}catch(e){drop(w);toast('That reply does not match. Start again.',3500)}}
-function take(t){t=String(t||'').trim();if(t.startsWith('PFO1')){if(role=='host'&&offl)return false;onOffer(t);return true}if(t.startsWith('PFA1')){onAnswer(t);return true}return false}
+ const w=hw;hw=null;attach(w);try{await hp.setRemoteDescription({type:'answer',sdp:sdp(o,'answer')});setStep('link')}catch(e){drop(w);toast('That reply does not match. Start again.',3500)}}
+function take(t){t=String(t||'').trim();const k=t.search(/PF[OA]1\{/);if(k>0)t=t.slice(k);
+ if(t.startsWith('PFO1')){if(up().length)return false;onOffer(t);return true}
+ if(t.startsWith('PFA1')){if(!hp||!hw){toast('This is a reply code. Make your own code first, then paste the reply.',4000);return true}onAnswer(t);return true}return false}
 function close(){if(ov){ov.remove();ov=null}}
-function render(){if(!ov)return;const qr=mine?QR.svg(mine,240)||'<p>Code too long for a QR. Use the text box below.</p>':'',B=(id,l,p)=>`<button type="button" class="btn${p?' pri':''}" data-o="${id}" style="width:100%;margin:5px 0">${l}</button>`;
- const T={menu:`<p>Pair two devices with <b>no internet at all</b>. Both must be on the same Wi-Fi or hotspot (the hotspot needs no data).</p>${B('start','1 · Start pairing on this device',1)}${B('scan','Or scan the other device’s code')}`,
- offer:`<p><b>Step 1.</b> On the other device open PixelForge → Pair without internet → <b>Scan</b>, and scan this code.</p><div style="background:#fff;display:inline-block;padding:6px;border-radius:10px">${qr}</div><p><b>Step 2.</b> It will show a reply code. Scan it here.</p>${B('scan','Scan the reply',1)}`,
- wait:`<p>Reading the code…</p>`,
- answer:`<p><b>Step 2.</b> On the first device tap <b>Scan the reply</b> and scan this code.</p><div style="background:#fff;display:inline-block;padding:6px;border-radius:10px">${qr}</div><p>Connecting… keep both screens on.</p>`,
- link:`<p>Connecting directly…</p>`}[step]||'';
- ov.innerHTML=`<div style="max-width:380px;margin:0 auto;padding:18px;text-align:center"><div style="display:flex;justify-content:space-between;align-items:center"><b>📴 Pair without internet</b><button type="button" class="btn" data-o="x">✕</button></div>${T}${mine?`<details style="text-align:left;margin-top:8px"><summary>No camera? Use text instead</summary><textarea readonly rows="3" style="width:100%">${mine}</textarea></details>`:''}<details style="text-align:left;margin-top:8px"><summary>Paste a code</summary><input id="off_in" style="width:100%" placeholder="PFO1… or PFA1…">${B('paste','Use this code')}</details></div>`}
+function render(){if(!ov)return;
+ const qr=mine?(QR.svg(mine,230)||'<p>Code too long for a QR. Use the Copy button.</p>'):'',
+ B=(id,l,p)=>`<button type="button" class="btn${p?' pri':''}" data-o="${id}" style="width:100%;margin:5px 0">${l}</button>`,
+ stuck=(step=='answer'||step=='link')&&Date.now()-stepAt>14000,
+ T={menu:['Getting your code ready…','If the browser asks for camera access, tap Allow. It is only used so the two devices can find each other.'],
+  offer:['Your code is ready','On the OTHER device open PixelForge, tap Device, then “Pair without internet”. Scan this code there (or paste it). It will show a reply code. Bring the reply back here with Scan or Paste below.'],
+  wait:['Reading the code…','One moment.'],
+  answer:['Last step: show this reply code to the other device','On the other device use Scan (or Paste) to read this code. Keep both screens on.'],
+  link:['Connecting…','The devices are linking up. This takes a few seconds.']}[step]||['',''],
+ n={menu:1,offer:2,wait:2,answer:3,link:3}[step]||1,
+ dots=['1 Get code','2 Swap codes','3 Connected'].map((l,i)=>`<span style="flex:1;font-size:12px;font-weight:600;padding:7px 4px;border-radius:9px;${i+1<n?'background:#12a77a;color:#fff':i+1==n?'background:var(--a,#6d5efc);color:#fff':'background:rgba(127,127,127,.18)'}">${i+1<n?'✓ ':''}${l}</span>`).join('');
+ ov.innerHTML=`<div style="max-width:400px;margin:0 auto;padding:16px;text-align:center"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:1.05em">📴 Connect without internet</b><button type="button" class="btn" data-o="x" aria-label="Close">✕</button></div>
+<div style="display:flex;gap:6px;margin:12px 0">${dots}</div>
+<div style="text-align:left;background:rgba(109,94,252,.1);border-radius:12px;padding:12px 14px;margin-bottom:12px"><b>${T[0]}</b><p style="margin:6px 0 0;font-size:.92em;line-height:1.45">${T[1]}</p></div>
+${mine?`<div style="background:#fff;display:inline-block;padding:8px;border-radius:12px">${qr}</div>${B('copy','📋 Copy this code (to send it as text)')}`:''}
+${step=='offer'?`<div style="margin:16px 0 4px;font-weight:700">Already have the other device’s code?</div>${B('scan','📷 Scan it with the camera',1)}${B('clip','📥 Paste from clipboard')}<textarea id="off_in" rows="2" placeholder="…or paste it here. It connects by itself." style="width:100%;margin-top:6px"></textarea>`:''}
+${stuck?`<div style="text-align:left;border:1px solid #e08a00;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.9em;line-height:1.5"><b>Still connecting?</b><br>• Both devices on the same Wi-Fi, or one phone’s hotspot.<br>• Camera access allowed on both devices.<br>• The other device must have scanned or pasted THIS reply code.<br>• If still stuck, tap Start over on both devices and repeat.</div>`:''}
+${B('redo','↻ Start over')}</div>`}
+function fresh(){try{hp&&hp.close()}catch(e){}hp=hw=null;mine='';setStep('menu');offer().catch(x=>{plog('Offline pairing not available: '+x);toast('Pairing is not supported in this browser',3500)})}
 function open(){if(ov)return;if(!window.jsQR&&!document.getElementById('jsqr_pre')){const s=document.createElement('script');s.id='jsqr_pre';s.src='https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js';document.head.appendChild(s)}
- ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:5;overflow:auto;background:Canvas;color:CanvasText';ov.onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;
-  if(k=='x'){close()}else if(k=='start')offer().catch(x=>toast('Pairing is not supported in this browser',3500));else if(k=='scan')QRS.open();else if(k=='paste'){const v=ov.querySelector('#off_in').value;if(!take(v))toast('That is not a pairing code',2500)}};
- el.appendChild(ov);step=role&&offl?step:'menu';render()}
+ ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;z-index:5;overflow:auto;background:Canvas;color:CanvasText';
+ ov.onclick=e=>{const b=e.target.closest('[data-o]');if(!b)return;const k=b.dataset.o;
+  if(k=='x')close();else if(k=='redo')fresh();else if(k=='scan')QRS.open();
+  else if(k=='copy'){if(mine)copyText(mine,'Code copied')}
+  else if(k=='clip'){(navigator.clipboard&&navigator.clipboard.readText?navigator.clipboard.readText():Promise.reject()).then(v=>{if(!take(v))toast('The clipboard has no pairing code. Copy the other device’s code first.',3800)}).catch(()=>toast('Could not read the clipboard. Paste into the box instead.',3800))}};
+ ov.oninput=e=>{if(e.target.id!='off_in')return;const v=e.target.value.trim();if(/PF[OA]1\{/.test(v)&&/\}$/.test(v)&&!take(v))toast('That is not a pairing code',2500)};
+ el.appendChild(ov);if(role&&offl&&mine){render()}else fresh()}
 return{open,take,done(){if(ov){close();mine=''}}}})();
 function refresh(){const was=state,k=up().length;
  if(role=='host'){state=k?'on':'wait';msg='';peersOut()}
@@ -2313,15 +2332,19 @@ function onData(cn,d){const x=cn.cx;x.last=Date.now();
    const o=tx.find(t=>t.id===id);if(o){if(m.ok){if(!o.acks)toast('Delivered · '+o.name);o.acks++;o.st='done';o.dAt=Date.now()}else if(!o.acks)o.st='fail';draw()}}
   return}
  const c=x.cur;if(!c)return;const u=d instanceof ArrayBuffer?d:(d&&d.buffer?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):null);if(!u)return;
- c.parts.push(u);c.got+=u.byteLength;const b=box.querySelector('[data-pb="in'+conns.indexOf(cn)+'"]');if(b)b.style.width=Math.min(100,Math.round(c.got/(c.size||1)*100))+'%'}
+ c.parts.push(u);c.got+=u.byteLength;c.buf=(c.buf||0)+u.byteLength;if(c.buf>=33554432){c.parts=[new Blob(c.parts)];c.buf=0}const b=box.querySelector('[data-pb="in'+conns.indexOf(cn)+'"]');if(b)b.style.width=Math.min(100,Math.round(c.got/(c.size||1)*100))+'%'}
 /* ---- sending: every transfer goes through one queue so chunks of different files never mix ---- */
-function send(files){if(!files||!files.length)return;files.forEach(f=>LIB.keep(f.name,f.blob));
+let wl=null,wlN=0;const wlGet=async()=>{wlN++;try{if(!wl&&navigator.wakeLock)wl=await navigator.wakeLock.request('screen')}catch(e){}},wlPut=()=>{if(--wlN<=0){wlN=0;try{wl&&wl.release()}catch(e){}wl=null}};
+function send(files){if(!files||!files.length)return;files.forEach(f=>{if(!f.raw)LIB.keep(f.name,f.blob)});
+ if(state=='on'&&up().some(c=>c.fb)&&files.some(f=>f.blob.size>50*1048576))toast('Connected through the fallback server: big files will be slow. Use the same Wi-Fi or a hotspot for speed.',5200);
  if(state!='on'){pending=(pending||[]).concat(files.filter(f=>!(pending||[]).some(p=>p.blob===f.blob)));msg='Create a room or join one. '+(pending.length>1?'Your '+pending.length+' documents are':'Your document is')+' saved below and will be sent the moment another device is in the room.';msgBad=0;show();toast('Saved · create or join a room to send it',3200);return}
  toast('Sending '+(files.length>1?files.length+' files':files[0].name)+' to '+up().length+' device'+(up().length>1?'s':'')+'…');
- files.forEach(f=>{const o={id:me.u+'-'+(++n),name:f.name,size:f.blob.size,blob:f.blob,st:'queue',at:Date.now(),acks:0};tx.unshift(o);chain=chain.then(()=>sendOne(o,f)).catch(()=>{})});draw()}
+ files.forEach(f=>{const o={id:me.u+'-'+(++n),name:f.name,size:f.blob.size,blob:f.blob,st:'queue',at:Date.now(),acks:0};tx.unshift(o);chain=chain.then(async()=>{await wlGet();try{await sendOne(o,f)}finally{wlPut()}}).catch(()=>{})});draw()}
+const fpick=document.createElement('input');fpick.type='file';fpick.multiple=true;fpick.hidden=true;document.body.appendChild(fpick);
+fpick.onchange=()=>{const L=[...fpick.files].map(f=>({name:f.name,blob:f,raw:1}));fpick.value='';if(L.length)send(L)};
 function flush(){if(pending){const p=pending;pending=null;send(p)}}
 async function xfer(c,id,name,blob,extra,o){c.send(JSON.stringify({t:'file',id,name,type:blob.type,size:blob.size,...extra}));
- const ch=c.fb?32768:CH,SEG=ch*64;for(let off=0,k=0;off<blob.size;off+=SEG){
+ const sm=c.peerConnection&&c.peerConnection.sctp&&c.peerConnection.sctp.maxMessageSize,ch=c.fb?32768:(sm&&sm>=65536?65536:CH),SEG=ch*64;for(let off=0,k=0;off<blob.size;off+=SEG){
   const ab=await blob.slice(off,off+SEG).arrayBuffer();
   for(let i=0;i<ab.byteLength;i+=ch,k++){
    while(c.dataChannel&&c.dataChannel.bufferedAmount>4194304){await new Promise(r=>setTimeout(r,8));if(!c.cx.up||!conns.includes(c))throw 0}
@@ -2441,6 +2464,7 @@ ${rpw?`<div class="rm-row">${ic(IC.lock,19)}<div class="rm-rt"><span>Room passwo
 ${on&&up().some(c=>c.fb)?'<div class="rm-note">🔁 Connected through the encrypted fallback server. A direct link was not possible on this network, so files are slower but still end-to-end encrypted with your room key.<br><b id="px_spd"></b></div>':''}
 ${!on&&role!='host'&&(diag||relayInfo)?`<div class="mt">${relayInfo?esc(relayInfo)+'<br>':''}${esc(diag)}</div>`:''}
 ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="width:100%">${ic(IC.refresh,18)}Try again</button>`:''}${!on?adv:''}`}
+ if(live)h+=`<div class="rm-grp"><div class="rm-sh"><b>Send any file</b></div><p class="rm-lead">Videos, ZIPs, big files, any type. They go straight to every device in the room${on?'':' as soon as one joins'}. Keep both screens on while a big file is sending.</p><button type="button" class="rm-cta" id="px_sendf">${ic(IC.send,19)}Choose files to send</button></div>`;
  const libs=LIB.all();
  if(libs.length)h+=`<div class="rm-grp"><div class="rm-sh"><b>Made on this device</b><div class="rm-shr"><button type="button" class="pb dng sm" id="px_lclr" title="Delete every document made on this device">${ic(IC.trash,14)}<span>Delete all</span></button><span>${libs.length}</span></div></div><p class="rm-lead">Kept here until you refresh this page or delete them. Download, send or add them to PixelForge any time.</p>${libs.map(libCard).join('')}</div>`;
  if(tx.length||rx.length)h+=`<div class="px-clrrow"><button type="button" class="pb dng sm" id="px_clr" title="Remove every sent and received file from these lists. Documents made on this device stay.">${ic(IC.x,14)}<span>Clear transfers</span></button></div>`;
@@ -2461,6 +2485,7 @@ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=k=>b.dat
  else if(b.id=='px_g'){ncode=rnd(8);roll=1;draw()}
  else if(b.id=='px_create')doCreate();
  else if(b.id=='px_off')OFF.open();
+ else if(b.id=='px_sendf')fpick.click();
  else if(b.id=='px_join')doJoin();
  else if(b.id=='px_link')copyText(inviteLink(),'Invite link copied · it opens this room without a password');
  else if(b.id=='px_share'){const u=inviteLink();if(navigator.share)navigator.share({title:'Join my PixelForge room',text:'Tap to join my PixelForge room and send files between our devices.',url:u}).catch(()=>{});else copyText(u,'Invite link copied')}
