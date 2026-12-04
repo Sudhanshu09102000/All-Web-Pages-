@@ -16125,7 +16125,10 @@ function camBuildFloat() {
       <button type="button" title="Dock back into chat panel" onclick="camToggleFloat()">⤓</button>
     </div>
     <div id="bmCamFloatGrid"></div>
-    <div id="bmCamResize" title="Drag to resize · double-click to reset"></div>`;
+    <div class="bm-rz rz-n"  data-dir="n"></div><div class="bm-rz rz-s"  data-dir="s"></div>
+    <div class="bm-rz rz-e"  data-dir="e"></div><div class="bm-rz rz-w"  data-dir="w"></div>
+    <div class="bm-rz rz-nw" data-dir="nw"></div><div class="bm-rz rz-ne" data-dir="ne"></div>
+    <div class="bm-rz rz-sw" data-dir="sw"></div><div class="bm-rz rz-se" data-dir="se" id="bmCamResize" title="Drag any edge or corner to resize · double-click to reset"></div>`;
   document.body.appendChild(fl);
   try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 720) fl.style.width = w + 'px'; } catch (_) {}
 
@@ -16148,27 +16151,45 @@ function camBuildFloat() {
   head.addEventListener('pointerup', end);
   head.addEventListener('pointercancel', end);
 
-  // resize from the bottom-right corner (tiles keep 4:3, so width alone scales everything)
-  const rs = fl.querySelector('#bmCamResize');
-  let rsz = false, rx = 0, ry = 0, rw = 0;
-  rs.addEventListener('pointerdown', (e) => {
-    e.preventDefault(); e.stopPropagation();
-    const r = fl.getBoundingClientRect();
-    fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; fl.style.right = 'auto';   // anchor top-left so it grows under the pointer
-    rsz = true; rx = e.clientX; ry = e.clientY; rw = r.width;
-    rs.setPointerCapture(e.pointerId);
+  // resize from any edge or corner. Tiles keep 4:3, so the box scales proportionally and the side opposite
+  // the one you drag stays put (drag the top edge up and the bottom edge stays where it is).
+  let rz = null;
+  fl.querySelectorAll('.bm-rz').forEach(h => {
+    h.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const r = fl.getBoundingClientRect();
+      fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; fl.style.right = 'auto';
+      rz = { dir: h.dataset.dir, x: e.clientX, y: e.clientY, l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height };
+      h.setPointerCapture(e.pointerId);
+    });
+    h.addEventListener('pointermove', (e) => {
+      if (!rz) return;
+      const d = rz.dir, dx = e.clientX - rz.x, dy = e.clientY - rz.y;
+      const f = [];
+      if (d.includes('e')) f.push((rz.w + dx) / rz.w);
+      if (d.includes('w')) f.push((rz.w - dx) / rz.w);
+      if (d.includes('s')) f.push((rz.h + dy) / rz.h);
+      if (d.includes('n')) f.push((rz.h - dy) / rz.h);
+      let sc = Math.max.apply(null, f);
+      // keep inside the screen: room available on the side that grows
+      // pure top/bottom edge → box also widens, toward the roomier side; pure left/right edge → it also grows taller, toward the roomier side
+      const vOnly = d === 'n' || d === 's', hOnly = d === 'e' || d === 'w';
+      const anchorR = vOnly ? ((rz.l + rz.r) / 2 > window.innerWidth  / 2) : d.includes('w');
+      const anchorB = hOnly ? ((rz.t + rz.b) / 2 > window.innerHeight / 2) : d.includes('n');
+      const availW = anchorR ? rz.r : (window.innerWidth  - rz.l);
+      const availH = anchorB ? rz.b : (window.innerHeight - rz.t);
+      sc = Math.min(sc, availW / rz.w, availH / rz.h, 720 / rz.w);
+      sc = Math.max(sc, 120 / rz.w);
+      fl.style.width = Math.round(rz.w * sc) + 'px';
+      const nw = fl.offsetWidth, nh = fl.offsetHeight;
+      fl.style.left = Math.max(0, anchorR ? rz.r - nw : rz.l) + 'px';
+      fl.style.top  = Math.max(0, anchorB ? rz.b - nh : rz.t) + 'px';
+    });
+    const done = () => { if (!rz) return; rz = null; try { localStorage.setItem('bm_cam_w', parseInt(fl.style.width, 10)); } catch (_) {} };
+    h.addEventListener('pointerup', done);
+    h.addEventListener('pointercancel', done);
+    h.addEventListener('dblclick', () => { fl.style.width = ''; try { localStorage.removeItem('bm_cam_w'); } catch (_) {} });
   });
-  rs.addEventListener('pointermove', (e) => {
-    if (!rsz) return;
-    const dx = e.clientX - rx, dy = (e.clientY - ry) * (4 / 3);
-    const maxW = Math.max(140, Math.min(720, window.innerWidth - fl.getBoundingClientRect().left - 4));
-    const w = Math.max(120, Math.min(maxW, rw + Math.max(dx, dy)));
-    fl.style.width = Math.round(w) + 'px';
-  });
-  const rend = () => { if (!rsz) return; rsz = false; try { localStorage.setItem('bm_cam_w', parseInt(fl.style.width, 10)); } catch (_) {} };
-  rs.addEventListener('pointerup', rend);
-  rs.addEventListener('pointercancel', rend);
-  rs.addEventListener('dblclick', () => { fl.style.width = ''; try { localStorage.removeItem('bm_cam_w'); } catch (_) {} });
 }
 
 function injectChatStyles() {
@@ -33039,11 +33060,25 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
 </style>
 <style id="bmCamResizeStyle">
 #bmCamFloat{max-width:calc(100vw - 8px)}
-#bmCamResize{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;z-index:3;touch-action:none;border-radius:8px 0 12px 0;
-  background:linear-gradient(135deg,transparent 52%,var(--gp-text,#f1f5f9) 52% 58%,transparent 58% 70%,var(--gp-text,#f1f5f9) 70% 76%,transparent 76%);opacity:.75;
-  filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
-#bmCamResize:hover{opacity:1}
-@media (hover:none){#bmCamResize{width:30px;height:30px}}
+#bmCamFloat .bm-rz{position:absolute;z-index:4;touch-action:none}
+#bmCamFloat .rz-n{top:0;left:14px;right:14px;height:7px;cursor:ns-resize}
+#bmCamFloat .rz-s{bottom:0;left:14px;right:14px;height:7px;cursor:ns-resize}
+#bmCamFloat .rz-e{right:0;top:14px;bottom:14px;width:7px;cursor:ew-resize}
+#bmCamFloat .rz-w{left:0;top:14px;bottom:14px;width:7px;cursor:ew-resize}
+#bmCamFloat .rz-nw{top:0;left:0;width:16px;height:16px;cursor:nwse-resize}
+#bmCamFloat .rz-se{bottom:0;right:0;width:20px;height:20px;cursor:nwse-resize;border-radius:8px 0 12px 0;
+  background:linear-gradient(135deg,transparent 52%,var(--gp-text,#f1f5f9) 52% 58%,transparent 58% 70%,var(--gp-text,#f1f5f9) 70% 76%,transparent 76%);
+  opacity:.75;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+#bmCamFloat .rz-se:hover{opacity:1}
+#bmCamFloat .rz-ne{top:0;right:0;width:16px;height:16px;cursor:nesw-resize}
+#bmCamFloat .rz-sw{bottom:0;left:0;width:16px;height:16px;cursor:nesw-resize}
+#bmCamFloat:hover .bm-rz:not(.rz-se):hover{background:var(--gp-glow-40,rgba(111,140,255,.4))}
+@media (hover:none){
+  #bmCamFloat .rz-n,#bmCamFloat .rz-s{height:12px}
+  #bmCamFloat .rz-e,#bmCamFloat .rz-w{width:12px}
+  #bmCamFloat .rz-nw,#bmCamFloat .rz-ne,#bmCamFloat .rz-sw{width:24px;height:24px}
+  #bmCamFloat .rz-se{width:30px;height:30px}
+}
 </style>
 </body>
 
