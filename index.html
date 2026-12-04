@@ -15819,6 +15819,7 @@ const CAM = {
   facing: 'user',
   canFlip: false,
   floating: false,
+  pinned: null,       // pinned player id ('me' or remote pid) → that tile gets ~90%, the rest shrink to a thin strip
   playersRef: null,
   peers: new Map(),   // remote peerId -> { pid, name, avatar, call, stream }
   meta: {},           // playerId -> { camOn }
@@ -15983,7 +15984,7 @@ function camLeave() {
   CAM.peers.clear();
   camStopMedia();
   try { CAM.peer && CAM.peer.destroy(); } catch (_) {}
-  CAM.peer = null; CAM.myPeerId = null; CAM.meta = {}; CAM.floating = false;
+  CAM.peer = null; CAM.myPeerId = null; CAM.meta = {}; CAM.floating = false; CAM.pinned = null;
   if (B.db && B.roomCode && B.myId) {
     const meRef = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
     meRef.child('camPeerId').remove().catch(() => {});
@@ -16055,13 +16056,25 @@ function camUpdateControls() {
   }
 }
 
+function camPin(pid) {
+  CAM.pinned = (CAM.pinned === pid) ? null : pid;   // pinning the pinned one again un-pins
+  CAM.userSized = CAM.userSized && false;            // let the box re-fit for the new layout
+  camRender();
+}
+window.camPin = camPin;
+
 function camMakeTile(key) {
   const t = document.createElement('div');
   t.className = 'bm-cam-tile' + (key === 'me' ? ' cam-me' : '');
   t.innerHTML = `<video autoplay playsinline muted></video>
     <div class="cam-off-cover"><span class="cam-av">🎮</span><small>camera off</small></div>
     <div class="cam-name"></div>
+    <button class="cam-pinb" title="Pin this camera (big)" type="button">📌</button>
     <button class="cam-fs" title="Fullscreen" type="button">⛶</button>`;
+  t.dataset.key = key;
+  t.querySelector('.cam-pinb').addEventListener('click', (e) => { e.stopPropagation(); camPin(t.dataset.pid || 'me'); });
+  // while someone is pinned, tapping any of the tiny strip tiles pins that one instead
+  t.addEventListener('click', () => { if (CAM.pinned && !t.classList.contains('cam-pinned')) camPin(t.dataset.pid || 'me'); });
   t.querySelector('.cam-fs').addEventListener('click', (e) => {
     e.stopPropagation();
     const v = t.querySelector('video');
@@ -16081,14 +16094,18 @@ function camRender() {
 
   // Wanted tiles, in order: me first, then remotes that are streaming
   const want = [];
-  if (CAM.active && CAM.myStream) want.push({ key: 'me', stream: CAM.myStream, name: (B.myName || 'You') + ' (you)', avatar: B.myAvatar || '🎮', on: CAM.camOn });
+  if (CAM.active && CAM.myStream) want.push({ key: 'me', pid: 'me', stream: CAM.myStream, name: (B.myName || 'You') + ' (you)', avatar: B.myAvatar || '🎮', on: CAM.camOn });
   CAM.peers.forEach((p, peerId) => {
     if (!p.stream) return;
     const m = CAM.meta[p.pid];
-    want.push({ key: peerId, stream: p.stream, name: p.name, avatar: p.avatar, on: !m || m.camOn !== false });
+    want.push({ key: peerId, pid: p.pid, stream: p.stream, name: p.name, avatar: p.avatar, on: !m || m.camOn !== false });
   });
 
   const target = (CAM.floating && dock) ? dock : grid;
+  // drop the pin if that player left; pin layout only makes sense with 2+ cameras
+  if (CAM.pinned && !want.some(w => w.pid === CAM.pinned)) CAM.pinned = null;
+  const pinOn = !!CAM.pinned && want.length >= 2;
+  [grid, dock].forEach(g => { if (g) { g.classList.toggle('has-pin', pinOn); g.style.setProperty('--others', Math.max(1, want.length - 1)); } });
   const keep = new Set(want.map(w => w.key));
   CAM.tiles.forEach((t, k) => { if (!keep.has(k)) { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); CAM.tiles.delete(k); } });
 
@@ -16099,7 +16116,11 @@ function camRender() {
     if (v.srcObject !== w.stream) { v.srcObject = w.stream; }
     t.querySelector('.cam-name').textContent = w.name;
     t.querySelector('.cam-av').textContent = w.avatar;
+    t.dataset.pid = w.pid;
     t.classList.toggle('cam-isoff', !w.on);
+    t.classList.toggle('cam-pinned', !!pinOn && CAM.pinned === w.pid);
+    t.classList.toggle('cam-mini', !!pinOn && CAM.pinned !== w.pid);
+    t.querySelector('.cam-pinb').title = (pinOn && CAM.pinned === w.pid) ? 'Un-pin' : 'Pin this camera (big)';
     if (t.parentNode !== target) target.appendChild(t);   // moving keeps the stream alive
     if (v.paused) v.play().catch(() => {});
   });
@@ -16119,7 +16140,7 @@ function camRender() {
     const n = want.length, cols = n <= 1 ? 1 : n <= 4 ? 2 : 3;
     if (dock) dock.style.setProperty('--cols', cols);
     // unless the user has resized it themselves, make the box wide enough for the columns
-    if (!CAM.userSized) fl.style.width = Math.min(window.innerWidth - 12, cols === 1 ? 178 : cols * 150 + 12) + 'px';
+    if (!CAM.userSized) fl.style.width = Math.min(window.innerWidth - 12, pinOn ? 300 : (cols === 1 ? 178 : cols * 150 + 12)) + 'px';
   }
 }
 
@@ -33087,6 +33108,51 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
   #bmCamFloat .rz-nw,#bmCamFloat .rz-ne,#bmCamFloat .rz-sw{width:24px;height:24px}
   #bmCamFloat .rz-se{width:30px;height:30px}
 }
+</style>
+<style id="bmCamPinThemeFix">
+/* ═══ Cam names / headings / tug-of-war team names → follow the Control Panel colours ═══ */
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-name,
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-name *{
+  background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  border:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;opacity:1!important;text-shadow:none!important;
+  font-weight:800!important;font-size:11px!important;padding:2px 9px!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-name *{border:0!important;padding:0!important;background:transparent!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloatHead,
+html:not(#px):not(#py):not(#pz) #bmCamFloatHead span{
+  background:var(--gp-box2,#111827)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  text-shadow:none!important;opacity:1!important;font-size:12px!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloatHead button,
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-fs,
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-pinb{
+  background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  border:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-off-cover,
+html:not(#px):not(#py):not(#pz) .bm-cam-tile .cam-off-cover *{color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important}
+/* tug-of-war header: "TITANS · YOU" / "PHOENIX" */
+html:not(#px):not(#py):not(#pz) .tow-hud .tow-t b{
+  background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  border:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;border-left:4px solid var(--c)!important;
+  padding:2px 10px!important;border-radius:999px!important;opacity:1!important;text-shadow:none!important}
+html:not(#px):not(#py):not(#pz) .tow-hud .tow-t.r b{border-left:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;border-right:4px solid var(--c)!important}
+
+/* ═══ PIN: pinned camera = 90 % of the area, everyone else = one thin equal-width strip ═══ */
+.bm-cam-tile .cam-pinb{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:7px;font-size:12px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;opacity:0;transition:opacity .15s;z-index:3}
+.bm-cam-tile:hover .cam-pinb,.bm-cam-tile:focus-within .cam-pinb,.bm-cam-tile.cam-pinned .cam-pinb{opacity:1}
+@media (hover:none){.bm-cam-tile .cam-pinb{opacity:1}}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-pinned .cam-pinb{background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155))!important;color:var(--gp-accent-fg,#fff)!important;-webkit-text-fill-color:var(--gp-accent-fg,#fff)!important}
+.bm-cam-tile.cam-pinned{border-color:var(--gp-glow,#6f8cff);box-shadow:0 0 14px var(--gp-glow-40,rgba(111,140,255,.4))}
+
+#bmCamGrid.has-pin,#bmCamFloat #bmCamFloatGrid.has-pin{
+  display:grid!important;grid-template-columns:repeat(var(--others,1),minmax(0,1fr))!important;
+  grid-template-rows:90fr 10fr;gap:4px!important;aspect-ratio:4/3.4;width:100%;box-sizing:border-box}
+.has-pin>.bm-cam-tile{aspect-ratio:auto!important;min-width:0;min-height:0;height:100%;width:100%}
+.has-pin>.bm-cam-tile.cam-pinned{grid-column:1/-1;grid-row:1}
+.has-pin>.bm-cam-tile.cam-mini{grid-row:2;border-radius:4px;cursor:pointer;border-width:1px}
+.has-pin>.bm-cam-tile.cam-mini:hover{border-color:var(--gp-glow,#6f8cff)}
+.has-pin>.bm-cam-tile.cam-mini .cam-name,.has-pin>.bm-cam-tile.cam-mini .cam-fs,.has-pin>.bm-cam-tile.cam-mini .cam-pinb{display:none!important}
+.has-pin>.bm-cam-tile.cam-mini .cam-off-cover{font-size:10px}.has-pin>.bm-cam-tile.cam-mini .cam-off-cover small{display:none}
+.has-pin>.bm-cam-tile.cam-mini::after{content:attr(data-nm);position:absolute;inset:auto 0 0 0;height:3px;background:var(--gp-glow,#6f8cff);opacity:.7}
 </style>
 </body>
 
