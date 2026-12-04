@@ -31831,6 +31831,33 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
     <div class="gpRfRow"><button id="gpRfStay" type="button">Stay here</button><button id="gpRfGo" type="button">Yes, refresh</button></div>
   </div>
 </div>
+<script id="gpWheelNav">
+/* Mouse wheel over the footer buttons (Previous / Save & Next / Mark for Review & Next, concept Previous / Next)
+   = go back / forward. Wheel DOWN = forward, wheel UP = back. */
+(function () {
+  var FWD = '#saveNextBtn,#reviewNextBtn,#cpNextBtn', BACK = '#prevBtn,#cpPrevBtn';
+  var last = 0, COOL = 450;                       // one step per 450ms so a fast wheel / trackpad cannot skip pages
+  function usable(b) { return b && !b.disabled && b.offsetParent !== null && !b.classList.contains("d-none"); }
+  function $(id) { return document.getElementById(id); }
+  document.addEventListener('wheel', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var hit = t.closest(FWD + ',' + BACK); if (!hit) return;
+    if (e.ctrlKey || !e.deltaY) return;             // ignore pinch-zoom / sideways scroll
+    e.preventDefault();                              // do not scroll the page while steering with the buttons
+    var now = Date.now(); if (now - last < COOL) return;
+    var fwd = e.deltaY > 0, btn;
+    if (fwd) {
+      btn = (hit.id === 'reviewNextBtn') ? hit : (usable($('saveNextBtn')) ? $('saveNextBtn') : $('cpNextBtn'));
+      if (btn && btn.id === 'cpNextBtn' && btn.dataset.act === 'submit') return;   // never submit the test by accident
+    } else {
+      btn = usable($('prevBtn')) ? $('prevBtn') : $('cpPrevBtn');
+    }
+    if (!usable(btn)) return;
+    last = now; btn.click();
+  }, { passive: false, capture: true });
+})();
+</script>
+
 <script id="gpRefreshConfirm">
 (function () {
   var allowUnload = false;      /* set true only after the person confirms */
