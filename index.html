@@ -12950,6 +12950,12 @@ const B = {
   answered: false,
   qStartTime: 0,
   listeners: [],   // firebase .off() references {ref, cb}
+  round:    null,  // id of the battle round currently being played (changes every "Start")
+  myScore:  0,     // my own running score for THIS round (never read back from Firebase)
+  lang:     null,  // battle language (null = follow exam engine, '' = off)
+  allAnswers: {},  // everyone's answers for this round (from Firebase)
+  rcView:   null,  // whose answers the report card is showing
+  resultsDismissed: false,
 };
 
 // ── FIREBASE INIT ────────────────────────────────────────────────────────────
@@ -13827,37 +13833,63 @@ async function doJoin() {
 }
 
 // ── ROOM LISTENERS ────────────────────────────────────────────────────────────
+// everyone who belongs to the CURRENT round has finished (stale "done" flags from older rounds are ignored)
+function bmAllDone(players) {
+  const list = Object.values(players || B.players || {}).filter(p => p && p.round === B.round);
+  return list.length > 0 && list.every(p => p.done);
+}
+
+/* Guests (and a host that re-joins) fetch the questions of the new round from Firebase.
+   Always re-fetched for guests, otherwise they would keep playing the previous test. */
+async function bmLoadRoundQuestions() {
+  if (B.isHost && isTestLoaded()) return;
+  try {
+    const qSnap = await B.db.ref(`battle_rooms/${B.roomCode}/questionsData`).once('value');
+    const qd = qSnap.val();
+    if (qd && qd.questionsMap && Object.keys(qd.questionsMap).length > 0) {
+      if (!window.state || typeof window.state !== 'object') window.state = {};
+      window.state.questionsMap    = qd.questionsMap;
+      window.state.explanationsMap = qd.explanationsMap || {};
+      window.state.qIds = qd.qIds
+        || Object.keys(qd.questionsMap).map(Number).sort((a, b) => a - b);
+      window.state.qCount       = window.state.qIds.length;
+      window.state.selectedTest = qd.selectedTest || {};
+      window.state.qState       = {};
+      window.state.shuffled     = {};   // option orders of the previous test must never leak into this one
+    }
+  } catch (e) {
+    console.warn('Battle: could not fetch questionsData from Firebase', e);
+  }
+}
+
 function listenRoom() {
   // Start chat for this room (auto-connect, no extra code needed)
   startChatForRoom(B.roomCode);
 
   const base = `battle_rooms/${B.roomCode}`;
+  B._roundSeeded = false;
 
   // Players list — fires for ALL player updates
   dbListen(`${base}/players`, (data) => {
     B.players = data || {};
 
-    // Keep my own score label in sync
+    // Keep my own score label in sync (during a battle my local score is the truth)
     const me = B.players[B.myId];
     if (me !== undefined) {
       const el = document.getElementById('bmMyScore');
-      if (el) el.textContent = 'Score: ' + (me.score || 0);
+      if (el) el.textContent = 'Score: ' + (B.active ? (B.myScore || 0) : (me.score || 0));
     }
 
     renderPlayerList();
     // Keep race bar live during battle AND while waiting/finished
     renderRace();
 
-    // Check if ALL players are done — works whether we're on waiting screen OR just finished last
-    const playerList = Object.values(B.players);
-    const allDone = playerList.length > 0 && playerList.every(p => p.done);
-
     const waitEl = document.getElementById('bmWaiting');
     const finEl  = document.getElementById('bmFinished');
     const isFinished = finEl && finEl.classList.contains('bm-fin-active');
 
-    if (allDone && !isFinished && !B.active) {
-      // All done and we're not still answering questions → show scoreboard
+    // Everybody in THIS round is done and we're not still answering → show scoreboard
+    if (B.round && bmAllDone() && !isFinished && !B.active && !B.resultsDismissed) {
       bmShowFinished();
       return;
     }
@@ -13873,30 +13905,25 @@ function listenRoom() {
     }
   });
 
-  // Status — triggers battle start for guests (invitees auto-load questions from Firebase)
-  dbListen(`${base}/status`, async (status) => {
-    if (status === 'started' && !B.active) {
-      if (!isTestLoaded()) {
-        try {
-          const qSnap = await B.db.ref(`battle_rooms/${B.roomCode}/questionsData`).once('value');
-          const qd = qSnap.val();
-          if (qd && qd.questionsMap && Object.keys(qd.questionsMap).length > 0) {
-            if (!window.state || typeof window.state !== 'object') window.state = {};
-            window.state.questionsMap    = qd.questionsMap;
-            window.state.explanationsMap = qd.explanationsMap || {};
-            window.state.qIds = qd.qIds
-              || Object.keys(qd.questionsMap).map(Number).sort((a, b) => a - b);
-            window.state.qCount       = window.state.qIds.length;
-            window.state.selectedTest = qd.selectedTest || {};
-            window.state.qState       = {};
-            window.state.shuffled     = {};
-          }
-        } catch (e) {
-          console.warn('Battle: could not fetch questionsData from Firebase', e);
-        }
-      }
-      beginBattle();
+  // Round info — written by the host in ONE atomic update together with the questions and the
+  // score reset. A new round id = a new battle (works for round 2, 3, 4 … in the same room).
+  dbListen(`${base}/roundInfo`, async (info) => {
+    if (!info || !info.id) { B._roundSeeded = true; return; }
+    if (info.id === B.round) { B._roundSeeded = true; return; }
+
+    // First snapshot after joining: only jump in if that round is really still running
+    if (!B._roundSeeded) {
+      B._roundSeeded = true;
+      let inProgress = false;
+      try {
+        const ps = (await B.db.ref(`${base}/players`).once('value')).val() || {};
+        inProgress = Object.values(ps).some(p => p && p.round === info.id && !p.done);
+      } catch (_) {}
+      if (!inProgress) { B.round = info.id; return; }
     }
+
+    await bmLoadRoundQuestions();
+    beginBattle(info.id);
   });
 
   // Screen share — listen for requests and active shares
@@ -13925,16 +13952,40 @@ async function doStart() {
   const qMap = engineState.questionsMap;
   const exMap = engineState.explanationsMap || {};
   const qIds  = engineState.qIds || Object.keys(qMap).map(Number).sort((a,b)=>a-b);
-  await dbSet(`battle_rooms/${B.roomCode}/questionsData`, {
+
+  // Every start is a brand-new ROUND. Scores / progress / "done" of every player are reset
+  // in the same atomic write that publishes the questions, so nobody can ever see leftovers
+  // from the previous battle.
+  const base    = `battle_rooms/${B.roomCode}`;
+  const roundId = 'r' + Date.now().toString(36) + Math.random().toString(36).substr(2, 3);
+  const upd = {};
+  upd[`${base}/questionsData`] = {
     questionsMap:    qMap,
     explanationsMap: exMap,
     qIds:            qIds,
     selectedTest:    engineState.selectedTest || {}
+  };
+  const ids = new Set(Object.keys(B.players || {}));
+  ids.add(B.myId);
+  ids.forEach(id => {
+    upd[`${base}/players/${id}/score`]  = 0;
+    upd[`${base}/players/${id}/qIndex`] = 0;
+    upd[`${base}/players/${id}/done`]   = false;
+    upd[`${base}/players/${id}/round`]  = roundId;
   });
+  upd[`${base}/answers`]   = null;                         // forget the previous round's answers
+  upd[`${base}/status`]    = 'started';
+  upd[`${base}/roundInfo`] = { id: roundId, ts: Date.now() };
 
-  // Fire!
-  await dbSet(`battle_rooms/${B.roomCode}/status`, 'started');
-  beginBattle();
+  B.round = roundId;   // set first so my own roundInfo listener ignores this write
+  try {
+    await B.db.ref().update(upd);
+  } catch (e) {
+    console.error('Battle: could not start round', e);
+    alert('⚠️ Could not start the battle. Check your connection and try again.');
+    return;
+  }
+  beginBattle(roundId);
 }
 
 function showTestAlert(msg) {
@@ -13948,7 +13999,9 @@ async function doLeave() {
   vcLeave();  // ✅ also leave voice when leaving battle room
   ssLeave();  // ✅ also stop any screen share
   try { await B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`).remove(); } catch(_){}
+  bmStopAnswers();
   B.active = false; B.roomCode = ''; B.players = {};
+  B.round = null; B._roundSeeded = false; B.myScore = 0; B.resultsDismissed = false; B.allAnswers = {};
   document.getElementById('bmLobby').style.display  = 'none';
   document.getElementById('bmSetup').style.display  = 'block';
   document.getElementById('bmRaceTrack').style.display = 'none';
@@ -13957,15 +14010,45 @@ async function doLeave() {
 }
 
 // ── BEGIN BATTLE ──────────────────────────────────────────────────────────────
-function beginBattle() {
+function beginBattle(roundId) {
+  // a new round may start while an older screen / timer is still around
+  if (B._pollInterval)  { clearInterval(B._pollInterval);  B._pollInterval  = null; }
+  if (B._timerInterval) { clearInterval(B._timerInterval); B._timerInterval = null; }
+
+  B.round       = roundId || B.round || ('r' + Date.now().toString(36));
   B.active      = true;
   B.battleIndex = 0;       // which question we're on in battle
   B.answered    = false;
   B.finishedShown = false; // ← reset so result screen shows fresh each battle
+  B.resultsDismissed = false;
   B.onceskipped = new Set();   // qids that have already been sent to end once
   B.timeSpent   = {};          // cumulative seconds spent per qid
   B.battleAnswers = {};        // record of answers for report card
+  B.myScore     = 0;           // ← fresh score for every round
+  B.allAnswers  = {};
+  B.rcView      = B.myId;
   closeModal();
+  bmInjectRc2Styles();
+
+  // Reset my own record (locally + in Firebase) so no score / done flag of an older round survives
+  B.players = B.players || {};
+  B.players[B.myId] = Object.assign({}, B.players[B.myId] || {},
+    { name: B.myName, avatar: B.myAvatar, score: 0, qIndex: 0, done: false, round: B.round });
+  if (B.db && B.roomCode) {
+    try {
+      B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`).update(
+        { name: B.myName, avatar: B.myAvatar, score: 0, qIndex: 0, done: false, round: B.round });
+    } catch (_) {}
+  }
+  bmListenAnswers();
+
+  // Clear leftovers of the previous round's results / waiting screens
+  const finEl = document.getElementById('bmFinished');  if (finEl)  finEl.classList.remove('bm-fin-active');
+  const waitEl = document.getElementById('bmWaiting');  if (waitEl) waitEl.classList.remove('bm-wait-active');
+  const rcw = document.getElementById('bmReportCardWrapper'); if (rcw) rcw.classList.remove('bm-rc-minimized');
+  const rcp = document.getElementById('bmRcMiniPill'); if (rcp) rcp.style.display = 'none';
+  const rcc = document.getElementById('bmReportCard'); if (rcc) { rcc.style.display = 'none'; rcc.innerHTML = ''; }
+  const scEl = document.getElementById('bmMyScore'); if (scEl) scEl.textContent = 'Score: 0';
 
   // Build the shuffled question order for this battle (use engine's qIds)
   const es = window.state;
@@ -14104,7 +14187,7 @@ function bmShowQuestion(idx) {
     const optHtml = q.options[origIdx] || '';
     const btn = document.createElement('button');
     btn.className = 'bm-opt';
-    btn.innerHTML = `<span class="bm-opt-key" title="Press ${nums[displayPos]}">${nums[displayPos]}</span><span class="bm-opt-letter" style="font-size:10px;opacity:.5;margin-right:4px;">${keys[displayPos]}</span><span>${optHtml}</span>`;
+    btn.innerHTML = `<span class="bm-opt-key" title="Press ${nums[displayPos]}">${nums[displayPos]}</span><span class="bm-opt-letter" style="font-size:10px;opacity:.5;margin-right:4px;">${keys[displayPos]}</span><span class="bm-opt-txt">${optHtml}</span>`;
     btn.onclick = () => bmSelectOption(metaId, sh.correctMetaId, idx);
     wrap.appendChild(btn);
   });
@@ -14115,92 +14198,212 @@ function bmShowQuestion(idx) {
   pad.style.flexShrink = '0';
   wrap.appendChild(pad);
 
-  // ✅ Apply dual-language translation if enabled (shared with exam engine)
-  if (window.state && window.state.dualLang) {
-    setTimeout(() => bmApplyDualLang(), 60);
+  // ✅ Apply translation if a battle language is chosen
+  bmSyncLangBtn();
+  if (bmGetLang()) {
+    setTimeout(() => bmApplyDualLang(), 30);
     setTimeout(() => bmPreTranslateUpcoming(idx), 400);
   }
 }
 
 // ── BATTLE DUAL-LANGUAGE ──────────────────────────────────────────────────────
 
-/* Open the shared language picker dropdown anchored to the battle lang button */
+const BM_LANGS = [
+  ['hi','🇮🇳 Hindi'],['bn','🇧🇩 Bengali'],['ta','🇮🇳 Tamil'],['te','🇮🇳 Telugu'],
+  ['mr','🇮🇳 Marathi'],['gu','🇮🇳 Gujarati'],['kn','🇮🇳 Kannada'],['ml','🇮🇳 Malayalam'],
+  ['ur','🇵🇰 Urdu'],['pa','🇮🇳 Punjabi'],['fr','🇫🇷 French'],['de','🇩🇪 German'],
+  ['es','🇪🇸 Spanish'],['zh','🇨🇳 Chinese'],['ar','🇸🇦 Arabic'],['ja','🇯🇵 Japanese'],
+  ['ko','🇰🇷 Korean'],['ru','🇷🇺 Russian'],['pt','🇧🇷 Portuguese']
+];
+
+/* Active battle language. Battle keeps its OWN choice (B.lang) so it works for invited players
+   too — they never started the exam engine, so the exam-page language dock is not wired for them. */
+function bmGetLang() {
+  // English Comprehension etc. turn translation off on purpose
+  if (document.documentElement.classList.contains('tl-no-translate')) return '';
+  if (B.lang !== null && B.lang !== undefined) return B.lang;
+  return (window.state && window.state.dualLang) || '';
+}
+
+function bmSyncLangBtn() {
+  const btn = document.getElementById('bmLangBtn');
+  if (!btn) return;
+  const lang = bmGetLang();
+  if (lang) {
+    const item = BM_LANGS.find(l => l[0] === lang);
+    const nm = item ? item[1].replace(/^\S+\s*/, '').trim() : lang.toUpperCase();
+    btn.textContent = '🌐 ' + nm;
+    btn.style.borderColor = 'rgba(34,197,94,.9)';
+  } else {
+    btn.textContent = '🌐 Lang';
+    btn.style.borderColor = 'rgba(34,197,94,.45)';
+  }
+}
+
+/* Self-contained translator: shared engine translator first, then Google, then MyMemory. */
+const _bmTlCache = {};
+function bmStripHtml(h) {
+  const d = document.createElement('div');
+  d.innerHTML = String(h == null ? '' : h).replace(/<br\s*\/?>/gi, '\n');
+  return (d.textContent || '').replace(/[ \t]{2,}/g, ' ').trim();
+}
+async function bmTlFetch(text, lang) {
+  const plain = bmStripHtml(text);
+  if (!plain || !lang) return '';
+  const key = lang + '|' + plain;
+  if (_bmTlCache[key]) return _bmTlCache[key];
+
+  if (typeof window._tlFetch === 'function') {
+    try {
+      const r = await window._tlFetch(plain, lang);
+      if (r) { _bmTlCache[key] = r; return r; }
+    } catch (_) {}
+  }
+  try {
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' +
+      encodeURIComponent(lang) + '&dt=t&q=' + encodeURIComponent(plain.slice(0, 4500));
+    const res  = await fetch(url);
+    const data = await res.json();
+    let tr = (Array.isArray(data) && Array.isArray(data[0]))
+      ? data[0].map(s => (Array.isArray(s) ? s[0] : '')).join('') : '';
+    tr = (tr || '').trim();
+    if (tr && tr.toLowerCase() !== plain.toLowerCase()) { _bmTlCache[key] = tr; return tr; }
+  } catch (_) {}
+  try {
+    const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(plain.slice(0, 450)) +
+      '&langpair=en|' + encodeURIComponent(lang);
+    const res  = await fetch(url);
+    const data = await res.json();
+    const tr = ((data && data.responseData && data.responseData.translatedText) || '').trim();
+    if (tr && tr.toLowerCase() !== plain.toLowerCase()) { _bmTlCache[key] = tr; return tr; }
+  } catch (_) {}
+  return '';
+}
+window.bmTlFetch = bmTlFetch;
+
+/* Battle's own language picker (a normal button + dropdown, independent of the exam dock) */
+function bmEnsureLangPicker() {
+  let dd = document.getElementById('bmLangPicker');
+  if (dd) return dd;
+  if (!document.getElementById('bm-lang-styles')) {
+    const st = document.createElement('style');
+    st.id = 'bm-lang-styles';
+    st.textContent = `
+      #bmLangPicker{display:none;position:fixed;z-index:2147483000;min-width:190px;max-height:min(300px,60vh);overflow-y:auto;
+        padding:6px;border-radius:14px;background:rgba(13,17,23,.98);border:1px solid rgba(255,255,255,.18);
+        box-shadow:0 18px 40px rgba(0,0,0,.55);}
+      #bmLangPicker.open{display:block;}
+      #bmLangPicker .bm-lp-item{padding:8px 12px;border-radius:9px;cursor:pointer;font-size:13px;font-weight:600;color:#e2e8f0;}
+      #bmLangPicker .bm-lp-item:hover{background:rgba(59,130,246,.22);}
+      #bmLangPicker .bm-lp-item.on{background:rgba(34,197,94,.22);color:#86efac;}
+    `;
+    document.head.appendChild(st);
+  }
+  dd = document.createElement('div');
+  dd.id = 'bmLangPicker';
+  dd.setAttribute('translate', 'no');
+  dd.innerHTML = '<div class="bm-lp-item" data-lang="">✕ Off (English only)</div>' +
+    BM_LANGS.map(l => `<div class="bm-lp-item" data-lang="${l[0]}">${l[1]}</div>`).join('');
+  dd.addEventListener('click', e => {
+    const it = e.target.closest('.bm-lp-item');
+    if (!it) return;
+    e.stopPropagation();
+    bmSetLang(it.getAttribute('data-lang') || '');
+  });
+  document.body.appendChild(dd);
+  document.addEventListener('click', e => {
+    if (!dd.classList.contains('open')) return;
+    if (dd.contains(e.target) || e.target.id === 'bmLangBtn') return;
+    dd.classList.remove('open');
+  });
+  return dd;
+}
+
 function bmOpenLangPicker(evt, btn) {
-  if (evt) evt.stopPropagation(); // prevent document click-listener from closing immediately
-  const dd = document.getElementById('dualLangDropdown');
-  if (!dd) return;
+  if (evt) evt.stopPropagation();
+  const dd = bmEnsureLangPicker();
   if (dd.classList.contains('open')) { dd.classList.remove('open'); return; }
-  const r = btn.getBoundingClientRect();
-  // Position below the button, align left edge
-  dd.style.top    = (r.bottom + 6) + 'px';
-  dd.style.left   = Math.min(r.left, window.innerWidth - 220) + 'px';
-  dd.style.bottom = 'auto';
-  dd.style.right  = 'auto';
+  const cur = bmGetLang();
+  dd.querySelectorAll('.bm-lp-item').forEach(i => i.classList.toggle('on', (i.getAttribute('data-lang') || '') === cur));
   dd.classList.add('open');
-  // Make sure clicks inside the dropdown don't bubble to document and auto-close it
-  dd._bmOpen = true;
+  const r = (btn || document.getElementById('bmLangBtn')).getBoundingClientRect();
+  dd.style.top  = Math.min(r.bottom + 6, window.innerHeight - 120) + 'px';
+  dd.style.left = Math.max(8, Math.min(r.left, window.innerWidth - dd.offsetWidth - 8)) + 'px';
 }
 window.bmOpenLangPicker = bmOpenLangPicker;
 
+function bmSetLang(code) {
+  B.lang = code || '';
+  if (window.state) window.state.dualLang = B.lang;   // keep the exam engine in step
+  const dd = document.getElementById('bmLangPicker'); if (dd) dd.classList.remove('open');
+  bmSyncLangBtn();
+  if (B.lang) {
+    bmApplyDualLang();
+    bmPreTranslateUpcoming(B.battleIndex || 0);
+  } else {
+    document.querySelectorAll('#bmQCardWrap .bm-dl').forEach(n => n.remove());
+  }
+}
+window.bmSetLang = bmSetLang;
+
 /* Translate the currently visible battle question + options */
 async function bmApplyDualLang() {
-  const lang = window.state && window.state.dualLang;
-  const fetchFn = window._tlFetch;
-  if (!lang || typeof fetchFn !== 'function') return;
-
   const wrap = document.getElementById('bmQCardWrap');
   if (!wrap) return;
+  const tok = B._trTok = (B._trTok || 0) + 1;     // a newer question/language cancels older answers
+  wrap.querySelectorAll('.bm-dl').forEach(n => n.remove());
+  const lang = bmGetLang();
+  if (!lang) return;
+
+  const jobs = [];
 
   // ── Question text ──
   const qtxt = wrap.querySelector('.bm-qtext');
   if (qtxt) {
-    const tr = await fetchFn(qtxt.innerHTML, lang);
-    if (tr) {
-      qtxt.querySelectorAll('.bm-dl').forEach(n => n.remove());
-      const d = document.createElement('div');
-      d.className = 'bm-dl';
-      /* No explicit font-size here on purpose — it inherits from its parent
-         .bm-qtext, which is the same element the font-size panel controls,
-         so the translation always matches whatever size is set there. */
-      d.style.cssText = 'color:rgba(241,245,249,.72);font-style:italic;margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.10);line-height:1.45;';
-      d.textContent = tr;
-      qtxt.appendChild(d);
-    }
+    const d = document.createElement('div');
+    d.className = 'bm-dl';
+    d.style.cssText = 'color:rgba(241,245,249,.72);font-style:italic;margin-top:7px;padding-top:7px;border-top:1px solid rgba(255,255,255,.10);line-height:1.45;';
+    d.textContent = '🌐 …';
+    qtxt.appendChild(d);
+    const src = qtxt.cloneNode(true);
+    src.querySelectorAll('.bm-dl').forEach(n => n.remove());
+    jobs.push(bmTlFetch(src.innerHTML, lang).then(tr => {
+      if (tok !== B._trTok || !d.isConnected) return;
+      if (tr) d.textContent = tr;
+      else    d.textContent = '⚠ Translation unavailable right now — tap 🌐 to retry';
+    }));
   }
 
   // ── Options ──
-  wrap.querySelectorAll('.bm-opt').forEach(async (btn) => {
-    // The option text is the LAST <span> child (after key badge + letter badge)
-    const spans = btn.querySelectorAll('span');
-    const textSpan = spans[spans.length - 1];
-    if (!textSpan || !textSpan.innerHTML.trim()) return;
-    const tr = await fetchFn(textSpan.innerHTML, lang);
-    if (tr) {
+  wrap.querySelectorAll('.bm-opt').forEach(btn => {
+    const txtEl = btn.querySelector('.bm-opt-txt');
+    if (!txtEl || !txtEl.innerHTML.trim()) return;
+    jobs.push(bmTlFetch(txtEl.innerHTML, lang).then(tr => {
+      if (tok !== B._trTok || !btn.isConnected || !tr) return;
       btn.querySelectorAll('.bm-dl').forEach(n => n.remove());
       const d = document.createElement('div');
       d.className = 'bm-dl';
-      /* No explicit font-size here either — inherits from its parent .bm-opt
-         button, which is exactly what the font-size panel controls. */
       d.style.cssText = 'color:rgba(241,245,249,.60);font-style:italic;margin-top:3px;display:block;padding-left:2px;flex-basis:100%;width:100%;white-space:normal;word-break:break-word;overflow-wrap:anywhere;';
       d.textContent = tr;
       btn.appendChild(d);
-    }
+    }));
   });
+
+  await Promise.all(jobs);
 }
 window.bmApplyDualLang = bmApplyDualLang;
 
 /* Pre-translate the next 5 battle questions silently in the background */
 async function bmPreTranslateUpcoming(fromIdx) {
-  const lang = window.state && window.state.dualLang;
-  const fetchFn = window._tlFetch;
-  if (!lang || typeof fetchFn !== 'function') return;
+  const lang = bmGetLang();
+  if (!lang) return;
   for (let i = 1; i <= 5; i++) {
     const nextIdx = fromIdx + i;
     if (!B.battleQIds || nextIdx >= B.battleQIds.length) break;
     const q = window.state.questionsMap && window.state.questionsMap[B.battleQIds[nextIdx]];
     if (!q) continue;
-    fetchFn(q.text || '', lang);
-    for (const opt of (q.options || [])) fetchFn(opt || '', lang);
+    bmTlFetch(q.text || '', lang);
+    for (const opt of (q.options || [])) bmTlFetch(opt || '', lang);
   }
 }
 window.bmPreTranslateUpcoming = bmPreTranslateUpcoming;
@@ -14242,7 +14445,7 @@ function bmSelectOption(metaId, correctMetaId, qIdx) {
   // Wrong:    -1
   // Score can't go below 0
   // ─────────────────────────────────────────────────────────────────────────────
-  const cur = (B.players[B.myId] || {}).score || 0;
+  const cur = B.myScore || 0;      // my own running score of THIS round
   let delta = 0;
   let bonusText = '';
 
@@ -14256,6 +14459,7 @@ function bmSelectOption(metaId, correctMetaId, qIdx) {
   }
 
   const next = cur + delta;
+  B.myScore = next;
   bmPushScore(next, qIdx);
 
   // Show floating bonus badge
@@ -14495,6 +14699,39 @@ function bmPushScore(score, qIndex) {
 // keep old name as alias
 function pushScore(score, qIndex) { bmPushScore(score, qIndex); }
 
+// ── PUBLISH MY ANSWERS so every opponent can analyse what I got right / wrong ──
+function bmBuildMyAnswerPayload() {
+  const es = window.state || {};
+  const items = {};
+  (B.battleQIds || []).forEach(qid => {
+    const a = B.battleAnswers && B.battleAnswers[qid];
+    if (!a) return;
+    const sh = es.shuffled && es.shuffled[qid];
+    // store the ORIGINAL option index — every player sees the options in a different order
+    const pick = sh ? sh.order[Number(a.metaId) - 1] : (Number(a.metaId) - 1);
+    items['q' + qid] = { p: pick, k: a.isCorrect ? 1 : 0, t: Math.round((a.secs || 0) * 10) / 10 };
+  });
+  return {
+    name: B.myName || (B.players[B.myId] || {}).name || 'Player',
+    avatar: B.myAvatar,
+    score: B.myScore || 0,
+    total: (B.battleQIds || []).length,
+    items
+  };
+}
+
+function bmListenAnswers() {
+  bmStopAnswers();
+  if (!B.db || !B.roomCode || !B.round) return;
+  B._ansRef = B.db.ref(`battle_rooms/${B.roomCode}/answers/${B.round}`);
+  B._ansCb  = snap => { B.allAnswers = snap.val() || {}; bmRcScheduleRefresh(); };
+  B._ansRef.on('value', B._ansCb);
+}
+function bmStopAnswers() {
+  if (B._ansRef) { try { B._ansRef.off('value', B._ansCb); } catch (_) {} }
+  B._ansRef = null; B._ansCb = null;
+}
+
 // ── PLAYER DONE — push to Firebase, show waiting screen ─────────────────────
 function bmPlayerDone() {
   B.active = false;
@@ -14502,17 +14739,22 @@ function bmPlayerDone() {
 
   // Mark ourselves done locally FIRST so allDone check is accurate
   if (!B.players[B.myId]) B.players[B.myId] = {};
-  B.players[B.myId].done = true;
+  B.players[B.myId].done  = true;
+  B.players[B.myId].round = B.round;
+  B.players[B.myId].score = B.myScore || 0;
+
+  // Publish my answers (before "done", so they're there when the others open the analysis)
+  try { dbSet(`battle_rooms/${B.roomCode}/answers/${B.round}/${B.myId}`, bmBuildMyAnswerPayload()); } catch (_) {}
 
   // Mark ourselves done in Firebase
+  dbSet(`battle_rooms/${B.roomCode}/players/${B.myId}/score`, B.myScore || 0);
   dbSet(`battle_rooms/${B.roomCode}/players/${B.myId}/done`, true);
 
   // Hide question overlay
   document.getElementById('bmQuestionOverlay').classList.remove('bm-active');
 
   // Check if ALL players (including us) are already done → skip waiting screen
-  const playerList = Object.values(B.players);
-  if (playerList.length > 0 && playerList.every(p => p.done)) {
+  if (bmAllDone()) {
     bmShowFinished();
     return;
   }
@@ -14533,8 +14775,7 @@ function bmPlayerDone() {
     try {
       const snap = await B.db.ref(`battle_rooms/${B.roomCode}/players`).once('value');
       const players = snap.val() || {};
-      const vals = Object.values(players);
-      if (vals.length > 0 && vals.every(p => p.done)) {
+      if (bmAllDone(players)) {
         clearInterval(B._pollInterval);
         B.players = players;
         bmShowFinished();
@@ -14665,36 +14906,175 @@ function bmRefreshFinishedTable() {
 }
 
 // ── BATTLE REPORT CARD ────────────────────────────────────────────────────────
+function bmInjectRc2Styles() {
+  if (document.getElementById('bm-rc2-styles')) return;
+  const s = document.createElement('style');
+  s.id = 'bm-rc2-styles';
+  s.textContent = `
+  /* Google button on every question of the analysis */
+  .bm-rci-g-btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 5px;border-radius:999px;font-size:11px;font-weight:800;
+    cursor:pointer;border:1px solid rgba(66,133,244,.55);background:rgba(66,133,244,.12);color:#8ab4f8;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+  .bm-rci-g-btn:hover{background:rgba(66,133,244,.26);box-shadow:0 0 12px rgba(66,133,244,.3);}
+  .bm-g-ic{width:17px;height:17px;border-radius:50%;background:#fff;display:inline-flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:11px;line-height:1;color:#4285f4;font-family:Arial,sans-serif;}
+  .bm-rci-top{flex-wrap:wrap;}
+  /* who got this question right / wrong */
+  .bm-rci-peers{display:flex;flex-wrap:wrap;gap:5px;padding:0 12px 9px;}
+  .bm-peer{font-size:11px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);cursor:pointer;white-space:nowrap;}
+  .bm-peer-on{border-color:rgba(59,130,246,.8);background:rgba(59,130,246,.2);}
+  .bm-peerlist{display:flex;flex-direction:column;gap:4px;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.12);}
+  .bm-peerlist-title{font-size:10px;font-weight:900;letter-spacing:1px;color:rgba(148,163,184,.7);margin-bottom:2px;}
+  .bm-peerrow{font-size:12px;line-height:1.45;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.04);}
+  .bm-peerrow.ok{background:rgba(34,197,94,.1);} .bm-peerrow.bad{background:rgba(239,68,68,.1);}
+  /* comparison of all players */
+  .bm-rc-cmp{border:1px solid rgba(59,130,246,.3);border-radius:16px;padding:12px;margin-bottom:14px;background:rgba(59,130,246,.05);}
+  .bm-rc-cmp-title{font-size:11px;font-weight:900;letter-spacing:1.5px;color:rgba(59,130,246,.9);margin-bottom:8px;}
+  .bm-cmp-row{display:grid;grid-template-columns:22px minmax(0,1.6fr) repeat(3,34px) 44px 46px;gap:6px;align-items:center;
+    padding:7px 8px;border-radius:10px;font-size:12px;cursor:pointer;border:1px solid transparent;}
+  .bm-cmp-row:hover{background:rgba(255,255,255,.06);}
+  .bm-cmp-row.on{border-color:rgba(59,130,246,.7);background:rgba(59,130,246,.15);}
+  .bm-cmp-head{cursor:default;font-size:9px;font-weight:800;letter-spacing:.5px;color:rgba(148,163,184,.6);padding-top:0;padding-bottom:2px;}
+  .bm-cmp-head:hover{background:none;}
+  .bm-cmp-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;}
+  .bm-cmp-num{text-align:center;font-weight:800;}
+  .bm-cmp-score{text-align:right;font-weight:900;color:#22c55e;}
+  .bm-cmp-hint{font-size:10px;opacity:.55;margin-top:6px;}
+  .bm-rc-back{font-size:11px;font-weight:800;padding:4px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#e2e8f0;cursor:pointer;}
+  @media(max-width:480px){
+    .bm-cmp-row{grid-template-columns:18px minmax(0,1.4fr) repeat(3,26px) 36px 38px;gap:4px;padding:6px 4px;font-size:11px;}
+  }`;
+  document.head.appendChild(s);
+}
+
+function bmEscAttr(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* everybody who played this round + what they answered */
+function bmGetPlayerData(pid) {
+  if (pid === B.myId) return bmBuildMyAnswerPayload();
+  const d = B.allAnswers && B.allAnswers[pid];
+  return (d && d.items) ? d : null;
+}
+function bmRoster() {
+  const ids = new Set([B.myId]);
+  Object.keys(B.allAnswers || {}).forEach(id => ids.add(id));
+  Object.entries(B.players || {}).forEach(([id, p]) => { if (p && p.round === B.round) ids.add(id); });
+  const list = [];
+  ids.forEach(id => {
+    const p = (B.players || {})[id] || {};
+    const data = bmGetPlayerData(id);
+    list.push({
+      id, data, isMe: id === B.myId,
+      name:   (data && data.name)   || p.name   || 'Player',
+      avatar: (data && data.avatar) || p.avatar || '🎮',
+      score:  data ? (data.score || 0) : (p.score || 0)
+    });
+  });
+  list.sort((a, b) => (b.score - a.score) || (a.isMe ? -1 : 0));
+  return list;
+}
+function bmStatsFor(data) {
+  let c = 0, w = 0, tsum = 0, tn = 0;
+  const qids = B.battleQIds || [];
+  qids.forEach(qid => {
+    const it = data && data.items && data.items['q' + qid];
+    if (!it) return;
+    if (it.k) c++; else w++;
+    if (typeof it.t === 'number') { tsum += it.t; tn++; }
+  });
+  const total = qids.length;
+  return { c, w, s: Math.max(0, total - c - w), acc: total ? Math.round(c / total * 100) : 0, avg: tn ? tsum / tn : 0, total };
+}
+/* convert someone's stored answer into the {metaId,...} shape used by the item renderer */
+function bmAnsFromData(qid, data) {
+  const it = data && data.items && data.items['q' + qid];
+  if (!it) return null;
+  const es = window.state, q = es.questionsMap[qid], sh = es.shuffled && es.shuffled[qid];
+  const metaId = sh ? String(sh.order.indexOf(it.p) + 1) : String(Number(it.p) + 1);
+  const correctMetaId = sh ? sh.correctMetaId : String(q.correct || '');
+  return { metaId, correctMetaId, isCorrect: !!it.k, secs: Number(it.t) || 0 };
+}
+
+let _bmRcTimer = null;
+function bmRcScheduleRefresh() {
+  const fin = document.getElementById('bmFinished');
+  if (!fin || !fin.classList.contains('bm-fin-active')) return;
+  clearTimeout(_bmRcTimer);
+  _bmRcTimer = setTimeout(() => bmRenderReportCard(), 300);
+}
+window.bmRcViewPlayer = function(pid) {
+  B.rcView = pid;
+  bmRenderReportCard();
+  const rc = document.getElementById('bmReportCard');
+  if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
+window.bmGoogleQ = function(qid) {
+  const q = window.state && window.state.questionsMap && window.state.questionsMap[qid];
+  if (!q) return;
+  let txt = bmStripHtml(q.text || '').replace(/\s+/g, ' ');
+  if (txt.length > 280) txt = txt.slice(0, 280);
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(txt), '_blank', 'noopener');
+};
+
 function bmRenderReportCard() {
   const rc = document.getElementById('bmReportCard');
   if (!rc) return;
+  bmInjectRc2Styles();
 
   const es = window.state;
-  if (!es || !es.questionsMap || !B.battleQIds) { rc.style.display = 'none'; return; }
+  if (!es || !es.questionsMap || !B.battleQIds || !B.battleQIds.length) { rc.style.display = 'none'; return; }
 
-  const answers = B.battleAnswers || {};
-  const totalQ  = B.battleQIds.length;
-  let correct = 0, wrong = 0, unattempted = 0;
+  const fin = document.getElementById('bmFinished');
+  const scrollTop = fin ? fin.scrollTop : 0;
+  const openIds = Array.from(document.querySelectorAll('#bmRcList .bm-rci-opts.bm-rci-open'))
+    .map(e => e.id.replace('bm-rci-opts-', ''));
 
-  B.battleQIds.forEach(qid => {
-    const ans = answers[qid];
-    if (!ans) unattempted++;
-    else if (ans.isCorrect) correct++;
-    else wrong++;
-  });
+  const roster = bmRoster();
+  let viewId = B.rcView || B.myId;
+  if (!roster.some(r => r.id === viewId)) viewId = B.myId;
+  B.rcView = viewId;
+  const viewer = roster.find(r => r.id === viewId) || roster[0];
+  const viewData = viewer ? viewer.data : null;
+  const isMine = viewId === B.myId;
 
-  const accuracy = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
+  const totalQ = B.battleQIds.length;
+  const st = bmStatsFor(viewData);
+  const correct = st.c, wrong = st.w, unattempted = st.s, accuracy = st.acc;
 
   rc.style.display = 'block';
   // Sync language with main exam language if set
-  if (!window._bmRcLang && window.state && window.state.dualLang) window._bmRcLang = window.state.dualLang;
+  if (!window._bmRcLang && bmGetLang()) window._bmRcLang = bmGetLang();
+
+  const title = isMine ? '📋 YOUR REPORT CARD'
+    : `📋 ${esc(viewer ? viewer.name : 'PLAYER').toUpperCase()}'S ANSWERS`;
+  const waiting = !viewData && !isMine
+    ? '<div style="font-size:12px;color:#facc15;margin-bottom:8px;">⏳ Still playing — answers appear here as soon as they finish.</div>' : '';
+
+  const cmpRows = roster.map((r, i) => {
+    const s = bmStatsFor(r.data);
+    const medals = ['🥇','🥈','🥉'];
+    return `
+      <div class="bm-cmp-row ${r.id === viewId ? 'on' : ''}" onclick="bmRcViewPlayer('${r.id}')" title="See ${bmEscAttr(r.name)}'s answers">
+        <span>${medals[i] || '#' + (i + 1)}</span>
+        <span class="bm-cmp-name">${r.avatar} ${esc(r.name)}${r.isMe ? ' <span style="font-size:10px;opacity:.55;">(you)</span>' : ''}</span>
+        <span class="bm-cmp-num" style="color:#22c55e;">${r.data ? s.c : '–'}</span>
+        <span class="bm-cmp-num" style="color:#ef4444;">${r.data ? s.w : '–'}</span>
+        <span class="bm-cmp-num" style="color:#94a3b8;">${r.data ? s.s : '–'}</span>
+        <span class="bm-cmp-num">${r.data ? s.acc + '%' : '⏳'}</span>
+        <span class="bm-cmp-score">${r.score}</span>
+      </div>`;
+  }).join('');
+
   rc.innerHTML = `
     <div class="bm-rc-header" style="position:relative;">
       <button id="bmRcMinToggleBtn" onclick="bmRcMinimize()" title="Minimise Report Card">−</button>
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:4px;padding-right:40px;">
-        <div class="bm-rc-title">📋 YOUR REPORT CARD</div>
+        <div class="bm-rc-title">${title}</div>
         <button id="bmRcLangBtn" onclick="bmRcToggleLang()" title="Translate questions &amp; explanations" style="font-size:11px;font-weight:700;padding:5px 13px;border-radius:10px;border:1px solid rgba(99,102,241,.45);background:rgba(99,102,241,.1);color:#a5b4fc;cursor:pointer;transition:all .2s;white-space:nowrap;">🌐 Translate</button>
       </div>
+      ${isMine ? '' : `<div style="margin-bottom:8px;"><button class="bm-rc-back" onclick="bmRcViewPlayer('${B.myId}')">← Back to my answers</button></div>`}
+      ${waiting}
       <div class="bm-rc-stats">
         <div class="bm-rc-stat bm-rc-correct"><span class="bm-rc-stat-num">${correct}</span><span class="bm-rc-stat-lbl">Correct</span></div>
         <div class="bm-rc-stat bm-rc-wrong"><span class="bm-rc-stat-num">${wrong}</span><span class="bm-rc-stat-lbl">Wrong</span></div>
@@ -14705,8 +15085,16 @@ function bmRenderReportCard() {
         <div class="bm-rc-bar" style="background:linear-gradient(90deg,#22c55e,#3b82f6);width:${accuracy}%;"></div>
       </div>
     </div>
+    <div class="bm-rc-cmp">
+      <div class="bm-rc-cmp-title">👥 ALL PLAYERS — HOW EVERYONE DID</div>
+      <div class="bm-cmp-row bm-cmp-head"><span></span><span>PLAYER</span><span class="bm-cmp-num">✅</span><span class="bm-cmp-num">❌</span><span class="bm-cmp-num">⬜</span><span class="bm-cmp-num">ACC</span><span class="bm-cmp-score" style="color:inherit;">PTS</span></div>
+      ${cmpRows}
+      <div class="bm-cmp-hint">Tap a player to see which questions they got right and wrong.</div>
+    </div>
     <div class="bm-rc-list" id="bmRcList">
-      ${B.battleQIds.map((qid, i) => bmRenderRCItem(qid, i, answers[qid])).join('')}
+      ${B.battleQIds.map((qid, i) => bmRenderRCItem(qid, i,
+          isMine ? (B.battleAnswers || {})[qid] : bmAnsFromData(qid, viewData),
+          { roster, viewId })).join('')}
     </div>
   `;
   // Auto-apply translation if language already chosen
@@ -14720,10 +15108,14 @@ function bmRenderReportCard() {
       rcBtn.style.borderColor = 'rgba(99,102,241,.9)';
       rcBtn.style.color = '#818cf8';
     }
-    // Update pill badge stats
+    // Update pill badge stats (always MY stats)
     const pill = document.getElementById('bmRcPillBadge');
-    if (pill) pill.textContent = `✅${correct} ❌${wrong} ⬜${unattempted}`;
+    if (pill) { const ms = bmStatsFor(bmGetPlayerData(B.myId)); pill.textContent = `✅${ms.c} ❌${ms.w} ⬜${ms.s}`; }
   }, 50);
+
+  // keep the cards the player had open + scroll position across live refreshes
+  openIds.forEach(id => { try { window.bmToggleRCI(id); } catch (_) {} });
+  if (fin && scrollTop) fin.scrollTop = scrollTop;
 }
 
 // ── REPORT CARD MINIMIZE / EXPAND ─────────────────────────────────────────────
@@ -14764,12 +15156,13 @@ window.bmRcExpand = function() {
   }, 80);
 };
 
-function bmRenderRCItem(qid, idx, ans) {
+function bmRenderRCItem(qid, idx, ans, ctx) {
   const es = window.state;
   if (!es || !es.questionsMap) return '';
   const q  = es.questionsMap[qid];
   if (!q) return '';
   const sh = (es.shuffled && es.shuffled[qid]) || null;
+  ctx = ctx || { roster: [], viewId: B.myId };
 
   let statusClass = 'bm-rci-skip';
   let statusIcon  = '⬜';
@@ -14814,16 +15207,44 @@ function bmRenderRCItem(qid, idx, ans) {
     ? `<button class="bm-rci-exp-btn" onclick="bmShowRCExplanation(${qid})" title="See explanation">💡 Explanation</button>`
     : '';
 
+  // ── what every player did on THIS question ──
+  const roster = ctx.roster || [];
+  const peerChips = roster.map(r => {
+    const it = r.data && r.data.items && r.data.items['q' + qid];
+    const mark = !r.data ? '⏳' : (!it ? '⬜' : (it.k ? '✅' : '❌'));
+    return `<span class="bm-peer ${r.id === ctx.viewId ? 'bm-peer-on' : ''}" title="${bmEscAttr(r.name)}" onclick="bmRcViewPlayer('${r.id}')">${r.avatar} ${mark}</span>`;
+  }).join('');
+  const peerRows = roster.map(r => {
+    const it = r.data && r.data.items && r.data.items['q' + qid];
+    let cls = '', label;
+    if (!r.data)    label = '⏳ still playing';
+    else if (!it)   label = '⬜ Skipped / not answered';
+    else {
+      cls = it.k ? 'ok' : 'bad';
+      let chose = '';
+      if (Number.isInteger(it.p) && q.options && q.options[it.p] != null) {
+        let ot = bmStripHtml(q.options[it.p]);
+        if (ot.length > 70) ot = ot.slice(0, 70) + '…';
+        chose = ` · chose: <i>${esc(ot)}</i>`;
+      }
+      label = `${it.k ? '✅ Correct' : '❌ Wrong'} · ${Number(it.t || 0).toFixed(1)}s${chose}`;
+    }
+    return `<div class="bm-peerrow ${cls}">${r.avatar} <b>${esc(r.name)}</b>${r.isMe ? ' <span style="opacity:.55;font-size:10px;">(you)</span>' : ''} — ${label}</div>`;
+  }).join('');
+
   return `
     <div class="bm-rci ${statusClass}" id="bm-rci-${qid}">
       <div class="bm-rci-top">
         <span class="bm-rci-num">Q${idx+1}</span>
         <span class="bm-rci-status">${statusIcon} ${statusLabel}</span>
+        <button class="bm-rci-g-btn" onclick="event.stopPropagation();bmGoogleQ(${qid})" title="Search this question on Google"><span class="bm-g-ic">G</span>Google</button>
         <button class="bm-rci-toggle" onclick="bmToggleRCI(${qid})" aria-label="Expand">▾</button>
       </div>
       <div class="bm-rci-qtext">${q.text}</div>
+      ${peerChips ? `<div class="bm-rci-peers" translate="no">${peerChips}</div>` : ''}
       <div class="bm-rci-opts bm-rci-hidden" id="bm-rci-opts-${qid}">
         ${optHtml}
+        ${peerRows ? `<div class="bm-peerlist" translate="no"><div class="bm-peerlist-title">👥 EVERYONE'S ANSWER</div>${peerRows}</div>` : ''}
         <div class="bm-rci-actions">${expBtn}</div>
       </div>
     </div>
@@ -14873,8 +15294,8 @@ window.bmShowRCExplanation = function(qid) {
 
   // ── Translate explanation if a language is active ──
   const lang = window._bmRcLang || (window.state && window.state.dualLang) || '';
-  if (lang && window._tlFetch) {
-    const tlFetch = window._tlFetch;
+  if (lang && window.bmTlFetch) {
+    const tlFetch = window.bmTlFetch;
     const langNames = {
       hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu',mr:'Marathi',gu:'Gujarati',
       kn:'Kannada',ml:'Malayalam',ur:'Urdu',pa:'Punjabi',
@@ -14906,7 +15327,7 @@ window.bmShowRCExplanation = function(qid) {
 /* State for battle report language picker */
 window._bmRcLang = '';
 
-const _bmLangNames = {
+window._bmLangNames = {
   hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu',mr:'Marathi',gu:'Gujarati',
   kn:'Kannada',ml:'Malayalam',ur:'Urdu',pa:'Punjabi',
   fr:'French',de:'German',es:'Spanish',zh:'Chinese',ar:'Arabic',
@@ -14967,7 +15388,7 @@ window.bmRcToggleLang = function() {
 /* Translate all visible question texts and options in the report card */
 window.bmRcApplyTranslation = async function() {
   const lang = window._bmRcLang;
-  const tlFetch = window._tlFetch;
+  const tlFetch = window.bmTlFetch;
   if (!tlFetch) return;
 
   const es = window.state;
@@ -14978,7 +15399,7 @@ window.bmRcApplyTranslation = async function() {
 
   if (!lang) return;
 
-  const langLabel = _bmLangNames[lang] || lang.toUpperCase();
+  const langLabel = window._bmLangNames[lang] || lang.toUpperCase();
 
   // For each question card, inject translation below question text and each option
   const items = document.querySelectorAll('#bmRcList .bm-rci');
@@ -15029,12 +15450,12 @@ const _origBmToggleRCI = window.bmToggleRCI;
 window.bmToggleRCI = function(qid) {
   _origBmToggleRCI(qid);
   // After toggling, if lang is set, translate the newly-visible options
-  if (window._bmRcLang && window._tlFetch) {
+  if (window._bmRcLang && window.bmTlFetch) {
     const es = window.state;
     const q = es && es.questionsMap && es.questionsMap[qid];
     if (!q) return;
     const lang = window._bmRcLang;
-    const langLabel = _bmLangNames[lang] || lang.toUpperCase();
+    const langLabel = window._bmLangNames[lang] || lang.toUpperCase();
     const optsEl = document.getElementById('bm-rci-opts-' + qid);
     if (!optsEl || !optsEl.classList.contains('bm-rci-open')) return;
     const optEls = optsEl.querySelectorAll('.bm-rci-opt');
@@ -15042,7 +15463,7 @@ window.bmToggleRCI = function(qid) {
       if (optEl.querySelector('.bm-rc-tr')) return; // already translated
       const rawText = (optEl.textContent || '').replace(/[✓✗]$/, '').replace(/^\d+\.\s*/, '').trim();
       if (!rawText) return;
-      const tr = await window._tlFetch(rawText, lang);
+      const tr = await window.bmTlFetch(rawText, lang);
       if (tr) {
         const wrap = document.createElement('div');
         wrap.className = 'bm-rc-tr';
@@ -15058,9 +15479,10 @@ window.bmExitBattle = function() {
   if (B._pollInterval) { clearInterval(B._pollInterval); B._pollInterval = null; }
   if (B._timerInterval) { clearInterval(B._timerInterval); B._timerInterval = null; }
 
-  // Stop all Firebase listeners so the players listener (which still sees
-  // everyone as done:true) cannot keep firing and re-showing the result screen.
-  dbStopAll();
+  // Keep the room listeners alive (so the NEXT round in this same room starts and scores
+  // correctly); this flag alone stops the results screen from popping up again.
+  B.resultsDismissed = true;
+  const _ddp = document.getElementById('bmLangPicker'); if (_ddp) _ddp.classList.remove('open');
 
   document.getElementById('bmFinished').classList.remove('bm-fin-active');
   document.getElementById('bmQuestionOverlay').classList.remove('bm-active');
