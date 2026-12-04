@@ -16784,6 +16784,16 @@ function buildChatUI() {
         <span class="bm-vc-status" id="bmVcStatus">🟢 CONNECTED</span>
         <button class="bm-vc-leave-btn" onclick="vcLeave()">Leave Voice</button>
       </div>
+      <div id="bmVcNcRow">
+        <div class="nc-top"><span class="nc-lbl">🔇 Noise cancellation</span>
+          <div class="nc-seg" id="bmVcNcSeg">
+            <button type="button" data-nc="off" onclick="vcSetNC('off')">Off</button>
+            <button type="button" data-nc="standard" onclick="vcSetNC('standard')">Standard</button>
+            <button type="button" data-nc="strong" onclick="vcSetNC('strong')">Strong</button>
+          </div>
+        </div>
+        <div class="nc-hint" id="bmVcNcHint"></div>
+      </div>
       <div id="bmVoiceJoinArea">
         <div style="font-size:32px;">🎙️</div>
         <div style="font-size:13px;font-weight:800;color:rgba(200,220,255,.9);">Voice Chat</div>
@@ -17118,6 +17128,7 @@ async function vcJoin() {
     VC.myAnalyser.smoothingTimeConstant = 0.45;
     src.connect(VC.myAnalyser);
   } catch(e) {}
+  await vcSetupNC();   // noise-cancellation pipeline (sets VC.outStream)
 
   // Init PeerJS
   VC.peer = new Peer(undefined, {
@@ -17176,7 +17187,7 @@ async function vcJoin() {
 
   // Answer incoming voice calls
   VC.peer.on('call', (call) => {
-    call.answer(VC.myStream);
+    call.answer(VC.outStream || VC.myStream);
     const callerName   = (call.metadata && call.metadata.name)   || 'Player';
     const callerAvatar = (call.metadata && call.metadata.avatar) || '🎮';
     vcLinkCallStream(call, callerName, callerAvatar);
@@ -17190,7 +17201,7 @@ window.vcJoin = vcJoin;
 
 function vcCallPeer(remotePeerId, name, avatar) {
   if (!VC.peer || !VC.myStream) return;
-  const call = VC.peer.call(remotePeerId, VC.myStream, {
+  const call = VC.peer.call(remotePeerId, VC.outStream || VC.myStream, {
     metadata: { name: B.myName || 'Player', avatar: B.myAvatar || '🎮' }
   });
   if (call) vcLinkCallStream(call, name, avatar);
@@ -17234,7 +17245,107 @@ function vcLinkCallStream(call, name, avatar) {
   });
 }
 
+// ── NOISE CANCELLATION (voice) ───────────────────────────────────────────────
+// off      : browser noise suppression disabled
+// standard : browser noise suppression (+ echo cancel + auto gain)
+// strong   : standard + 90 Hz rumble filter + an adaptive noise gate that mutes background sound while you're not talking
+const NC_GATE_SRC = `
+class BmGate extends AudioWorkletProcessor {
+  constructor(){ super(); this.on=false; this.k=2.5; this.floor=0.004; this.g=1; this.hold=0; this.min=0.04;
+    this.port.onmessage=(e)=>{ Object.assign(this,e.data); }; }
+  process(ins, outs){
+    const i=ins[0], o=outs[0]; if(!i||!i[0]) return true;
+    const x=i[0]; let s=0; for(let n=0;n<x.length;n++) s+=x[n]*x[n];
+    const rms=Math.sqrt(s/x.length); let target=1;
+    if(this.on){
+      if(this.hold===0){ this.floor = rms<this.floor ? this.floor*0.9+rms*0.1 : this.floor+(rms-this.floor)*0.0006; }
+      else { this.floor += (rms-this.floor)*0.00003; }
+      this.floor=Math.min(Math.max(this.floor,0.0005),0.02);
+      const thr=Math.max(0.006,this.floor*this.k);
+      if(rms>thr) this.hold=Math.round(0.28*sampleRate/x.length);
+      if(this.hold>0){ this.hold--; target=1; } else target=this.min;
+    }
+    const g0=this.g, g1=g0+(target-g0)*(target>g0?0.4:0.05); this.g=g1;
+    for(let c=0;c<o.length;c++){ const src=i[c]||i[0], dst=o[c];
+      for(let n=0;n<dst.length;n++) dst[n]=src[n]*(g0+(g1-g0)*(n/dst.length)); }
+    return true;
+  }
+}
+registerProcessor('bm-gate', BmGate);`;
+
+VC.nc = { mode: 'standard', hp: null, gate: null, dest: null, src: null };
+VC.outStream = null;
+try { const m = localStorage.getItem('bm_vc_nc'); if (m === 'off' || m === 'standard' || m === 'strong') VC.nc.mode = m; } catch (_) {}
+
+async function vcSetupNC() {
+  VC.outStream = null;
+  const ctx = VC.myAudioCtx;
+  if (!ctx || !VC.myStream) { vcApplyNC(); return; }
+  try { if (ctx.state === 'suspended') await ctx.resume(); } catch (_) {}
+  try {
+    const src  = ctx.createMediaStreamSource(VC.myStream);
+    const hp   = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 10; hp.Q.value = 0.707;
+    const dest = ctx.createMediaStreamDestination();
+    let last = hp;
+    src.connect(hp);
+    let gate = null;
+    if (ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
+      try {
+        const url = URL.createObjectURL(new Blob([NC_GATE_SRC], { type: 'application/javascript' }));
+        await ctx.audioWorklet.addModule(url);
+        URL.revokeObjectURL(url);
+        gate = new AudioWorkletNode(ctx, 'bm-gate', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
+        hp.connect(gate); last = gate;
+      } catch (e) { console.warn('Noise gate unavailable, using browser suppression only:', e); gate = null; }
+    }
+    last.connect(dest);
+    // local speaking indicator now follows what other people actually hear
+    try {
+      const an = ctx.createAnalyser(); an.fftSize = 512; an.smoothingTimeConstant = 0.45;
+      last.connect(an); VC.myAnalyser = an;
+    } catch (_) {}
+    VC.nc.src = src; VC.nc.hp = hp; VC.nc.gate = gate; VC.nc.dest = dest;
+    VC.outStream = dest.stream;
+  } catch (e) { console.warn('Noise-cancel pipeline failed, sending raw mic:', e); VC.outStream = null; }
+  vcApplyNC();
+}
+
+async function vcApplyNC() {
+  const mode = VC.nc.mode;
+  // 1) browser-level processing on the real mic track
+  const track = VC.myStream && VC.myStream.getAudioTracks()[0];
+  if (track && track.applyConstraints) {
+    try { await track.applyConstraints({ noiseSuppression: mode !== 'off', echoCancellation: true, autoGainControl: true }); } catch (_) {}
+  }
+  // 2) rumble filter + noise gate (Strong only)
+  if (VC.nc.hp)   VC.nc.hp.frequency.value = (mode === 'strong') ? 90 : 10;
+  if (VC.nc.gate) VC.nc.gate.port.postMessage({ on: mode === 'strong' });
+  // 3) UI
+  document.querySelectorAll('#bmVcNcSeg button').forEach(b => b.classList.toggle('on', b.dataset.nc === mode));
+  const h = document.getElementById('bmVcNcHint');
+  if (h) {
+    h.textContent = mode === 'off' ? 'Raw microphone — background noise is not reduced.'
+      : mode === 'standard' ? 'Browser noise suppression + echo cancellation.'
+      : (VC.nc.gate ? 'Also mutes background sound whenever you are not talking.' : 'Strong gate not supported here — using browser suppression + rumble filter.');
+  }
+}
+
+function vcSetNC(mode) {
+  if (mode !== 'off' && mode !== 'standard' && mode !== 'strong') return;
+  VC.nc.mode = mode;
+  try { localStorage.setItem('bm_vc_nc', mode); } catch (_) {}
+  vcApplyNC();
+}
+window.vcSetNC = vcSetNC;
+
+function vcTeardownNC() {
+  try { VC.nc.src && VC.nc.src.disconnect(); VC.nc.hp && VC.nc.hp.disconnect(); VC.nc.gate && VC.nc.gate.disconnect(); } catch (_) {}
+  if (VC.outStream) { try { VC.outStream.getTracks().forEach(t => t.stop()); } catch (_) {} }
+  VC.outStream = null; VC.nc.src = VC.nc.hp = VC.nc.gate = VC.nc.dest = null;
+}
+
 function vcLeave() {
+  vcTeardownNC();
   VC.active = false;
   if (VC.rafId) { cancelAnimationFrame(VC.rafId); VC.rafId = null; }
   VC.peers.forEach(p => {
@@ -32889,6 +33000,19 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
 @media(max-width:480px){#bmCamFloat{width:132px;top:112px;right:8px}}
 </style>
 
+<style id="bmNcStyle">
+#bmVcNcRow{display:none;flex-direction:column;gap:5px;padding:8px 10px;border-radius:12px;flex-shrink:0;
+  background:var(--gp-tx-06,rgba(255,255,255,.06));border:1px solid var(--gp-tx-12,rgba(255,255,255,.12));color:var(--gp-text,#f1f5f9)}
+#bmVoiceControls.vc-active + #bmVcNcRow{display:flex}
+#bmVcNcRow .nc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#bmVcNcRow .nc-lbl{font-size:11px;font-weight:800}
+#bmVcNcRow .nc-seg{display:flex;border-radius:9px;overflow:hidden;border:1px solid var(--gp-tx-25,rgba(255,255,255,.25))}
+#bmVcNcRow .nc-seg button{padding:4px 9px;font-size:10.5px;font-weight:700;cursor:pointer;border:0;background:transparent;color:var(--gp-text,#f1f5f9);transition:background .15s}
+#bmVcNcRow .nc-seg button+button{border-left:1px solid var(--gp-tx-25,rgba(255,255,255,.25))}
+#bmVcNcRow .nc-seg button:hover{background:var(--gp-tx-12,rgba(255,255,255,.12))}
+#bmVcNcRow .nc-seg button.on{background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155));color:var(--gp-accent-fg,#fff)}
+#bmVcNcRow .nc-hint{font-size:10px;line-height:1.4;color:color-mix(in srgb,var(--gp-text,#f1f5f9) 64%,transparent)}
+</style>
 </body>
 
 
