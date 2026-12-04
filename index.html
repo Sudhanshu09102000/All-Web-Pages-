@@ -15854,7 +15854,7 @@ async function camJoin() {
   }
   try {
     CAM.myStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: CAM.facing, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 20, max: 24 } },
+      video: { facingMode: CAM.facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } },
       audio: false
     });
   } catch (e) {
@@ -15937,6 +15937,27 @@ function camConsider(pid, pdata) {
   camRender();
 }
 
+// Raise the outgoing video bitrate (browser default is low and looks blurry) and keep resolution over framerate.
+// Peer-to-peer mesh: every extra viewer costs upload, so the per-viewer cap shrinks as more people join.
+function camBoostAll() {
+  const n = CAM.peers.size;
+  const bps = n <= 2 ? 1500000 : n <= 4 ? 1000000 : 700000;
+  CAM.peers.forEach(p => {
+    try {
+      const pc = p.call && p.call.peerConnection;
+      const sender = pc && pc.getSenders().find(s => s.track && s.track.kind === 'video');
+      if (!sender || !sender.getParameters) return;
+      const prm = sender.getParameters();
+      if (!prm.encodings || !prm.encodings.length) prm.encodings = [{}];
+      prm.encodings[0].maxBitrate = bps;
+      prm.encodings[0].maxFramerate = 30;
+      prm.degradationPreference = 'maintain-resolution';
+      sender.setParameters(prm).catch(() => {});
+      if (sender.track && 'contentHint' in sender.track) sender.track.contentHint = 'detail';
+    } catch (_) {}
+  });
+}
+
 function camLink(call, pid, name, avatar) {
   const peerId = call.peer;
   CAM.peers.set(peerId, { pid, name, avatar, call, stream: null });
@@ -15945,6 +15966,7 @@ function camLink(call, pid, name, avatar) {
     if (!p) return;
     p.stream = stream;
     camRender();
+    camBoostAll(); setTimeout(camBoostAll, 1500);
   });
   call.on('close', () => camDropPeer(peerId));
   call.on('error', () => camDropPeer(peerId));
@@ -15953,7 +15975,7 @@ function camLink(call, pid, name, avatar) {
 function camDropPeer(peerId) {
   const p = CAM.peers.get(peerId);
   if (p) { try { p.call && p.call.close(); } catch (_) {} }
-  CAM.peers.delete(peerId);
+  CAM.peers.delete(peerId); setTimeout(camBoostAll, 0);
   const t = CAM.tiles.get(peerId);
   if (t) { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); CAM.tiles.delete(peerId); }
   camRender();
@@ -16016,7 +16038,7 @@ async function camFlip() {
   const next = CAM.facing === 'user' ? 'environment' : 'user';
   try {
     const ns = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: next, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 20, max: 24 } }, audio: false
+      video: { facingMode: next, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } }, audio: false
     });
     const nt = ns.getVideoTracks()[0];
     nt.enabled = CAM.camOn;
@@ -16027,7 +16049,7 @@ async function camFlip() {
     });
     CAM.myStream.getTracks().forEach(t => t.stop());
     CAM.myStream = ns;
-    CAM.facing = next;
+    CAM.facing = next; setTimeout(camBoostAll, 500);
     const t = CAM.tiles.get('me');
     if (t) { const v = t.querySelector('video'); if (v) { v.srcObject = ns; v.play().catch(() => {}); } }
     camRender();
@@ -33137,6 +33159,12 @@ html:not(#px):not(#py):not(#pz) .tow-hud .tow-t b{
   border:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;border-left:4px solid var(--c)!important;
   padding:2px 10px!important;border-radius:999px!important;opacity:1!important;text-shadow:none!important}
 html:not(#px):not(#py):not(#pz) .tow-hud .tow-t.r b{border-left:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;border-right:4px solid var(--c)!important}
+
+/* ═══ Real orientation: tile shape follows the sender's camera (portrait phone = tall tile), no cropping ═══ */
+html:not(#px):not(#py):not(#pz) .bm-cam-tile{aspect-ratio:var(--ar,4/3);max-height:min(72vh,460px);margin-inline:auto;width:100%}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile video{object-fit:contain!important;background:#000}
+.bm-cam-tile video:fullscreen{object-fit:contain!important;background:#000;width:100vw;height:100vh}
+.bm-cam-tile video:-webkit-full-screen{object-fit:contain!important;background:#000;width:100%;height:100%}
 
 /* ═══ PIN: pinned camera = 90 % of the area, everyone else = one thin equal-width strip ═══ */
 .bm-cam-tile .cam-pinb{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:7px;font-size:12px;cursor:pointer;
