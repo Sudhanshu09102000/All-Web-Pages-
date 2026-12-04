@@ -171,6 +171,9 @@ const PORTAL_DATA = [
           { name: "9. Sports", file: "General_Awareness/Static_GK/Sports" },
           { name: "10. International Organizations", file: "General_Awareness/Static_GK/International_Organizations" },
           { name: "11. National Organizations", file: "General_Awareness/Static_GK/National_Organizations" },
+          { name: "12. Government Schemes", file: "General_Awareness/Static_GK/Government_Schemes" },
+          { name: "13. Awards and Honours", file: "General_Awareness/Static_GK/Awards_and_Honours" },
+       
         ]
       }
     ]
