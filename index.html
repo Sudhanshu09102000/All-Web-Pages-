@@ -13998,6 +13998,7 @@ async function doLeave() {
   stopChat();
   vcLeave();  // ✅ also leave voice when leaving battle room
   ssLeave();  // ✅ also stop any screen share
+  camLeave(); // ✅ also stop the camera
   try { await B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`).remove(); } catch(_){}
   bmStopAnswers();
   B.active = false; B.roomCode = ''; B.players = {};
@@ -15804,6 +15805,348 @@ const SS = {
   pendingRequest: null, // { requesterId, requesterName } host sees this
 };
 
+
+// ── VIDEO CAM SYSTEM (PeerJS P2P video, same room as chat/voice) ─────────────
+// Each player who turns their camera on publishes `camPeerId` (+ `camOn`) under their player node.
+// To avoid two players calling each other at once, the peer with the lower id always places the call;
+// the other side answers with its own stream, so every call carries video both ways.
+const CAM = {
+  peer: null,
+  myPeerId: null,
+  myStream: null,
+  active: false,
+  camOn: true,
+  facing: 'user',
+  canFlip: false,
+  floating: false,
+  playersRef: null,
+  peers: new Map(),   // remote peerId -> { pid, name, avatar, call, stream }
+  meta: {},           // playerId -> { camOn }
+  tiles: new Map(),   // 'me' | remote peerId -> tile element (kept so <video> never restarts on re-render)
+};
+const CAM_ICE = [
+  { urls: 'stun:stun.l.google.com:19302' },
+  { urls: 'stun:stun1.l.google.com:19302' },
+  { urls: 'stun:global.stun.twilio.com:3478' }
+];
+
+function camEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function camJoinAreaHTML(errHtml) {
+  return `
+    <div style="font-size:32px;">📹</div>
+    <div class="bm-cam-ttl">Video Chat</div>
+    <div class="bm-cam-hint">See your opponents live while you battle.<br>Camera only (no sound) · peer-to-peer · only people in this room can see you.</div>
+    ${errHtml || ''}
+    <button class="bm-cam-join-btn" onclick="camJoin()">📹 Turn on camera</button>`;
+}
+
+async function camJoin() {
+  if (CAM.active) return;
+  if (!B.roomCode) { alert('Join a battle room first!'); return; }
+  const joinArea = document.getElementById('bmCamJoinArea');
+  if (joinArea) joinArea.innerHTML = '<div class="bm-cam-hint" style="padding:20px;">📹 Requesting camera…</div>';
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (joinArea) joinArea.innerHTML = camJoinAreaHTML('<div class="bm-cam-err">Camera needs a secure (https / localhost) page.</div>');
+    return;
+  }
+  try {
+    CAM.myStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: CAM.facing, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 20, max: 24 } },
+      audio: false
+    });
+  } catch (e) {
+    const msg = (e && e.name === 'NotAllowedError') ? 'Camera access denied — allow it in your browser settings.'
+              : (e && e.name === 'NotFoundError')   ? 'No camera found on this device.'
+              : 'Could not start the camera.';
+    if (joinArea) joinArea.innerHTML = camJoinAreaHTML(`<div class="bm-cam-err">${msg}</div>`);
+    return;
+  }
+  try {
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    CAM.canFlip = devs.filter(d => d.kind === 'videoinput').length > 1;
+  } catch (_) { CAM.canFlip = false; }
+
+  if (joinArea) joinArea.innerHTML = '<div class="bm-cam-hint" style="padding:20px;">⚡ Connecting to peers…</div>';
+
+  if (typeof Peer === 'undefined') {
+    camStopMedia();
+    if (joinArea) joinArea.innerHTML = camJoinAreaHTML('<div class="bm-cam-err">Video library is still loading — try again in a moment.</div>');
+    return;
+  }
+
+  CAM.peer = new Peer(undefined, { debug: 0, config: { iceServers: CAM_ICE } });
+
+  CAM.peer.on('open', async (id) => {
+    CAM.myPeerId = id;
+    CAM.active = true;
+    CAM.camOn = true;
+    CAM.meta = {};
+    if (B.db && B.roomCode) {
+      const meRef = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
+      try {
+        await meRef.child('camPeerId').set(id);
+        await meRef.child('camOn').set(true);
+        meRef.child('camPeerId').onDisconnect().remove();
+        meRef.child('camOn').onDisconnect().remove();
+      } catch (_) {}
+
+      CAM.playersRef = B.db.ref(`battle_rooms/${B.roomCode}/players`);
+      const handler = (snap) => camConsider(snap.key, snap.val());
+      const removed = (snap) => camDropPlayer(snap.key);
+      CAM.playersRef.on('child_added', handler);
+      CAM.playersRef.on('child_changed', handler);
+      CAM.playersRef.on('child_removed', removed);
+      CAM._handlers = { handler, removed };   // detach only OUR listeners later (never a bare .off(), it would also kill the battle's own)
+    }
+    const ja = document.getElementById('bmCamJoinArea');
+    const ctl = document.getElementById('bmCamControls');
+    if (ja) ja.style.display = 'none';
+    if (ctl) ctl.classList.add('cam-active');
+    camUpdateControls();
+    camRender();
+  });
+
+  // Someone with a higher peer id called us → answer with our own camera
+  CAM.peer.on('call', (call) => {
+    call.answer(CAM.myStream);
+    const md = call.metadata || {};
+    camLink(call, md.pid || call.peer, md.name || 'Player', md.avatar || '🎮');
+  });
+
+  CAM.peer.on('error', (err) => { console.warn('Cam PeerJS error:', err && err.type, err); });
+}
+window.camJoin = camJoin;
+
+function camConsider(pid, pdata) {
+  if (!CAM.active || !pid || pid === B.myId) return;
+  const theirs = pdata && pdata.camPeerId;
+  CAM.meta[pid] = { camOn: !(pdata && pdata.camOn === false) };
+
+  // Their camera id changed or was removed → drop the stale call
+  CAM.peers.forEach((p, peerId) => {
+    if (p.pid === pid && peerId !== theirs) camDropPeer(peerId);
+  });
+
+  if (theirs && !CAM.peers.has(theirs) && CAM.myPeerId && CAM.myPeerId < theirs && CAM.peer && CAM.myStream) {
+    const call = CAM.peer.call(theirs, CAM.myStream, { metadata: { pid: B.myId, name: B.myName || 'Player', avatar: B.myAvatar || '🎮' } });
+    if (call) camLink(call, pid, pdata.name || 'Player', pdata.avatar || '🎮');
+  }
+  camRender();
+}
+
+function camLink(call, pid, name, avatar) {
+  const peerId = call.peer;
+  CAM.peers.set(peerId, { pid, name, avatar, call, stream: null });
+  call.on('stream', (stream) => {
+    const p = CAM.peers.get(peerId);
+    if (!p) return;
+    p.stream = stream;
+    camRender();
+  });
+  call.on('close', () => camDropPeer(peerId));
+  call.on('error', () => camDropPeer(peerId));
+}
+
+function camDropPeer(peerId) {
+  const p = CAM.peers.get(peerId);
+  if (p) { try { p.call && p.call.close(); } catch (_) {} }
+  CAM.peers.delete(peerId);
+  const t = CAM.tiles.get(peerId);
+  if (t) { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); CAM.tiles.delete(peerId); }
+  camRender();
+}
+function camDropPlayer(pid) {
+  CAM.peers.forEach((p, peerId) => { if (p.pid === pid) camDropPeer(peerId); });
+  delete CAM.meta[pid];
+  camRender();
+}
+
+function camStopMedia() {
+  if (CAM.myStream) CAM.myStream.getTracks().forEach(t => t.stop());
+  CAM.myStream = null;
+}
+
+function camLeave() {
+  const wasActive = CAM.active || CAM.peer || CAM.myStream;
+  CAM.active = false;
+  if (CAM.playersRef && CAM._handlers) {
+    try {
+      CAM.playersRef.off('child_added', CAM._handlers.handler);
+      CAM.playersRef.off('child_changed', CAM._handlers.handler);
+      CAM.playersRef.off('child_removed', CAM._handlers.removed);
+    } catch (_) {}
+  }
+  CAM.playersRef = null; CAM._handlers = null;
+  CAM.peers.forEach(p => { try { p.call && p.call.close(); } catch (_) {} });
+  CAM.peers.clear();
+  camStopMedia();
+  try { CAM.peer && CAM.peer.destroy(); } catch (_) {}
+  CAM.peer = null; CAM.myPeerId = null; CAM.meta = {}; CAM.floating = false;
+  if (B.db && B.roomCode && B.myId) {
+    const meRef = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
+    meRef.child('camPeerId').remove().catch(() => {});
+    meRef.child('camOn').remove().catch(() => {});
+  }
+  CAM.tiles.forEach(t => { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); });
+  CAM.tiles.clear();
+  const ja = document.getElementById('bmCamJoinArea');
+  const ctl = document.getElementById('bmCamControls');
+  if (ctl) ctl.classList.remove('cam-active');
+  if (ja) { ja.style.display = ''; ja.innerHTML = camJoinAreaHTML(''); }
+  const fl = document.getElementById('bmCamFloat'); if (fl) fl.classList.remove('show');
+  if (wasActive) camRender();
+}
+window.camLeave = camLeave;
+
+function camToggle() {
+  if (!CAM.myStream) return;
+  CAM.camOn = !CAM.camOn;
+  CAM.myStream.getVideoTracks().forEach(t => t.enabled = CAM.camOn);
+  if (B.db && B.roomCode) B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}/camOn`).set(CAM.camOn).catch(() => {});
+  camUpdateControls();
+  camRender();
+}
+window.camToggle = camToggle;
+
+async function camFlip() {
+  if (!CAM.myStream || !CAM.canFlip) return;
+  const next = CAM.facing === 'user' ? 'environment' : 'user';
+  try {
+    const ns = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: next, width: { ideal: 480 }, height: { ideal: 360 }, frameRate: { ideal: 20, max: 24 } }, audio: false
+    });
+    const nt = ns.getVideoTracks()[0];
+    nt.enabled = CAM.camOn;
+    CAM.peers.forEach(p => {
+      const pc = p.call && p.call.peerConnection;
+      const sender = pc && pc.getSenders().find(s => s.track && s.track.kind === 'video');
+      if (sender) sender.replaceTrack(nt).catch(() => {});
+    });
+    CAM.myStream.getTracks().forEach(t => t.stop());
+    CAM.myStream = ns;
+    CAM.facing = next;
+    const t = CAM.tiles.get('me');
+    if (t) { const v = t.querySelector('video'); if (v) { v.srcObject = ns; v.play().catch(() => {}); } }
+    camRender();
+  } catch (_) { /* keep the current camera */ }
+}
+window.camFlip = camFlip;
+
+function camToggleFloat() {
+  CAM.floating = !CAM.floating;
+  camUpdateControls();
+  camRender();
+}
+window.camToggleFloat = camToggleFloat;
+
+function camUpdateControls() {
+  const tg = document.getElementById('bmCamToggleBtn');
+  if (tg) { tg.classList.toggle('cam-off', !CAM.camOn); tg.textContent = CAM.camOn ? '📹' : '🚫'; tg.title = CAM.camOn ? 'Turn camera off' : 'Turn camera on'; }
+  const fp = document.getElementById('bmCamFlipBtn');
+  if (fp) fp.style.display = CAM.canFlip ? '' : 'none';
+  const pin = document.getElementById('bmCamPinBtn');
+  if (pin) { pin.classList.toggle('cam-pin', CAM.floating); pin.title = CAM.floating ? 'Dock back into chat panel' : 'Float cameras over the battle'; }
+  const st = document.getElementById('bmCamStatus');
+  if (st) {
+    const n = Array.from(CAM.peers.values()).filter(p => p.stream).length;
+    st.textContent = CAM.camOn ? `🟢 LIVE · ${n} other${n === 1 ? '' : 's'}` : '⚫ CAMERA OFF';
+  }
+}
+
+function camMakeTile(key) {
+  const t = document.createElement('div');
+  t.className = 'bm-cam-tile' + (key === 'me' ? ' cam-me' : '');
+  t.innerHTML = `<video autoplay playsinline muted></video>
+    <div class="cam-off-cover"><span class="cam-av">🎮</span><small>camera off</small></div>
+    <div class="cam-name"></div>
+    <button class="cam-fs" title="Fullscreen" type="button">⛶</button>`;
+  t.querySelector('.cam-fs').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const v = t.querySelector('video');
+    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); }
+    else if (v.requestFullscreen) { v.requestFullscreen().catch(() => {}); }
+    else if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (_) {} }
+  });
+  return t;
+}
+
+function camRender() {
+  const grid  = document.getElementById('bmCamGrid');
+  const dock  = document.getElementById('bmCamFloatGrid');
+  const empty = document.getElementById('bmCamEmpty');
+  if (!grid) return;
+  camUpdateControls();
+
+  // Wanted tiles, in order: me first, then remotes that are streaming
+  const want = [];
+  if (CAM.active && CAM.myStream) want.push({ key: 'me', stream: CAM.myStream, name: (B.myName || 'You') + ' (you)', avatar: B.myAvatar || '🎮', on: CAM.camOn });
+  CAM.peers.forEach((p, peerId) => {
+    if (!p.stream) return;
+    const m = CAM.meta[p.pid];
+    want.push({ key: peerId, stream: p.stream, name: p.name, avatar: p.avatar, on: !m || m.camOn !== false });
+  });
+
+  const target = (CAM.floating && dock) ? dock : grid;
+  const keep = new Set(want.map(w => w.key));
+  CAM.tiles.forEach((t, k) => { if (!keep.has(k)) { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); CAM.tiles.delete(k); } });
+
+  want.forEach(w => {
+    let t = CAM.tiles.get(w.key);
+    if (!t) { t = camMakeTile(w.key); CAM.tiles.set(w.key, t); }
+    const v = t.querySelector('video');
+    if (v.srcObject !== w.stream) { v.srcObject = w.stream; }
+    t.querySelector('.cam-name').textContent = w.name;
+    t.querySelector('.cam-av').textContent = w.avatar;
+    t.classList.toggle('cam-isoff', !w.on);
+    if (t.parentNode !== target) target.appendChild(t);   // moving keeps the stream alive
+    if (v.paused) v.play().catch(() => {});
+  });
+  // keep order stable (me first)
+  want.forEach(w => { const t = CAM.tiles.get(w.key); if (t && t.parentNode === target) target.appendChild(t); });
+
+  if (empty) {
+    const onlyMe = want.length <= 1;
+    empty.classList.toggle('show', CAM.active && onlyMe);
+    empty.textContent = CAM.active && onlyMe ? '⏳ Waiting for other players to turn on their camera…' : '';
+  }
+
+  const fl = document.getElementById('bmCamFloat');
+  if (fl) fl.classList.toggle('show', !!(CAM.active && CAM.floating && want.length));
+}
+
+function camBuildFloat() {
+  if (document.getElementById('bmCamFloat')) return;
+  const fl = document.createElement('div');
+  fl.id = 'bmCamFloat';
+  fl.innerHTML = `
+    <div id="bmCamFloatHead"><span>📹 Cams</span>
+      <button type="button" title="Dock back into chat panel" onclick="camToggleFloat()">⤓</button>
+    </div>
+    <div id="bmCamFloatGrid"></div>`;
+  document.body.appendChild(fl);
+
+  // drag by the header (mouse + touch via pointer events)
+  const head = fl.querySelector('#bmCamFloatHead');
+  let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
+  head.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    drag = true; sx = e.clientX; sy = e.clientY;
+    const r = fl.getBoundingClientRect(); ox = r.left; oy = r.top;
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const nx = Math.max(0, Math.min(window.innerWidth  - fl.offsetWidth,  ox + e.clientX - sx));
+    const ny = Math.max(0, Math.min(window.innerHeight - 40,              oy + e.clientY - sy));
+    fl.style.left = nx + 'px'; fl.style.top = ny + 'px'; fl.style.right = 'auto';
+  });
+  const end = () => { drag = false; };
+  head.addEventListener('pointerup', end);
+  head.addEventListener('pointercancel', end);
+}
+
 function injectChatStyles() {
   if (document.getElementById('bm-chat-styles')) return;
   const s = document.createElement('style');
@@ -16425,6 +16768,7 @@ function buildChatUI() {
       <button class="bm-tab-btn active" id="bmTabChat" onclick="switchChatTab('chat')">💬 Chat</button>
       <button class="bm-tab-btn" id="bmTabVoice" onclick="switchChatTab('voice')">🎤 Voice</button>
       <button class="bm-tab-btn" id="bmTabScreen" onclick="switchChatTab('screen')">📺 Screen</button>
+      <button class="bm-tab-btn" id="bmTabCam" onclick="switchChatTab('cam')">📹 Video</button>
     </div>
 
     <!-- Chat Tab -->
@@ -16479,12 +16823,32 @@ function buildChatUI() {
       <div id="bmSsActions"></div>
     </div>
 
+    <!-- Video (camera) Tab -->
+    <div id="bmCamBody">
+      <div id="bmCamJoinArea">
+        <div style="font-size:32px;">📹</div>
+        <div class="bm-cam-ttl">Video Chat</div>
+        <div class="bm-cam-hint">See your opponents live while you battle.<br>Camera only (no sound) · peer-to-peer · only people in this room can see you.</div>
+        <button class="bm-cam-join-btn" onclick="camJoin()">📹 Turn on camera</button>
+      </div>
+      <div id="bmCamControls">
+        <button class="bm-cam-ctrl" id="bmCamToggleBtn" title="Turn camera off" onclick="camToggle()">📹</button>
+        <button class="bm-cam-ctrl" id="bmCamFlipBtn" title="Switch camera" onclick="camFlip()" style="display:none">🔄</button>
+        <button class="bm-cam-ctrl" id="bmCamPinBtn" title="Float cameras over the battle" onclick="camToggleFloat()">📌</button>
+        <span class="bm-cam-status" id="bmCamStatus">🟢 LIVE</span>
+        <button class="bm-cam-leave" onclick="camLeave()">Stop</button>
+      </div>
+      <div id="bmCamEmpty"></div>
+      <div id="bmCamGrid"></div>
+    </div>
+
     <div id="bmChatFooter">
       <input id="bmChatInput" type="text" maxlength="200" placeholder="Type a message…" autocomplete="off" />
       <button id="bmChatSendBtn" title="Send">➤</button>
     </div>
   `;
   document.body.appendChild(panel);
+  camBuildFloat();
 
   // ── Fullscreen overlay for screen share ──────────────────────────────────────
   if (!document.getElementById('bmSsFullscreenOverlay')) {
@@ -16552,6 +16916,8 @@ function switchChatTab(tab) {
   const chatBody   = document.getElementById('bmChatBody');
   const voiceBody  = document.getElementById('bmVoiceBody');
   const screenBody = document.getElementById('bmScreenBody');
+  const camBody    = document.getElementById('bmCamBody');
+  const tabCam     = document.getElementById('bmTabCam');
   const footer     = document.getElementById('bmChatFooter');
   const tabChat    = document.getElementById('bmTabChat');
   const tabVoice   = document.getElementById('bmTabVoice');
@@ -16562,8 +16928,9 @@ function switchChatTab(tab) {
   chatBody.style.display   = 'none';
   voiceBody.style.display  = 'none';
   if (screenBody) screenBody.style.display = 'none';
+  if (camBody) camBody.style.display = 'none';
   footer.style.display     = 'none';
-  [tabChat, tabVoice, tabScreen].forEach(t => t && t.classList.remove('active'));
+  [tabChat, tabVoice, tabScreen, tabCam].forEach(t => t && t.classList.remove('active'));
 
   if (tab === 'chat') {
     chatBody.style.display  = '';
@@ -16577,6 +16944,10 @@ function switchChatTab(tab) {
     if (screenBody) screenBody.style.display = 'flex';
     if (tabScreen) tabScreen.classList.add('active');
     ssRenderUI();
+  } else if (tab === 'cam') {
+    if (camBody) camBody.style.display = 'flex';
+    if (tabCam) tabCam.classList.add('active');
+    camRender();
   }
 }
 window.switchChatTab = switchChatTab;
@@ -32366,6 +32737,158 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
+<style id="bmThemeFix">
+/* ═══ BATTLE UI → follows the Control Panel colours (Background / Box / Text / Accent / Border) ═══
+   The finish dialog, language menu, waiting/score cards, live leaderboard, battle lobby and the chat/voice/video panel
+   used hard-coded dark colours. Everything below re-points them at the same --gp-* variables every other box uses.
+   Light Mode sets those variables to white/black, so it keeps working too. */
+html:not(#px) :is(#bmFinishConfirm .bm-fc-card,#bmLangPicker,#bmWaitMyScore,.bm-wait-row),
+html:not(#px):not(.lite-mode) :is(#bmOverlay .bm-modal,#bmChatPanel,#bmCamFloat){
+  background-color:var(--gp-box1,#0f172a)!important;
+  background-image:linear-gradient(135deg,var(--gp-box1-tint,rgba(15,23,42,.97)),var(--gp-box2-tint,rgba(15,23,42,.97))),var(--gp-box-img,none)!important;
+  background-size:cover,cover!important;background-position:center,center!important;background-repeat:no-repeat,no-repeat!important;
+  border-color:var(--gp-boxb,rgba(255,255,255,.25))!important;color:var(--gp-text,#f1f5f9)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* — Finish Battle? dialog — */
+html:not(#px) #bmFinishConfirm{background:rgba(0,0,0,.5)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(#px) #bmFinishConfirm .bm-fc-card{border:1px solid var(--gp-boxb)!important;box-shadow:0 0 0 1px var(--gp-glow-10,transparent),0 24px 56px rgba(0,0,0,.45)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-card::before{background:radial-gradient(circle,var(--gp-glow-22,rgba(111,140,255,.2)) 0%,transparent 70%)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-title{color:var(--gp-text)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-sub,html:not(#px) #bmFinishConfirm .bm-fc-stat-lbl{color:color-mix(in srgb,var(--gp-text) 68%,transparent)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-stat{background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-12)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-stat:nth-child(1) .bm-fc-stat-val{color:color-mix(in srgb,#22c55e 62%,var(--gp-text))!important}
+html:not(#px) #bmFinishConfirm .bm-fc-stat:nth-child(2) .bm-fc-stat-val{color:color-mix(in srgb,#f59e0b 62%,var(--gp-text))!important}
+html:not(#px) #bmFinishConfirm .bm-fc-stat:nth-child(3) .bm-fc-stat-val{color:var(--gp-glow,#6f8cff)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-cancel{background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-25)!important;color:var(--gp-text)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-cancel:hover{background:var(--gp-tx-12)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-confirm{background:linear-gradient(135deg,var(--gp-accent2),var(--gp-boxb))!important;border:1px solid var(--gp-tx-25)!important;color:var(--gp-accent-fg)!important;box-shadow:0 0 18px var(--gp-glow-22,transparent)!important}
+html:not(#px) #bmFinishConfirm .bm-fc-confirm:hover{filter:brightness(1.1)}
+
+/* — Language picker (top-bar "Hindi / Lang" menu) — */
+html:not(#px) #bmLangPicker{box-shadow:0 18px 40px rgba(0,0,0,.4)!important}
+html:not(#px) #bmLangPicker .bm-lp-item{color:var(--gp-text)!important}
+html:not(#px) #bmLangPicker .bm-lp-item:hover{background:var(--gp-tx-12)!important}
+html:not(#px) #bmLangPicker .bm-lp-item.on{background:var(--gp-glow-22,rgba(111,140,255,.22))!important;color:var(--gp-text)!important;box-shadow:inset 3px 0 0 var(--gp-glow,#6f8cff)}
+
+/* — "You finished!" waiting screen + score card + live rows — */
+html:not(#px) #bmWaiting{background-color:var(--gp-bg1,#0d1117)!important;background-image:linear-gradient(160deg,var(--gp-bg1-tint),var(--gp-bg2-tint)),var(--gp-bg-img)!important;background-size:cover,cover!important;background-position:center,center!important;color:var(--gp-text)!important;backdrop-filter:none!important}
+html:not(#px) #bmWaiting .bm-wait-title{color:var(--gp-text)!important}
+html:not(#px) #bmWaiting .bm-wait-sub,html:not(#px) #bmWaitMyScore .wms-label,html:not(#px) #bmWaitMyScore .wms-rank,html:not(#px) .bm-wait-rank{color:color-mix(in srgb,var(--gp-text) 66%,transparent)!important}
+html:not(#px) #bmWaitMyScore .wms-score{color:var(--gp-glow,#6f8cff)!important}
+html:not(#px) .bm-wait-row{border:1px solid var(--gp-tx-12)!important}
+html:not(#px) .bm-wait-row.bm-wait-me{border-color:var(--gp-glow,#6f8cff)!important;background-image:linear-gradient(var(--gp-glow-10),var(--gp-glow-10)),linear-gradient(135deg,var(--gp-box1-tint),var(--gp-box2-tint))!important}
+html:not(#px) .bm-wait-name{color:var(--gp-text)!important}
+html:not(#px) .bm-wait-score{color:var(--gp-glow,#6f8cff)!important}
+
+/* — Live leaderboard bar — */
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-head{color:var(--gp-glow,#6f8cff)!important}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-toggle{color:var(--gp-text)!important;background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-25)!important}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-row{color:var(--gp-text)}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-row.me{background:var(--gp-glow-10)!important}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-rank{color:color-mix(in srgb,var(--gp-text) 60%,transparent)!important}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-track{background:var(--gp-tx-12)!important}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-fill{background:linear-gradient(90deg,var(--gp-accent2),var(--gp-glow,#6f8cff))!important}
+html:not(#px):not(.lite-mode) #bmScoreboard .bm-sb-score{color:var(--gp-glow,#6f8cff)!important}
+
+/* — Battle lobby (create / join room) — */
+html:not(#px):not(.lite-mode) #bmOverlay{background:rgba(0,0,0,.55)!important;backdrop-filter:none!important}
+html:not(#px):not(.lite-mode) #bmOverlay .bm-modal{box-shadow:0 0 40px var(--gp-glow-22,transparent),0 24px 60px rgba(0,0,0,.45)!important;border:1px solid var(--gp-boxb)!important}
+html:not(#px):not(.lite-mode) #bmOverlay .bm-logo{background:linear-gradient(90deg,var(--gp-accent2),var(--gp-glow,#6f8cff))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html:not(#px):not(.lite-mode) #bmOverlay .bm-big-code{background:linear-gradient(90deg,var(--gp-accent2),var(--gp-glow,#6f8cff))!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html:not(#px):not(.lite-mode) #bmOverlay :is(.bm-label,.bm-hint){color:color-mix(in srgb,var(--gp-text) 66%,transparent)!important}
+html:not(#px):not(.lite-mode) #bmOverlay :is(.bm-input,.bm-x,.bm-player-row,.bm-code-box){background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-25)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) #bmOverlay .bm-input:focus{border-color:var(--gp-glow,#6f8cff)!important;box-shadow:0 0 0 3px var(--gp-glow-22,transparent)!important}
+html:not(#px):not(.lite-mode) #bmOverlay :is(.bm-blue,.bm-purple){background:linear-gradient(135deg,var(--gp-accent2),var(--gp-boxb))!important;color:var(--gp-accent-fg)!important}
+html:not(#px):not(.lite-mode) #bmOverlay :is(.bm-info,.bm-tag-you){background:var(--gp-glow-10)!important;border-color:var(--gp-glow-40)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) #bmOverlay .bm-player-name{color:var(--gp-text)!important}
+
+/* — Chat / Voice / Screen / Video panel — */
+html:not(#px):not(.lite-mode) #bmChatPanel{box-shadow:0 0 24px var(--gp-glow-22,transparent),0 14px 40px rgba(0,0,0,.4)!important}
+html:not(#px):not(.lite-mode) #bmChatHeader{background:var(--gp-tx-06)!important;border-bottom:1px solid var(--gp-tx-12)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) #bmChatHeader .bm-ch-title{color:var(--gp-text)!important;-webkit-text-fill-color:var(--gp-text)!important;background:none!important}
+html:not(#px):not(.lite-mode) #bmChatHeader .bm-ch-live,html:not(#px):not(.lite-mode) .bm-msg-time,html:not(#px):not(.lite-mode) .bm-vc-sub,html:not(#px):not(.lite-mode) .bm-vc-join-hint,html:not(#px):not(.lite-mode) .bm-chat-empty{color:color-mix(in srgb,var(--gp-text) 62%,transparent)!important}
+html:not(#px):not(.lite-mode) .bm-ch-btn{background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-25)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) .bm-ch-btn:hover{background:var(--gp-tx-12)!important}
+html:not(#px):not(.lite-mode) #bmChatTabBar{background:var(--gp-tx-06)!important;border-bottom:1px solid var(--gp-tx-12)!important}
+html:not(#px):not(.lite-mode) .bm-tab-btn{color:color-mix(in srgb,var(--gp-text) 62%,transparent)!important}
+html:not(#px):not(.lite-mode) .bm-tab-btn:hover:not(.active){color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) .bm-tab-btn.active{color:var(--gp-text)!important;border-bottom-color:var(--gp-glow,#6f8cff)!important;background:var(--gp-glow-10)!important}
+html:not(#px):not(.lite-mode) .bm-msg-bubble{background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-12)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) .bm-msg-me .bm-msg-bubble{background:var(--gp-glow-22,rgba(111,140,255,.22))!important;border-color:var(--gp-glow-40)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) :is(.bm-msg-name,.bm-msg-me .bm-msg-name){color:var(--gp-glow,#6f8cff)!important}
+html:not(#px):not(.lite-mode) .bm-msg-system{background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-12)!important;color:color-mix(in srgb,var(--gp-text) 70%,transparent)!important}
+html:not(#px):not(.lite-mode) #bmChatFooter{background:var(--gp-tx-06)!important;border-top:1px solid var(--gp-tx-12)!important}
+html:not(#px):not(.lite-mode) #bmChatInput{background:var(--gp-box1)!important;border:1px solid var(--gp-tx-25)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) #bmChatInput::placeholder{color:color-mix(in srgb,var(--gp-text) 45%,transparent)!important}
+html:not(#px):not(.lite-mode) #bmChatInput:focus{border-color:var(--gp-glow,#6f8cff)!important;box-shadow:0 0 0 2px var(--gp-glow-22,transparent)!important}
+html:not(#px):not(.lite-mode) #bmChatSendBtn,html:not(#px):not(.lite-mode) :is(.bm-vc-join-btn,.bm-cam-join-btn){background:linear-gradient(135deg,var(--gp-accent2),var(--gp-boxb))!important;border:1px solid var(--gp-tx-25)!important;color:var(--gp-accent-fg)!important}
+html:not(#px):not(.lite-mode) :is(.bm-vc-card,.bm-vc-mute-btn,#bmSsStatus){background:var(--gp-tx-06)!important;border:1px solid var(--gp-tx-12)!important;color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) .bm-vc-av{background:var(--gp-tx-06)!important}
+html:not(#px):not(.lite-mode) #bmVoiceControls{border-bottom:1px solid var(--gp-tx-12)!important}
+html:not(#px):not(.lite-mode) .bm-vc-status{color:var(--gp-text)!important}
+html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
+
+/* mobile: keep themed (the older phone rule forced a dark fill) */
+@media (max-width:900px){
+  html:not(#px):not(.lite-mode) #bmChatPanel{background-color:var(--gp-box1,#0c101c)!important}
+  html:not(#px) #bmWaiting{background-color:var(--gp-bg1,#0c101c)!important}
+}
+
+/* ═══ 📹 VIDEO TAB + FLOATING CAMS (themed) ═══ */
+#bmCamBody{display:none;flex-direction:column;padding:12px;gap:10px;min-height:200px;max-height:440px;overflow-y:auto;flex:1}
+#bmCamBody::-webkit-scrollbar{width:4px}
+#bmCamBody::-webkit-scrollbar-thumb{background:var(--gp-glow-40,rgba(111,140,255,.4));border-radius:99px}
+#bmCamJoinArea{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px;text-align:center}
+#bmCamJoinArea .bm-cam-ttl{font-size:13px;font-weight:800;color:var(--gp-text,#f1f5f9)}
+#bmCamJoinArea .bm-cam-hint{font-size:11px;line-height:1.5;color:color-mix(in srgb,var(--gp-text,#f1f5f9) 62%,transparent)}
+.bm-cam-join-btn{padding:10px 24px;border-radius:14px;font-size:13px;font-weight:800;cursor:pointer;letter-spacing:.3px;transition:transform .15s,filter .15s}
+.bm-cam-join-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.bm-cam-join-btn:active{transform:scale(.96)}
+.bm-cam-err{font-size:11px;font-weight:700;color:#ef4444}
+#bmCamControls{display:none;align-items:center;gap:7px;padding:2px 2px 8px;border-bottom:1px solid var(--gp-tx-12,rgba(255,255,255,.12));flex-shrink:0}
+#bmCamControls.cam-active{display:flex}
+.bm-cam-ctrl{width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+  background:var(--gp-tx-06,rgba(255,255,255,.06));border:1.5px solid var(--gp-tx-25,rgba(255,255,255,.25));color:var(--gp-text,#f1f5f9);transition:all .15s}
+.bm-cam-ctrl:hover{background:var(--gp-tx-12,rgba(255,255,255,.12))}
+.bm-cam-ctrl.cam-off{border-color:#ef4444;color:#ef4444;background:rgba(239,68,68,.12)}
+.bm-cam-ctrl.cam-pin{border-color:var(--gp-glow,#6f8cff);background:var(--gp-glow-10,rgba(111,140,255,.12))}
+.bm-cam-status{flex:1;min-width:0;font-size:10px;font-weight:700;letter-spacing:.4px;color:var(--gp-text,#f1f5f9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bm-cam-leave{font-size:10px;padding:5px 9px;border-radius:8px;cursor:pointer;font-weight:700;border:1px solid #ef4444;background:rgba(239,68,68,.1);color:#ef4444}
+.bm-cam-leave:hover{background:rgba(239,68,68,.22)}
+#bmCamGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bmCamGrid:empty{display:none}
+#bmCamEmpty{display:none;text-align:center;font-size:11px;padding:10px;border-radius:12px;background:var(--gp-tx-06,rgba(255,255,255,.06));border:1px dashed var(--gp-tx-25,rgba(255,255,255,.25));color:color-mix(in srgb,var(--gp-text,#f1f5f9) 66%,transparent)}
+#bmCamEmpty.show{display:block}
+.bm-cam-tile{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#000;border:1.5px solid var(--gp-boxb,rgba(255,255,255,.25))}
+.bm-cam-tile.cam-me{border-color:var(--gp-glow,#6f8cff)}
+.bm-cam-tile video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.bm-cam-tile.cam-me video{transform:scaleX(-1)}
+.bm-cam-tile .cam-off-cover{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;font-size:30px;
+  background:var(--gp-box2,#111827);color:var(--gp-text,#f1f5f9)}
+.bm-cam-tile .cam-off-cover small{font-size:10px;opacity:.7}
+.bm-cam-tile.cam-isoff .cam-off-cover{display:flex}
+.bm-cam-tile .cam-name{position:absolute;left:6px;bottom:6px;max-width:calc(100% - 44px);padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(0,0,0,.62);color:#fff}
+.bm-cam-tile .cam-fs{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.6);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.bm-cam-tile:hover .cam-fs,.bm-cam-tile:focus-within .cam-fs{opacity:1}
+@media (hover:none){.bm-cam-tile .cam-fs{opacity:1}}
+#bmChatPanel.bm-chat-mini #bmCamBody{display:none!important}
+
+/* floating dock (visible while the chat panel is closed, so you can see each other mid-battle) */
+#bmCamFloat{display:none;position:fixed;top:128px;right:12px;z-index:100010;width:178px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);touch-action:none}
+#bmCamFloat.show{display:block}
+#bmCamFloatHead{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;cursor:grab;user-select:none;font-size:11px;font-weight:800;
+  background:var(--gp-tx-06,rgba(255,255,255,.06));border-bottom:1px solid var(--gp-tx-12,rgba(255,255,255,.12));color:var(--gp-text,#f1f5f9)}
+#bmCamFloatHead:active{cursor:grabbing}
+#bmCamFloatHead span{flex:1}
+#bmCamFloatHead button{width:22px;height:22px;border-radius:7px;cursor:pointer;font-size:11px;line-height:1;display:flex;align-items:center;justify-content:center;
+  background:var(--gp-tx-06,rgba(255,255,255,.06));border:1px solid var(--gp-tx-25,rgba(255,255,255,.25));color:var(--gp-text,#f1f5f9)}
+#bmCamFloatGrid{display:flex;flex-direction:column;gap:6px;padding:6px}
+#bmCamFloat .bm-cam-tile{border-radius:10px}
+@media(max-width:480px){#bmCamFloat{width:132px;top:112px;right:8px}}
+</style>
+
 </body>
 
 
