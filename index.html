@@ -16113,7 +16113,14 @@ function camRender() {
   }
 
   const fl = document.getElementById('bmCamFloat');
-  if (fl) fl.classList.toggle('show', !!(CAM.active && CAM.floating && want.length));
+  if (fl) {
+    fl.classList.toggle('show', !!(CAM.active && CAM.floating && want.length));
+    // lay tiles out in a grid: 1 → 1 column, 2–4 → 2 columns, 5+ → 3 columns
+    const n = want.length, cols = n <= 1 ? 1 : n <= 4 ? 2 : 3;
+    if (dock) dock.style.setProperty('--cols', cols);
+    // unless the user has resized it themselves, make the box wide enough for the columns
+    if (!CAM.userSized) fl.style.width = Math.min(window.innerWidth - 12, cols === 1 ? 178 : cols * 150 + 12) + 'px';
+  }
 }
 
 function camBuildFloat() {
@@ -16130,7 +16137,7 @@ function camBuildFloat() {
     <div class="bm-rz rz-nw" data-dir="nw"></div><div class="bm-rz rz-ne" data-dir="ne"></div>
     <div class="bm-rz rz-sw" data-dir="sw"></div><div class="bm-rz rz-se" data-dir="se" id="bmCamResize" title="Drag any edge or corner to resize · double-click to reset"></div>`;
   document.body.appendChild(fl);
-  try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 720) fl.style.width = w + 'px'; } catch (_) {}
+  try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 720) { fl.style.width = w + 'px'; CAM.userSized = true; } } catch (_) {}
 
   // drag by the header (mouse + touch via pointer events)
   const head = fl.querySelector('#bmCamFloatHead');
@@ -16185,10 +16192,10 @@ function camBuildFloat() {
       fl.style.left = Math.max(0, anchorR ? rz.r - nw : rz.l) + 'px';
       fl.style.top  = Math.max(0, anchorB ? rz.b - nh : rz.t) + 'px';
     });
-    const done = () => { if (!rz) return; rz = null; try { localStorage.setItem('bm_cam_w', parseInt(fl.style.width, 10)); } catch (_) {} };
+    const done = () => { if (!rz) return; rz = null; CAM.userSized = true; try { localStorage.setItem('bm_cam_w', parseInt(fl.style.width, 10)); } catch (_) {} };
     h.addEventListener('pointerup', done);
     h.addEventListener('pointercancel', done);
-    h.addEventListener('dblclick', () => { fl.style.width = ''; try { localStorage.removeItem('bm_cam_w'); } catch (_) {} });
+    h.addEventListener('dblclick', () => { CAM.userSized = false; camRender(); try { localStorage.removeItem('bm_cam_w'); } catch (_) {} });
   });
 }
 
@@ -33060,6 +33067,7 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
 </style>
 <style id="bmCamResizeStyle">
 #bmCamFloat{max-width:calc(100vw - 8px)}
+#bmCamFloat #bmCamFloatGrid{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:6px;padding:6px}
 #bmCamFloat .bm-rz{position:absolute;z-index:4;touch-action:none}
 #bmCamFloat .rz-n{top:0;left:14px;right:14px;height:7px;cursor:ns-resize}
 #bmCamFloat .rz-s{bottom:0;left:14px;right:14px;height:7px;cursor:ns-resize}
