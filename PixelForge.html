@@ -871,6 +871,75 @@ html.dtx #dtx{display:grid}html.dtx body>*:not(#dtx){display:none!important}
 @media(max-width:1100px){.fw .abt{grid-template-columns:1fr auto}.fw .abt-chips{grid-column:1/-1;order:3;justify-content:flex-start}}
 @media(max-width:900px){.fw{padding:0 14px 24px}}
 @media(max-width:640px){.fw .abt{grid-template-columns:1fr}.fw .abt-chips{order:0}}
+
+/* ===== Device room: private messages (only with the other person's permission) ===== */
+.mg{gap:12px}.mg .rm-lead{margin:0}
+.mg-p{display:grid;gap:12px;padding:14px;border-radius:22px;border:1px solid var(--bd);background:linear-gradient(155deg,var(--glow),transparent 72%),var(--in);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);animation:rmFade .4s cubic-bezier(.2,.9,.25,1) both}
+.mg-p.ask{border-color:var(--a);box-shadow:0 0 0 3px var(--glow),inset 0 1px 0 rgba(255,255,255,.1)}
+.mg-ph{display:flex;align-items:center;gap:12px;min-width:0}
+.mg-ph .rm-pn{min-width:0;flex:1}
+.mg-ph .rm-pn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 14.5px Manrope,Inter,sans-serif}
+.mg-ph .rm-pn span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.mg-ch,.mg-a{display:flex;flex-wrap:wrap;gap:8px}
+.mg-all{width:100%}
+#mg{position:fixed;inset:0;z-index:97;display:none;place-items:center;padding:16px;background:radial-gradient(70% 55% at 50% 0%,rgba(109,94,252,.28),transparent 70%),rgba(3,4,10,.66);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+#mg.on{display:grid}
+.mg-sh{width:min(480px,100%);height:min(700px,calc(100dvh - 32px));display:flex;flex-direction:column;border-radius:30px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);overflow:hidden;box-shadow:0 60px 140px -30px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.09);animation:rmIn .4s cubic-bezier(.2,.9,.25,1)}
+@supports(background:color-mix(in srgb,red,blue)){.mg-sh{background:linear-gradient(180deg,color-mix(in srgb,var(--a) 11%,var(--bg)),var(--bg) 220px)}}
+.mg-hd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;border-bottom:1px solid var(--bd)}
+.mg-hn{flex:1;min-width:0}.mg-hn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 16.5px/1.2 Manrope,Inter,sans-serif;letter-spacing:-.025em}
+.mg-hn span{display:block;margin-top:3px;font-size:12px;color:var(--mut)}
+.mg-ib{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:13px;border:1px solid var(--bd);background:var(--in);color:var(--mut);cursor:pointer;transition:color .15s,background .15s,transform .15s}
+.mg-ib:hover{color:var(--tx);background:var(--bd)}.mg-ib:active{transform:scale(.94)}
+.mg-log{flex:1;min-height:0;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:6px;overscroll-behavior:contain;scrollbar-width:thin;background:radial-gradient(60% 40% at 85% 0%,var(--glow),transparent 70%)}
+.mg-b{position:relative;max-width:82%;padding:9px 13px 6px;border-radius:20px;font:500 14.5px/1.45 Inter,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer;-webkit-user-select:text;user-select:text}
+.mg-b.in{animation:mgPop .38s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes mgPop{from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:none}}
+.mg-b a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.mg-b.me{align-self:flex-end;color:#fff;background:linear-gradient(135deg,var(--a),#7c6cff 55%,var(--b));border-bottom-right-radius:7px;box-shadow:0 12px 26px -12px var(--glow)}
+.mg-b.th{align-self:flex-start;background:var(--in);border:1px solid var(--bd);border-bottom-left-radius:7px}
+.mg-b small{display:flex;justify-content:flex-end;align-items:center;gap:5px;margin-top:2px;font:600 10.5px Inter,sans-serif;opacity:.72}
+.mg-b.me .mg-tk.ok{opacity:1;color:#d7fbff}
+.mg-b.bad{background:linear-gradient(135deg,#e5484d,#f06a6e)}.mg-b.bad small{opacity:1}
+.mg-tk{display:inline-flex}
+.mg-sys{align-self:center;max-width:92%;text-align:center;margin:6px 0;padding:5px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--in);color:var(--mut);font:600 11.5px/1.4 Inter,sans-serif}
+.mg-empty{margin:auto;max-width:280px;text-align:center;display:grid;gap:10px;justify-items:center;color:var(--mut);font-size:13px;line-height:1.5}
+.mg-empty .rm-av{width:58px;height:58px;border-radius:20px}
+.mg-empty b{color:var(--tx);font:800 16px Manrope,Inter,sans-serif}
+.mg-g{display:grid;gap:10px;margin:0 12px 12px;padding:13px 14px;border-radius:18px;border:1px solid var(--a);background:var(--in);box-shadow:0 0 0 3px var(--glow);font-size:13px;line-height:1.45}
+.mg-g>div{display:flex;gap:10px;align-items:flex-start}.mg-g svg{flex:none;color:var(--a);margin-top:1px}
+.mg-g.wait{border-color:var(--bd);box-shadow:none;display:flex;gap:10px;align-items:center;color:var(--mut)}
+.mg-ask{height:44px;border:0;border-radius:14px;color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 13.5px Manrope,Inter,sans-serif;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px -8px var(--glow)}
+.mg-q{display:flex;gap:6px;padding:8px 14px 0;overflow:auto;scrollbar-width:none}
+.mg-q button{flex:none;width:38px;height:34px;border-radius:12px;border:1px solid var(--bd);background:var(--in);font-size:17px;cursor:pointer;transition:transform .15s}.mg-q button:active{transform:scale(.88)}
+.mg-cmp{display:flex;align-items:flex-end;gap:10px;padding:10px 12px 12px}
+.mg-cmp textarea{flex:1;min-width:0;resize:none;max-height:120px;min-height:46px;border-radius:18px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:12px 15px;font:500 14.5px/1.4 Inter,sans-serif;outline:0}
+.mg-cmp textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--glow)}
+.mg-go{width:46px;height:46px;flex:none;border:0;border-radius:16px;color:#fff;display:grid;place-items:center;cursor:pointer;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px -8px var(--glow);transition:transform .15s,opacity .2s}
+.mg-go:active{transform:scale(.92)}.mg-go:disabled{opacity:.4;cursor:default;box-shadow:none}
+.mg-cmp[hidden],.mg-g[hidden],.mg-q[hidden]{display:none!important}
+.mg-multi{display:grid;gap:14px;margin:auto 0;color:var(--mut);font-size:13px;line-height:1.5}.mg-multi p{margin:0}
+.mg-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mg-chip{display:inline-flex;align-items:center;gap:8px;max-width:100%;padding:9px 13px;border-radius:99px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:700 13px Manrope,Inter,sans-serif;cursor:pointer;transition:all .2s}
+.mg-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mg-chip svg:last-child{opacity:0;width:0;transition:all .2s}
+.mg-chip.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 20px -8px var(--glow)}.mg-chip.on svg:last-child{opacity:1;width:15px}
+#mg_ask{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));z-index:99;width:min(440px,calc(100% - 24px));display:grid;gap:14px;padding:16px;border-radius:24px;border:1px solid var(--bd);color:var(--tx);background:var(--bg);box-shadow:0 30px 80px -20px rgba(0,0,0,.6),0 0 0 3px var(--glow);transform:translate(-50%,-170%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,1.25,.3,1),opacity .3s}
+@supports(background:color-mix(in srgb,red,blue)){#mg_ask{background:linear-gradient(135deg,color-mix(in srgb,var(--a) 16%,var(--bg)),var(--bg))}}
+#mg_ask.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.mga-c{display:flex;gap:13px;align-items:flex-start}
+.mga-ic{width:44px;height:44px;flex:none;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--a),#7c6cff 50%,var(--b));box-shadow:0 12px 26px -8px var(--glow);animation:mgPulse 2s ease-out infinite}
+@keyframes mgPulse{0%{box-shadow:0 0 0 0 var(--glow)}70%,100%{box-shadow:0 0 0 14px transparent}}
+.mga-t b{display:block;font:800 15.5px/1.25 Manrope,Inter,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mga-t span{display:block;margin-top:4px;color:var(--mut);font-size:12.5px;line-height:1.45}
+.mga-b{display:flex;gap:8px}
+.mga-b button{height:44px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:700 13.5px Manrope,Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 16px}
+.mga-b .mga-ok{flex:1.4;border:0;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 10px 24px -8px var(--glow)}
+.mga-b .mga-no{flex:1}.mga-b .mga-bl{width:44px;padding:0;color:#e5484d}
+.mga-m{font-size:11.5px;color:var(--mut);text-align:center}
+#mg button:focus-visible,#mg_ask button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media(pointer:coarse){.mg-cmp textarea{font-size:16px}}
+@media(max-width:520px){#mg{padding:0;place-items:end stretch}.mg-sh{width:100%;height:min(92dvh,720px);border-radius:28px 28px 0 0}}
+@media(prefers-reduced-motion:reduce){.mg-b.in,.mg-p,.mg-sh,.mga-ic{animation:none}#mg_ask{transition:none}}
 </style></head><body><div id="app">
 <header><div class="logo">⚡</div><div><h1>PixelForge</h1><small>Convert, compress &amp; resize images, PDFs and documents. 100% in your browser, nothing is uploaded.</small></div><div class="sp"></div>
 <button class="btn" id="dev" title="Connect to another device with a QR code or a room code and send or receive files">📲 Device</button><div class="seg" id="tm"><button data-m="auto">Auto</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div></header>
@@ -943,6 +1012,7 @@ html.dtx #dtx{display:grid}html.dtx body>*:not(#dtx){display:none!important}
 <li><b>Code &amp; archives:</b> add HTML, CSS, JS, JSON and other code files, or ZIP, RAR, 7z, TAR and GZ archives. They are never changed: Save, Send or add them to a ZIP exactly as they are.</li>
 <li><b>Save &amp; share:</b> download one file, Save all, or one ZIP (with an optional size limit).</li>
 <li><b>Device Rooms:</b> send files between phone and computer with a code and password. No cable, no app.</li>
+<li><b>Private messages:</b> inside a room, ask any device for permission and send it a text message. Nothing arrives until that person taps Allow, and they can switch it off or block you at any time.</li>
 <li><b>Connect with QR:</b> on one device open Device and tap Show my QR; on the others tap Scan QR and point the camera at it. Two devices or many (up to 9 in one room), and files sent from any device reach all the others.</li>
 <li><b>Look &amp; feel:</b> light, dark or auto theme, accent colours, adjustable card size.</li>
 </ul></div>
@@ -2031,6 +2101,7 @@ const nm3=rnd(3),myName=v=>v?v+' · '+plat:plat+' · '+nm3,savedName=(()=>{try{r
 let peer=null,role='',conns=[],others=[],code='',draft='',state='off',pending=null,msg='',rx=[],tx=[],chain=Promise.resolve(),seen=0,libP=null,timer=null,gen=0,n=0,rn=0,diag='',tries=0,LOG=[],att=0,want='',net=null,fbL=null,fbHello=0,fbTimer=0,fbSpd=0,fbT=0,fbR=0,fbX=0,lastCnt=null,lt=null,t0=Date.now();
 let offl=0,rkey='',rpw='',rmode='',tab='create',pw1='',pw2='',ncode='',roll=0,msgBad=0,fails=[];
 let medH=null;
+const MGS={},MGU={cur:null,seen:new Set(),key:''};
 async function holdMedia(){relMedia();try{medH=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){try{medH=await navigator.mediaDevices.getUserMedia({video:true})}catch(e2){plog('Microphone permission not given, so the devices may not find each other on this Wi-Fi. Allow it and try again.')}}}
 function relMedia(){try{medH&&medH.getTracks().forEach(t=>t.stop())}catch(e){}medH=null}
 const plog=m=>{LOG.push(((Date.now()-t0)/1000).toFixed(1)+'s '+String(m).slice(0,160));if(LOG.length>40)LOG.shift();clearTimeout(lt);lt=setTimeout(()=>{try{draw()}catch(e){}},200)};
@@ -2156,14 +2227,14 @@ const same=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.l
 const inviteLink=()=>location.href.split('#')[0]+'#join='+code+'.'+rkey;
 const parseInvite=t=>{const m=/(?:^|[#?&\/])join=([A-Za-z0-9]{6,12})\.([0-9a-f]{32})/i.exec(String(t||''));return m?{code:m[1].toUpperCase(),key:m[2].toLowerCase()}:null};
 const persist=()=>{try{sessionStorage.setItem('pfroom',JSON.stringify({c:code,k:rkey,p:rpw}))}catch(e){}},forget=()=>{try{sessionStorage.removeItem('pfroom')}catch(e){}};
-function leaveRoom(m){want='';rkey='';rpw='';rmode='';forget();reset(m||'')}
+function leaveRoom(m){want='';rkey='';rpw='';rmode='';forget();mgReset();reset(m||'')}
 async function copyText(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast(ok)}
 const blurNow=()=>{const a=document.activeElement;if(a&&a.blur)a.blur()};
 function lib(){if(window.Peer)return Promise.resolve();if(libP)return libP;
  const U=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
  libP=(async()=>{for(const u of U){try{await new Promise((ok,no)=>{const s=document.createElement('script'),to=setTimeout(()=>{s.remove();no()},6000);s.src=u;s.onload=()=>{clearTimeout(to);ok()};s.onerror=()=>{clearTimeout(to);s.remove();no()};document.head.appendChild(s)});if(window.Peer)return}catch(e){}}libP=null;throw new Error('lib')})();return libP}
 function fbStop(){clearInterval(fbSpd);fbSpd=0;clearInterval(fbHello);clearTimeout(fbTimer);fbHello=fbTimer=0;fbL=null;if(net){try{net.close()}catch(e){}net=null}}
-function reset(m){relMedia();offl=0;clearTimeout(timer);gen++;const cs=conns,p=peer;conns=[];peer=null;role='';others=[];state='off';msg=m||'';msgBad=m?1:0;
+function reset(m){relMedia();offl=0;clearTimeout(timer);gen++;const cs=conns,p=peer;conns=[];peer=null;role='';others=[];state='off';mgSync();msg=m||'';msgBad=m?1:0;
  cs.forEach(c=>{try{c.close()}catch(e){}});fbStop();try{p&&p.destroy()}catch(e){}tx.forEach(o=>{if(o.st=='queue'||o.st=='send'||o.st=='wait')o.st=o.acks?'done':'fail'});badge();draw()}
 const mk=id=>new Promise(res=>{let ok=0;const o={config:{iceServers:iceCache||[{urls:'stun:stun.l.google.com:19302'}],sdpSemantics:'unified-plan',iceCandidatePoolSize:4},debug:0},p=id?new Peer(id,o):new Peer(o);
  const to=setTimeout(()=>{if(ok)return;ok=1;plog('Signalling server did not answer in time');try{p.destroy()}catch(_){}res({err:{type:'timeout'}})},6000);
@@ -2357,7 +2428,7 @@ return{open,take,done(){if(ov){close();mine=''}}}})();
 function refresh(){const was=state,k=up().length;
  if(role=='host'){state=k?'on':'wait';msg='';peersOut()}
  else if(role=='guest'){state=k?'on':'wait';if(k)msg=''}
- badge();draw();if(state=='on'&&pending)flush()}
+ badge();draw();mgSync();if(state=='on'&&pending)flush()}
 function peersOut(){const list=[me,...up().map(c=>c.cx.p).filter(Boolean)];up().forEach(c=>{try{c.send(JSON.stringify({t:'peers',list}))}catch(e){}})}
 function gone(cn){plog('Link closed');const i=conns.indexOf(cn);if(i<0)return;conns.splice(i,1);clearTimeout(cn.cx.at);clearInterval(cn.cx.ka);
  if(role=='host'){const p=cn.cx.p;refresh();if(p&&!up().some(c=>c.cx.p&&c.cx.p.u===p.u))toast(p.n+' disconnected');return}
@@ -2367,7 +2438,8 @@ function onData(cn,d){const x=cn.cx;x.last=Date.now();
  if(typeof d=='string'){let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!='object')return;
   if(!x.up){authMsg(cn,m);return}
   if(m.t=='hi'){x.p=who(m);if(role=='host')for(const c of conns.slice()){if(c!==cn&&c.cx&&c.cx.p&&c.cx.p.u===x.p.u){const v=c.fb?c:(cn.fb?cn:null);if(v){plog('Same device linked twice, keeping the direct link');drop(v)}}}if(conns.includes(cn))refresh();else refresh()}
-  else if(m.t=='peers'&&role=='guest'&&Array.isArray(m.list)){others=m.list.map(who).filter(p=>p.u!==me.u);draw()}
+  else if(/^m(req|res|sg|ack)$/.test(m.t))mgRoute(cn,m);
+  else if(m.t=='peers'&&role=='guest'&&Array.isArray(m.list)){others=m.list.map(who).filter(p=>p.u!==me.u);draw();mgSync()}
   else if(m.t=='file'){const size=+m.size;if(!isFinite(size)||size<0)return;
    x.cur={rid:String(m.id),name:String(m.name||'file').slice(0,200),type:SAFE.test(m.type)?m.type:'application/octet-stream',size,got:0,t0:Date.now(),parts:[],role:m.role=='orig'?'orig':'',from:m.from?who(m.from):null,card:(m.card&&typeof m.card=='object'&&m.card.s&&typeof m.card.s=='object')?{s:m.card.s,orig:String(m.card.orig),raw:!!m.card.raw}:null};
    if(x.cur.role!='orig')toast('Receiving '+x.cur.name+'…');if(isOpen())draw()}
@@ -2443,7 +2515,7 @@ const url=f=>f.url||(f.url=URL.createObjectURL(f.blob));
 /* ---- panel ---- */
 function show(){el.classList.add('on');seen=0;badge();draw()}
 function hide(){const c=$('#px_c');if(c)draft=c.value;el.classList.remove('on');QRS.stop()}
-function badge(){dev.innerHTML='📲 Device'+(state=='on'?' <span class="px-dot ok"></span>':'')+(seen?' <b class="bdg">'+seen+'</b>':'')}
+function badge(){dev.innerHTML='📲 Device'+(state=='on'?' <span class="px-dot ok"></span>':'')+((seen+mgUnread())?' <b class="bdg">'+(seen+mgUnread())+'</b>':'')}
 const ST=o=>({queue:'Queued…',send:'Sending…',wait:'Sent · waiting for confirmation…',fail:'Failed',done:'Delivered to '+o.acks+' device'+(o.acks>1?'s':'')+' ✓'})[o.st];
 function dbg(){const c=lastCnt;let hint='';
  if(c&&/failed|disconnected/.test(diag)){hint=c.relay?'A relay was reachable but the link still failed. Try the same Wi-Fi on both devices.':c.srflx?'A direct link is not possible on this network. The encrypted fallback server link is being used instead; give it up to 30 seconds. Make sure BOTH devices have PixelForge open with the same code.':'No internet route candidates were found (STUN and relay both blocked). Check this device has working internet and no VPN or Private DNS blocking.'}
@@ -2514,6 +2586,130 @@ const sentCard=o=>`<div class="fc">${ftile(o.name)}<div class="fc-b"><div class=
 const rcvCard=f=>{const t=f.blob.type,im=/^image\/(jpeg|png|webp|bmp)$/.test(t),zp=/\.zip$/i.test(f.name),wt=!!(f.card&&!f.card.orig),can=f.card?true:!!kindOf(f.name);
  return`<div class="fc" data-fid="${f.id}">${ftile(f.name)}<div class="fc-b"><div class="fc-n" title="${esc(f.name)}">${esc(f.name)}</div><div class="fc-m">${fk(f.blob.size)} · from ${esc(f.from)}</div><div class="fc-m">Received ${fmtT(f.at)}</div>${f.card?`<div class="fc-m">Settings: ${esc(sum(f.card.s))}</div>`:''}</div>${im?`<img class="fc-i" src="${url(f)}" alt="">`:''}
 <div class="fc-a">${pbtn('pri','down','Download',`data-dl="${f.id}"`)}${can?pbtn(f.added&&!wt?'add done':'add','plus',wt?'Original arriving…':f.added?'Added ✓ · add again':'Add to my PixelForge',`data-cq="${f.id}"`,wt?' disabled':''):''}${t=='application/pdf'?pbtn('','open','Open',`data-op="${f.id}"`):''}${zp?pbtn('','box','Contents',`data-zp="${f.id}"`):''}${pbtn('dng','x','Clear this',`data-xr="${f.id}"`)}</div><div class="fc-z" data-zc="${f.id}"></div></div>`};
+/* ===== Messages: private text to any device in the room, delivered only after that device's owner allows it ===== */
+Object.assign(IC,{
+ chat:'<path d="M20.5 12a8 8 0 0 1-11.8 7l-4.7 1.3 1.4-4.4A8 8 0 1 1 20.5 12Z"/><path d="M8.5 11h7M8.5 14.2h4.5"/>',
+ ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+ tick:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ ticks:'<path d="M2.5 12.5 7 17l9-9.5"/><path d="m11.5 14.5 1.5 1.5 8-8.5"/>',
+ users:'<circle cx="9" cy="9" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="10" r="2.5"/><path d="M17 14.5a4.5 4.5 0 0 1 4 4.5"/>'});
+const mgRoot=document.createElement('div');mgRoot.id='mg';
+mgRoot.innerHTML=`<div class="mg-sh" role="dialog" aria-modal="true" aria-label="Messages"><div class="mg-hd" id="mg_hd"></div><div class="mg-log" id="mg_log" aria-live="polite"></div><div class="mg-g" id="mg_gate" hidden></div><div class="mg-q" id="mg_q">${['👋','👍','❤️','😂','🙏','🎉'].map(e=>`<button type="button" data-mge="${e}" aria-label="Add ${e}">${e}</button>`).join('')}</div><div class="mg-cmp"><textarea id="mg_in" rows="1" maxlength="2000" placeholder="Write a message…" aria-label="Message"></textarea><button type="button" class="mg-go" id="mg_go" aria-label="Send message">${ic(IC.send,20)}</button></div></div>`;
+document.body.appendChild(mgRoot);
+const mgAsk=document.createElement('div');mgAsk.id='mg_ask';mgAsk.setAttribute('role','alertdialog');mgAsk.setAttribute('aria-live','assertive');document.body.appendChild(mgAsk);
+let mseq=0;
+const mgT=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const mgFmt=s=>esc(String(s)).replace(/https?:\/\/[^\s<]+/g,u=>{const m=/[.,;:!?)]+$/.exec(u),tail=m?m[0]:'',l=tail?u.slice(0,-tail.length):u;return`<a href="${l}" target="_blank" rel="noopener noreferrer">${l}</a>${tail}`});
+function mgRec(p){let r=MGS[p.u];if(!r)r=MGS[p.u]={u:p.u,n:p.n,out:'none',inn:'none',log:[],unread:0,rx:[]};if(p.n&&p.n!='?')r.n=p.n;return r}
+function mgRoom(){const m=new Map();up().forEach(c=>{const p=c.cx.p;if(p&&p.u&&p.u!==me.u)m.set(p.u,p)});if(role!='host')others.forEach(p=>{if(p.u&&p.u!==me.u)m.set(p.u,p)});return[...m.values()]}
+function mgHere(u){return mgRoom().some(p=>p.u===u)}
+function mgUnread(){let k=0;for(const u in MGS){const r=MGS[u];k+=r.unread+(r.inn=='ask'?1:0)}return k}
+function mgCap(r){if(r.log.length>300)r.log.splice(0,r.log.length-300)}
+function mgSys(r,text){r.log.push({sys:1,id:'s'+(++mseq),text,at:Date.now()});mgCap(r)}
+/* every message goes through the host, which stamps the sender itself so nobody can pretend to be somebody else */
+function mgTx(to,o){const s=JSON.stringify({...o,to,from:{u:me.u,n:me.n}});
+ if(role=='host'){const c=up().find(k=>k.cx.p&&k.cx.p.u===to);if(!c)return false;try{c.send(s);return true}catch(e){return false}}
+ const c=up()[0];if(!c)return false;try{c.send(s);return true}catch(e){return false}}
+function mgRoute(cn,m){const x=cn.cx;let from=null;if(role=='host')from=x.p;else if(m.from&&typeof m.from=='object')from=who(m.from);
+ if(!from||!from.u||from.u===me.u)return;
+ const to=String(m.to||'').slice(0,12),c={t:m.t,id:String(m.id||'').slice(0,40),to,from,text:String(m.text||'').slice(0,2000),ok:!!m.ok,why:m.why?String(m.why).slice(0,12):''};
+ if(to&&to!==me.u){if(role!='host')return;const t=up().find(k=>k.cx.p&&k.cx.p.u===to);
+  if(t){try{t.send(JSON.stringify(c))}catch(e){}}
+  else if(c.t=='msg'||c.t=='mreq'){try{cn.send(JSON.stringify({t:'mack',id:c.id,to:from.u,from:{u:to,n:'?'},ok:0,why:'gone'}))}catch(e){}}
+  return}
+ mgIn(from,c)}
+function mgIn(from,m){const r=mgRec(from);
+ if(m.t=='mreq'){if(r.inn=='no'){mgTx(from.u,{t:'mres',ok:0});return}if(r.inn=='ok'){mgTx(from.u,{t:'mres',ok:1});return}
+  if(r.inn!='ask'){r.inn='ask';toast('🔔 '+from.n+' asks to message you',4200);try{navigator.vibrate&&navigator.vibrate([40,60,40])}catch(e){}}
+  badge();mgPrompt();draw()}
+ else if(m.t=='mres'){const was=r.out;r.out=m.ok?'ok':'no';
+  if(m.ok){mgSys(r,from.n+' allowed your messages');toast('✅ '+from.n+' allowed messages')}
+  else if(was=='ok'){mgSys(r,from.n+' turned your messages off');toast(from.n+' turned messages off')}
+  else toast(from.n+' did not allow messages');
+  draw();mgPaint()}
+ else if(m.t=='msg'){if(r.inn!='ok'){mgTx(from.u,{t:'mack',id:m.id,ok:0,why:'perm'});return}
+  const nw=Date.now();r.rx=r.rx.filter(t=>nw-t<10000);if(r.rx.length>=25)return;r.rx.push(nw);
+  if(r.log.some(l=>l.rid===m.id))return;
+  const S=MGU.cur,open=S&&S.mode=='one'&&S.u===from.u&&mgRoot.classList.contains('on')&&!document.hidden;
+  r.log.push({id:'r'+(++mseq),rid:m.id,me:0,text:m.text,at:nw});mgCap(r);
+  if(!open){r.unread++;toast('💬 '+from.n+': '+(m.text.length>70?m.text.slice(0,70)+'…':m.text),3600);try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}
+  mgTx(from.u,{t:'mack',id:m.id,ok:1});badge();draw();mgPaint()}
+ else if(m.t=='mack'){const l=r.log.find(z=>z.me&&z.id===m.id);
+  if(l){if(m.ok)l.st='done';else{l.st='fail';l.why=m.why;if(m.why=='perm'){r.out='none';mgSys(r,from.n+' has not allowed messages. Ask again to continue.')}}draw();mgPaint()}
+  else if(m.why=='gone'&&r.out=='asked'){r.out='none';draw()}}}
+function mgAct(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),u=i<0?'':a.slice(i+1),r=MGS[u]||(()=>{const p=mgRoom().find(x=>x.u===u);return p?mgRec(p):null})();
+ if(k=='all'){mgOpenMulti();return}
+ if(!r)return;
+ if(k=='q'){if(!mgHere(u)){toast('That device left the room');return}r.out='asked';if(!mgTx(u,{t:'mreq'})){r.out='none';toast('Could not reach '+r.n)}else toast('Asked '+r.n+' for permission')}
+ else if(k=='a'){r.inn='ok';mgSys(r,'You allowed '+r.n+' to message you');mgTx(u,{t:'mres',ok:1});toast('Allowed · '+r.n+' can message you')}
+ else if(k=='n'){r.inn='none';mgTx(u,{t:'mres',ok:0})}
+ else if(k=='b'){r.inn='no';mgTx(u,{t:'mres',ok:0});toast(r.n+' blocked')}
+ else if(k=='r'){r.inn='none';mgSys(r,'You turned off messages from '+r.n);mgTx(u,{t:'mres',ok:0});toast('Messages from '+r.n+' are off')}
+ else if(k=='u'){r.inn='none';toast('Unblocked')}
+ else if(k=='o'){mgOpen(u);return}
+ badge();mgPrompt();draw();mgPaint()}
+function mgPrompt(){const L=Object.values(MGS).filter(r=>r.inn=='ask'&&mgHere(r.u)),r=L[0];
+ if(!r){mgAsk.classList.remove('on');return}
+ mgAsk.innerHTML=`<div class="mga-c"><div class="mga-ic">${ic(IC.chat,22)}</div><div class="mga-t"><b>${esc(r.n)} wants to message you</b><span>If you allow it, this device can send you text messages in this room. You can switch it off at any time.</span></div></div><div class="mga-b"><button type="button" class="mga-ok" data-mg="a:${esc(r.u)}">${ic(IC.tick,17)}Allow</button><button type="button" class="mga-no" data-mg="n:${esc(r.u)}">Not now</button><button type="button" class="mga-bl" data-mg="b:${esc(r.u)}" aria-label="Block ${esc(r.n)}" title="Block">${ic(IC.ban,17)}</button></div>${L.length>1?`<div class="mga-m">+ ${L.length-1} more waiting</div>`:''}`;
+ mgAsk.classList.add('on')}
+function mgSync(){for(const u in MGS){const r=MGS[u];if(r.inn=='ask'&&!mgHere(u))r.inn='none'}mgPrompt();if(MGU.cur)mgPaint();badge()}
+function mgReset(){for(const u in MGS)delete MGS[u];MGU.cur=null;mgPaint();mgPrompt();badge()}
+function mgOpen(u){const r=MGS[u];if(!r)return;r.unread=0;MGU.cur={mode:'one',u};MGU.key='';MGU.seen=new Set();mgPaint();badge();draw();setTimeout(()=>{const t=mgRoot.querySelector('#mg_in');if(t&&!t.disabled&&!t.closest('[hidden]')&&matchMedia('(pointer:fine)').matches)t.focus()},90)}
+function mgOpenMulti(){const sel=new Set(Object.values(MGS).filter(r=>r.out=='ok'&&mgHere(r.u)).map(r=>r.u));if(!sel.size)return;MGU.cur={mode:'multi',sel};MGU.key='';mgPaint()}
+function mgClose(){MGU.cur=null;mgPaint();draw()}
+function mgPaint(){const S=MGU.cur;if(!S){mgRoot.classList.remove('on');return}
+ mgRoot.classList.add('on');const q=s=>mgRoot.querySelector(s),hd=q('#mg_hd'),lg=q('#mg_log'),gt=q('#mg_gate'),cm=q('.mg-cmp'),qk=q('#mg_q'),ta=q('#mg_in'),go=q('#mg_go');
+ const xb=`<button type="button" class="mg-ib" id="mg_x" aria-label="Close">${ic(IC.x,18)}</button>`;
+ if(S.mode=='multi'){const ppl=Object.values(MGS).filter(r=>r.out=='ok'&&mgHere(r.u));[...S.sel].forEach(u=>{if(!ppl.some(r=>r.u===u))S.sel.delete(u)});
+  hd.innerHTML=`<div class="rm-av you">${ic(IC.users,20)}</div><div class="mg-hn"><b>Message several devices</b><span>${S.sel.size} selected · only devices that allowed you</span></div>${xb}`;
+  lg.innerHTML=`<div class="mg-multi"><p>Pick who gets this message. Each device receives it privately.</p><div class="mg-chips">${ppl.map(r=>`<button type="button" class="mg-chip${S.sel.has(r.u)?' on':''}" data-mgc="${esc(r.u)}" aria-pressed="${S.sel.has(r.u)}">${ic(isPh(r.n)?IC.phone:IC.laptop,16)}<span>${esc(r.n)}</span>${ic(IC.tick,15)}</button>`).join('')}</div></div>`;
+  gt.hidden=true;cm.hidden=false;qk.hidden=false;go.disabled=!S.sel.size;ta.disabled=false;ta.placeholder=S.sel.size?'Write to '+S.sel.size+' device'+(S.sel.size>1?'s':'')+'…':'Choose at least one device';return}
+ const r=MGS[S.u];if(!r){mgClose();return}
+ const here=mgHere(r.u),can=r.out=='ok'&&here;
+ hd.innerHTML=`<div class="rm-av">${ic(isPh(r.n)?IC.phone:IC.laptop,20)}</div><div class="mg-hn"><b>${esc(r.n)}</b><span>${here?(r.inn=='ok'?'In the room · can message you':'In the room'):'Left the room'}</span></div>${r.inn=='ok'?`<button type="button" class="mg-ib" data-mg="r:${esc(r.u)}" title="Stop messages from ${esc(r.n)}" aria-label="Stop messages from ${esc(r.n)}">${ic(IC.ban,18)}</button>`:''}${xb}`;
+ const key='one:'+r.u;let first=0;if(MGU.key!==key){MGU.key=key;MGU.seen=new Set();first=1}
+ const near=lg.scrollHeight-lg.scrollTop-lg.clientHeight<90;
+ lg.innerHTML=r.log.length?r.log.map(l=>{if(l.sys)return`<div class="mg-sys">${esc(l.text)}</div>`;const nw=!first&&!MGU.seen.has(l.id)?' in':'';
+  if(l.me)return`<div class="mg-b me${nw}${l.st=='fail'?' bad':''}" data-mgb="${l.id}"><span>${mgFmt(l.text)}</span><small>${l.st=='fail'?'Not delivered · tap to retry':mgT(l.at)}<i class="mg-tk${l.st=='done'?' ok':''}">${l.st=='fail'?ic(IC.alert,13):ic(l.st=='done'?IC.ticks:IC.tick,14)}</i></small></div>`;
+  return`<div class="mg-b th${nw}" data-mgb="${l.id}"><span>${mgFmt(l.text)}</span><small>${mgT(l.at)}</small></div>`}).join(''):`<div class="mg-empty"><div class="rm-av">${ic(IC.chat,26)}</div><b>${can?'Say hello':'No messages yet'}</b><span>${can?'Only '+esc(r.n)+' will see what you write here.':'Messages only start once '+esc(r.n)+' allows them.'}</span></div>`;
+ r.log.forEach(l=>MGU.seen.add(l.id));if(first||near)lg.scrollTop=lg.scrollHeight;
+ let g='';
+ if(!here)g=`<div class="mg-g wait">${ic(IC.alert,18)}<span>${esc(r.n)} left the room. You can write again if they rejoin.</span></div>`;
+ else if(r.out=='asked')g=`<div class="mg-g wait">${ic(IC.clock,18)}<span>Waiting for ${esc(r.n)} to allow your messages…</span></div>`;
+ else if(r.out!='ok')g=`<div class="mg-g"><div>${ic(IC.shield,18)}<span>${r.out=='no'?esc(r.n)+' has not allowed messages.':'Messages need '+esc(r.n)+'’s permission first.'}</span></div><button type="button" class="mg-ask" data-mg="q:${esc(r.u)}">${ic(IC.chat,17)}${r.out=='no'?'Ask again':'Ask permission'}</button></div>`;
+ gt.innerHTML=g;gt.hidden=!g;cm.hidden=!can;qk.hidden=!can;go.disabled=!can;ta.disabled=!can;ta.placeholder='Write a message…'}
+function mgGo(){const S=MGU.cur,ta=mgRoot.querySelector('#mg_in');if(!S||!ta||ta.disabled)return;const text=ta.value.replace(/\s+$/,'');if(!text.trim())return;
+ const ids=S.mode=='one'?[S.u]:[...S.sel];let sent=0,bad=0;
+ ids.forEach(u=>{const r=MGS[u];if(!r||r.out!='ok'||!mgHere(u)){bad++;return}
+  const m={id:me.u+'-m'+(++mseq),me:1,text,at:Date.now(),st:'sent'};r.log.push(m);mgCap(r);
+  if(mgTx(u,{t:'msg',id:m.id,text,at:m.at}))sent++;else{m.st='fail';bad++}});
+ ta.value='';ta.style.height='';
+ if(S.mode=='multi'){toast(sent?'Sent to '+sent+' device'+(sent>1?'s':'')+(bad?' · '+bad+' not reached':''):'Could not reach anyone',2800);mgClose();return}
+ mgPaint();draw()}
+function mgRetry(r,l){if(!(r.out=='ok'&&mgHere(r.u))){toast('Cannot send right now');return}l.st='sent';l.why='';if(!mgTx(r.u,{t:'msg',id:l.id,text:l.text,at:l.at}))l.st='fail';mgPaint()}
+mgRoot.onclick=e=>{const t=e.target;if(t===mgRoot){mgClose();return}if(t.closest('a'))return;const b=t.closest('button');
+ if(b){if(b.id=='mg_x')mgClose();else if(b.id=='mg_go')mgGo();
+  else if(b.dataset.mgc){const S=MGU.cur;if(S&&S.sel){const u=b.dataset.mgc;S.sel.has(u)?S.sel.delete(u):S.sel.add(u);mgPaint()}}
+  else if(b.dataset.mge){const ta=mgRoot.querySelector('#mg_in');if(ta&&!ta.disabled){ta.setRangeText(b.dataset.mge,ta.selectionStart,ta.selectionEnd,'end');ta.focus()}}
+  else if(b.dataset.mg)mgAct(b.dataset.mg);return}
+ const bb=t.closest('[data-mgb]');if(bb&&MGU.cur&&MGU.cur.u){const r=MGS[MGU.cur.u],l=r&&r.log.find(z=>z.id===bb.dataset.mgb);if(l){if(l.st=='fail'&&l.me)mgRetry(r,l);else if(!(window.getSelection&&String(getSelection())))copyText(l.text,'Message copied')}}};
+mgAsk.onclick=e=>{const b=e.target.closest('[data-mg]');if(b)mgAct(b.dataset.mg)};
+{const ta=mgRoot.querySelector('#mg_in');
+ ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,120)+'px'};
+ ta.onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();mgGo()}}}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&mgRoot.classList.contains('on')){e.stopPropagation();e.preventDefault();mgClose()}},true);
+const mgRow=p=>{const r=mgRec(p),u=esc(p.u),ch=[];
+ if(r.out=='ok')ch.push('<span class="chip ok">Allowed your messages</span>');else if(r.out=='asked')ch.push('<span class="chip wait">Waiting for permission…</span>');else if(r.out=='no')ch.push('<span class="chip bad">Not allowed</span>');
+ if(r.inn=='ok')ch.push('<span class="chip ok">Can message you</span>');else if(r.inn=='no')ch.push('<span class="chip bad">Blocked</span>');
+ let a='';
+ if(r.inn=='ask')a+=pbtn('pri','tick','Allow',`data-mg="a:${u}"`)+pbtn('','x','Not now',`data-mg="n:${u}"`)+pbtn('dng sm','ban','Block',`data-mg="b:${u}"`);
+ if(r.out=='ok'||r.log.some(l=>!l.sys))a+=pbtn('pri','chat','Message'+(r.unread?' · '+r.unread+' new':''),`data-mg="o:${u}"`);
+ else if(r.out!='asked')a+=pbtn(r.inn=='ask'?'':'pri','chat',r.out=='no'?'Ask again':'Ask permission to message',`data-mg="q:${u}"`);
+ if(r.inn=='ok')a+=pbtn('dng sm','ban','Stop their messages',`data-mg="r:${u}"`);
+ if(r.inn=='no')a+=pbtn('sm','tick','Unblock',`data-mg="u:${u}"`);
+ return`<div class="mg-p${r.inn=='ask'?' ask':''}"><div class="mg-ph"><div class="rm-av">${ic(isPh(p.n)?IC.phone:IC.laptop,19)}</div><div class="rm-pn"><b>${esc(p.n)}</b><span>${r.inn=='ask'?'Wants to message you':'In the room'}</span></div></div>${ch.length?`<div class="mg-ch">${ch.join('')}</div>`:''}${a?`<div class="mg-a">${a}</div>`:''}</div>`};
+function mgSection(){const ppl=mgRoom(),ok=ppl.filter(p=>MGS[p.u]&&MGS[p.u].out=='ok');
+ return`<div class="rm-grp mg"><div class="rm-sh"><b>Messages</b><span>${ppl.length}</span></div><p class="rm-lead">Write privately to any device in this room. A device only receives your messages after its owner taps Allow, and either side can switch it off at any time.</p>${ppl.length?ppl.map(mgRow).join(''):'<div class="rm-empty">When another device joins, you can ask it for permission to send it messages.</div>'}${ok.length>1?`<button type="button" class="rm-cta mg-all" data-mg="all">${ic(IC.users,19)}Message ${ok.length} devices at once</button>`:''}</div>`}
 function setTab(t){tab=t=='join'?'join':'create';box.querySelectorAll('.rm-forms,.rm-tabs').forEach(e=>e.dataset.t=tab);box.querySelectorAll('.rm-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==tab));const p=box.querySelector('.rm-pan.'+(tab=='join'?'j':'c'));if(p){p.classList.remove('fx');void p.offsetWidth;p.classList.add('fx')}msg='';box.querySelectorAll(':scope .rm-msg').forEach(e=>e.remove())}
 function draw(){if(!isOpen())return;const ae=document.activeElement;if(ae&&ae.tagName=='INPUT'&&box.contains(ae)){saveTurn();return}
  const gv=i=>{const e=document.getElementById(i);return e?e.value:null};let t;
@@ -2542,6 +2738,7 @@ ${on&&up().some(c=>c.fb)?'<div class="rm-note">🔁 Connected through the encryp
 ${!on&&role!='host'&&(diag||relayInfo)?`<div class="mt">${relayInfo?esc(relayInfo)+'<br>':''}${esc(diag)}</div>`:''}
 ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="width:100%">${ic(IC.refresh,18)}Try again</button>`:''}${!on?adv:''}`}
  if(live)h+=`<div class="rm-grp"><div class="rm-sh"><b>Send any file</b></div><p class="rm-lead">Videos, ZIPs, big files, any type. They go straight to every device in the room${on?'':' as soon as one joins'}. Keep both screens on while a big file is sending.</p><button type="button" class="rm-cta" id="px_sendf">${ic(IC.send,19)}Choose files to send</button></div>`;
+ if(live)h+=mgSection();
  const libs=LIB.all();
  if(libs.length)h+=`<div class="rm-grp"><div class="rm-sh"><b>Made on this device</b><div class="rm-shr"><button type="button" class="pb dng sm" id="px_lclr" title="Delete every document made on this device">${ic(IC.trash,14)}<span>Delete all</span></button><span>${libs.length}</span></div></div><p class="rm-lead">Kept here until you refresh this page or delete them. Download, send or add them to PixelForge any time.</p>${libs.map(libCard).join('')}</div>`;
  if(tx.length||rx.length)h+=`<div class="px-clrrow"><button type="button" class="pb dng sm" id="px_clr" title="Remove every sent and received file from these lists. Documents made on this device stay.">${ic(IC.x,14)}<span>Clear transfers</span></button></div>`;
@@ -2554,7 +2751,8 @@ ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="w
  if(live||rx.length)h+=`<div class="rm-grp"><div class="rm-sh"><b>Received</b><span>${rx.length}</span></div>${rr}</div>`;
  const st0=box.scrollTop;box.innerHTML=h+'</div>';box.scrollTop=st0;roll=0}
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=k=>b.dataset[k],F=id=>rx.find(x=>x.id==id);
- if(b.id=='px_x')hide();
+ if(g('mg'))mgAct(g('mg'));
+ else if(b.id=='px_x')hide();
  else if(g('tab'))setTab(g('tab'));
  else if(b.id=='qr_show')qrShow();
  else if(b.id=='qr_scan')QRS.open();
