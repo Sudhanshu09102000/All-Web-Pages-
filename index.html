@@ -16210,18 +16210,20 @@ function camRender() {
   camUpdateControls();
 
   // Wanted tiles, in order: me first, then remotes that are streaming
-  const want = [];
-  if (CAM.active && CAM.myStream) want.push({ key: 'me', pid: 'me', stream: CAM.myStream, name: (B.myName || 'You') + ' (you)', avatar: B.myAvatar || '🎮', on: CAM.camOn });
+  const wantAll = [];
+  if (CAM.active && CAM.myStream) wantAll.push({ key: 'me', pid: 'me', stream: CAM.myStream, name: (B.myName || 'You') + ' (you)', avatar: B.myAvatar || '🎮', on: CAM.camOn });
   CAM.peers.forEach((p, peerId) => {
     if (!p.stream) return;
     const m = CAM.meta[p.pid];
-    want.push({ key: peerId, pid: p.pid, stream: p.stream, name: p.name, avatar: p.avatar, on: !m || m.camOn !== false });
+    wantAll.push({ key: peerId, pid: p.pid, stream: p.stream, name: p.name, avatar: p.avatar, on: !m || m.camOn !== false });
   });
 
+  // a camera that is switched off gets NO box at all (yours or anyone else's)
+  const want = wantAll.filter(w => w.on);
   const target = (CAM.floating && dock) ? dock : grid;
   // drop the pin if that player left; pin layout only makes sense with 2+ cameras
-  if (CAM.pinned && !want.some(w => w.pid === CAM.pinned)) CAM.pinned = null;
-  const pinOn = !!CAM.pinned && want.length >= 2;
+  if (CAM.pinned && !wantAll.some(w => w.pid === CAM.pinned)) CAM.pinned = null;   // forget the pin only when that player has left
+  const pinOn = !!CAM.pinned && want.length >= 2 && want.some(w => w.pid === CAM.pinned);
   [grid, dock].forEach(g => { if (g) { g.classList.toggle('has-pin', pinOn); g.style.setProperty('--others', Math.max(1, want.length - 1)); } });
   const keep = new Set(want.map(w => w.key));
   CAM.tiles.forEach((t, k) => { if (!keep.has(k)) { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); CAM.tiles.delete(k); } });
@@ -16247,7 +16249,7 @@ function camRender() {
   if (empty) {
     const onlyMe = want.length <= 1;
     empty.classList.toggle('show', CAM.active && onlyMe);
-    empty.textContent = CAM.active && onlyMe ? '⏳ Waiting for other players to turn on their camera…' : '';
+    empty.textContent = !(CAM.active && onlyMe) ? '' : (want.length === 0 ? '📷 No cameras are on' : '⏳ Waiting for other players to turn on their camera…');
   }
 
   const fl = document.getElementById('bmCamFloat');
