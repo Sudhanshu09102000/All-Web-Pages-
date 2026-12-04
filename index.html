@@ -15865,6 +15865,7 @@ async function camJoin() {
     if (joinArea) joinArea.innerHTML = camJoinAreaHTML(`<div class="bm-cam-err">${msg}</div>`);
     return;
   }
+  camApplyQuality();
   try {
     const devs = await navigator.mediaDevices.enumerateDevices();
     CAM.canFlip = devs.filter(d => d.kind === 'videoinput').length > 1;
@@ -15953,7 +15954,9 @@ function camQ() {
 }
 function camVideoConstraints(facing) {
   const q = camQ();
-  return { facingMode: facing, width: { ideal: q.w }, height: { ideal: q.h }, frameRate: { ideal: q.fps, max: q.fps } };
+  // NO width/height here: asking an upright phone for 640×480 squeezes it into a landscape frame.
+  // The camera starts in its natural orientation; camApplyQuality() then sizes it to match that orientation.
+  return { facingMode: facing, frameRate: { ideal: q.fps, max: q.fps } };
 }
 // apply the chosen quality to the live camera + to every outgoing connection
 function camApplyQuality() {
@@ -15963,7 +15966,8 @@ function camApplyQuality() {
     const st = tr.getSettings ? tr.getSettings() : {};
     const portrait = st.height > st.width;                       // phone held upright → swap so we keep its orientation
     const w = portrait ? q.h : q.w, h = portrait ? q.w : q.h;
-    tr.applyConstraints({ width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: q.fps, max: q.fps } }).catch(() => {});
+    tr.applyConstraints({ width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: q.fps, max: q.fps } }).catch(() => {}).then(() => camBoostAll());
+    return;
   }
   camBoostAll();
 }
@@ -15974,6 +15978,12 @@ function camSetQuality(key) {
   camApplyQuality();
 }
 window.camSetQuality = camSetQuality;
+// phone rotated → re-fit the capture size to the new orientation so others keep seeing it the right way round
+(function () {
+  const refit = () => setTimeout(camApplyQuality, 450);
+  try { if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', refit); } catch (_) {}
+  window.addEventListener('orientationchange', refit);
+})();
 function camQSelectHTML() {
   return '<select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)">' +
     '<option value="auto">Auto</option>' + Object.keys(CAM_Q).map(k => '<option value="' + k + '">' + CAM_Q[k].label + '</option>').join('') + '</select>';
@@ -16094,7 +16104,7 @@ async function camFlip() {
     });
     CAM.myStream.getTracks().forEach(t => t.stop());
     CAM.myStream = ns;
-    CAM.facing = next; setTimeout(camBoostAll, 500);
+    CAM.facing = next; camApplyQuality(); setTimeout(camBoostAll, 500);
     const t = CAM.tiles.get('me');
     if (t) { const v = t.querySelector('video'); if (v) { v.srcObject = ns; v.play().catch(() => {}); } }
     camRender();
