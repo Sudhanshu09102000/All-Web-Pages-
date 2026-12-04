@@ -871,122 +871,9 @@ html.dtx #dtx{display:grid}html.dtx body>*:not(#dtx){display:none!important}
 @media(max-width:1100px){.fw .abt{grid-template-columns:1fr auto}.fw .abt-chips{grid-column:1/-1;order:3;justify-content:flex-start}}
 @media(max-width:900px){.fw{padding:0 14px 24px}}
 @media(max-width:640px){.fw .abt{grid-template-columns:1fr}.fw .abt-chips{order:0}}
-
-/* ===== Room chat, links and calls ===== */
-#toast{z-index:120}
-.rm-pers{flex-wrap:wrap}
-.cm-acts{flex:1 0 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
-.cm-ab{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 6px;min-width:0;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:700 12.5px Manrope,Inter,sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
-.cm-ab:hover{border-color:var(--a);background:var(--glow)}.cm-ab:active{transform:scale(.97)}
-.cm-ab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cm-un{position:absolute;top:-7px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:var(--a);color:#fff;font:700 10.5px/19px Inter,sans-serif;text-align:center}
-.cm-all{width:100%}
-@media(max-width:400px){.cm-ab span{display:none}}
-
-#cmroot{color:var(--tx);font-family:Inter,system-ui,sans-serif}
-#cmroot [hidden]{display:none!important}
-#cmroot button{font-family:inherit}
-#cmroot button:focus-visible,#cmroot input:focus-visible,#cmroot a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
-
-/* chat window */
-.cm-w{position:fixed;z-index:99;right:18px;bottom:18px;width:min(396px,calc(100vw - 24px));height:min(620px,calc(100vh - 36px));height:min(620px,calc(100dvh - 36px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--bd);border-radius:24px;box-shadow:0 40px 110px -20px rgba(0,0,0,.65);overflow:hidden;animation:rmIn .35s cubic-bezier(.2,.9,.25,1)}
-.cm-hd{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;border-bottom:1px solid var(--bd);background:linear-gradient(180deg,var(--glow),transparent)}
-.cm-hav{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(145deg,var(--a),var(--b))}
-.cm-ht{flex:1;min-width:0;display:grid;gap:1px}
-.cm-ht b{font:800 15px Manrope,Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cm-ht span{color:var(--mut);font-size:12px}
-.cm-ib{width:38px;height:38px;flex:none;display:grid;place-items:center;border-radius:12px;border:1px solid var(--bd);background:var(--in);color:var(--tx);cursor:pointer;transition:background .15s,border-color .15s}
-.cm-ib:hover:not(:disabled){border-color:var(--a);background:var(--glow)}
-.cm-ib:disabled{opacity:.4;cursor:not-allowed}
-.cm-ib.on{background:var(--a);border-color:var(--a);color:#fff}
-.cm-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;font-size:12.5px;color:var(--mut);background:var(--in);border-bottom:1px solid var(--bd)}
-.cm-bar button{flex:none;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:5px 10px;font:700 12px Inter,sans-serif;cursor:pointer}
-.cm-ls{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scrollbar-width:thin}
-.cm-em{margin:auto;text-align:center;color:var(--mut);font-size:13px;line-height:1.5;max-width:280px}
-.cm-em b{color:var(--tx);font:800 15px Manrope,Inter,sans-serif}
-.cm-m{display:flex;flex-direction:column;max-width:86%;gap:3px}
-.cm-m.me{align-self:flex-end;align-items:flex-end}
-.cm-m.them{align-self:flex-start}
-.cm-fn{font:700 11.5px Inter,sans-serif;color:var(--mut);padding-left:4px}
-.cm-bub{padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
-.cm-m.them .cm-bub{background:var(--in);border:1px solid var(--bd);border-bottom-left-radius:6px}
-.cm-m.me .cm-bub{color:#fff;background:linear-gradient(135deg,var(--a),#7c6cff 60%,var(--b));border-bottom-right-radius:6px}
-.cm-bub a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.cm-m.them .cm-bub a{color:var(--a)}
-.cm-mt{font-size:11px;color:var(--mut);padding:0 4px}
-.cm-sy{align-self:center;font-size:12px;color:var(--mut);background:var(--in);border:1px solid var(--bd);border-radius:99px;padding:4px 12px}
-.cm-lk{display:grid;gap:6px;white-space:normal;min-width:220px}
-.cm-lh{display:flex;align-items:center;gap:8px;font:800 14px Manrope,Inter,sans-serif}
-.cm-lh b{overflow:hidden;text-overflow:ellipsis}
-.cm-lu{font-size:12px;opacity:.88;overflow-wrap:anywhere}
-.cm-la{display:flex;gap:8px;margin-top:2px}
-.cm-lb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font:700 12.5px Inter,sans-serif;cursor:pointer;text-decoration:none!important}
-.cm-lb.pri{background:#fff;color:#2a2670!important;border-color:#fff}
-.cm-m.them .cm-lb.pri{background:var(--a);color:#fff!important;border-color:var(--a)}
-.cm-lw{font-size:11.5px;opacity:.8}
-.cm-ft{display:flex;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd)}
-.cm-ft input{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font:500 14px Inter,sans-serif;outline:none}
-.cm-ft input:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--glow)}
-.cm-ft input:disabled{opacity:.5}
-.cm-send{width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b));cursor:pointer}
-.cm-send:disabled{opacity:.4;cursor:not-allowed}
-@media(max-width:560px){.cm-w{inset:0;width:auto;height:auto;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px)}.cm-ft input{font-size:16px}}
-
-/* call screen */
-.cm-c{position:fixed;inset:0;z-index:100;background:radial-gradient(80% 60% at 50% 0%,#2a2670,#0a0c1a 70%);color:#fff;overflow:hidden}
-.cm-rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#05060d}
-.cm-c.aud .cm-rv{inset:auto;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
-.cm-cav{position:absolute;inset:0;display:none;place-items:center}
-.cm-c.aud .cm-cav{display:grid}
-.cm-cr{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--a),var(--b));animation:cmPulse 2.2s infinite}
-@keyframes cmPulse{0%{box-shadow:0 0 0 0 rgba(109,94,252,.55)}70%,100%{box-shadow:0 0 0 38px rgba(109,94,252,0)}}
-.cm-cn{position:absolute;left:0;right:0;top:calc(22px + env(safe-area-inset-top,0px));display:grid;gap:3px;justify-items:center;padding:0 16px;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6)}
-.cm-cn b{font:800 20px Manrope,Inter,sans-serif}
-.cm-cn span{font-size:13.5px;opacity:.88;font-variant-numeric:tabular-nums}
-.cm-lv{position:absolute;right:16px;top:calc(92px + env(safe-area-inset-top,0px));width:min(30vw,150px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:2px solid rgba(255,255,255,.35);background:#000;box-shadow:0 14px 40px rgba(0,0,0,.5);transform:scaleX(-1)}
-.cm-c.nolv .cm-lv{display:none}
-.cm-cb{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;justify-content:center;flex-wrap:wrap;padding:0 12px}
-.cm-cbtn{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;border:0;color:#fff;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:pointer;transition:transform .15s,background .15s}
-.cm-cbtn:hover{background:rgba(255,255,255,.26)}
-.cm-cbtn:active{transform:scale(.93)}
-.cm-cbtn.off{background:#fff;color:#161a33}
-.cm-cbtn.end{background:#e5484d}
-.cm-cbtn.end svg,.cm-rb.dec svg{transform:rotate(135deg)}
-.cm-c.mini{inset:auto 14px 14px auto;width:228px;height:172px;border-radius:18px;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.55)}
-.cm-c.mini .cm-lv,.cm-c.mini .cm-cav{display:none}
-.cm-c.mini .cm-cn{top:8px}
-.cm-c.mini .cm-cn b{font-size:13px}
-.cm-c.mini .cm-cn span{font-size:11px}
-.cm-c.mini .cm-cb{bottom:8px;gap:6px}
-.cm-c.mini .cm-cbtn{width:36px;height:36px}
-.cm-c.mini .cm-cbtn svg{width:16px;height:16px}
-.cm-c.mini .cm-cbtn[data-c=flip]{display:none}
-
-/* incoming call and pop-up cards */
-.cm-r{position:fixed;z-index:101;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(420px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:22px;background:var(--bg);border:1px solid var(--bd);box-shadow:0 30px 80px -10px rgba(0,0,0,.7);animation:cmDrop .4s cubic-bezier(.2,.9,.25,1)}
-@keyframes cmDrop{from{opacity:0;transform:translate(-50%,-18px)}to{opacity:1;transform:translate(-50%,0)}}
-.cm-rp{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(145deg,var(--a),var(--b));animation:cmPulse 1.6s infinite}
-.cm-rt{flex:1;min-width:0;display:grid;gap:2px}
-.cm-rn{font:800 15px Manrope,Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cm-rk{font-size:12.5px;color:var(--mut)}
-.cm-ra{display:flex;gap:10px}
-.cm-rb{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;color:#fff;cursor:pointer}
-.cm-rb.acc{background:var(--ok)}
-.cm-rb.dec{background:#e5484d}
-.cm-nt{position:fixed;z-index:101;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;width:min(360px,calc(100vw - 28px));pointer-events:none}
-.cm-n{pointer-events:auto;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--bg);border:1px solid var(--bd);box-shadow:0 20px 50px -12px rgba(0,0,0,.6);animation:rmFade .3s cubic-bezier(.2,.9,.25,1)}
-.cm-ni{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(145deg,var(--a),var(--b))}
-.cm-nb{flex:1;min-width:0;display:grid;gap:1px;font-size:12.5px}
-.cm-nb b{font:800 13.5px Manrope,Inter,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cm-nb span{color:var(--mut);overflow-wrap:anywhere}
-.cm-na{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.cm-na button{border:1px solid var(--bd);background:var(--in);color:var(--tx);border-radius:10px;padding:7px 11px;font:700 12px Inter,sans-serif;cursor:pointer}
-.cm-na button.pri{background:var(--a);color:#fff;border-color:var(--a)}
-@media(max-width:560px){.cm-nt{left:12px;right:12px;width:auto;bottom:auto;top:calc(92px + env(safe-area-inset-top,0px))}.cm-c.mini{inset:auto 10px 10px auto}}
-@media(prefers-reduced-motion:reduce){.cm-w,.cm-r,.cm-n,.cm-cr,.cm-rp{animation:none}}
 </style></head><body><div id="app">
 <header><div class="logo">⚡</div><div><h1>PixelForge</h1><small>Convert, compress &amp; resize images, PDFs and documents. 100% in your browser, nothing is uploaded.</small></div><div class="sp"></div>
-<button class="btn" id="dev" title="Connect to another device with a QR code or a room code: send files, chat, send links and make voice or video calls">📲 Device</button><div class="seg" id="tm"><button data-m="auto">Auto</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div></header>
+<button class="btn" id="dev" title="Connect to another device with a QR code or a room code and send or receive files">📲 Device</button><div class="seg" id="tm"><button data-m="auto">Auto</button><button data-m="light">Light</button><button data-m="dark">Dark</button></div></header>
 <div class="wrap">
 <aside class="card">
 <div class="mb scope"><b id="scT">Settings</b><span class="mt" id="scD"></span></div>
@@ -1056,7 +943,6 @@ html.dtx #dtx{display:grid}html.dtx body>*:not(#dtx){display:none!important}
 <li><b>Code &amp; archives:</b> add HTML, CSS, JS, JSON and other code files, or ZIP, RAR, 7z, TAR and GZ archives. They are never changed: Save, Send or add them to a ZIP exactly as they are.</li>
 <li><b>Save &amp; share:</b> download one file, Save all, or one ZIP (with an optional size limit).</li>
 <li><b>Device Rooms:</b> send files between phone and computer with a code and password. No cable, no app.</li>
-<li><b>Chat, links and calls:</b> inside a room, open Chat, Voice, Video or Link next to any device. The other person must tap Allow or Accept first. Voice and video go straight between the two devices.</li>
 <li><b>Connect with QR:</b> on one device open Device and tap Show my QR; on the others tap Scan QR and point the camera at it. Two devices or many (up to 9 in one room), and files sent from any device reach all the others.</li>
 <li><b>Look &amp; feel:</b> light, dark or auto theme, accent colours, adjustable card size.</li>
 </ul></div>
@@ -2270,14 +2156,14 @@ const same=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.l
 const inviteLink=()=>location.href.split('#')[0]+'#join='+code+'.'+rkey;
 const parseInvite=t=>{const m=/(?:^|[#?&\/])join=([A-Za-z0-9]{6,12})\.([0-9a-f]{32})/i.exec(String(t||''));return m?{code:m[1].toUpperCase(),key:m[2].toLowerCase()}:null};
 const persist=()=>{try{sessionStorage.setItem('pfroom',JSON.stringify({c:code,k:rkey,p:rpw}))}catch(e){}},forget=()=>{try{sessionStorage.removeItem('pfroom')}catch(e){}};
-function leaveRoom(m){want='';rkey='';rpw='';rmode='';forget();commClear();reset(m||'')}
+function leaveRoom(m){want='';rkey='';rpw='';rmode='';forget();reset(m||'')}
 async function copyText(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';document.body.append(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast(ok)}
 const blurNow=()=>{const a=document.activeElement;if(a&&a.blur)a.blur()};
 function lib(){if(window.Peer)return Promise.resolve();if(libP)return libP;
  const U=['https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
  libP=(async()=>{for(const u of U){try{await new Promise((ok,no)=>{const s=document.createElement('script'),to=setTimeout(()=>{s.remove();no()},6000);s.src=u;s.onload=()=>{clearTimeout(to);ok()};s.onerror=()=>{clearTimeout(to);s.remove();no()};document.head.appendChild(s)});if(window.Peer)return}catch(e){}}libP=null;throw new Error('lib')})();return libP}
 function fbStop(){clearInterval(fbSpd);fbSpd=0;clearInterval(fbHello);clearTimeout(fbTimer);fbHello=fbTimer=0;fbL=null;if(net){try{net.close()}catch(e){}net=null}}
-function reset(m){relMedia();commReset();offl=0;clearTimeout(timer);gen++;const cs=conns,p=peer;conns=[];peer=null;role='';others=[];state='off';msg=m||'';msgBad=m?1:0;
+function reset(m){relMedia();offl=0;clearTimeout(timer);gen++;const cs=conns,p=peer;conns=[];peer=null;role='';others=[];state='off';msg=m||'';msgBad=m?1:0;
  cs.forEach(c=>{try{c.close()}catch(e){}});fbStop();try{p&&p.destroy()}catch(e){}tx.forEach(o=>{if(o.st=='queue'||o.st=='send'||o.st=='wait')o.st=o.acks?'done':'fail'});badge();draw()}
 const mk=id=>new Promise(res=>{let ok=0;const o={config:{iceServers:iceCache||[{urls:'stun:stun.l.google.com:19302'}],sdpSemantics:'unified-plan',iceCandidatePoolSize:4},debug:0},p=id?new Peer(id,o):new Peer(o);
  const to=setTimeout(()=>{if(ok)return;ok=1;plog('Signalling server did not answer in time');try{p.destroy()}catch(_){}res({err:{type:'timeout'}})},6000);
@@ -2474,14 +2360,14 @@ function refresh(){const was=state,k=up().length;
  badge();draw();if(state=='on'&&pending)flush()}
 function peersOut(){const list=[me,...up().map(c=>c.cx.p).filter(Boolean)];up().forEach(c=>{try{c.send(JSON.stringify({t:'peers',list}))}catch(e){}})}
 function gone(cn){plog('Link closed');const i=conns.indexOf(cn);if(i<0)return;conns.splice(i,1);clearTimeout(cn.cx.at);clearInterval(cn.cx.ka);
- if(role=='host'){const p=cn.cx.p;if(p)commGone(p.u);refresh();if(p&&!up().some(c=>c.cx.p&&c.cx.p.u===p.u))toast(p.n+' disconnected');return}
+ if(role=='host'){const p=cn.cx.p;refresh();if(p&&!up().some(c=>c.cx.p&&c.cx.p.u===p.u))toast(p.n+' disconnected');return}
  if(!cn.cx.up){if(cn.cx.dial){const g=gen,c=code;setTimeout(()=>dial(g,c),900+Math.random()*900)}else reset('Could not connect to the room. Check the code and password, then try again.');return}
  if(offl){reset('The other device disconnected. Pair again.');return}const c=code;reset('The host left the room. Reconnecting…');msgBad=0;const g=gen;setTimeout(()=>{if(gen===g)connect(c)},600+Math.random()*1600)}
 function onData(cn,d){const x=cn.cx;x.last=Date.now();
  if(typeof d=='string'){let m;try{m=JSON.parse(d)}catch(e){return}if(!m||typeof m!='object')return;
   if(!x.up){authMsg(cn,m);return}
-  if(m.t=='cm'){commIn(cn,m)}else if(m.t=='hi'){x.p=who(m);if(role=='host')for(const c of conns.slice()){if(c!==cn&&c.cx&&c.cx.p&&c.cx.p.u===x.p.u){const v=c.fb?c:(cn.fb?cn:null);if(v){plog('Same device linked twice, keeping the direct link');drop(v)}}}if(conns.includes(cn))refresh();else refresh()}
-  else if(m.t=='peers'&&role=='guest'&&Array.isArray(m.list)){others=m.list.map(who).filter(p=>p.u!==me.u);cmSync();draw()}
+  if(m.t=='hi'){x.p=who(m);if(role=='host')for(const c of conns.slice()){if(c!==cn&&c.cx&&c.cx.p&&c.cx.p.u===x.p.u){const v=c.fb?c:(cn.fb?cn:null);if(v){plog('Same device linked twice, keeping the direct link');drop(v)}}}if(conns.includes(cn))refresh();else refresh()}
+  else if(m.t=='peers'&&role=='guest'&&Array.isArray(m.list)){others=m.list.map(who).filter(p=>p.u!==me.u);draw()}
   else if(m.t=='file'){const size=+m.size;if(!isFinite(size)||size<0)return;
    x.cur={rid:String(m.id),name:String(m.name||'file').slice(0,200),type:SAFE.test(m.type)?m.type:'application/octet-stream',size,got:0,t0:Date.now(),parts:[],role:m.role=='orig'?'orig':'',from:m.from?who(m.from):null,card:(m.card&&typeof m.card=='object'&&m.card.s&&typeof m.card.s=='object')?{s:m.card.s,orig:String(m.card.orig),raw:!!m.card.raw}:null};
    if(x.cur.role!='orig')toast('Receiving '+x.cur.name+'…');if(isOpen())draw()}
@@ -2557,7 +2443,7 @@ const url=f=>f.url||(f.url=URL.createObjectURL(f.blob));
 /* ---- panel ---- */
 function show(){el.classList.add('on');seen=0;badge();draw()}
 function hide(){const c=$('#px_c');if(c)draft=c.value;el.classList.remove('on');QRS.stop()}
-function badge(){const nn=seen+cmUn();dev.innerHTML='📲 Device'+(state=='on'?' <span class="px-dot ok"></span>':'')+(nn?' <b class="bdg">'+nn+'</b>':'');cmSync()}
+function badge(){dev.innerHTML='📲 Device'+(state=='on'?' <span class="px-dot ok"></span>':'')+(seen?' <b class="bdg">'+seen+'</b>':'')}
 const ST=o=>({queue:'Queued…',send:'Sending…',wait:'Sent · waiting for confirmation…',fail:'Failed',done:'Delivered to '+o.acks+' device'+(o.acks>1?'s':'')+' ✓'})[o.st];
 function dbg(){const c=lastCnt;let hint='';
  if(c&&/failed|disconnected/.test(diag)){hint=c.relay?'A relay was reachable but the link still failed. Try the same Wi-Fi on both devices.':c.srflx?'A direct link is not possible on this network. The encrypted fallback server link is being used instead; give it up to 30 seconds. Make sure BOTH devices have PixelForge open with the same code.':'No internet route candidates were found (STUN and relay both blocked). Check this device has working internet and no VPN or Private DNS blocking.'}
@@ -2615,7 +2501,7 @@ const pathCard=o=>{const u=up();if(!u.length)return'';const ks=kinds(),w=worst(k
  const one=o.length==1?o[0].n:o.length>1?o.length+' devices':'Device',pic=o.length==1?(isPh(o[0].n)?IC.phone:IC.laptop):o.length>1?IC.pair:IC.laptop;
  const mix=w&&u.length>1&&new Set(ks).size>1?`<div class="rp-dev">${u.map(c=>`<em>${esc(c.cx.p?c.cx.p.n:'Device')} · ${KS[c.cx.kind]||'…'}</em>`).join('')}</div>`:'';
  return`<div class="rm-path ${K.c}" role="status" aria-live="polite"><div class="rp-vis"><div class="rp-n you"><div>${ic(isPh(me.n)?IC.phone:IC.laptop,22)}</div><span>You</span></div><div class="rp-ln"><i></i><i></i><i></i><div class="rp-mid">${ic(IC[K.i],22)}</div></div><div class="rp-n"><div>${ic(pic,22)}</div><span>${esc(one)}</span></div></div><div class="rp-tx"><b>${K.t}</b><span>${K.s}</span></div>${K.g.length||tag.length?`<div class="rp-tags">${K.g.concat(tag).map(x=>`<em>${esc(x)}</em>`).join('')}</div>`:''}${mix}</div>`};
-const person=(n,you,p)=>`<div class="rm-pers"><div class="rm-av${you?' you':''}">${ic(isPh(n)?IC.phone:IC.laptop,19)}</div><div class="rm-pn"><b>${esc(n)}</b><span>${you?'This device':'In the room'}</span></div>${you?'<em>You</em>':'<i class="rm-on" title="Connected"></i>'}${p?cmActs(p):''}</div>`;
+const person=(n,you)=>`<div class="rm-pers"><div class="rm-av${you?' you':''}">${ic(isPh(n)?IC.phone:IC.laptop,19)}</div><div class="rm-pn"><b>${esc(n)}</b><span>${you?'This device':'In the room'}</span></div>${you?'<em>You</em>':'<i class="rm-on" title="Connected"></i>'}</div>`;
 const EXT=n=>{const m=/\.([a-z0-9]+)$/i.exec(n||'');return m?m[1].toUpperCase().slice(0,4):'FILE'};
 const TONE=n=>{const e=EXT(n);return e=='PDF'?'pdf':/^(ZIP|RAR|7Z|TAR|GZ|TGZ|BZ2|XZ|ZST)$/.test(e)?'zip':/^(CSS|SCSS|LESS|JS|MJS|CJS|JSX|TS|TSX|JSON|XML|SVG|MD|YML|YAML|PHP|PY|JAVA|C|CPP|H|SH|SQL|MAP)$/.test(e)?'code':/^(JPG|JPEG|PNG|WEBP|BMP|GIF)$/.test(e)?'img':/^PPT/.test(e)?'ppt':/^(XLS|XLSX|CSV|ODS)$/.test(e)?'xls':/^(DOC|DOCX|TXT|RTF|HTML|HTM)$/.test(e)?'doc':'oth'};
 const ftile=n=>`<div class="fc-t t-${TONE(n)}" aria-hidden="true"><b>${esc(EXT(n))}</b></div>`;
@@ -2651,7 +2537,7 @@ ${lcl()}<div class="rm-foot">${ic(IC.shield,16)}Encrypted from device to device.
   h+=`<div class="rm-bar"><div class="rm-pill ${cls}" role="status"><span class="d"></span><span>${esc(lab)}</span></div><button type="button" class="rm-leave" id="px_d">${ic(IC.out,15)}Leave room</button></div>${note}${on?pathCard(oth):''}${role=='host'||on?qrRoom(oth.length+1,on):''}
 ${rpw?`<div class="rm-ticket"><div class="rm-tk"><span class="rm-lab">Room code · type it on the other device</span><div class="rm-code">${tiles(code)}</div><div class="rm-code" style="margin-top:6px">${tiles(rpw)}</div></div><div class="rm-stub"><button type="button" class="rm-sb cp" id="px_cc" title="Copy the room code"><b>${ic(IC.copy,19)}</b>Copy code</button></div></div>`:''}
 <div class="rm-inv"><div class="rm-invb"><button type="button" class="rm-cta" id="px_link">${ic(IC.link,19)}Copy invite link</button>${navigator.share?`<button type="button" class="rm-sec" id="px_share" aria-label="Share the invite link">${ic(IC.share,19)}Share</button>`:''}</div><p class="rm-hint">Anyone with this link lands straight in this room, no password needed. Every device in the room can share it, so send it only to people you trust.</p></div>
-<div class="rm-ppl"><div class="rm-sh"><b>In this room</b><span>${1+oth.length}</span></div>${person(me.n,1)}${oth.map(p=>person(p.n,0,on?p:null)).join('')}${on&&oth.length?cmAll():''}${on||role!='host'?'':'<div class="rm-empty">Nobody else is here yet. Send the invite link, or share the room code and password.</div>'}</div>
+<div class="rm-ppl"><div class="rm-sh"><b>In this room</b><span>${1+oth.length}</span></div>${person(me.n,1)}${oth.map(p=>person(p.n,0)).join('')}${on||role!='host'?'':'<div class="rm-empty">Nobody else is here yet. Send the invite link, or share the room code and password.</div>'}</div>
 ${on&&up().some(c=>c.fb)?'<div class="rm-note">🔁 Connected through the encrypted fallback server. A direct link was not possible on this network, so files are slower but still end-to-end encrypted with your room key.<br><b id="px_spd"></b></div>':''}
 ${!on&&role!='host'&&(diag||relayInfo)?`<div class="mt">${relayInfo?esc(relayInfo)+'<br>':''}${esc(diag)}</div>`:''}
 ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="width:100%">${ic(IC.refresh,18)}Try again</button>`:''}${!on?adv:''}`}
@@ -2668,7 +2554,7 @@ ${!on&&role!='host'?`<button type="button" class="rm-sec" id="px_retry" style="w
  if(live||rx.length)h+=`<div class="rm-grp"><div class="rm-sh"><b>Received</b><span>${rx.length}</span></div>${rr}</div>`;
  const st0=box.scrollTop;box.innerHTML=h+'</div>';box.scrollTop=st0;roll=0}
 box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=k=>b.dataset[k],F=id=>rx.find(x=>x.id==id);
- if(commClick(b))return;if(b.id=='px_x')hide();
+ if(b.id=='px_x')hide();
  else if(g('tab'))setTab(g('tab'));
  else if(b.id=='qr_show')qrShow();
  else if(b.id=='qr_scan')QRS.open();
@@ -2805,236 +2691,6 @@ const QRS=(()=>{
  function stop(){clearTimeout(tm);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(vid){try{vid.srcObject=null}catch(e){}vid=null}if(ov){ov.remove();ov=null}busy=0;det=null}
  return{open,stop,on:()=>!!ov}})();
 
-/* ===== Talk to people in the room: chat, links, voice and video calls. Every one of them needs the other person's permission. =====
-   Messages travel over the room's existing encrypted links (a guest's message goes through the host, which stamps who sent it).
-   Calls send only their set-up messages the same way; the voice and video themselves go straight between the two devices (WebRTC, encrypted). */
-Object.assign(IC,{
- chat:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4 4v-4H6.5A2.5 2.5 0 0 1 4 13.5v-8Z"/>',
- mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
- micoff:'<path d="M3 3l18 18"/><path d="M9 6a3 3 0 0 1 6 0v5M9 9.5V11a3 3 0 0 0 4.6 2.5"/><path d="M5.5 11a6.5 6.5 0 0 0 9.6 5.7M18.5 11a6.5 6.5 0 0 1-.4 2.2M12 17.5V21M8.5 21h7"/>',
- video:'<rect x="3" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.5 10.5 21 7.5v9l-5.5-3"/>',
- videooff:'<path d="M3 3l18 18"/><path d="M7.5 6.5h5.5A2.5 2.5 0 0 1 15.5 9v4M15.5 17.5H5.5A2.5 2.5 0 0 1 3 15V9a2.5 2.5 0 0 1 1.2-2.1"/><path d="M15.5 10.5 21 7.5v9l-3-1.7"/>',
- call:'<path d="M5 4h3.5l1.7 4.2-2.2 1.4a11 11 0 0 0 5.4 5.4l1.4-2.2 4.2 1.7V18a2 2 0 0 1-2 2A13 13 0 0 1 3 7a2 2 0 0 1 2-3Z"/>',
- mini:'<path d="M10 14l-7 7M4 14h6v6M14 10l7-7M20 10h-6V4"/>',
- big:'<path d="M14 10l7-7M15 3h6v6M10 14l-7 7M9 21H3v-6"/>'});
-const CMX=2000,cmPerm={},cmHeld={},cmTH={},cmUnr={},cmDeny={},cmNm={};
-let cmCall=null,cmOpenU=null,cmLinkOn=0,cmEl=null,cmTmr=0,cmNT=[],cmRingI=0,cmAC=null;
-const cmUn=()=>{try{return Object.values(cmUnr).reduce((a,b)=>a+b,0)}catch(e){return 0}};
-const cmPeers=()=>role=='host'?up().map(c=>c.cx.p).filter(Boolean):others;
-const cmPeer=u=>cmPeers().find(p=>p.u===u)||null;
-const cmConn=u=>up().find(c=>c.cx.p&&c.cx.p.u===u)||null;
-const cmName=u=>u=='*'?'Everyone in the room':(cmPeer(u)||{}).n||cmNm[u]||'Unknown device';
-const cmQ=s=>cmEl?cmEl.querySelector(s):null;
-const cmTime=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
-const cmDur=ms=>{const s=Math.max(0,Math.floor(ms/1000));return(s>=3600?Math.floor(s/3600)+':':'')+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-const cmClock=()=>cmCall&&cmCall.st=='live'?cmDur(Date.now()-cmCall.t0):'';
-/* only real web links are ever accepted: http and https, no user:password tricks. Nothing opens by itself. */
-function safeUrl(s){s=String(s||'').trim();if(!s||s.length>2000||/\s/.test(s))return'';
- if(!/^[a-z][a-z0-9+.-]*:/i.test(s)){if(!/^[^\/?#:\s]+\.[a-z]{2,}(:\d+)?([\/?#]|$)/i.test(s))return'';s='https://'+s}
- let u;try{u=new URL(s)}catch(e){return''}
- if(u.protocol!='http:'&&u.protocol!='https:')return'';if(u.username||u.password)return'';return u.href}
-function cmRich(t){t=String(t);let o='',i=0;for(const m of t.matchAll(/https?:\/\/[^\s<>"']+/gi)){const raw=m[0],trim=raw.replace(/[.,;:!?)\]}]+$/,''),h=safeUrl(trim);o+=esc(t.slice(i,m.index));
- o+=h?'<a href="'+esc(h)+'" target="_blank" rel="noopener noreferrer">'+esc(trim)+'</a>'+esc(raw.slice(trim.length)):esc(raw);i=m.index+raw.length}return o+esc(t.slice(i))}
-/* ---- sending and routing ---- */
-function cmSend(to,m){m.t='cm';m.to=to;
- if(role=='host'){m.from={u:me.u,n:me.n};const s=JSON.stringify(m);
-  if(to=='*'){const L=up();L.forEach(c=>{try{c.send(s)}catch(e){}});return L.length>0}
-  const c=cmConn(to);if(!c)return false;try{c.send(s)}catch(e){return false}return true}
- const c=up()[0];if(!c)return false;try{c.send(JSON.stringify(m))}catch(e){return false}return true}
-function commIn(cn,m){const x=cn.cx,to=String(m.to||'');let from;
- if(role=='host'){if(!x.p)return;from=who(x.p);m.from=from;
-  if(to!==''&&to!==me.u){const s=JSON.stringify(m);
-   if(to=='*'){conns.forEach(c=>{if(c!==cn&&c.cx&&c.cx.up)try{c.send(s)}catch(e){}})}
-   else{const c=cmConn(to);if(c)try{c.send(s)}catch(e){}else cmSend(from.u,{k:'gone',of:String(m.k||''),id:String(m.id||'').slice(0,40)});return}}}
- else{if(to!=='*'&&to!==me.u&&to!=='')return;from=who(m.from)}
- if(!from.u||from.u===me.u)return;cmHandle(from,m)}
-function cmHandle(from,m){const k=String(m.k||''),id=String(m.id||'').slice(0,40);cmNm[from.u]=from.n;
- if(k=='msg')cmGot(from,m);
- else if(k=='rcpt')cmMark(id,'ok');
- else if(k=='wait')cmMark(id,'wait');
- else if(k=='perm'){if(m.ok){delete cmDeny[from.u]}else{cmDeny[from.u]=1;(cmTH[from.u]||[]).forEach(x=>{if(x.me&&(x.st=='sent'||x.st=='wait'))x.st='no'})}cmRender()}
- else if(k=='gone'){if(m.of=='ring'){if(cmCall&&cmCall.id===id&&cmCall.dir=='out')cmEnd(cmName(cmCall.peer.u)+' is not in the room any more',0,'Call not delivered')}else cmMark(id,'gone')}
- else if(k=='ring')cmOnRing(from,m,id);
- else if(k=='acc')cmOnAcc(from,id);
- else if(k=='dec')cmOnDec(from,m,id);
- else if(k=='bye')cmOnBye(from,id);
- else if(k=='sdp')cmOnSdp(from,m,id);
- else if(k=='ice')cmOnIce(from,m,id)}
-/* ---- chat ---- */
-function cmMark(id,st){let hit=0;for(const k in cmTH)for(const x of cmTH[k])if(x.me&&x.id===id){hit=1;if(st=='ok'||x.st!='ok')x.st=st}if(hit)cmRender()}
-function cmGot(from,m){const u=from.u,grp=m.to=='*',id=String(m.id||'').slice(0,40),ty=m.ty=='link'?'link':'text';let tx=String(m.tx||'').slice(0,CMX);if(!id||!tx)return;
- if(ty=='link'){tx=safeUrl(tx);if(!tx)return}
- const x={id,ty,text:tx,from,me:0,at:Date.now(),thr:grp?'*':u};
- if(cmPerm[u]=='no'){cmSend(u,{k:'perm',ok:0});return}
- if(cmPerm[u]!='ok'){const h=cmHeld[u]=cmHeld[u]||[];if(h.length<50)h.push(x);cmSend(u,{k:'wait',id});cmAsk(from);return}
- cmShow(x)}
-function cmShow(x,quiet){(cmTH[x.thr]=cmTH[x.thr]||[]).push(x);cmSend(x.from.u,{k:'rcpt',id:x.id});if(quiet)return;
- if(cmOpenU===x.thr&&!document.hidden){cmRender();return}
- cmUnr[x.thr]=(cmUnr[x.thr]||0)+1;if(cmOpenU===x.thr)cmRender();
- let h='';if(x.ty=='link'){try{h=new URL(x.text).host}catch(e){}}
- cmNote({key:'m:'+x.thr,icon:x.ty=='link'?'link':'chat',html:'<b>'+esc(x.thr=='*'?x.from.n+' · everyone':x.from.n)+'</b><span>'+esc(x.ty=='link'?'Sent you a link · '+h:x.text.slice(0,90))+'</span>',acts:[{t:'Reply',cls:'pri',f:()=>openChat(x.thr)}],ms:7000});
- try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}badge();draw()}
-function cmAsk(from){const u=from.u;cmNote({key:'p:'+u,icon:'chat',html:'<b>'+esc(from.n)+'</b><span>wants to chat with you and may send links. Nothing is shown until you allow it.</span>',acts:[{t:'Decline',f:()=>cmAnswer(u,0)},{t:'Allow',cls:'pri',f:()=>cmAnswer(u,1)}],ms:0});try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
-function cmAnswer(u,ok){cmPerm[u]=ok?'ok':'no';cmNoteDel('p:'+u);cmSend(u,{k:'perm',ok:ok?1:0});const h=cmHeld[u]||[];delete cmHeld[u];
- if(ok){h.forEach(x=>cmShow(x,1));if(h.length)openChat(h[h.length-1].thr)}
- cmRender();draw()}
-function cmPost(thr,ty,text){if(thr!='*'&&!cmPeer(thr)){toast('That device is not in the room any more');return false}
- const x={id:me.u+'.'+Date.now().toString(36)+rnd(3),ty,text,from:{u:me.u,n:me.n},me:1,at:Date.now(),thr,st:'sent'};
- (cmTH[thr]=cmTH[thr]||[]).push(x);
- if(!cmSend(thr,{k:'msg',id:x.id,ty,tx:text}))x.st='gone';
- cmRender();return true}
-function cmSubmit(){const i=cmQ('#cm_in');if(!i||cmOpenU===null)return;const v=i.value.trim();if(!v)return;
- const h=safeUrl(v),asLink=cmLinkOn||(/^https?:\/\/\S+$/i.test(v)&&h);
- if(asLink){if(!h){toast('That does not look like a web link. Example: https://example.com',3200);return}if(!cmPost(cmOpenU,'link',h))return;cmLinkSet(0)}
- else if(!cmPost(cmOpenU,'text',v.slice(0,CMX)))return;
- i.value='';i.focus()}
-function cmLinkSet(on){cmLinkOn=on?1:0;const b=cmQ('[data-a=link]'),i=cmQ('#cm_in');if(!b||!i)return;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('on',!!on);i.placeholder=on?'Paste a link to send, e.g. https://example.com':'Type a message';i.inputMode=on?'url':'text'}
-function cmLinkCard(x){let h='';try{h=new URL(x.text).host}catch(e){}
- return'<div class="cm-bub cm-lk"><div class="cm-lh">'+ic(IC.link,16)+'<b>'+esc(h)+'</b></div><div class="cm-lu">'+esc(x.text.length>140?x.text.slice(0,140)+'…':x.text)+'</div><div class="cm-la"><a class="cm-lb pri" href="'+esc(x.text)+'" target="_blank" rel="noopener noreferrer">'+ic(IC.open,15)+'Open</a><button type="button" class="cm-lb" data-a="copy" data-id="'+esc(x.id)+'">'+ic(IC.copy,15)+'Copy</button></div>'+(x.me?'':'<div class="cm-lw">Only open links from people you trust.</div>')+'</div>'}
-function cmBub(x){if(x.sys)return'<div class="cm-sy">'+esc(x.text)+'</div>';
- const st=x.me?({sent:'✓ Sent',wait:'⏳ Waiting for permission',ok:'✓✓ Delivered',no:'✕ Declined',gone:'✕ Not delivered'})[x.st]||'':'';
- return'<div class="cm-m '+(x.me?'me':'them')+'">'+(!x.me&&x.thr=='*'?'<div class="cm-fn">'+esc(x.from.n)+'</div>':'')+(x.ty=='link'?cmLinkCard(x):'<div class="cm-bub">'+cmRich(x.text)+'</div>')+'<div class="cm-mt">'+esc(cmTime(x.at))+(st?' · '+st:'')+'</div></div>'}
-function cmRender(){const ls=cmQ('#cm_ls');if(!ls||cmOpenU===null)return;const L=cmTH[cmOpenU]||[],same=ls.dataset.u===cmOpenU,near=!same||ls.scrollHeight-ls.scrollTop-ls.clientHeight<90;ls.dataset.u=cmOpenU;
- const n=cmName(cmOpenU);
- ls.innerHTML=L.length?L.map(cmBub).join(''):'<div class="cm-em"><b>'+(cmOpenU=='*'?'Chat with everyone':'Chat with '+esc(n))+'</b><br>'+(cmOpenU=='*'?'Each person has to allow chat before they see your messages.':esc(n)+' has to allow chat before they see your messages. You can also send a web link with the link button.')+'</div>';
- if(near)ls.scrollTop=ls.scrollHeight;cmSync()}
-/* keeps the chat header, the permission bar and any running call in step with who is in the room */
-function cmSync(){try{cmPeers().forEach(p=>{cmNm[p.u]=p.n});
- if(cmCall&&state=='on'&&!cmPeer(cmCall.peer.u))cmEnd(cmCall.peer.n+' left the room',0);
- if(!cmEl||cmOpenU===null)return;const u=cmOpenU,grp=u=='*',inRoom=state=='on'&&(grp?cmPeers().length>0:!!cmPeer(u)),n=cmName(u),L=cmTH[u]||[];
- cmQ('#cm_nm').textContent=n;cmQ('#cm_sb').textContent=grp?(inRoom?cmPeers().length+1+' devices in this room':'Nobody else is in the room'):inRoom?'In the room':'Left the room';
- ['voice','video'].forEach(a=>{const b=cmQ('[data-a='+a+']');b.hidden=grp;b.disabled=!inRoom||!!cmCall});
- const i=cmQ('#cm_in'),s=cmQ('[data-a=send]'),l=cmQ('[data-a=link]');i.disabled=s.disabled=l.disabled=!inRoom;
- let bar='';
- if(!grp){if(cmPerm[u]=='no')bar='<span>You turned chat off for '+esc(n)+'.</span><button type="button" data-a="allow">Allow chat</button>';
-  else if(cmDeny[u])bar='<span>'+esc(n)+' has not allowed chat, so they do not see your messages.</span>';
-  else if(L.some(x=>x.me&&x.st=='wait'))bar='<span>Waiting for '+esc(n)+' to allow chat…</span>';
-  else if(cmPerm[u]=='ok')bar='<span>You allowed chat with '+esc(n)+'.</span><button type="button" data-a="stop">Turn off</button>'}
- const br=cmQ('#cm_bar');if(br.dataset.h!==bar){br.dataset.h=bar;br.innerHTML=bar}br.hidden=!bar}catch(e){}}
-function openChat(u,opt){cmDom();if(u!='*'&&!cmPeer(u)){toast('That device is not in the room any more');return}
- cmOpenU=u;cmUnr[u]=0;cmNoteDel('m:'+u);cmQ('#cm_w').hidden=false;cmQ('#cm_ls').dataset.u='';cmLinkSet(opt&&opt.link?1:0);cmRender();badge();draw();
- setTimeout(()=>{try{cmQ('#cm_in').focus()}catch(e){}},60)}
-function cmClose(){cmOpenU=null;if(cmEl)cmQ('#cm_w').hidden=true;draw()}
-function commEsc(){if(cmOpenU!==null&&cmEl&&!cmQ('#cm_w').hidden){cmClose();return true}return false}
-/* ---- small pop-up cards (permission questions, new-message alerts) ---- */
-function cmNote(o){cmDom();const old=cmNT.find(n=>n.key===o.key);if(old)clearTimeout(old.tm);cmNT=cmNT.filter(n=>n.key!==o.key);const n=Object.assign({},o);if(o.ms)n.tm=setTimeout(()=>cmNoteDel(o.key),o.ms);cmNT.push(n);cmNoteDraw()}
-function cmNoteDel(k){const n=cmNT.find(z=>z.key===k);if(!n)return;clearTimeout(n.tm);cmNT=cmNT.filter(z=>z!==n);cmNoteDraw()}
-function cmNoteDraw(){const h=cmQ('#cm_nt');if(!h)return;h.innerHTML=cmNT.map(n=>'<div class="cm-n"><div class="cm-ni">'+ic(IC[n.icon]||IC.info,18)+'</div><div class="cm-nb">'+n.html+'</div><div class="cm-na">'+n.acts.map((a,i)=>'<button type="button" class="'+(a.cls||'')+'" data-nt="'+esc(n.key)+'" data-i="'+i+'">'+esc(a.t)+'</button>').join('')+'</div></div>').join('')}
-/* ---- calls ---- */
-const cmCfg=()=>({iceServers:iceCache||[{urls:'stun:stun.l.google.com:19302'}]});
-const cmCand=x=>({candidate:x.candidate,sdpMid:typeof x.sdpMid=='string'?x.sdpMid:null,sdpMLineIndex:typeof x.sdpMLineIndex=='number'?x.sdpMLineIndex:null});
-async function cmMedia(kind){const md=navigator.mediaDevices;if(!md||!md.getUserMedia){toast('Calls need a secure (https) page and a browser that allows the microphone.',4600);return null}
- const aud={echoCancellation:true,noiseSuppression:true,autoGainControl:true};let err;
- try{return{s:await md.getUserMedia({audio:aud,video:kind=='video'?{width:{ideal:1280},height:{ideal:720},facingMode:'user'}:false}),vid:kind=='video'}}catch(e){err=e}
- if(kind=='video'){try{const s=await md.getUserMedia({audio:aud});toast('Camera not available, so this call is voice only.',3600);return{s,vid:false}}catch(e){err=e}}
- toast(err&&err.name=='NotAllowedError'?'Microphone access is blocked. Allow it for this page and try again.':'No microphone was found on this device.',4600);return null}
-async function cmStart(u,kind){const p=cmPeer(u);if(!p||state!='on'){toast('That device is not in the room any more');return}
- if(cmCall){toast('You are already in a call');return}
- const id=rnd(8),c=cmCall={id,peer:p,kind,dir:'out',st:'ring',pend:[]};cmUI();
- const m=await cmMedia(kind);if(cmCall!==c){if(m)m.s.getTracks().forEach(t=>t.stop());return}
- if(!m){cmEnd('',0);return}
- c.local=m.s;c.vid=m.vid;c.kind=m.vid?'video':'audio';
- if(!cmSend(u,{k:'ring',id,kind:c.kind})){cmEnd('Could not reach '+p.n,0);return}
- c.to=setTimeout(()=>{if(cmCall===c&&c.st=='ring')cmEnd(p.n+' did not answer',1,'No answer')},45000);cmUI()}
-function cmOnRing(from,m,id){if(!id)return;const kind=m.kind=='video'?'video':'audio';
- if(cmCall){cmSend(from.u,{k:'dec',id,why:'busy'});return}
- const c=cmCall={id,peer:from,kind,dir:'in',st:'ring',pend:[]};c.to=setTimeout(()=>{if(cmCall===c&&c.st=='ring')cmEnd('Missed call from '+from.n,0,'Missed '+(kind=='video'?'video':'voice')+' call')},50000);cmUI()}
-async function cmAccept(){const c=cmCall;if(!c||c.dir!='in'||c.st!='ring')return;c.st='conn';clearTimeout(c.to);c.sub='Allow the microphone when asked…';cmUI();
- const m=await cmMedia(c.kind);if(cmCall!==c){if(m)m.s.getTracks().forEach(t=>t.stop());return}
- c.sub='';if(!m){cmSend(c.peer.u,{k:'dec',id:c.id,why:'nomedia'});cmEnd('',0,'Call not answered');return}
- c.local=m.s;c.vid=m.vid;cmPC(c);cmSend(c.peer.u,{k:'acc',id:c.id});cmUI()}
-function cmDecline(){const c=cmCall;if(!c||c.dir!='in'||c.st!='ring')return;cmSend(c.peer.u,{k:'dec',id:c.id});cmEnd('',0,'Declined '+(c.kind=='video'?'video':'voice')+' call')}
-function cmPC(c){const pc=new RTCPeerConnection(cmCfg());c.pc=pc;c.remote=new MediaStream();
- c.local.getTracks().forEach(t=>pc.addTrack(t,c.local));
- pc.ontrack=e=>{if(!c.remote.getTracks().includes(e.track))c.remote.addTrack(e.track);if(cmCall===c)cmUI();e.track.onended=()=>{if(cmCall===c)cmUI()}};
- pc.onicecandidate=e=>{if(e.candidate&&cmCall===c)cmSend(c.peer.u,{k:'ice',id:c.id,c:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
- pc.onconnectionstatechange=()=>{if(cmCall!==c)return;const s=pc.connectionState;
-  if(s=='connected'){clearTimeout(c.ft);clearTimeout(c.dt);c.sub='';if(c.st!='live'){c.st='live';c.t0=Date.now();clearInterval(cmTmr);cmTmr=setInterval(()=>{const e=cmQ('#cm_cs');if(e&&cmCall)e.textContent=cmStatus(cmCall)},1000)}cmUI()}
-  else if(s=='disconnected'){c.sub='Reconnecting…';cmUI();clearTimeout(c.dt);c.dt=setTimeout(()=>{if(cmCall===c&&pc.connectionState!='connected')cmEnd('The call dropped',1)},15000)}
-  else if(s=='failed')cmEnd('The call could not connect. Both devices need a route to each other: try the same Wi-Fi, or add a free relay under “Phone will not connect?”.',1)};
- c.ft=setTimeout(()=>{if(cmCall===c&&c.st!='live')cmEnd('The call did not connect in time. Try the same Wi-Fi, or add a free relay under “Phone will not connect?”.',1)},30000);
- return pc}
-async function cmOnAcc(from,id){const c=cmCall;if(!c||c.id!==id||c.dir!='out'||c.peer.u!==from.u||c.st!='ring'||!c.local)return;
- clearTimeout(c.to);c.st='conn';cmUI();
- try{const pc=cmPC(c),o=await pc.createOffer();await pc.setLocalDescription(o);cmSend(from.u,{k:'sdp',id,d:{type:'offer',sdp:o.sdp}})}catch(e){cmEnd('Could not start the call',1)}}
-async function cmOnSdp(from,m,id){const c=cmCall,d=m.d;if(!c||c.id!==id||c.peer.u!==from.u||!c.pc||!d||(d.type!='offer'&&d.type!='answer')||typeof d.sdp!='string'||d.sdp.length>60000)return;
- try{await c.pc.setRemoteDescription({type:d.type,sdp:d.sdp});const L=c.pend;c.pend=[];for(const x of L){try{await c.pc.addIceCandidate(cmCand(x))}catch(e){}}
-  if(d.type=='offer'){const a=await c.pc.createAnswer();await c.pc.setLocalDescription(a);cmSend(from.u,{k:'sdp',id,d:{type:'answer',sdp:a.sdp}})}}
- catch(e){cmEnd('Could not set up the call',1)}}
-function cmOnIce(from,m,id){const c=cmCall,x=m.c;if(!c||c.id!==id||c.peer.u!==from.u||!x||typeof x.candidate!='string'||x.candidate.length>1000)return;
- if(!c.pc||!c.pc.remoteDescription){if(c.pend.length<80)c.pend.push(x);return}c.pc.addIceCandidate(cmCand(x)).catch(()=>{})}
-function cmOnDec(from,m,id){const c=cmCall;if(!c||c.id!==id||c.peer.u!==from.u||c.dir!='out')return;
- cmEnd(m.why=='busy'?from.n+' is on another call':m.why=='nomedia'?from.n+' has no microphone to answer with':from.n+' declined the call',0,'Call declined')}
-function cmOnBye(from,id){const c=cmCall;if(!c||c.id!==id||c.peer.u!==from.u)return;
- if(c.st=='ring'&&c.dir=='in')cmEnd('Missed call from '+from.n,0,'Missed '+(c.kind=='video'?'video':'voice')+' call');else cmEnd(from.n+' ended the call',0)}
-function cmEnd(why,notify,log){const c=cmCall;if(!c)return;cmCall=null;clearTimeout(c.to);clearTimeout(c.ft);clearTimeout(c.dt);clearInterval(cmTmr);cmTmr=0;
- if(notify)try{cmSend(c.peer.u,{k:'bye',id:c.id})}catch(e){}
- try{c.local&&c.local.getTracks().forEach(t=>t.stop())}catch(e){}try{c.pc&&c.pc.close()}catch(e){}
- const lg=c.st=='live'?(c.kind=='video'?'Video':'Voice')+' call · '+cmDur(Date.now()-c.t0):log||'';
- if(lg){(cmTH[c.peer.u]=cmTH[c.peer.u]||[]).push({sys:1,text:lg,at:Date.now()})}
- cmUI();cmRender();if(why)toast(why,4600)}
-function cmMute(){const c=cmCall;if(!c||!c.local)return;c.muted=!c.muted;c.local.getAudioTracks().forEach(t=>{t.enabled=!c.muted});cmUI()}
-function cmCam(){const c=cmCall;if(!c||!c.local||!c.local.getVideoTracks().length)return;c.camOff=!c.camOff;c.local.getVideoTracks().forEach(t=>{t.enabled=!c.camOff});cmUI()}
-async function cmFlip(){const c=cmCall;if(!c||!c.local)return;const old=c.local.getVideoTracks()[0];if(!old)return;
- const cur=(old.getSettings?old.getSettings().facingMode:'')||'user';
- try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cur=='environment'?'user':'environment'}}}),nt=s.getVideoTracks()[0],snd=c.pc&&c.pc.getSenders().find(x=>x.track&&x.track.kind=='video');
-  if(snd)await snd.replaceTrack(nt);c.local.removeTrack(old);old.stop();c.local.addTrack(nt);nt.enabled=!c.camOff;cmUI()}catch(e){toast('Could not switch the camera')}}
-function cmRingTone(on){if(!on){clearInterval(cmRingI);cmRingI=0;try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}return}if(cmRingI)return;
- const beep=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(A){cmAC=cmAC||new A();const o=cmAC.createOscillator(),g=cmAC.createGain();o.frequency.value=480;g.gain.value=.05;o.connect(g);g.connect(cmAC.destination);o.start();setTimeout(()=>{try{o.stop()}catch(e){}},400)}navigator.vibrate&&navigator.vibrate([250,150,250])}catch(e){}};
- beep();cmRingI=setInterval(beep,2400)}
-const cmStatus=c=>c.sub||(c.st=='live'?cmClock():c.st=='conn'?'Connecting…':c.dir=='out'?(c.local?'Calling… waiting for '+c.peer.n+' to accept':'Allow the microphone when asked…'):'');
-function cmUI(){cmDom();const c=cmCall,r=cmQ('#cm_r'),w=cmQ('#cm_c'),rv=cmQ('#cm_rv'),lv=cmQ('#cm_lv');
- if(!c){r.hidden=w.hidden=true;cmRingTone(0);w.classList.remove('mini');rv.srcObject=null;lv.srcObject=null;cmSync();return}
- if(c.dir=='in'&&c.st=='ring'){w.hidden=true;r.hidden=false;r.querySelector('.cm-rn').textContent=c.peer.n;r.querySelector('.cm-rk').textContent=c.kind=='video'?'Incoming video call':'Incoming voice call';cmRingTone(1);return}
- r.hidden=true;cmRingTone(0);w.hidden=false;
- if(c.remote&&rv.srcObject!==c.remote)rv.srcObject=c.remote;if(c.local&&lv.srcObject!==c.local)lv.srcObject=c.local;lv.muted=true;
- const hasV=!!(c.remote&&c.remote.getVideoTracks().some(t=>t.readyState=='live')),hasL=!!(c.local&&c.local.getVideoTracks().length&&!c.camOff);
- w.classList.toggle('aud',!hasV);w.classList.toggle('nolv',!hasL);
- cmQ('#cm_cname').textContent=c.peer.n;cmQ('#cm_cs').textContent=cmStatus(c);
- const mb=cmQ('[data-c=mute]');mb.innerHTML=ic(c.muted?IC.micoff:IC.mic,22);mb.classList.toggle('off',!!c.muted);mb.setAttribute('aria-label',c.muted?'Unmute microphone':'Mute microphone');
- const vb=cmQ('[data-c=cam]'),fb=cmQ('[data-c=flip]'),hv=!!(c.local&&c.local.getVideoTracks().length);vb.hidden=!hv;fb.hidden=!hv||!(navigator.maxTouchPoints>0);
- vb.innerHTML=ic(c.camOff?IC.videooff:IC.video,22);vb.classList.toggle('off',!!c.camOff);vb.setAttribute('aria-label',c.camOff?'Turn camera on':'Turn camera off');
- try{const p=rv.play();p&&p.catch&&p.catch(()=>{})}catch(e){}try{const p=lv.play();p&&p.catch&&p.catch(()=>{})}catch(e){}cmSync()}
-/* ---- the pieces on the page, built once ---- */
-function cmDom(){if(cmEl)return;const d=document.createElement('div');d.id='cmroot';
- d.innerHTML='<div class="cm-nt" id="cm_nt" aria-live="polite"></div>'+
- '<section class="cm-w" id="cm_w" hidden role="dialog" aria-label="Chat"><div class="cm-hd"><div class="cm-hav">'+ic(IC.chat,20)+'</div><div class="cm-ht"><b id="cm_nm"></b><span id="cm_sb"></span></div>'+
- '<button type="button" class="cm-ib" data-a="voice" aria-label="Voice call" title="Voice call">'+ic(IC.call,19)+'</button><button type="button" class="cm-ib" data-a="video" aria-label="Video call" title="Video call">'+ic(IC.video,19)+'</button><button type="button" class="cm-ib" data-a="close" aria-label="Close chat">'+ic(IC.x,19)+'</button></div>'+
- '<div class="cm-bar" id="cm_bar" hidden></div><div class="cm-ls" id="cm_ls"></div>'+
- '<div class="cm-ft"><button type="button" class="cm-ib" data-a="link" aria-label="Send a link" aria-pressed="false" title="Send a link">'+ic(IC.link,19)+'</button><input id="cm_in" maxlength="'+CMX+'" autocomplete="off" enterkeyhint="send" placeholder="Type a message"><button type="button" class="cm-send" data-a="send" aria-label="Send">'+ic(IC.send,19)+'</button></div></section>'+
- '<section class="cm-c aud nolv" id="cm_c" hidden aria-label="Call"><video class="cm-rv" id="cm_rv" autoplay playsinline></video><div class="cm-cav"><div class="cm-cr">'+ic(IC.call,46)+'</div></div><div class="cm-cn"><b id="cm_cname"></b><span id="cm_cs"></span></div><video class="cm-lv" id="cm_lv" autoplay playsinline muted></video>'+
- '<div class="cm-cb"><button type="button" class="cm-cbtn" data-c="mute" aria-label="Mute microphone">'+ic(IC.mic,22)+'</button><button type="button" class="cm-cbtn" data-c="cam" aria-label="Turn camera off">'+ic(IC.video,22)+'</button><button type="button" class="cm-cbtn" data-c="flip" aria-label="Switch camera" hidden>'+ic(IC.refresh,22)+'</button><button type="button" class="cm-cbtn" data-c="mini" aria-label="Shrink the call">'+ic(IC.mini,22)+'</button><button type="button" class="cm-cbtn end" data-c="hang" aria-label="End call">'+ic(IC.call,22)+'</button></div></section>'+
- '<div class="cm-r" id="cm_r" hidden role="alertdialog" aria-label="Incoming call"><div class="cm-rp">'+ic(IC.call,24)+'</div><div class="cm-rt"><b class="cm-rn"></b><span class="cm-rk"></span></div><div class="cm-ra"><button type="button" class="cm-rb dec" data-c="dec" aria-label="Decline call">'+ic(IC.call,22)+'</button><button type="button" class="cm-rb acc" data-c="acc" aria-label="Accept call">'+ic(IC.call,22)+'</button></div></div>';
- document.body.appendChild(d);cmEl=d;cmQ('#cm_lv').muted=true;
- d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,c=b.dataset.c;
-  if(b.dataset.nt){const n=cmNT.find(z=>z.key===b.dataset.nt),f=n&&n.acts[+b.dataset.i];if(f)f.f();return}
-  if(a=='close')cmClose();
-  else if(a=='voice'||a=='video'){if(cmOpenU&&cmOpenU!='*')cmStart(cmOpenU,a=='voice'?'audio':'video')}
-  else if(a=='link'){cmLinkSet(cmLinkOn?0:1);cmQ('#cm_in').focus()}
-  else if(a=='send')cmSubmit();
-  else if(a=='allow'&&cmOpenU)cmAnswer(cmOpenU,1);
-  else if(a=='stop'&&cmOpenU){cmPerm[cmOpenU]='no';cmSend(cmOpenU,{k:'perm',ok:0});cmRender();toast('Chat turned off for '+cmName(cmOpenU))}
-  else if(a=='copy'){const x=(cmTH[cmOpenU]||[]).find(z=>z.id===b.dataset.id);if(x)copyText(x.text,'Link copied')}
-  else if(c=='acc')cmAccept();else if(c=='dec')cmDecline();else if(c=='mute')cmMute();else if(c=='cam')cmCam();else if(c=='flip')cmFlip();
-  else if(c=='mini'){const w=cmQ('#cm_c'),m=w.classList.toggle('mini');b.innerHTML=ic(m?IC.big:IC.mini,22);b.setAttribute('aria-label',m?'Make the call bigger':'Shrink the call')}
-  else if(c=='hang')cmEnd('',1)});
- d.addEventListener('keydown',e=>{if(e.target.id=='cm_in'&&e.key=='Enter'&&!e.isComposing){e.preventDefault();cmSubmit()}})}
-/* ---- hooks the rest of the room code calls ---- */
-function commClick(b){const d=b.dataset;
- if(d.cmchat!==undefined){openChat(d.cmchat);return true}
- if(d.cmlink!==undefined){openChat(d.cmlink,{link:1});return true}
- if(d.cmvoice!==undefined){cmStart(d.cmvoice,'audio');return true}
- if(d.cmvideo!==undefined){cmStart(d.cmvideo,'video');return true}
- return false}
-function commGone(u){if(cmCall&&cmCall.peer.u===u)cmEnd(cmCall.peer.n+' disconnected',0)}
-function commReset(){if(cmCall)cmEnd('',1)}
-function commClear(){commReset();[cmPerm,cmHeld,cmTH,cmUnr,cmDeny].forEach(o=>{for(const k in o)delete o[k]});cmOpenU=null;cmNT=[];if(cmEl){cmQ('#cm_w').hidden=true;cmNoteDraw()}badge()}
-const cmActs=p=>{const u=esc(p.u),n=esc(p.n),un=cmUnr[p.u]||0;
- return'<div class="cm-acts"><button type="button" class="cm-ab" data-cmchat="'+u+'" aria-label="Chat with '+n+'">'+ic(IC.chat,16)+'<span>Chat</span>'+(un?'<b class="cm-un">'+un+'</b>':'')+'</button><button type="button" class="cm-ab" data-cmvoice="'+u+'" aria-label="Voice call '+n+'">'+ic(IC.call,16)+'<span>Voice</span></button><button type="button" class="cm-ab" data-cmvideo="'+u+'" aria-label="Video call '+n+'">'+ic(IC.video,16)+'<span>Video</span></button><button type="button" class="cm-ab" data-cmlink="'+u+'" aria-label="Send a link to '+n+'">'+ic(IC.link,16)+'<span>Link</span></button></div>'};
-const cmAll=()=>'<button type="button" class="rm-sec cm-all" data-cmchat="*">'+ic(IC.chat,19)+(cmUnr['*']?'Chat with everyone · '+cmUnr['*']+' new':'Chat with everyone')+'</button><p class="rm-hint">Chat, calls and links only start after the other person taps Allow or Accept. Voice and video go straight between your devices.</p>';
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cmOpenU!==null&&cmUnr[cmOpenU]){cmUnr[cmOpenU]=0;badge();draw()}});
-addEventListener('pagehide',()=>{try{cmCall&&cmSend(cmCall.peer.u,{k:'bye',id:cmCall.id})}catch(e){}});
-
 /* ===== Connection check: shows exactly which part of the network is blocked ===== */
 let chk=null;
 async function runCheck(){if(chk&&chk.run)return;chk={run:1,rows:[]};draw();
@@ -3071,7 +2727,7 @@ box.oninput=e=>{const t=e.target;
  if(t.id=='px_p1'){const k=strength(t.value),m=document.getElementById('rm_m'),l=document.getElementById('rm_mt');if(m)m.dataset.s=k;if(l)l.textContent=SL[k]||''}
  else if(t.id=='px_c'&&parseInvite(t.value))doJoin()};
 el.onclick=e=>{if(e.target===el)hide()};
-addEventListener('keydown',e=>{if(e.key=='Escape'&&commEsc())return;if(e.key=='Escape'&&isOpen()){if(QRS.on())QRS.stop();else hide()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&isOpen()){if(QRS.on())QRS.stop();else hide()}});
 document.addEventListener&&document.addEventListener('visibilitychange',()=>{if(!document.hidden&&peer&&peer.disconnected&&!peer.destroyed){try{peer.reconnect()}catch(e){}}});
 addEventListener('beforeunload',()=>{try{peer&&peer.destroy()}catch(e){}});
 dev.onclick=show;badge();
