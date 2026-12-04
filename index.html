@@ -24518,9 +24518,25 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
         '<div class="wd-tr-wrap"><div class="wd-tr"></div><div class="wd-rom" hidden></div><div class="wd-alt" hidden></div></div></div>' +
       '<div class="wd-sec wd-s-ex"><div class="wd-lab">In a sentence</div><div class="wd-ex"></div></div>' +
       '<div class="wd-hint" hidden>Drag the gold handles to select a phrase, idiom or sentence</div>' +
-      '<div class="wd-sec wd-s-hl" hidden><div class="wd-lab">Highlight</div><div class="wd-hl-row">' +
+      '<div class="wd-sec wd-s-hl" hidden>' +
+        '<div class="wd-hl-head"><div class="wd-lab">Highlight</div>' +
+          '<div class="wd-hl-hist">' +
+            '<button type="button" class="wd-hu" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>' +
+            '<button type="button" class="wd-hr" aria-label="Redo" title="Redo" disabled><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>' +
+          '</div></div>' +
+        '<div class="wd-hl-row">' +
         [0, 1, 2, 3, 4, 5, 6, 7].map(function (c) { return '<button type="button" class="wd-hlc" data-c="' + c + '" aria-label="Highlight colour ' + (c + 1) + '"></button>'; }).join('') +
         '<button type="button" class="wd-hlx" aria-label="Remove highlight" title="Remove highlight" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '</div>' +
+      '<div class="wd-hl-tools">' +
+        '<button type="button" class="wd-ht wd-ht-page" data-a="page" disabled>' +
+          '<span class="wd-hti"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9.5 13 5 5M14.5 13l-5 5"/></svg></span>' +
+          '<span class="wd-htx"><b>Remove highlights of this page</b><small class="wd-hn-page">No highlights on this page</small></span>' +
+        '</button>' +
+        '<button type="button" class="wd-ht wd-ht-chap" data-a="chapter" disabled>' +
+          '<span class="wd-hti"><svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5.5M14 11v5.5"/></svg></span>' +
+          '<span class="wd-htx"><b>Remove all highlights of this chapter</b><small class="wd-hn-chap">No highlights in this chapter</small></span>' +
+        '</button>' +
       '</div></div>' +
       '<div class="wd-foot">' +
         '<button type="button" class="wd-copy" aria-label="Copy selected text">' +
@@ -25289,7 +25305,27 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
   /* ── resize: drag the corner grip (double-click it to go back to auto size) ── */
   /* ── highlight colours (saved to the learner's account) ── */
   var elHlSec = q('.wd-s-hl'), elHlX = q('.wd-hlx');
+  var elHu = q('.wd-hu'), elHr = q('.wd-hr'), elHtPage = q('.wd-ht-page'), elHtChap = q('.wd-ht-chap'),
+      elHnPage = q('.wd-hn-page'), elHnChap = q('.wd-hn-chap');
   function hlApi() { var A = window.__auHL; return (A && typeof A.can === 'function') ? A : null; }
+  function plural(n, a, b) { return n + ' ' + (n === 1 ? a : b); }
+  /* undo / redo availability + how many highlights each remove-button would clear */
+  function refreshTools() {
+    var A = hlApi(); if (!A || typeof A.counts !== 'function') return;
+    var c = A.counts(), h = A.hist();
+    elHtPage.disabled = !c.page; elHtChap.disabled = !c.chapter;
+    elHnPage.textContent = c.page ? plural(c.page, 'highlight', 'highlights') + ' on this page' : 'No highlights on this page';
+    elHnChap.textContent = c.chapter ? plural(c.chapter, 'highlight', 'highlights') + ' in this chapter' : 'No highlights in this chapter';
+    elHu.disabled = !h.u; elHr.disabled = !h.r;
+  }
+  function refreshCur() {                      // never hides the section — the tools must stay reachable after a bulk change
+    try {
+      var A = hlApi(), rg = current && current.range; if (!A || !rg) return;
+      var used = A.colors(rg);
+      [].forEach.call(elHlSec.querySelectorAll('.wd-hlc'), function (b) { b.classList.toggle('cur', used.indexOf(+b.getAttribute('data-c')) > -1); });
+      elHlX.hidden = !used.length;
+    } catch (e) {}
+  }
   function syncHl() {
     var A = hlApi(), rg = current && current.range;
     if (!A || !rg || !A.can(rg)) { elHlSec.hidden = true; return; }
@@ -25297,10 +25333,22 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
     var used = A.colors(rg);
     [].forEach.call(elHlSec.querySelectorAll('.wd-hlc'), function (b) { b.classList.toggle('cur', used.indexOf(+b.getAttribute('data-c')) > -1); });
     elHlX.hidden = !used.length;
+    refreshTools();
   }
+  function flash(b) { b.classList.remove('wd-pop'); void b.offsetWidth; b.classList.add('wd-pop'); }
   elHlSec.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('button'); if (!b || !current) return;
+    var b = e.target.closest && e.target.closest('button'); if (!b || !current || b.disabled) return;
     var A = hlApi(); if (!A) return;
+    /* ── page / chapter removal + undo / redo: the card stays open so the change can be reversed straight away ── */
+    if (b.classList.contains('wd-ht') || b === elHu || b === elHr) {
+      var a = b.getAttribute('data-a');
+      if (a === 'page') A.clearPage();
+      else if (a === 'chapter') A.clearChapter();
+      else if (b === elHu) A.undo();
+      else A.redo();
+      flash(b); refreshTools(); refreshCur();
+      return;
+    }
     var rg = current.range;
     closePop();
     if (b.classList.contains('wd-hlx')) A.remove(rg); else A.add(rg, +b.getAttribute('data-c'));
@@ -30322,24 +30370,51 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     hideBar();
   }
 
+  /* ───────────────────────── undo / redo history (per chapter) ───────────────────────── */
+  var HIST = {};                                         // bucket -> { u: [ops], r: [ops] }; op = { rm: [{id,rec}], ad: [{id,rec}] }
+  function hist(b) { return HIST[b] || (HIST[b] = { u: [], r: [] }); }
+  function snapHl(b) { var o = {}, it = AU.hl[b] || {}; Object.keys(it).forEach(function (k) { o[k] = it[k]; }); return o; }
+  /* run fn, then record what it removed / added so it can be undone */
+  function track(b, fn) {
+    if (!b) return fn();
+    var before = snapHl(b), res = fn(), after = snapHl(b), rm = [], ad = [];
+    Object.keys(before).forEach(function (id) { if (!after[id]) rm.push({ id: id, rec: before[id] }); });
+    Object.keys(after).forEach(function (id) { if (!before[id]) ad.push({ id: id, rec: after[id] }); });
+    if (rm.length || ad.length) { var h = hist(b); h.u.push({ rm: rm, ad: ad }); if (h.u.length > 60) h.u.shift(); h.r.length = 0; }
+    return res;
+  }
+  function histStep(dir) {                               // dir -1 = undo, +1 = redo
+    var b = curBucket(); if (!b) return false;
+    var h = hist(b), from = dir < 0 ? h.u : h.r, to = dir < 0 ? h.r : h.u, op = from.pop();
+    if (!op) { toast(dir < 0 ? 'Nothing to undo.' : 'Nothing to redo.'); return false; }
+    var del = dir < 0 ? op.ad : op.rm, put = dir < 0 ? op.rm : op.ad;
+    del.forEach(function (x) { delHl(b, x.id); });
+    put.forEach(function (x) { putHl(b, x.id, JSON.parse(JSON.stringify(x.rec))); });
+    to.push(op);
+    applyAll(true);
+    var n = Math.max(del.length, put.length);
+    toast((dir < 0 ? '↩ Undone' : '↪ Redone') + ' — ' + n + ' highlight' + (n > 1 ? 's' : '') + '.');
+    return true;
+  }
+  function pageHlIds() { var ids = {}; $$('mark.au-hl').forEach(function (m) { var id = m.getAttribute('data-hid'); if (id) ids[id] = 1; }); return Object.keys(ids); }
+
   function clearPageHl() {
     var b = curBucket(); if (!b) return;
-    var ids = {}; $$('mark.au-hl').forEach(function (m) { var id = m.getAttribute('data-hid'); if (id) ids[id] = 1; });
-    var n = Object.keys(ids).length;
+    var ids = pageHlIds(), n = ids.length;
     if (!n) { toast('No highlights on this page.'); hideBar(); return; }
-    Object.keys(ids).forEach(function (id) { delHl(b, id); });
+    track(b, function () { ids.forEach(function (id) { delHl(b, id); }); });
     var sel = window.getSelection(); if (sel) sel.removeAllRanges();
     hideBar(); toast('🧹 Removed ' + n + ' highlight' + (n > 1 ? 's' : '') + ' from this page.');
   }
-  function clearTestHl() {
+  function clearTestHl(noConfirm) {                      // noConfirm: the long-press card has Undo, so it skips the confirm box
     var b = curBucket(); if (!b) return;
     var ids = Object.keys(AU.hl[b] || {}), n = ids.length;
     if (!n) { toast('No highlights in this test.'); hideBar(); return; }
-    if (!window.confirm('Remove all ' + n + ' highlight' + (n > 1 ? 's' : '') + ' from this whole test? This cannot be undone.')) return;
-    ids.forEach(function (id) { delHl(b, id); });
+    if (noConfirm !== true && !window.confirm('Remove all ' + n + ' highlight' + (n > 1 ? 's' : '') + ' from this whole test? This cannot be undone.')) return;
+    track(b, function () { ids.forEach(function (id) { delHl(b, id); }); });
     $$('mark.au-hl').forEach(function (m) { unwrapHl(m.getAttribute('data-hid')); });
     var sel = window.getSelection(); if (sel) sel.removeAllRanges();
-    hideBar(); toast('🗑 Removed all ' + n + ' highlight' + (n > 1 ? 's' : '') + ' from this test.');
+    hideBar(); toast('🗑 Removed all ' + n + ' highlight' + (n > 1 ? 's' : '') + ' from this chapter.');
   }
 
   function setHlMode(on) {
@@ -30780,7 +30855,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     add: function (range, c) {
       if (!AU.uid) { openAuth('login', 'Log in to save your highlights to your account.'); return 'login'; }
       if (!AU.ready) { toast('Loading your account...'); return 'wait'; }
-      var ok = createFromSelection(c, range);
+      var ok = track(curBucket(), function () { return createFromSelection(c, range); });
       if (ok) toast('Highlighted', 1100);
       return ok ? 'ok' : 'fail';
     },
@@ -30789,9 +30864,15 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       var root = rootOf(range.commonAncestorContainer), ids = {};
       if (root) $$('mark.au-hl', root).forEach(function (m) { try { if (range.intersectsNode(m)) ids[m.getAttribute('data-hid')] = 1; } catch (x) {} });
       var n = Object.keys(ids).length;
-      Object.keys(ids).forEach(function (id) { delHl(b, id); });
+      track(b, function () { Object.keys(ids).forEach(function (id) { delHl(b, id); }); });
       if (n) toast('Highlight removed', 1100);
-    }
+    },
+    counts: function () { var b = curBucket(); return { page: pageHlIds().length, chapter: b ? Object.keys(AU.hl[b] || {}).length : 0 }; },
+    hist: function () { var b = curBucket(), h = b && HIST[b]; return { u: h ? h.u.length : 0, r: h ? h.r.length : 0 }; },
+    clearPage: function () { clearPageHl(); },
+    clearChapter: function () { clearTestHl(true); },
+    undo: function () { return histStep(-1); },
+    redo: function () { return histStep(1); }
   };
 
   if (window.__AU_EXPOSE) window.__auApi = { buildIndex: buildIndex, wrapRange: wrapRange, locate: locate, offsetIn: offsetIn, normPhone: normPhone, keyOf: keyOf, AU: AU, applyAll: applyAll, createFromSelection: createFromSelection, putHl: putHl, curBucket: curBucket };
@@ -30870,6 +30951,38 @@ html body #wdp .wd-hlx{appearance:none;-webkit-appearance:none;flex:none;display
 html body #wdp .wd-hlx[hidden]{display:none!important}
 html body #wdp .wd-hlx:hover{background:rgba(239,68,68,.4)!important;transform:scale(1.1)}
 html body #wdp .wd-hlx svg{width:13px;height:13px;fill:none;stroke:#fecaca!important;stroke-width:2.6;stroke-linecap:round}
+
+/* ---------- word-meaning card: remove page / chapter highlights + undo / redo ---------- */
+html body #wdp .wd-hl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+html body #wdp .wd-hl-head .wd-lab{margin:0!important}
+html body #wdp .wd-hl-hist{display:flex;gap:6px}
+html body #wdp .wd-hu,html body #wdp .wd-hr{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:30px!important;height:30px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;cursor:pointer;
+  background:rgba(212,175,55,.12)!important;border:1px solid rgba(212,175,55,.55)!important;box-shadow:none!important;transition:transform .15s ease,background .2s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
+html body #wdp .wd-hu svg,html body #wdp .wd-hr svg{width:15px;height:15px;fill:none;stroke:#f0d98a!important;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+html body #wdp .wd-hu:hover:not(:disabled),html body #wdp .wd-hr:hover:not(:disabled){background:rgba(212,175,55,.3)!important;transform:translateY(-1px)}
+html body #wdp .wd-hu:active:not(:disabled),html body #wdp .wd-hr:active:not(:disabled){transform:scale(.9)}
+html body #wdp .wd-hu:disabled,html body #wdp .wd-hr:disabled{opacity:.3;cursor:default}
+html body #wdp .wd-hl-tools{display:grid;gap:9px;margin-top:14px}
+html body #wdp .wd-ht{appearance:none;-webkit-appearance:none;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:10px 12px!important;border-radius:15px!important;cursor:pointer;text-align:left;font-family:'Inter',system-ui,sans-serif;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;transition:transform .16s ease,box-shadow .25s ease,filter .25s ease,opacity .2s ease;-webkit-tap-highlight-color:transparent}
+html body #wdp .wd-ht::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%);transition:transform .65s ease}
+html body #wdp .wd-ht:hover:not(:disabled)::before{transform:translateX(120%)}
+html body #wdp .wd-ht:hover:not(:disabled){transform:translateY(-1px);filter:saturate(1.12)}
+html body #wdp .wd-ht:active:not(:disabled){transform:scale(.975);transition-duration:.08s}
+html body #wdp .wd-ht-page{background:linear-gradient(135deg,rgba(212,175,55,.30),rgba(212,175,55,.08))!important;border:1px solid rgba(232,203,104,.65)!important;box-shadow:0 10px 22px -14px rgba(212,175,55,.9),inset 0 1px 0 rgba(255,255,255,.14)!important}
+html body #wdp .wd-ht-chap{background:linear-gradient(135deg,rgba(248,113,113,.32),rgba(190,24,93,.12))!important;border:1px solid rgba(252,165,165,.7)!important;box-shadow:0 10px 22px -14px rgba(248,113,113,.95),inset 0 1px 0 rgba(255,255,255,.14)!important}
+html body #wdp .wd-hti{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body #wdp .wd-hti svg{width:19px;height:19px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+html body #wdp .wd-ht-page .wd-hti svg{stroke:#f6e3a0!important}
+html body #wdp .wd-ht-chap .wd-hti svg{stroke:#fecaca!important}
+html body #wdp .wd-ht:hover:not(:disabled) .wd-hti svg{transform:rotate(-8deg) scale(1.12)}
+html body #wdp .wd-htx{display:block;min-width:0}
+html body #wdp .wd-htx b{display:block;font:700 12.5px/1.25 'Inter',system-ui,sans-serif;letter-spacing:.1px;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #wdp .wd-htx small{display:block;margin-top:3px;font:500 10.5px/1.2 'Inter',system-ui,sans-serif;color:rgba(255,255,255,.72)!important;-webkit-text-fill-color:rgba(255,255,255,.72)!important}
+html body #wdp .wd-ht:disabled{opacity:.42;cursor:default;filter:grayscale(.5);box-shadow:none!important}
+html body #wdp .wd-pop{animation:wdHlPop .38s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes wdHlPop{0%{transform:scale(.93)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html body #wdp .wd-ht,html body #wdp .wd-ht::before,html body #wdp .wd-hti svg,html body #wdp .wd-pop{transition:none!important;animation:none!important}}
 </style>
 
 <script id="gpSyncJs">
