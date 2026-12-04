@@ -1,7 +1,7 @@
 {
  "/general-awareness/": {
-  "hash": "68b406d6bca494a9464cda0b02c171183a39779c",
-  "lastmod": "2026-12-03"
+  "hash": "cfe628bbecff4ce604831044562f66bf21989014",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/geography/": {
   "hash": "c721dd5126020309bbd98941f0df054715711e5f",
@@ -44,8 +44,8 @@
   "lastmod": "2026-12-01"
  },
  "/general-awareness/static-gk/": {
-  "hash": "5fad297e01cf4dc41f6c991b6fbaab79cdd8b272",
-  "lastmod": "2026-12-03"
+  "hash": "27a221e4059747a590ff738ba0079a865020f785",
+  "lastmod": "2026-12-04"
  },
  "/english/": {
   "hash": "44fa0690976e6c2b31949882c49b8cff7b913fcc",
@@ -476,48 +476,56 @@
   "lastmod": "2026-12-01"
  },
  "/general-awareness/static-gk/classical-dance/": {
-  "hash": "f2eec6c24f4f1e625dd8d94c81d1801b6646e68b",
-  "lastmod": "2026-12-03"
+  "hash": "a09a8b398d4e48404c38c2e864584444dd7a81bd",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/folk-dances-of-india/": {
-  "hash": "a766d6f698bc764c71111993971385860c7ee7ea",
-  "lastmod": "2026-12-03"
+  "hash": "d1703a1d6542fb766af825dc565927cd0ed0fbfd",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/census/": {
-  "hash": "543cf65543005c7e56497bf82843c4d65957ac46",
-  "lastmod": "2026-12-03"
+  "hash": "945253baac764e615427bdcec5ed1051ca9392e8",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/musical-instruments/": {
-  "hash": "a95ef895dfcd0749ca56aaa2ba0b4d8c8919b9ed",
-  "lastmod": "2026-12-03"
+  "hash": "4ea3cf67d3436355d6fcb40545baa7ea98485cdf",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/gharanas/": {
-  "hash": "ddee6fa1a79b6418e292b8ea9a104e56a2b7a287",
-  "lastmod": "2026-12-03"
+  "hash": "4066fef6ccea496f38cb0b1b8eeefea09dd2921d",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/important-days/": {
-  "hash": "77ca537c13828dfc78d454d4a009289fd9aefac7",
-  "lastmod": "2026-12-03"
+  "hash": "c5867c3dbc8dc781f595c5b1d2ed5f77f6ec4bf5",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/festivals-of-india/": {
-  "hash": "8dc250c4ead5f0b73ae8f88ceb1e71918c404d79",
-  "lastmod": "2026-12-03"
+  "hash": "c7066294ae02bb8472f10af2c734b43843f43533",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/books-and-authors/": {
-  "hash": "7d749d6d4c3bb26d9303d8da0c3c02d075f4af19",
-  "lastmod": "2026-12-03"
+  "hash": "87e10ef8fca5dee02c3a82e4a31607bc5654a3ad",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/sports/": {
-  "hash": "b9c76e6715e1f99e8c34176f22860284d5fbf0aa",
-  "lastmod": "2026-12-03"
+  "hash": "77595ab3bc743a71af50b6025bddcd01e87d999b",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/international-organizations/": {
-  "hash": "fcfd3224d30c508a82d41322e806a65e72ed5d1b",
-  "lastmod": "2026-12-03"
+  "hash": "14f55c4e393636df5311e606c05962d9d66eb568",
+  "lastmod": "2026-12-04"
  },
  "/general-awareness/static-gk/national-organizations/": {
-  "hash": "f63651ee89340cda695b540f387813a4b0acb60a",
-  "lastmod": "2026-12-03"
+  "hash": "6148ddfb85fdb033e6712c6eeb0c931e4ffff0c8",
+  "lastmod": "2026-12-04"
+ },
+ "/general-awareness/static-gk/government-schemes/": {
+  "hash": "0deae19ea4b161d23620ca578f79556dee756d82",
+  "lastmod": "2026-12-04"
+ },
+ "/general-awareness/static-gk/awards-and-honours/": {
+  "hash": "5ca0295cd3e7c1018fd642942425547e2031e311",
+  "lastmod": "2026-12-04"
  },
  "/english/vocabulary/set-1/": {
   "hash": "549309f026a8f40a49b118f48738cab410aa8627",
