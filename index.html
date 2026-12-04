@@ -16072,6 +16072,9 @@ function camMakeTile(key) {
     <button class="cam-pinb" title="Pin this camera (big)" type="button">📌</button>
     <button class="cam-fs" title="Fullscreen" type="button">⛶</button>`;
   t.dataset.key = key;
+  { const vv = t.querySelector('video');
+    const setAr = () => { if (vv.videoWidth && vv.videoHeight) t.style.setProperty('--ar', vv.videoWidth + ' / ' + vv.videoHeight); };
+    vv.addEventListener('loadedmetadata', setAr); vv.addEventListener('resize', setAr); vv.addEventListener('playing', setAr); }
   t.querySelector('.cam-pinb').addEventListener('click', (e) => { e.stopPropagation(); camPin(t.dataset.pid || 'me'); });
   // while someone is pinned, tapping any of the tiny strip tiles pins that one instead
   t.addEventListener('click', () => { if (CAM.pinned && !t.classList.contains('cam-pinned')) camPin(t.dataset.pid || 'me'); });
@@ -16116,7 +16119,7 @@ function camRender() {
     if (v.srcObject !== w.stream) { v.srcObject = w.stream; }
     t.querySelector('.cam-name').textContent = w.name;
     t.querySelector('.cam-av').textContent = w.avatar;
-    t.dataset.pid = w.pid;
+    t.dataset.pid = w.pid; t.title = w.name;
     t.classList.toggle('cam-isoff', !w.on);
     t.classList.toggle('cam-pinned', !!pinOn && CAM.pinned === w.pid);
     t.classList.toggle('cam-mini', !!pinOn && CAM.pinned !== w.pid);
@@ -33143,16 +33146,18 @@ html:not(#px):not(#py):not(#pz) .tow-hud .tow-t.r b{border-left:1px solid var(--
 html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-pinned .cam-pinb{background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155))!important;color:var(--gp-accent-fg,#fff)!important;-webkit-text-fill-color:var(--gp-accent-fg,#fff)!important}
 .bm-cam-tile.cam-pinned{border-color:var(--gp-glow,#6f8cff);box-shadow:0 0 14px var(--gp-glow-40,rgba(111,140,255,.4))}
 
+/* container: fixed 6:5 box (fits a 4:3 camera at 90 % height). Pinned tile = 89 % of it, the others share the bottom ~10 % */
 #bmCamGrid.has-pin,#bmCamFloat #bmCamFloatGrid.has-pin{
-  display:grid!important;grid-template-columns:repeat(var(--others,1),minmax(0,1fr))!important;
-  grid-template-rows:90fr 10fr;gap:4px!important;aspect-ratio:4/3.4;width:100%;box-sizing:border-box}
-.has-pin>.bm-cam-tile{aspect-ratio:auto!important;min-width:0;min-height:0;height:100%;width:100%}
-.has-pin>.bm-cam-tile.cam-pinned{grid-column:1/-1;grid-row:1}
-.has-pin>.bm-cam-tile.cam-mini{grid-row:2;border-radius:4px;cursor:pointer;border-width:1px}
+  display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:space-evenly;align-content:space-between;
+  row-gap:1%;aspect-ratio:6/5;width:100%;box-sizing:border-box;overflow:hidden;flex:none}
+#bmCamFloat #bmCamFloatGrid.has-pin{width:auto;margin:6px;padding:0!important}
+.has-pin>.bm-cam-tile{aspect-ratio:auto!important;min-width:0;min-height:0;box-sizing:border-box}
+.has-pin>.bm-cam-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain!important}   /* whole picture, never cropped */
+.has-pin>.bm-cam-tile.cam-pinned{flex:0 0 100%;width:100%;height:89%;order:0}
+.has-pin>.bm-cam-tile.cam-mini{flex:0 0 auto;order:1;height:10%;width:auto;aspect-ratio:var(--ar,4/3)!important;border-radius:4px;cursor:pointer;border-width:1px}
 .has-pin>.bm-cam-tile.cam-mini:hover{border-color:var(--gp-glow,#6f8cff)}
 .has-pin>.bm-cam-tile.cam-mini .cam-name,.has-pin>.bm-cam-tile.cam-mini .cam-fs,.has-pin>.bm-cam-tile.cam-mini .cam-pinb{display:none!important}
 .has-pin>.bm-cam-tile.cam-mini .cam-off-cover{font-size:10px}.has-pin>.bm-cam-tile.cam-mini .cam-off-cover small{display:none}
-.has-pin>.bm-cam-tile.cam-mini::after{content:attr(data-nm);position:absolute;inset:auto 0 0 0;height:3px;background:var(--gp-glow,#6f8cff);opacity:.7}
 </style>
 </body>
 
