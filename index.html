@@ -30147,7 +30147,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       m.appendChild(target);
     }
   }
-  function locate(idx, rec) {
+  function locate(idx, rec, strict) {
     var full = idx.full, t = rec.t, hits = [], from = 0, i;
     while ((i = full.indexOf(t, from)) >= 0 && hits.length < 300) { hits.push(i); from = i + 1; }
     if (!hits.length) return -1;
@@ -30159,9 +30159,18 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       var sc = (pOk ? 1 : 0) + (sOk ? 1 : 0);
       if (sc > bs) { bs = sc; best = p; }
     });
-    return bs >= (t.length >= 25 ? 0 : 1) ? best : -1;     // short phrases must also match their surroundings
+    return bs >= (strict ? 2 : (t.length >= 25 ? 0 : 1)) ? best : -1;     // strict (no page tag): prefix AND suffix must match; else short phrases must match their surroundings
   }
 
+  /* which page (concept N / question N) a root is showing right now — highlights are tied to ONE page */
+  function pageId(root) {
+    try {
+      var s = window.state;
+      if (!s || !root || root.id === 'svView') return '';
+      if (s.conceptView) { var it = s.seq && s.seq[s.seqPos]; return (it && it.t === 'c') ? 'c' + it.ci : ''; }
+      return (typeof s.currentIndex === 'number') ? 'q' + s.currentIndex : '';
+    } catch (e) { return ''; }
+  }
   var sigs = new WeakMap();
   function applyAll(force) {
     if (!AU.uid) return;
@@ -30176,20 +30185,26 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       $$(ROOTS).forEach(function (root) {
         if (!root.getClientRects().length) return;                       // hidden panel
         var txt = root.textContent, sig = txt.length + '|' + txt.slice(0, 40) + '|' + txt.slice(-40) + '|' + ids.length + '|' + AU.hv;
-        if (!force && sigs.get(root) === sig) return;
-        var k = kindOf(root), idx = null, jobs = [];
+        var prev = sigs.get(root);
+        /* skip only if nothing changed AND every highlight we drew earlier is still in the DOM (a page re-render wipes the <mark>s) */
+        if (!force && prev && prev.sig === sig && prev.ids.every(function (id) { return root.querySelector('mark.au-hl[data-hid="' + id + '"]'); })) return;
+        var k = kindOf(root), idx = null, jobs = [], pg = pageId(root);
         ids.forEach(function (id) {
           var rec = items[id];
           if (!rec || !rec.t || (rec.k || 'm') !== k) return;
           if (root.querySelector('mark.au-hl[data-hid="' + id + '"]')) return;
+          if (rec.pg && pg && rec.pg !== pg) return;                     // belongs to another page
           idx = idx || buildIndex(root);
-          var p = locate(idx, rec);
-          if (p >= 0) jobs.push({ id: id, s: p, e: p + rec.t.length, c: rec.c });
+          var p = locate(idx, rec, !rec.pg);                            // old untagged highlights: exact surroundings required
+          if (p >= 0) {
+            jobs.push({ id: id, s: p, e: p + rec.t.length, c: rec.c });
+            if (!rec.pg && pg) { rec.pg = pg; cacheSave(); try { rset('hl/' + b + '/' + id + '/pg', pg); } catch (e) {} }   // adopt: pin old highlight to this page
+          }
         });
         jobs.sort(function (x, y) { return y.s - x.s; });                // last-in-text first keeps earlier offsets valid
         var lim = Infinity;
         jobs.forEach(function (j) { if (j.e > lim) return; wrapRange(idx, j.s, j.e, j.id, j.c); lim = j.s; });
-        sigs.set(root, sig);
+        sigs.set(root, { sig: sig, ids: jobs.map(function (j) { return j.id; }).concat(Object.keys(items).filter(function (id) { return root.querySelector('mark.au-hl[data-hid="' + id + '"]'); })) });
       });
     } finally { startObs(); }
   }
@@ -30233,6 +30248,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     $$('mark.au-hl', root).forEach(function (m) { try { if (r.intersectsNode(m)) overlap[m.getAttribute('data-hid')] = 1; } catch (x) {} });
     Object.keys(overlap).forEach(function (id) { delHl(bucket, id); });
     var rec = { t: full.slice(s, e), p: full.slice(Math.max(0, s - PL), s), s: full.slice(e, e + PL), c: c, k: kindOf(root), ts: Date.now() };
+    var pgNow = pageId(root); if (pgNow) rec.pg = pgNow;
     putHl(bucket, 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), rec);
     if (sel) sel.removeAllRanges();
     hideBar();
