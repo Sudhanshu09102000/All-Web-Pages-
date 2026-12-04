@@ -25039,7 +25039,7 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
   }
 
   /* ───────────────────────── card state ───────────────────────── */
-  var seq = 0, isOpen = false, selOn = false, current = null, sel = null, drag = null, openW = 0, hideTimer = 0;
+  var seq = 0, isOpen = false, selOn = false, current = null, sel = null, drag = null, openW = 0, hideTimer = 0; var closedAt = 0, openedAt = 0, cardTouchAt = 0;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
@@ -25187,7 +25187,7 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
   function openFor(hit, keepPos) {
     clearTimeout(hideTimer);
     var token = ++seq;
-    current = hit; isOpen = true; selOn = true; openW = document.documentElement.clientWidth;
+    current = hit; isOpen = true; selOn = true; openW = document.documentElement.clientWidth; openedAt = Date.now();
     if (hit.range) sel = { range: hit.range, root: hit.root };
     if (!keepPos) { hit.side = ''; userLeft = null; }
     document.body.appendChild(hi); document.body.appendChild(hs); document.body.appendChild(pop);   // always above any newer modal
@@ -25240,7 +25240,7 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
   /* hide just the card (selection + handles stay) — used while dragging a handle */
   function hideCard() {
     if (!isOpen) return;
-    isOpen = false; seq++;
+    isOpen = false; seq++; closedAt = Date.now();
     pop.classList.add('wd-out');
     clearTimeout(hideTimer);
     hideTimer = setTimeout(function () { pop.classList.remove('wd-show', 'wd-out'); }, 170);
@@ -25470,6 +25470,28 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
   document.addEventListener('pointerup', onUp, true);
   document.addEventListener('pointercancel', onCancel, true);
 
+  /* ── CLICK SHIELD: a tap meant for the card must never reach the page behind it ──
+     (card moving/resizing under the finger, fade-out still running, ghost click after a hold) */
+  function inCard(t) { t = t && t.nodeType === 3 ? t.parentElement : t; return !!(t && t.closest && (t.closest('#wdp') || t.closest('#wdHandles'))); }
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup'].forEach(function (type) {
+    document.addEventListener(type, function (e) { if (inCard(e.target)) cardTouchAt = Date.now(); }, true);
+  });
+  /* events that happen inside the card stay inside the card */
+  ['click', 'dblclick', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'pointerup'].forEach(function (type) {
+    pop.addEventListener(type, function (e) { e.stopPropagation(); });
+  });
+  function shieldOn() {
+    var n = Date.now();
+    return isOpen || selOn || (n - closedAt) < 450 || (n - openedAt) < 450 || (n - cardTouchAt) < 700;
+  }
+  ['click', 'mouseup', 'mousedown', 'touchend'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (inCard(e.target)) return;                    // the card's own buttons keep working
+      if (!shieldOn()) return;
+      if (type === 'click') { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
+      else if (e.cancelable) e.preventDefault();       // stops the browser turning this touch into a click on the page
+    }, true);
+  });
   window.addEventListener('click', function (e) {
     if (!swallow) return;
     swallow = false;
