@@ -15819,6 +15819,7 @@ const CAM = {
   facing: 'user',
   canFlip: false,
   floating: false,
+  q: (function(){ try { return localStorage.getItem('bm_cam_q') || 'auto'; } catch (_) { return 'auto'; } })(),   // outgoing video quality
   pinned: null,       // pinned player id ('me' or remote pid) → that tile gets ~90%, the rest shrink to a thin strip
   playersRef: null,
   peers: new Map(),   // remote peerId -> { pid, name, avatar, call, stream }
@@ -15854,7 +15855,7 @@ async function camJoin() {
   }
   try {
     CAM.myStream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: CAM.facing, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } },
+      video: camVideoConstraints(CAM.facing),
       audio: false
     });
   } catch (e) {
@@ -15882,6 +15883,7 @@ async function camJoin() {
   CAM.peer.on('open', async (id) => {
     CAM.myPeerId = id;
     CAM.active = true;
+    setTimeout(camApplyQuality, 300);
     CAM.camOn = true;
     CAM.meta = {};
     if (B.db && B.roomCode) {
@@ -15937,23 +15939,66 @@ function camConsider(pid, pdata) {
   camRender();
 }
 
-// Raise the outgoing video bitrate (browser default is low and looks blurry) and keep resolution over framerate.
-// Peer-to-peer mesh: every extra viewer costs upload, so the per-viewer cap shrinks as more people join.
+// ── Outgoing video quality presets. Peer-to-peer mesh: every extra viewer costs upload, so heavy settings lag.
+const CAM_Q = {
+  '240': { label: '240p',  w: 320,  h: 240, fps: 15, kbps: 200  },
+  '360': { label: '360p',  w: 480,  h: 360, fps: 20, kbps: 400  },
+  '480': { label: '480p',  w: 640,  h: 480, fps: 24, kbps: 700  },
+  '720': { label: '720p HD', w: 1280, h: 720, fps: 30, kbps: 1500 }
+};
+function camQ() {
+  let k = CAM.q;
+  if (k === 'auto' || !CAM_Q[k]) k = CAM.peers.size >= 4 ? '360' : '480';   // Auto: balanced, drops a notch with many viewers
+  return CAM_Q[k];
+}
+function camVideoConstraints(facing) {
+  const q = camQ();
+  return { facingMode: facing, width: { ideal: q.w }, height: { ideal: q.h }, frameRate: { ideal: q.fps, max: q.fps } };
+}
+// apply the chosen quality to the live camera + to every outgoing connection
+function camApplyQuality() {
+  const q = camQ();
+  const tr = CAM.myStream && CAM.myStream.getVideoTracks()[0];
+  if (tr && tr.applyConstraints) {
+    const st = tr.getSettings ? tr.getSettings() : {};
+    const portrait = st.height > st.width;                       // phone held upright → swap so we keep its orientation
+    const w = portrait ? q.h : q.w, h = portrait ? q.w : q.h;
+    tr.applyConstraints({ width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: q.fps, max: q.fps } }).catch(() => {});
+  }
+  camBoostAll();
+}
+function camSetQuality(key) {
+  CAM.q = key;
+  try { localStorage.setItem('bm_cam_q', key); } catch (_) {}
+  camUpdateControls();
+  camApplyQuality();
+}
+window.camSetQuality = camSetQuality;
+function camQSelectHTML() {
+  return '<select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)">' +
+    '<option value="auto">Auto</option>' + Object.keys(CAM_Q).map(k => '<option value="' + k + '">' + CAM_Q[k].label + '</option>').join('') + '</select>';
+}
+
 function camBoostAll() {
-  const n = CAM.peers.size;
-  const bps = n <= 2 ? 1500000 : n <= 4 ? 1000000 : 700000;
+  const n = Math.max(1, CAM.peers.size);
+  const q = camQ();
+  const share = n <= 2 ? 1 : n <= 4 ? 0.7 : 0.5;                 // fewer kbps per viewer when more people watch
   CAM.peers.forEach(p => {
     try {
       const pc = p.call && p.call.peerConnection;
-      const sender = pc && pc.getSenders().find(s => s.track && s.track.kind === 'video');
-      if (!sender || !sender.getParameters) return;
-      const prm = sender.getParameters();
-      if (!prm.encodings || !prm.encodings.length) prm.encodings = [{}];
-      prm.encodings[0].maxBitrate = bps;
-      prm.encodings[0].maxFramerate = 30;
-      prm.degradationPreference = 'maintain-resolution';
-      sender.setParameters(prm).catch(() => {});
-      if (sender.track && 'contentHint' in sender.track) sender.track.contentHint = 'detail';
+      if (!pc) return;
+      const sender = pc.getSenders().find(s => s.track && s.track.kind === 'video');
+      if (sender && sender.getParameters) {
+        const prm = sender.getParameters();
+        if (!prm.encodings || !prm.encodings.length) prm.encodings = [{}];
+        prm.encodings[0].maxBitrate = Math.round(q.kbps * share * 1000);
+        prm.encodings[0].maxFramerate = q.fps;
+        prm.degradationPreference = 'balanced';                  // 'maintain-resolution' froze the picture when the network dipped
+        sender.setParameters(prm).catch(() => {});
+        if ('contentHint' in sender.track) sender.track.contentHint = 'motion';
+      }
+      // show frames as soon as they arrive instead of buffering them (this is what makes video feel laggy)
+      pc.getReceivers().forEach(r => { try { if (r.track && r.track.kind === 'video') { if ('playoutDelayHint' in r) r.playoutDelayHint = 0; } } catch (_) {} });
     } catch (_) {}
   });
 }
@@ -16038,7 +16083,7 @@ async function camFlip() {
   const next = CAM.facing === 'user' ? 'environment' : 'user';
   try {
     const ns = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: next, width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30, max: 30 } }, audio: false
+      video: camVideoConstraints(next), audio: false
     });
     const nt = ns.getVideoTracks()[0];
     nt.enabled = CAM.camOn;
@@ -16065,6 +16110,7 @@ function camToggleFloat() {
 window.camToggleFloat = camToggleFloat;
 
 function camUpdateControls() {
+  document.querySelectorAll('.cam-q-sel').forEach(se => { if (se.value !== CAM.q) se.value = CAM.q; });
   const tg = document.getElementById('bmCamToggleBtn');
   if (tg) { tg.classList.toggle('cam-off', !CAM.camOn); tg.textContent = CAM.camOn ? '📹' : '🚫'; tg.title = CAM.camOn ? 'Turn camera off' : 'Turn camera on'; }
   const fp = document.getElementById('bmCamFlipBtn');
@@ -16085,6 +16131,46 @@ function camPin(pid) {
 }
 window.camPin = camPin;
 
+// ── Fullscreen: we fullscreen the TILE (not the <video>), so the phone browser doesn't auto-rotate to fit the video.
+// The picture only rotates when you press the ⟳ button.
+function camFsClean() {
+  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
+  CAM.tiles.forEach(t => { t.classList.remove('cam-fsmode', 'cam-pseudo', 'cam-rot'); const b = t.querySelector('.cam-fs'); if (b) { b.textContent = '⛶'; b.title = 'Fullscreen'; } });
+}
+async function camFullscreen(t) {
+  if (t.classList.contains('cam-fsmode')) {
+    if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(() => {}); }
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) { try { document.webkitExitFullscreen(); } catch (_) {} }
+    camFsClean();
+    return;
+  }
+  t.classList.add('cam-fsmode');
+  const b = t.querySelector('.cam-fs'); if (b) { b.textContent = '✕'; b.title = 'Exit fullscreen'; }
+  let ok = false;
+  try {
+    if (t.requestFullscreen) { await t.requestFullscreen(); ok = true; }
+    else if (t.webkitRequestFullscreen) { t.webkitRequestFullscreen(); ok = true; }
+  } catch (_) {}
+  if (!ok) t.classList.add('cam-pseudo');          // iPhone etc.: fill the screen with a fixed overlay instead
+  // freeze the CURRENT orientation so the device/browser can't auto-rotate it
+  try { if (ok && screen.orientation && screen.orientation.lock) await screen.orientation.lock(screen.orientation.type.indexOf('portrait') === 0 ? 'portrait' : 'landscape'); } catch (_) {}
+}
+async function camRotate(t) {
+  // real screen rotation when the browser allows it (phones, in fullscreen) …
+  try {
+    if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
+      const portrait = screen.orientation.type.indexOf('portrait') === 0;
+      await screen.orientation.lock(portrait ? 'landscape' : 'portrait');
+      await new Promise(r => setTimeout(r, 350));
+      if (screen.orientation.type.indexOf('portrait') === 0 !== portrait) return;   // the screen really rotated
+    }
+  } catch (_) {}
+  t.classList.toggle('cam-rot');                    // … otherwise turn the picture 90°
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) camFsClean(); });
+document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement) camFsClean(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const t = document.querySelector('.bm-cam-tile.cam-pseudo'); if (t) camFsClean(); } });
+
 function camMakeTile(key) {
   const t = document.createElement('div');
   t.className = 'bm-cam-tile' + (key === 'me' ? ' cam-me' : '');
@@ -16092,6 +16178,7 @@ function camMakeTile(key) {
     <div class="cam-off-cover"><span class="cam-av">🎮</span><small>camera off</small></div>
     <div class="cam-name"></div>
     <button class="cam-pinb" title="Pin this camera (big)" type="button">📌</button>
+    <button class="cam-rotb" title="Rotate screen" type="button">⟳</button>
     <button class="cam-fs" title="Fullscreen" type="button">⛶</button>`;
   t.dataset.key = key;
   { const vv = t.querySelector('video');
@@ -16100,13 +16187,8 @@ function camMakeTile(key) {
   t.querySelector('.cam-pinb').addEventListener('click', (e) => { e.stopPropagation(); camPin(t.dataset.pid || 'me'); });
   // while someone is pinned, tapping any of the tiny strip tiles pins that one instead
   t.addEventListener('click', () => { if (CAM.pinned && !t.classList.contains('cam-pinned')) camPin(t.dataset.pid || 'me'); });
-  t.querySelector('.cam-fs').addEventListener('click', (e) => {
-    e.stopPropagation();
-    const v = t.querySelector('video');
-    if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); }
-    else if (v.requestFullscreen) { v.requestFullscreen().catch(() => {}); }
-    else if (v.webkitEnterFullscreen) { try { v.webkitEnterFullscreen(); } catch (_) {} }
-  });
+  t.querySelector('.cam-fs').addEventListener('click', (e) => { e.stopPropagation(); camFullscreen(t); });
+  t.querySelector('.cam-rotb').addEventListener('click', (e) => { e.stopPropagation(); camRotate(t); });
   return t;
 }
 
@@ -16175,6 +16257,7 @@ function camBuildFloat() {
   fl.id = 'bmCamFloat';
   fl.innerHTML = `
     <div id="bmCamFloatHead"><span>📹 Cams</span>
+      <select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)"><option value="auto">Auto</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p HD</option></select>
       <button type="button" title="Dock back into chat panel" onclick="camToggleFloat()">⤓</button>
     </div>
     <div id="bmCamFloatGrid"></div>
@@ -16183,13 +16266,13 @@ function camBuildFloat() {
     <div class="bm-rz rz-nw" data-dir="nw"></div><div class="bm-rz rz-ne" data-dir="ne"></div>
     <div class="bm-rz rz-sw" data-dir="sw"></div><div class="bm-rz rz-se" data-dir="se" id="bmCamResize" title="Drag any edge or corner to resize · double-click to reset"></div>`;
   document.body.appendChild(fl);
-  try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 720) { fl.style.width = w + 'px'; CAM.userSized = true; } } catch (_) {}
+  try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 6000) { fl.style.width = w + 'px'; CAM.userSized = true; } } catch (_) {}
 
   // drag by the header (mouse + touch via pointer events)
   const head = fl.querySelector('#bmCamFloatHead');
   let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
   head.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button')) return;
+    if (e.target.closest('button,select')) return;
     drag = true; sx = e.clientX; sy = e.clientY;
     const r = fl.getBoundingClientRect(); ox = r.left; oy = r.top;
     head.setPointerCapture(e.pointerId);
@@ -16231,7 +16314,7 @@ function camBuildFloat() {
       const anchorB = hOnly ? ((rz.t + rz.b) / 2 > window.innerHeight / 2) : d.includes('n');
       const availW = anchorR ? rz.r : (window.innerWidth  - rz.l);
       const availH = anchorB ? rz.b : (window.innerHeight - rz.t);
-      sc = Math.min(sc, availW / rz.w, availH / rz.h, 720 / rz.w);
+      sc = Math.min(sc, availW / rz.w, availH / rz.h);   // only the screen limits the size now
       sc = Math.max(sc, 120 / rz.w);
       fl.style.width = Math.round(rz.w * sc) + 'px';
       const nw = fl.offsetWidth, nh = fl.offsetHeight;
@@ -16944,6 +17027,7 @@ function buildChatUI() {
         <button class="bm-cam-ctrl" id="bmCamFlipBtn" title="Switch camera" onclick="camFlip()" style="display:none">🔄</button>
         <button class="bm-cam-ctrl" id="bmCamPinBtn" title="Float cameras over the battle" onclick="camToggleFloat()">📌</button>
         <span class="bm-cam-status" id="bmCamStatus">🟢 LIVE</span>
+        <select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)"><option value="auto">Auto</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p HD</option></select>
         <button class="bm-cam-leave" onclick="camLeave()">Stop</button>
       </div>
       <div id="bmCamEmpty"></div>
@@ -33161,10 +33245,32 @@ html:not(#px):not(#py):not(#pz) .tow-hud .tow-t b{
 html:not(#px):not(#py):not(#pz) .tow-hud .tow-t.r b{border-left:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;border-right:4px solid var(--c)!important}
 
 /* ═══ Real orientation: tile shape follows the sender's camera (portrait phone = tall tile), no cropping ═══ */
-html:not(#px):not(#py):not(#pz) .bm-cam-tile{aspect-ratio:var(--ar,4/3);max-height:min(72vh,460px);margin-inline:auto;width:100%}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile{aspect-ratio:var(--ar,4/3);max-height:92vh;margin-inline:auto;width:100%}
 html:not(#px):not(#py):not(#pz) .bm-cam-tile video{object-fit:contain!important;background:#000}
 .bm-cam-tile video:fullscreen{object-fit:contain!important;background:#000;width:100vw;height:100vh}
 .bm-cam-tile video:-webkit-full-screen{object-fit:contain!important;background:#000;width:100%;height:100%}
+
+/* ═══ quality selector ═══ */
+html:not(#px):not(#py):not(#pz) .cam-q-sel{background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  border:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important;border-radius:8px;font-size:10.5px;font-weight:800;padding:3px 2px;height:26px;max-width:74px;cursor:pointer;flex-shrink:0}
+#bmCamFloatHead .cam-q-sel{height:22px;max-width:66px;font-size:10px}
+.cam-q-sel option{background:var(--gp-box1,#0f172a);color:var(--gp-text,#f1f5f9)}
+
+/* ═══ own fullscreen (tile-based) + manual rotate ═══ */
+.bm-cam-tile .cam-rotb{display:none}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;
+  aspect-ratio:auto!important;border-radius:0!important;border:0!important;margin:0!important;z-index:2147483000;background:#000!important;flex:none!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:contain!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode.cam-rot video{inset:auto!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;height:100dvw!important;
+  transform:translate(-50%,-50%) rotate(90deg)!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-me.cam-fsmode.cam-rot video{transform:translate(-50%,-50%) rotate(90deg) scaleX(-1)!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode .cam-fs,html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode .cam-rotb{
+  display:flex!important;opacity:1!important;position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto;width:42px;height:42px;border-radius:12px;font-size:19px;align-items:center;justify-content:center;
+  cursor:pointer;padding:0;z-index:5;background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;border:1px solid var(--gp-boxb,rgba(255,255,255,.3))!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode .cam-fs{right:calc(env(safe-area-inset-right,0px) + 12px)}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode .cam-rotb{right:calc(env(safe-area-inset-right,0px) + 64px)}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode .cam-pinb{display:none!important}
+html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-fsmode .cam-name{left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);font-size:13px!important;max-width:70%}
 
 /* ═══ PIN: pinned camera = 90 % of the area, everyone else = one thin equal-width strip ═══ */
 .bm-cam-tile .cam-pinb{position:absolute;right:6px;top:6px;width:24px;height:24px;border-radius:7px;font-size:12px;cursor:pointer;
