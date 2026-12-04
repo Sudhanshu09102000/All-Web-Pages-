@@ -16124,8 +16124,10 @@ function camBuildFloat() {
     <div id="bmCamFloatHead"><span>📹 Cams</span>
       <button type="button" title="Dock back into chat panel" onclick="camToggleFloat()">⤓</button>
     </div>
-    <div id="bmCamFloatGrid"></div>`;
+    <div id="bmCamFloatGrid"></div>
+    <div id="bmCamResize" title="Drag to resize · double-click to reset"></div>`;
   document.body.appendChild(fl);
+  try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 720) fl.style.width = w + 'px'; } catch (_) {}
 
   // drag by the header (mouse + touch via pointer events)
   const head = fl.querySelector('#bmCamFloatHead');
@@ -16145,6 +16147,28 @@ function camBuildFloat() {
   const end = () => { drag = false; };
   head.addEventListener('pointerup', end);
   head.addEventListener('pointercancel', end);
+
+  // resize from the bottom-right corner (tiles keep 4:3, so width alone scales everything)
+  const rs = fl.querySelector('#bmCamResize');
+  let rsz = false, rx = 0, ry = 0, rw = 0;
+  rs.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const r = fl.getBoundingClientRect();
+    fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; fl.style.right = 'auto';   // anchor top-left so it grows under the pointer
+    rsz = true; rx = e.clientX; ry = e.clientY; rw = r.width;
+    rs.setPointerCapture(e.pointerId);
+  });
+  rs.addEventListener('pointermove', (e) => {
+    if (!rsz) return;
+    const dx = e.clientX - rx, dy = (e.clientY - ry) * (4 / 3);
+    const maxW = Math.max(140, Math.min(720, window.innerWidth - fl.getBoundingClientRect().left - 4));
+    const w = Math.max(120, Math.min(maxW, rw + Math.max(dx, dy)));
+    fl.style.width = Math.round(w) + 'px';
+  });
+  const rend = () => { if (!rsz) return; rsz = false; try { localStorage.setItem('bm_cam_w', parseInt(fl.style.width, 10)); } catch (_) {} };
+  rs.addEventListener('pointerup', rend);
+  rs.addEventListener('pointercancel', rend);
+  rs.addEventListener('dblclick', () => { fl.style.width = ''; try { localStorage.removeItem('bm_cam_w'); } catch (_) {} });
 }
 
 function injectChatStyles() {
@@ -33012,6 +33036,14 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
 #bmVcNcRow .nc-seg button:hover{background:var(--gp-tx-12,rgba(255,255,255,.12))}
 #bmVcNcRow .nc-seg button.on{background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155));color:var(--gp-accent-fg,#fff)}
 #bmVcNcRow .nc-hint{font-size:10px;line-height:1.4;color:color-mix(in srgb,var(--gp-text,#f1f5f9) 64%,transparent)}
+</style>
+<style id="bmCamResizeStyle">
+#bmCamFloat{max-width:calc(100vw - 8px)}
+#bmCamResize{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;z-index:3;touch-action:none;border-radius:8px 0 12px 0;
+  background:linear-gradient(135deg,transparent 52%,var(--gp-text,#f1f5f9) 52% 58%,transparent 58% 70%,var(--gp-text,#f1f5f9) 70% 76%,transparent 76%);opacity:.75;
+  filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+#bmCamResize:hover{opacity:1}
+@media (hover:none){#bmCamResize{width:30px;height:30px}}
 </style>
 </body>
 
