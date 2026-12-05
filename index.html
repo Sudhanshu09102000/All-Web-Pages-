@@ -13979,6 +13979,9 @@ function listenRoom() {
     beginBattle(info.id);
   });
 
+  // Wake-up calls aimed at me
+  bmWakeListen(base);
+
   // Screen share — listen for requests and active shares
   ssListenRoom(B.roomCode);
 }
@@ -14134,6 +14137,190 @@ function bmPickNewHost(others) {
   });
 }
 
+
+// ══════════════════════════════════════════════════════════════════════════════
+//  ⏰ WAKE UP — blast a selected player with a blinding flash + loudest siren
+//  Sender writes battle_rooms/<room>/wakeups/<targetId>; the target's browser reacts.
+// ══════════════════════════════════════════════════════════════════════════════
+const WAKE = { ctx: null, timer: null, stopT: null, overlay: null, lastSent: 0, seen: {}, lock: null, title: '' };
+
+function bmWakeStyles() {
+  if (document.getElementById('bmWakeStyles')) return;
+  const st = document.createElement('style');
+  st.id = 'bmWakeStyles';
+  st.textContent = `
+    .bm-wake-btn{width:100%;margin:8px 0;padding:11px 14px;border-radius:14px;cursor:pointer;border:1px solid rgba(251,191,36,.7);
+      color:#1c1100;font:800 14px system-ui,sans-serif;letter-spacing:.4px;
+      background:linear-gradient(135deg,#fde047,#f59e0b 55%,#ef4444);
+      box-shadow:0 0 18px rgba(251,191,36,.45);animation:bmWakeGlow 2.2s ease-in-out infinite;}
+    .bm-wake-btn:active{transform:scale(.97)}
+    @keyframes bmWakeGlow{0%,100%{box-shadow:0 0 14px rgba(251,191,36,.35)}50%{box-shadow:0 0 30px rgba(239,68,68,.75)}}
+    #bmWakeAlert{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:24px;font-family:system-ui,sans-serif;animation:bmWakeStrobe .32s steps(1,end) infinite;}
+    @keyframes bmWakeStrobe{0%{background:#fff}25%{background:#fde047}50%{background:#ff2d2d}75%{background:#fff}100%{background:#fff}}
+    #bmWakeAlert .w-ico{font-size:clamp(80px,26vw,190px);animation:bmWakeShake .12s linear infinite;filter:drop-shadow(0 0 30px #fff)}
+    @keyframes bmWakeShake{0%{transform:rotate(-14deg) scale(1.05)}50%{transform:rotate(14deg) scale(1.2)}100%{transform:rotate(-14deg) scale(1.05)}}
+    #bmWakeAlert .w-t{font-size:clamp(34px,11vw,92px);font-weight:900;color:#111;text-shadow:0 0 22px #fff;letter-spacing:2px}
+    #bmWakeAlert .w-s{font-size:clamp(15px,4.5vw,26px);font-weight:800;color:#111;margin:8px 0 26px}
+    #bmWakeAlert button{padding:16px 34px;border-radius:18px;border:3px solid #111;background:#111;color:#fff;
+      font:900 clamp(18px,5vw,26px) system-ui,sans-serif;cursor:pointer;box-shadow:0 0 30px rgba(0,0,0,.5)}
+    @media (prefers-reduced-motion:reduce){#bmWakeAlert{animation-duration:1s}}
+  `;
+  document.head.appendChild(st);
+}
+
+bmWakeStyles();   // button styles must exist before the Voice tab / lobby shows the button
+
+// Unlock audio on the first tap/click anywhere, so the siren is allowed to play later
+(function () {
+  function unlock() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!WAKE.ctx) WAKE.ctx = new AC();
+      if (WAKE.ctx.state === 'suspended') WAKE.ctx.resume();
+    } catch (_) {}
+  }
+  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(ev =>
+    document.addEventListener(ev, unlock, { capture: true, passive: true }));
+})();
+
+function bmWakeSiren() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!WAKE.ctx) WAKE.ctx = new AC();
+    const ctx = WAKE.ctx;
+    if (ctx.state === 'suspended') ctx.resume();
+
+    // oscillators → master gain (max) → hard compressor/limiter → speakers
+    const master = ctx.createGain();  master.gain.value = 1.0;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -40; comp.knee.value = 0; comp.ratio.value = 20; comp.attack.value = 0; comp.release.value = 0.05;
+    const boost = ctx.createGain();   boost.gain.value = 2.2;
+    const o1 = ctx.createOscillator(); o1.type = 'sawtooth';
+    const o2 = ctx.createOscillator(); o2.type = 'square';
+    const g2 = ctx.createGain();       g2.gain.value = 0.6;
+    o1.connect(master); o2.connect(g2); g2.connect(master);
+    master.connect(comp); comp.connect(boost); boost.connect(ctx.destination);
+    o1.start(); o2.start();
+
+    let hi = false;
+    function sweep() {
+      const t = ctx.currentTime;
+      const a = hi ? 1500 : 650, b = hi ? 650 : 1500;
+      o1.frequency.cancelScheduledValues(t); o1.frequency.setValueAtTime(a, t); o1.frequency.linearRampToValueAtTime(b, t + 0.28);
+      o2.frequency.cancelScheduledValues(t); o2.frequency.setValueAtTime(a * 2, t); o2.frequency.linearRampToValueAtTime(b * 2, t + 0.28);
+      hi = !hi;
+    }
+    sweep();
+    WAKE.timer = setInterval(sweep, 280);
+    WAKE.nodes = [o1, o2, master, comp, boost, g2];
+  } catch (e) { console.warn('wake siren failed', e); }
+}
+
+function bmWakeStop() {
+  clearInterval(WAKE.timer); clearTimeout(WAKE.stopT); WAKE.timer = WAKE.stopT = null;
+  try { (WAKE.nodes || []).forEach(n => { try { n.stop && n.stop(); } catch (_) {} try { n.disconnect(); } catch (_) {} }); } catch (_) {}
+  WAKE.nodes = [];
+  try { navigator.vibrate && navigator.vibrate(0); } catch (_) {}
+  try { WAKE.lock && WAKE.lock.release(); } catch (_) {}
+  WAKE.lock = null;
+  if (WAKE.overlay) { WAKE.overlay.remove(); WAKE.overlay = null; }
+  if (WAKE.title) { document.title = WAKE.title; WAKE.title = ''; }
+}
+
+function bmWakeTrigger(fromName) {
+  bmWakeStop();
+  bmWakeStyles();
+  const ov = document.createElement('div');
+  ov.id = 'bmWakeAlert';
+  ov.innerHTML = `<div class="w-ico">⏰</div><div class="w-t">WAKE UP!</div>
+    <div class="w-s">${esc(fromName || 'Someone')} is calling you in the battle room</div>
+    <button type="button">😎 I'm awake!</button>`;
+  ov.querySelector('button').onclick = bmWakeStop;
+  document.body.appendChild(ov);
+  WAKE.overlay = ov;
+
+  WAKE.title = document.title;
+  let flip = false;
+  const tt = setInterval(() => {
+    if (!WAKE.overlay) { clearInterval(tt); return; }
+    document.title = (flip = !flip) ? '⏰ WAKE UP!!!' : '🚨 ' + (fromName || 'Someone') + ' is calling';
+  }, 400);
+
+  try { navigator.wakeLock && navigator.wakeLock.request('screen').then(l => { WAKE.lock = l; }).catch(() => {}); } catch (_) {}
+  try { navigator.vibrate && navigator.vibrate(new Array(40).fill(0).flatMap(() => [300, 100])); } catch (_) {}
+  bmWakeSiren();
+  WAKE.stopT = setTimeout(bmWakeStop, 30000);   // safety: never ring forever
+}
+
+// Picker popup → send
+function bmWakeOpen() {
+  if (!B.roomCode || !B.db) { bmToast('Join a battle room first'); return; }
+  const others = Object.entries(B.players || {}).filter(([id, p]) => id !== B.myId && p);
+  if (!others.length) { bmToast('No one else is in the room yet'); return; }
+  bmWakeStyles();
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:2147483500;background:rgba(2,6,23,.78);display:flex;align-items:center;justify-content:center;padding:16px;';
+  const rows = others.sort(bmPlayerOrder).map(([id, p]) => `
+    <button data-id="${esc(id)}" style="display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;
+      cursor:pointer;text-align:left;color:#f1f5f9;font:600 15px system-ui,sans-serif;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.3);">
+      <span style="font-size:20px;">${p.avatar || '🎮'}</span><span style="flex:1;">${esc(p.name || 'Player')}</span><span>⏰</span>
+    </button>`).join('');
+  ov.innerHTML = `
+    <div style="width:100%;max-width:380px;max-height:85vh;overflow:auto;background:#0f172a;border:1px solid rgba(251,191,36,.55);border-radius:18px;padding:20px;color:#f1f5f9;font-family:system-ui,sans-serif;">
+      <div style="font-size:34px;text-align:center;">⏰</div>
+      <div style="font-size:18px;font-weight:800;text-align:center;margin:4px 0;">Wake up who?</div>
+      <div style="font-size:12px;text-align:center;color:rgba(148,163,184,.85);">Their screen will flash and a loud alarm will ring until they tap “I'm awake”.</div>
+      ${rows}
+      <button data-cancel="1" style="width:100%;margin-top:14px;padding:11px;border-radius:12px;cursor:pointer;background:transparent;color:#94a3b8;border:1px solid rgba(148,163,184,.3);font:600 14px system-ui,sans-serif;">Cancel</button>
+    </div>`;
+  ov.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b && e.target !== ov) return;
+    ov.remove();
+    if (b && !b.getAttribute('data-cancel')) bmWakeSend(b.getAttribute('data-id'));
+  });
+  document.body.appendChild(ov);
+}
+window.bmWakeOpen = bmWakeOpen;
+
+async function bmWakeSend(targetId) {
+  const now = Date.now();
+  if (now - WAKE.lastSent < 8000) { bmToast('⏳ Wait a few seconds before waking again'); return; }
+  WAKE.lastSent = now;
+  const p = (B.players || {})[targetId];
+  try {
+    await B.db.ref(`battle_rooms/${B.roomCode}/wakeups/${targetId}`).set({
+      id: 'w' + now.toString(36) + Math.random().toString(36).slice(2, 6),
+      from: B.myId, fromName: B.myName || 'Someone', ts: now
+    });
+    bmToast('⏰ Wake-up sent to ' + ((p && p.name) || 'player') + '!');
+  } catch (_) { bmToast('⚠️ Could not send wake-up'); }
+}
+
+// Receiver side (called from listenRoom)
+function bmWakeListen(base) {
+  dbListen(`${base}/wakeups/${B.myId}`, (d) => {
+    if (!d || !d.id || WAKE.seen[d.id]) return;
+    WAKE.seen[d.id] = true;
+    try { B.db.ref(`${base}/wakeups/${B.myId}`).remove(); } catch (_) {}
+    if (d.ts && Math.abs(Date.now() - d.ts) > 60000) return;   // ignore stale leftovers
+    bmWakeTrigger(d.fromName);
+  });
+}
+
+function bmWakeInjectLobbyBtn() {
+  if (document.getElementById('bmLobbyWakeBtn')) return;
+  const lb = document.getElementById('bmLeaveBtn');
+  if (!lb) return;
+  bmWakeStyles();
+  const b = document.createElement('button');
+  b.id = 'bmLobbyWakeBtn'; b.className = 'bm-wake-btn'; b.type = 'button';
+  b.innerHTML = '⏰ Wake Up'; b.onclick = bmWakeOpen;
+  lb.parentNode.insertBefore(b, lb);
+}
+
 // ── LEAVE ─────────────────────────────────────────────────────────────────────
 // Returns true if the player really left, false if they cancelled the "choose leader" popup.
 async function doLeave() {
@@ -14150,6 +14337,7 @@ async function doLeave() {
   }
 
   const code = B.roomCode, me = B.myId, db = B.db;
+  bmWakeStop();
   dbStopAll();
   stopChat();
   vcLeave();  // ✅ also leave voice when leaving battle room
@@ -15678,6 +15866,7 @@ function showLobby() {
   document.getElementById('bmGuestWait').style.display  = B.isHost ? 'none'  : 'block';
   updateTestStatus();
   renderPlayerList();
+  bmWakeInjectLobbyBtn();
   // Add lobby chat shortcut button if not already there
   if (!document.getElementById('bmLobbyChatBtn')) {
     const lb = document.getElementById('bmLeaveBtn');
@@ -17310,6 +17499,7 @@ function buildChatUI() {
 
     <!-- Voice Tab -->
     <div id="bmVoiceBody">
+      <button type="button" class="bm-wake-btn" onclick="bmWakeOpen()">⏰ Wake Up — shake someone awake</button>
       <div id="bmVoiceControls">
         <button class="bm-vc-ctrl vc-on" id="bmVcMicBtn" title="Toggle Mic" onclick="vcToggleMic()">🎤</button>
         <button class="bm-vc-ctrl vc-on" id="bmVcSpkBtn" title="Toggle Speaker" onclick="vcToggleSpk()">🔊</button>
