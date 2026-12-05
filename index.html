@@ -4909,6 +4909,56 @@ html.lite-mode #builderView .subject-hero-hint,html.lite-mode #builderView .subj
 </head>
 
 <body>
+<script id="fmtStatementsJs">
+/* Statement-type questions: put "1. … 2. … 3. …" (also I./II., (i)/(ii), (a)/(b), Statement 1:, Assertion/Reason)
+   on separate lines, and the closing "Which of the statements above …?" on its own line. Safe: only changes text
+   that really contains a consecutive numbered list; anything already formatted (<br>, lists) is left untouched. */
+window.fmtStatements = function (html) {
+  try {
+    if (!html || typeof html !== 'string' || html.indexOf('q-stmt') > -1) return html;
+    if (/<(br|p|li|ol|ul|table|div)\b/i.test(html) || /\n/.test(html.trim())) return html;
+    const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'], ROML = ROM.map(x => x.toLowerCase());
+    const AFTER = '(?=\\s*[A-Za-z0-9"\'‘“(\\[])';
+    const fams = [
+      { re: new RegExp('(^|[\\s>:;.?!])(\\(?)(\\d{1,2})(\\)|\\.)(?=\\s+[A-Za-z"\'‘“(\\[])', 'g'), k: m => +m[3] - 1, off: m => m[1].length },
+      { re: new RegExp('(^|[\\s>:;.?!])(\\(?)(I|II|III|IV|V|VI|VII|VIII|IX|X)(\\)|\\.)(?=\\s+[A-Za-z"\'‘“(\\[])', 'g'), k: m => ROM.indexOf(m[3]), off: m => m[1].length },
+      { re: /(^|[\s>:;.?!])\((i|ii|iii|iv|v|vi|vii|viii)\)/g, k: m => ROML.indexOf(m[2]), off: m => m[1].length },
+      { re: /(^|[\s>:;.?!])\(([a-h])\)/g, k: m => m[2].charCodeAt(0) - 97, off: m => m[1].length }
+    ];
+    let starts = null;
+    // 1) labelled statements: "Statement 1:", "Statement I:", "Assertion (A):", "Reason (R):"
+    const lab = [], lre = /(^|[\s>])((?:Statement[\s-]*(?:\d{1,2}|IV|V|I{1,3}|[A-D])|Assertion(?:\s*\(A\))?|Reason(?:\s*\(R\))?))\s*[:.\-–]/g;
+    let m;
+    while ((m = lre.exec(html))) lab.push(m.index + m[1].length);
+    if (lab.length >= 2) starts = lab;
+    // 2) consecutive numbered / lettered lists (must start at 1 / I / i / a and run without gaps)
+    if (!starts) {
+      let best = [];
+      fams.forEach(f => {
+        const c = []; f.re.lastIndex = 0;
+        while ((m = f.re.exec(html))) c.push({ pos: m.index + f.off(m), k: f.k(m) });
+        const chain = []; let want = 0;
+        c.forEach(x => { if (x.k === want) { chain.push(x.pos); want++; } });
+        if (chain.length >= 2 && chain.length > best.length) best = chain;
+      });
+      if (best.length >= 2) starts = best;
+    }
+    if (!starts) return html;
+    const intro = html.slice(0, starts[0]).replace(/[\s\u00a0]+$/, '');
+    const segs = starts.map((st, i) => html.slice(st, i + 1 < starts.length ? starts[i + 1] : html.length).trim());
+    // closing question of the last statement ("Which of the statements given above is/are correct?")
+    let tail = '', last = segs[segs.length - 1];
+    const sre = /[.?!]['"’”)]?\s+(?=(?:Which|How many|Select|Choose|Identify|Using|What)\b)/g; let sm, cut = -1;
+    while ((sm = sre.exec(last))) cut = sm.index + sm[0].length;
+    if (cut > 0 && /(above|given|following|correct|incorrect|true|false|codes?|statements?|pairs?)/i.test(last.slice(cut))) {
+      tail = last.slice(cut).trim(); segs[segs.length - 1] = last.slice(0, cut).trim();
+    }
+    return intro + segs.map(s => '<span class="q-stmt">' + s + '</span>').join('') + (tail ? '<span class="q-stmt q-stmt-q">' + tail + '</span>' : '');
+  } catch (_) { return html; }
+};
+</script>
+<style id="fmtStatementsCss">.q-stmt{display:block;margin:.4em 0 0;line-height:1.5}.q-stmt-q{margin-top:.7em}</style>
+
 <script id="rtViewJs">
 /* helpers so box-resizing keeps working while the screen is rotated (see rtJs at the end of the page) */
 window.rtView = {
@@ -8778,7 +8828,7 @@ window.rtView = {
         const currentQNo = state.currentIndex + 1;
         const totalQ = state.qIds.length;
 
-        $('questionText').innerHTML = `<span class="badge bg-dark me-2">Q${currentQNo}/${totalQ}</span> ${q.text}`;
+        $('questionText').innerHTML = `<span class="badge bg-dark me-2">Q${currentQNo}/${totalQ}</span> ${window.fmtStatements ? window.fmtStatements(q.text) : q.text}`;
 
         if (q.image) {
           $('questionImageWrap').classList.remove('d-none');
@@ -14168,7 +14218,7 @@ function bmShowQuestion(idx) {
   // Question text
   const qtxt = document.createElement('div');
   qtxt.className = 'bm-qtext';
-  qtxt.innerHTML = q.text || '';
+  qtxt.innerHTML = window.fmtStatements ? window.fmtStatements(q.text || '') : (q.text || '');
   wrap.appendChild(qtxt);
 
   // Question image
@@ -15241,7 +15291,7 @@ function bmRenderRCItem(qid, idx, ans, ctx) {
         <button class="bm-rci-g-btn" onclick="event.stopPropagation();bmGoogleQ(${qid})" title="Search this question on Google"><span class="bm-g-ic">G</span>Google</button>
         <button class="bm-rci-toggle" onclick="bmToggleRCI(${qid})" aria-label="Expand">▾</button>
       </div>
-      <div class="bm-rci-qtext">${q.text}</div>
+      <div class="bm-rci-qtext">${window.fmtStatements ? window.fmtStatements(q.text) : q.text}</div>
       ${peerChips ? `<div class="bm-rci-peers" translate="no">${peerChips}</div>` : ''}
       <div class="bm-rci-opts bm-rci-hidden" id="bm-rci-opts-${qid}">
         ${optHtml}
@@ -29054,7 +29104,7 @@ html.lite-mode .sv-chip, html.lite-mode .sv-pill { background: #fff !important; 
     card.id = 'svq-' + idx; card.setAttribute('data-idx', idx);
     var h = '<div class="sv-qhead"><span class="sv-chip sv-qstat"></span></div>' +
       '<div class="qbox mb-3"><div class="sv-qtext fs-5 fw-semibold"><span class="badge bg-dark me-2">Q' + (idx + 1) + '/' +
-      st.qIds.length + '</span> <span class="sv-qstem">' + q.text + '</span></div>' +
+      st.qIds.length + '</span> <span class="sv-qstem">' + (window.fmtStatements ? window.fmtStatements(q.text) : q.text) + '</span></div>' +
       (q.image ? '<div class="mt-2 sv-qimgwrap"><img class="qimg sv-qimg" alt="question image"></div>' : '') + '</div>';
     if (hasReal) {
       h += '<div class="sv-opts d-grid gap-2">';
