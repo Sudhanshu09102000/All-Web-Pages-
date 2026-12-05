@@ -120,6 +120,17 @@
     }
   })();
   </script>
+  <script>
+  /* Network safety: a stalled request on a flaky/VPN connection must fail after a while, never hang forever */
+  (function(){ var of = window.fetch; if (!of || typeof AbortController === 'undefined') return;
+    window.fetch = function(input, init){
+      if ((init && init.signal) || (typeof Request !== 'undefined' && input instanceof Request)) return of.call(this, input, init);
+      var c = new AbortController(), t = setTimeout(function(){ try { c.abort(); } catch(e){} }, 25000);
+      var o = {}; if (init) for (var k in init) o[k] = init[k]; o.signal = c.signal;
+      return of.call(this, input, o).then(function(r){ clearTimeout(t); return r; }, function(e){ clearTimeout(t); throw e; });
+    };
+  })();
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#0d1117" />
   <script>try{if(!localStorage.getItem("gpPerfV2")){localStorage.setItem("gpPerfV2","1");localStorage.removeItem("gpPerfBoost");}if(localStorage.getItem("gpPerfBoost")!=="0")document.documentElement.classList.add("perf-boost");}catch(e){document.documentElement.classList.add("perf-boost");}</script>
@@ -240,7 +251,7 @@ window.__gpEvery=function(fn,ms){return setInterval(function(){if(document.hidde
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 
   <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></noscript>
 
 
 
@@ -12956,8 +12967,33 @@ window.cpCaptionImages = function (body) {
 
 
 <!-- Firebase Compat SDK (no ES modules — works in plain <script> context) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* Firebase loads in the background (never blocks the page) and retries by itself when the network drops or a VPN connects */
+(function(){
+  var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  var files = ['firebase-app-compat.js', 'firebase-database-compat.js', 'firebase-auth-compat.js'];
+  var have = [function(){ return !!window.firebase; }, function(){ return !!(window.firebase && firebase.database); }, function(){ return !!(window.firebase && firebase.auth); }];
+  var loading = false, tries = 0;
+  function finish(){ try { if (window.__fbLateInit) window.__fbLateInit(); } catch(e){} }
+  function load(){
+    if (loading) return;
+    if (have[0]() && have[1]() && have[2]()) { finish(); return; }
+    loading = true; var i = 0;
+    function fail(s){ try { s.remove(); } catch(e){} loading = false; tries++; setTimeout(load, Math.min(30000, 2000 * tries)); }
+    (function next(){
+      while (i < files.length && have[i]()) i++;
+      if (i >= files.length) { loading = false; tries = 0; finish(); return; }
+      var s = document.createElement('script'); s.src = base + files[i]; s.async = true;
+      var to = setTimeout(function(){ s.onload = s.onerror = null; fail(s); }, 15000);
+      s.onload = function(){ clearTimeout(to); i++; next(); };
+      s.onerror = function(){ clearTimeout(to); fail(s); };
+      document.head.appendChild(s);
+    })();
+  }
+  window.__fbLoad = load; load();
+  window.addEventListener('online', function(){ tries = 0; load(); });
+})();
+</script>
 <!-- PeerJS for P2P Voice -->
 <script>window.__gpIdle(function(){window.__gpLoad("https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js");},2000);</script>
 
@@ -19321,6 +19357,33 @@ const bmTow = (function () {
 window.bmTow = bmTow;
 
 // ── BOOT ──────────────────────────────────────────────────────────────────────
+/* ---- Network watcher: show a banner and re-connect video/voice/screen-share peers when the connection comes back ---- */
+(function netWatch() {
+  let bar = null, hideT = null;
+  function show(txt, bad) {
+    try {
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:2147483000;padding:6px 14px;border-radius:999px;font:700 12px system-ui,sans-serif;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;max-width:92vw;text-align:center';
+        document.body.appendChild(bar);
+      }
+      clearTimeout(hideT);
+      bar.textContent = txt; bar.style.background = bad ? '#b91c1c' : '#15803d'; bar.style.display = 'block';
+      if (!bad) hideT = setTimeout(() => { if (bar) bar.style.display = 'none'; }, 2500);
+    } catch (_) {}
+  }
+  function heal() {
+    if (navigator.onLine === false) return;
+    [CAM.peer, VC.peer, SS.peer, SS.viewPeer].forEach(p => {
+      try { if (p && p.disconnected && !p.destroyed) p.reconnect(); } catch (_) {}
+    });
+  }
+  window.addEventListener('offline', () => show('Connection lost - reconnecting...', true));
+  window.addEventListener('online', () => { show('Back online', false); setTimeout(heal, 400); setTimeout(heal, 3000); });
+  setInterval(heal, 6000);
+  if (navigator.onLine === false) window.addEventListener('DOMContentLoaded', () => show('Connection lost - reconnecting...', true));
+})();
+
 function boot() {
   injectStyles();
   injectChatStyles();
@@ -25955,7 +26018,7 @@ html #gcp-panel .ts-fx button.on{
      Tap anywhere outside to dismiss. Self-contained: remove this whole
      block to remove the feature.
      ═══════════════════════════════════════════════════════════════════════ -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Serif+Bengali:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Serif+Bengali:wght@500;600&display=swap" media="print" onload="this.media='all'">
 <style id="wdLensCss">
 /* Every rule is ID-scoped + !important where the app's global theme rules
    (font, colour, light-mode "strip animations") would otherwise win. */
@@ -31121,7 +31184,6 @@ html body #gcp-panel :is(.rec-tip:not(.rec-warn),.ts-intro,.gcp-shortcut-row,.re
      and text highlights. Everything is saved under the user's own
      account (Firebase Auth + Realtime Database  users/<uid>/…)
      ============================================================ -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <style id="auCss">
 /* ---------- account chip ---------- */
 .au-chip{display:inline-flex;align-items:center;gap:8px;padding:.6rem 1.15rem;margin:4px 0 4px 10px;border-radius:999px;font-weight:650;font-size:.95rem;line-height:1.2;cursor:pointer;color:var(--txt,#f1f5f9);border:1px solid rgba(59,130,246,.45);background:linear-gradient(135deg,rgba(59,130,246,.14),rgba(37,99,235,.06));transition:background .2s,border-color .2s;vertical-align:middle}
@@ -32574,8 +32636,11 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     startObs();
     if (sp()) sp().onDirty(boardDirty);
     (window.__gpEvery||setInterval)(function () { if (AU.uid) { updateDock(); applyAll(false); boardSync(); trackResume(); } }, 3000);   // catches panels that were only shown/hidden
-    if (initFb()) { fb.auth.onAuthStateChanged(onAuth); }
-    else { renderAll(); console.warn('[accounts] Firebase Auth SDK not available'); }
+    var _authOn = false;
+    function attachAuth() { if (_authOn) return; if (initFb()) { _authOn = true; fb.auth.onAuthStateChanged(onAuth); } }
+    window.__fbLateInit = attachAuth;
+    if (initFb()) { attachAuth(); }
+    else { renderAll(); console.warn('[accounts] Firebase Auth SDK not loaded yet - will attach when it arrives'); }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 
