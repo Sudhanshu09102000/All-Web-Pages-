@@ -6832,8 +6832,8 @@ window.rtView = {
                 danger: true,
               });
               if (ok) {
-                if (typeof doLeave === 'function') doLeave();
-                if (typeof closeModal === 'function') closeModal();
+                const left = (typeof doLeave === 'function') ? await doLeave() : true;
+                if (left && typeof closeModal === 'function') closeModal();
               }
             } else {
               // Just in the setup screen — close without confirming
@@ -13745,8 +13745,8 @@ function buildUI() {
           pathNodes: [{ label: '🏠 Portal' }, { label: '⚔️ Lobby', active: true }],
           btnLabel: '🚪 Leave Room', danger: true,
         });
-        if (ok) { doLeave(); closeModal(); }
-      } else { doLeave(); closeModal(); }
+        if (ok) { if (await doLeave()) closeModal(); }
+      } else { if (await doLeave()) closeModal(); }
     } else {
       closeModal(); // just in setup screen — close freely
     }
@@ -13873,6 +13873,8 @@ async function doJoin() {
 
   const myData = { name: B.myName, avatar: B.myAvatar, score: 0, qIndex: 0, isHost: false, joined: Date.now() };
   await dbSet(`battle_rooms/${B.roomCode}/players/${B.myId}`, myData);
+  // If the room is empty (everyone left earlier), the first person back in becomes host —
+  // bmSyncHost() does this as soon as the players listener fires.
   B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`).onDisconnect().remove();
   // Also remove screen share if this player was sharing when they disconnect
   B.db.ref(`battle_rooms/${B.roomCode}/screenShare/active`).onDisconnect().remove();
@@ -13922,6 +13924,7 @@ function listenRoom() {
   // Players list — fires for ALL player updates
   dbListen(`${base}/players`, (data) => {
     B.players = data || {};
+    bmSyncHost();   // keep exactly one host: auto-promote if the room has none
 
     // Keep my own score label in sync (during a battle my local score is the truth)
     const me = B.players[B.myId];
@@ -14042,22 +14045,136 @@ function showTestAlert(msg) {
   alert('⚠️ ' + msg + '\n\nSteps:\n1. Close this Battle dialog\n2. Go to portal (Back to portal)\n3. Pick a subject → click a subtopic → enter name → Start\n4. Once the test questions are showing, tap ⚔️ Battle in the top bar\n5. Create/Join room → Start Battle');
 }
 
+
+// ── HOST HAND-OVER ────────────────────────────────────────────────────────────
+// Order players by join time (ties broken by id) so every client agrees who is "first".
+function bmPlayerOrder(a, b) {
+  return ((a[1].joined || 0) - (b[1].joined || 0)) || (a[0] < b[0] ? -1 : 1);
+}
+
+// Re-evaluates who the host is. Rules:
+//  • no host in the room  → the earliest-joined player becomes host (covers an empty room
+//    re-joined through an old link, and a host that vanished/closed the tab)
+//  • more than one host   → the earliest-joined host keeps it, the others step down
+function bmSyncHost() {
+  if (!B.db || !B.roomCode) return;
+  const entries = Object.entries(B.players || {}).filter(([, p]) => p);
+  const me = B.players && B.players[B.myId];
+  if (!entries.length || !me) return;
+
+  const hosts = entries.filter(([, p]) => p.isHost).sort(bmPlayerOrder);
+  const wasHost = !!B.isHost;
+  let nowHost = !!me.isHost;
+
+  if (hosts.length === 0) {
+    const first = entries.slice().sort(bmPlayerOrder)[0];
+    if (first[0] === B.myId) {
+      nowHost = true;
+      B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}/isHost`).set(true).catch(() => {});
+    }
+  } else if (hosts.length > 1 && me.isHost && hosts[0][0] !== B.myId) {
+    nowHost = false;
+    B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}/isHost`).set(false).catch(() => {});
+  }
+
+  B.isHost = nowHost;
+  if (nowHost !== wasHost) bmApplyHostUI(wasHost);
+}
+
+function bmApplyHostUI(wasHost) {
+  const hc = document.getElementById('bmHostCtrl');
+  const gw = document.getElementById('bmGuestWait');
+  if (hc) hc.style.display = B.isHost ? 'block' : 'none';
+  if (gw) gw.style.display = B.isHost ? 'none'  : 'block';
+  if (B.isHost) { try { bmShowDirectLink(); } catch (_) {} try { updateTestStatus(); } catch (_) {} }
+  try { ssRenderUI(); } catch (_) {}
+  if (B.isHost && !wasHost) bmToast('👑 You are now the host of this room');
+}
+
+function bmToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:2147483600;' +
+    'background:#1e293b;color:#facc15;border:1px solid rgba(250,204,21,.5);border-radius:12px;' +
+    'padding:10px 18px;font:700 14px system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.45);';
+  document.body.appendChild(t);
+  setTimeout(() => { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; }, 3200);
+  setTimeout(() => t.remove(), 3700);
+}
+
+// Popup: the leaving host picks who becomes the new leader. Resolves to a player id or null (cancel).
+function bmPickNewHost(others) {
+  return new Promise(resolve => {
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483500;background:rgba(2,6,23,.75);' +
+      'display:flex;align-items:center;justify-content:center;padding:16px;';
+    const rows = others.slice().sort(bmPlayerOrder).map(([id, p]) => `
+      <button data-id="${esc(id)}" style="display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;
+        padding:11px 14px;border-radius:12px;cursor:pointer;text-align:left;color:#f1f5f9;font:600 15px system-ui,sans-serif;
+        background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.3);">
+        <span style="font-size:20px;">${p.avatar || '🎮'}</span><span style="flex:1;">${esc(p.name || 'Player')}</span><span>👑</span>
+      </button>`).join('');
+    ov.innerHTML = `
+      <div style="width:100%;max-width:380px;max-height:85vh;overflow:auto;background:#0f172a;border:1px solid rgba(250,204,21,.45);
+        border-radius:18px;padding:20px;color:#f1f5f9;font-family:system-ui,sans-serif;">
+        <div style="font-size:34px;text-align:center;">👑</div>
+        <div style="font-size:18px;font-weight:800;text-align:center;margin:4px 0;">Choose the next leader</div>
+        <div style="font-size:12px;text-align:center;color:rgba(148,163,184,.8);">You are the host. Pick who takes over before you leave.</div>
+        ${rows}
+        <button data-cancel="1" style="width:100%;margin-top:14px;padding:11px;border-radius:12px;cursor:pointer;
+          background:transparent;color:#94a3b8;border:1px solid rgba(148,163,184,.3);font:600 14px system-ui,sans-serif;">Cancel – stay in room</button>
+      </div>`;
+    ov.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      ov.remove();
+      resolve(b.getAttribute('data-cancel') ? null : b.getAttribute('data-id'));
+    });
+    document.body.appendChild(ov);
+  });
+}
+
 // ── LEAVE ─────────────────────────────────────────────────────────────────────
+// Returns true if the player really left, false if they cancelled the "choose leader" popup.
 async function doLeave() {
+  if (!B.roomCode) return true;
+
+  // Host leaving a room that still has other people → ask who becomes the new leader first
+  let newHostId = null;
+  if (B.isHost) {
+    const others = Object.entries(B.players || {}).filter(([id, p]) => id !== B.myId && p);
+    if (others.length) {
+      newHostId = await bmPickNewHost(others);
+      if (!newHostId) return false;
+    }
+  }
+
+  const code = B.roomCode, me = B.myId, db = B.db;
   dbStopAll();
   stopChat();
   vcLeave();  // ✅ also leave voice when leaving battle room
   ssLeave();  // ✅ also stop any screen share
   camLeave(); // ✅ also stop the camera
-  try { await B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`).remove(); } catch(_){}
+  try {
+    if (newHostId) {
+      // one atomic write: new leader gets the crown AND I disappear from the room
+      const upd = {};
+      upd[`${newHostId}/isHost`] = true;
+      upd[me] = null;
+      await db.ref(`battle_rooms/${code}/players`).update(upd);
+    } else {
+      await db.ref(`battle_rooms/${code}/players/${me}`).remove();
+    }
+  } catch(_){}
   bmStopAnswers();
-  B.active = false; B.roomCode = ''; B.players = {};
+  B.active = false; B.roomCode = ''; B.players = {}; B.isHost = false;
   B.round = null; B._roundSeeded = false; B.myScore = 0; B.resultsDismissed = false; B.allAnswers = {};
   document.getElementById('bmLobby').style.display  = 'none';
   document.getElementById('bmSetup').style.display  = 'block';
   document.getElementById('bmRaceTrack').style.display = 'none';
   // ── Navigate away from the test so it's not visible in background ──
   if (typeof window.showView === 'function') window.showView('portal');
+  return true;
 }
 
 // ── BEGIN BATTLE ──────────────────────────────────────────────────────────────
