@@ -16737,8 +16737,15 @@ function camRender() {
   // ───────────── floating window: one BIG video (pinned) + ONE small video you can flip through ─────────────
   if (empty) { empty.classList.remove('show'); empty.textContent = ''; }
   const stage = document.getElementById('cfStage'), slot = document.getElementById('cfMiniSlot'), stash = document.getElementById('cfStash');
-  const main = vis.find(w => w.pid === CAM.pinned) || vis.find(w => w.pid !== 'me') || vis[0] || null;
-  const others = vis.filter(w => w !== main);
+  const gridMode = !!CAM.gridAll && vis.length >= 1;
+  const main = gridMode ? null : (vis.find(w => w.pid === CAM.pinned) || vis.find(w => w.pid !== 'me') || vis[0] || null);
+  const others = gridMode ? [] : vis.filter(w => w !== main);
+  fl.classList.toggle('cf-gridmode', gridMode);
+  if (gridMode) {
+    const nn = vis.length, cols = Math.max(1, Math.ceil(Math.sqrt(nn))), rows = Math.ceil(nn / cols);
+    stage.style.setProperty('--gc', cols); stage.style.setProperty('--gr', rows);
+  }
+  { const gb = document.getElementById('cfGrid'); if (gb) { gb.classList.toggle('cf-on', gridMode); gb.title = gridMode ? 'Back to big + small view' : 'Show everyone in equal boxes'; } }
   if (CAM._wantMini) { const i = others.findIndex(w => w.pid === CAM._wantMini); if (i >= 0) CAM.miniIdx = i; CAM._wantMini = null; }
   if (CAM.miniIdx >= others.length || CAM.miniIdx < 0) CAM.miniIdx = 0;
   const mini = others[CAM.miniIdx] || null;
@@ -16746,7 +16753,8 @@ function camRender() {
 
   vis.forEach(w => {
     const t = CAM.tiles.get(w.key);
-    const dest = w === main ? stage : (w === mini ? slot : stash);
+    const dest = gridMode ? stage : (w === main ? stage : (w === mini ? slot : stash));
+    t.classList.toggle('cf-grid', gridMode);
     t.classList.toggle('cf-main', w === main);
     t.classList.toggle('cf-mini', w === mini);
     if (t.parentNode !== dest) dest.appendChild(t);
@@ -16763,7 +16771,7 @@ function camRender() {
     const mt = main && CAM.tiles.get(main.key), mv = mt && mt.querySelector('video');
     ti.dataset.res = (mv && mv.videoWidth) ? mv.videoWidth + '×' + mv.videoHeight : ''; camTitle();
     if (main && fl._mainPid !== main.pid) { fl._mainPid = main.pid; if (!fl._user && mt && mt._ar) camFloatFitHeight(fl, mt._ar); } }
-  q('cfEmpty').classList.toggle('show', !main);
+  q('cfEmpty').classList.toggle('show', !main && !gridMode);
   q('cfEmpty').textContent = main ? '' : (wantAll.length ? '🙈 All videos are hidden — tap a name below to show one' : '📷 No cameras are on yet');
   const mb = q('cfMini'); mb.classList.toggle('show', !!mini);
   mb.classList.toggle('cf-single', others.length <= 1);
@@ -16798,6 +16806,7 @@ function camBuildFloat() {
     <div id="cfTop">
       <span class="cf-dot"></span><span id="cfTitle">Cameras</span>
       <select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)"><option value="auto">Auto</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p HD</option></select>
+      <button type="button" class="cf-ib" id="cfGrid" title="Show everyone in equal boxes"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
       <button type="button" class="cf-ib" id="cfFit" title="Fill the box / show whole picture"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
     </div>
     <button type="button" id="cfClose" title="Close (back to the chat panel)" aria-label="Close"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -16835,6 +16844,9 @@ function camBuildFloat() {
     CAM.fit = 'contain'; fl._user = false; try { localStorage.removeItem('bm_cam_box'); } catch (_) {}
     const mt = CAM.tiles.get(Object.keys(Object.fromEntries(CAM.tiles)).find(k => CAM.tiles.get(k).classList.contains('cf-main')));
     camFloatFitHeight(fl, mt && mt._ar); camRender();
+  });
+  $('#cfGrid').addEventListener('click', () => {   // toggle: everyone in equal, symmetric boxes
+    CAM.gridAll = !CAM.gridAll; camRender();
   });
   $('#cfChips').addEventListener('click', (e) => {
     const c = e.target.closest('.cf-chip'); if (!c) return;
@@ -34055,6 +34067,15 @@ html:not(#px):not(#py):not(#pz) #bmCamFloat #cfClose svg{stroke:currentColor!imp
 html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini{border:2px solid var(--gp-accent,#fff)!important}
 html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini .cam-name{background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;border:1px solid var(--gp-boxb,transparent)!important}
 html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-nav:active{background:var(--gp-accent,#2563eb)!important;color:var(--gp-accent-fg,#fff)!important}
+
+/* ===== equal-box grid view (cfGrid button) ===== */
+#bmCamFloat.cf-gridmode #cfStage{display:grid;grid-template-columns:repeat(var(--gc,1),minmax(0,1fr));grid-template-rows:repeat(var(--gr,1),minmax(0,1fr));gap:3px;padding:3px;box-sizing:border-box;cursor:default}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-grid{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-width:0;min-height:0;aspect-ratio:auto!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:8px!important;overflow:hidden}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-grid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat.cf-contain .bm-cam-tile.cf-grid video{object-fit:contain!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-grid .cam-name{display:block!important;left:4px!important;bottom:4px!important;font-size:calc(10px*var(--cfs,1))!important;max-width:calc(100% - 8px)!important}
+#bmCamFloat.cf-gridmode #cfMini{display:none!important}
+#bmCamFloat .cf-ib.cf-on{background:var(--gp-glow,#6f8cff)!important;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 </style>
 </body>
 
