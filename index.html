@@ -33613,6 +33613,26 @@ html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini .cam-name{font-
   background:linear-gradient(135deg,transparent 54%,rgba(255,255,255,.9) 54% 62%,transparent 62% 74%,rgba(255,255,255,.9) 74% 82%,transparent 82%);
   filter:drop-shadow(0 0 2px rgba(0,0,0,.7));opacity:.85}
 #bmCamFloat .cf-rz[data-dir="se"]:hover{opacity:1}
+
+/* ═══ THEME: every control uses the colours of the selected theme, so it is readable on any video ═══ */
+html:not(#px):not(#py):not(#pz) #bmCamFloat #cfTop,html:not(#px):not(#py):not(#pz) #bmCamFloat #cfBar{background:none!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-ib,html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-chip,html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-nav,html:not(#px):not(#py):not(#pz) #bmCamFloat #cfCnt,html:not(#px):not(#py):not(#pz) #bmCamFloat #cfTitle{background:var(--gp-box1,#0f172a)!important;background:color-mix(in srgb,var(--gp-box1,#0f172a) 94%,transparent)!important;
+  color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;border:1px solid var(--gp-boxb,rgba(255,255,255,.35))!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.35)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-ib svg,html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-chip svg{stroke:currentColor!important;color:inherit!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-ib.off{background:#e11d48!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-chip.cur{border-color:var(--gp-accent,#60a5fa)!important;box-shadow:inset 0 0 0 1px var(--gp-accent,#60a5fa),0 2px 8px rgba(0,0,0,.35)!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-chip.hid{opacity:.6}
+html:not(#px):not(#py):not(#pz) #bmCamFloat #cfTitle{flex:0 1 auto;min-width:0;padding:calc(4px*var(--cfs)) calc(10px*var(--cfs));border-radius:999px;text-shadow:none!important;font-weight:800}
+html:not(#px):not(#py):not(#pz) #bmCamFloat #cfTitle::before{content:'';display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#22c55e;margin-right:.45em;vertical-align:baseline}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-dot{display:none}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cam-q-sel{margin-left:auto;background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;border:1px solid var(--gp-boxb,rgba(255,255,255,.35))!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat #cfClose{background:linear-gradient(135deg,var(--gp-accent,#ff6b8a),var(--gp-accent2,var(--gp-accent,#e11d48)))!important;color:var(--gp-accent-fg,#fff)!important;
+  -webkit-text-fill-color:var(--gp-accent-fg,#fff)!important;border:1.5px solid var(--gp-boxb,rgba(255,255,255,.55))!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat #cfClose svg{stroke:currentColor!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini{border:2px solid var(--gp-accent,#fff)!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini .cam-name{background:var(--gp-box1,#0f172a)!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;border:1px solid var(--gp-boxb,transparent)!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cf-nav:active{background:var(--gp-accent,#2563eb)!important;color:var(--gp-accent-fg,#fff)!important}
 </style>
 </body>
 
