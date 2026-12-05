@@ -14285,6 +14285,12 @@ function bmWakeOpen() {
 }
 window.bmWakeOpen = bmWakeOpen;
 
+// ⏰ on a voice-call participant card: wake exactly that person
+window.bmWakeByVoicePeer = function (voicePeerId) {
+  const hit = Object.entries(B.players || {}).find(([, p]) => p && p.voicePeerId === voicePeerId);
+  if (hit) bmWakeSend(hit[0]); else bmWakeOpen();   // fall back to the picker
+};
+
 async function bmWakeSend(targetId) {
   const now = Date.now();
   if (now - WAKE.lastSent < 8000) { bmToast('⏳ Wait a few seconds before waking again'); return; }
@@ -17504,6 +17510,7 @@ function buildChatUI() {
         <button class="bm-vc-ctrl vc-on" id="bmVcMicBtn" title="Toggle Mic" onclick="vcToggleMic()">🎤</button>
         <button class="bm-vc-ctrl vc-on" id="bmVcSpkBtn" title="Toggle Speaker" onclick="vcToggleSpk()">🔊</button>
         <span class="bm-vc-status" id="bmVcStatus">🟢 CONNECTED</span>
+        <button class="bm-vc-leave-btn" style="background:linear-gradient(135deg,#fde047,#f59e0b);color:#1c1100;border-color:#f59e0b;" onclick="bmWakeOpen()">⏰ Wake Up</button>
         <button class="bm-vc-leave-btn" onclick="vcLeave()">Leave Voice</button>
       </div>
       <div id="bmVcNcRow">
@@ -18240,6 +18247,8 @@ function vcRenderParticipants() {
         <div class="bm-vc-sub">${p.stream ? '∙ connected' : '⏳ connecting…'}</div>
       </div>
       <div class="bm-vc-wave">${bars(eid)}</div>
+      <button class="bm-vc-mute-btn bm-vc-wake-btn" title="Wake up ${escMsg(p.name || '')}"
+        onclick="bmWakeByVoicePeer('${pid.replace(/'/g, "\\'")}')">⏰</button>
       <button class="bm-vc-mute-btn ${p.muted ? 'muted' : ''}"
         onclick="vcTogglePeerMute('${pid.replace(/'/g, "\\'")}')"
         title="${p.muted ? 'Unmute' : 'Mute'}">
