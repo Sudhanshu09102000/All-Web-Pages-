@@ -14148,25 +14148,59 @@ function bmWakeStyles() {
   if (document.getElementById('bmWakeStyles')) return;
   const st = document.createElement('style');
   st.id = 'bmWakeStyles';
+  // every colour comes from the Control-Panel variables (--gp-*), so it follows the chosen theme / Light Mode
   st.textContent = `
-    .bm-wake-btn{width:100%;margin:8px 0;padding:11px 14px;border-radius:14px;cursor:pointer;border:1px solid rgba(251,191,36,.7);
-      color:#1c1100;font:800 14px system-ui,sans-serif;letter-spacing:.4px;
-      background:linear-gradient(135deg,#fde047,#f59e0b 55%,#ef4444);
-      box-shadow:0 0 18px rgba(251,191,36,.45);animation:bmWakeGlow 2.2s ease-in-out infinite;}
-    .bm-wake-btn:active{transform:scale(.97)}
-    @keyframes bmWakeGlow{0%,100%{box-shadow:0 0 14px rgba(251,191,36,.35)}50%{box-shadow:0 0 30px rgba(239,68,68,.75)}}
-    #bmWakeAlert{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;
-      text-align:center;padding:24px;font-family:system-ui,sans-serif;animation:bmWakeStrobe .32s steps(1,end) infinite;}
-    @keyframes bmWakeStrobe{0%{background:#fff}25%{background:#fde047}50%{background:#ff2d2d}75%{background:#fff}100%{background:#fff}}
-    #bmWakeAlert .w-ico{font-size:clamp(80px,26vw,190px);animation:bmWakeShake .12s linear infinite;filter:drop-shadow(0 0 30px #fff)}
+    html:not(#px) body .bm-wake-btn{display:block;width:100%;margin:8px 0;padding:12px 14px;border-radius:14px;cursor:pointer;
+      font-weight:800;font-size:14px;font-family:inherit;letter-spacing:.4px;text-align:center;
+      background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155))!important;
+      color:var(--gp-accent-fg,#fff)!important;border:1px solid var(--gp-glow,#6f8cff)!important;
+      box-shadow:0 0 16px var(--gp-glow-22,rgba(111,140,255,.3));animation:bmWakeGlow 2.2s ease-in-out infinite;}
+    html:not(#px) body .bm-wake-btn:hover{filter:brightness(1.12)}
+    html:not(#px) body .bm-wake-btn:active{transform:scale(.97)}
+    html:not(#px) body .bm-wake-mini{background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155))!important;
+      color:var(--gp-accent-fg,#fff)!important;border:1px solid var(--gp-glow,#6f8cff)!important;}
+    @keyframes bmWakeGlow{0%,100%{box-shadow:0 0 10px var(--gp-glow-22,rgba(111,140,255,.25))}50%{box-shadow:0 0 28px var(--gp-glow,#6f8cff)}}
+
+    /* ── "Wake up who?" picker ── */
+    html:not(#px) body #bmWakePk{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:16px;
+      background:rgba(0,0,0,.55)!important;}
+    html:not(#px) body #bmWakePk .wk-card{width:100%;max-width:380px;max-height:85vh;overflow:auto;border-radius:18px;padding:20px;
+      background-color:var(--gp-box1,#0f172a)!important;
+      background-image:linear-gradient(135deg,var(--gp-box1-tint,#0f172a),var(--gp-box2-tint,#0f172a))!important;
+      border:1px solid var(--gp-boxb,#475569)!important;color:var(--gp-text,#f1f5f9)!important;
+      box-shadow:0 0 40px var(--gp-glow-22,transparent),0 24px 60px rgba(0,0,0,.45)!important;font-family:inherit;}
+    html:not(#px) body #bmWakePk .wk-ico{font-size:34px;text-align:center}
+    html:not(#px) body #bmWakePk .wk-title{font-size:19px;font-weight:800;text-align:center;margin:4px 0;color:var(--gp-text,#f1f5f9)!important}
+    html:not(#px) body #bmWakePk .wk-sub{font-size:12px;text-align:center;color:color-mix(in srgb,var(--gp-text,#f1f5f9) 68%,transparent)!important}
+    html:not(#px) body #bmWakePk .wk-row,html:not(#px) body #bmWakePk .wk-cancel{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;
+      padding:11px 14px;border-radius:12px;cursor:pointer;text-align:left;font-weight:700;font-size:15px;font-family:inherit;
+      background:var(--gp-tx-06,rgba(255,255,255,.07))!important;border:1px solid var(--gp-tx-25,rgba(255,255,255,.28))!important;color:var(--gp-text,#f1f5f9)!important}
+    html:not(#px) body #bmWakePk .wk-row:hover{background:var(--gp-glow-22,rgba(111,140,255,.22))!important;border-color:var(--gp-glow,#6f8cff)!important}
+    html:not(#px) body #bmWakePk .wk-row .wk-n{flex:1}
+    html:not(#px) body #bmWakePk .wk-cancel{justify-content:center;margin-top:14px}
+
+    /* ── the alarm itself ── */
+    #bmWakeFlash{position:fixed;inset:0;z-index:2147483646;pointer-events:none}
+    html:not(#px) body #bmWakeAlert{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:18px;
+      background:transparent!important;font-family:inherit}
+    html:not(#px) body #bmWakeAlert .wk-card{width:100%;max-width:520px;text-align:center;border-radius:26px;padding:30px 22px;
+      background-color:var(--gp-box1,#0f172a)!important;
+      background-image:linear-gradient(135deg,var(--gp-box1-tint,#0f172a),var(--gp-box2-tint,#0f172a))!important;
+      border:3px solid var(--gp-glow,#6f8cff)!important;color:var(--gp-text,#f1f5f9)!important;
+      box-shadow:0 0 0 6px var(--gp-glow-22,rgba(111,140,255,.25)),0 0 70px var(--gp-glow,#6f8cff),0 30px 80px rgba(0,0,0,.6)!important;
+      animation:bmWakePulse .5s ease-in-out infinite alternate}
+    @keyframes bmWakePulse{from{transform:scale(1)}to{transform:scale(1.04)}}
+    html:not(#px) body #bmWakeAlert .w-ico{font-size:clamp(72px,22vw,140px);line-height:1;animation:bmWakeShake .12s linear infinite}
     @keyframes bmWakeShake{0%{transform:rotate(-14deg) scale(1.05)}50%{transform:rotate(14deg) scale(1.2)}100%{transform:rotate(-14deg) scale(1.05)}}
-    #bmWakeAlert .w-t{font-size:clamp(34px,11vw,92px);font-weight:900;color:#111;text-shadow:0 0 22px #fff;letter-spacing:2px}
-    #bmWakeAlert .w-s{font-size:clamp(15px,4.5vw,26px);font-weight:800;color:#111;margin:8px 0 26px}
-    #bmWakeAlert button{padding:16px 34px;border-radius:18px;border:3px solid #111;background:#111;color:#fff;
-      font:900 clamp(18px,5vw,26px) system-ui,sans-serif;cursor:pointer;box-shadow:0 0 30px rgba(0,0,0,.5)}
-    @media (prefers-reduced-motion:reduce){#bmWakeAlert{animation-duration:1s}}
+    html:not(#px) body #bmWakeAlert .w-t{font-size:clamp(34px,11vw,72px);font-weight:900;letter-spacing:2px;margin-top:6px;
+      color:var(--gp-text,#f1f5f9)!important;text-shadow:0 0 22px var(--gp-glow,#6f8cff)}
+    html:not(#px) body #bmWakeAlert .w-s{font-size:clamp(15px,4.2vw,22px);font-weight:700;margin:8px 0 22px;
+      color:color-mix(in srgb,var(--gp-text,#f1f5f9) 80%,transparent)!important}
+    html:not(#px) body #bmWakeAlert button{padding:15px 32px;border-radius:16px;cursor:pointer;font-weight:900;font-size:clamp(17px,4.6vw,24px);font-family:inherit;
+      background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155))!important;color:var(--gp-accent-fg,#fff)!important;
+      border:2px solid var(--gp-glow,#6f8cff)!important;box-shadow:0 0 26px var(--gp-glow-22,rgba(111,140,255,.4))}
   `;
-  document.head.appendChild(st);
+  document.body.appendChild(st);   // appended last so it wins over earlier theme rules
 }
 
 bmWakeStyles();   // button styles must exist before the Voice tab / lobby shows the button
@@ -14220,6 +14254,8 @@ function bmWakeSiren() {
 
 function bmWakeStop() {
   clearInterval(WAKE.timer); clearTimeout(WAKE.stopT); WAKE.timer = WAKE.stopT = null;
+  clearInterval(WAKE.flashT); WAKE.flashT = null;
+  const fl = document.getElementById('bmWakeFlash'); if (fl) fl.remove();
   try { (WAKE.nodes || []).forEach(n => { try { n.stop && n.stop(); } catch (_) {} try { n.disconnect(); } catch (_) {} }); } catch (_) {}
   WAKE.nodes = [];
   try { navigator.vibrate && navigator.vibrate(0); } catch (_) {}
@@ -14232,11 +14268,24 @@ function bmWakeStop() {
 function bmWakeTrigger(fromName) {
   bmWakeStop();
   bmWakeStyles();
+
+  // full-screen strobe layer (driven from JS with !important so no theme rule can hide it)
+  const fl = document.createElement('div');
+  fl.id = 'bmWakeFlash';
+  document.body.appendChild(fl);
+  const cols = ['#ffffff', '#fde047', '#ff2d2d', '#ffffff'];
+  let ci = 0;
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paint = () => fl.style.setProperty('background', cols[ci++ % cols.length], 'important');
+  paint();
+  WAKE.flashT = setInterval(paint, calm ? 700 : 160);
+
+  // themed card on top so the message is always readable
   const ov = document.createElement('div');
   ov.id = 'bmWakeAlert';
-  ov.innerHTML = `<div class="w-ico">⏰</div><div class="w-t">WAKE UP!</div>
+  ov.innerHTML = `<div class="wk-card"><div class="w-ico">⏰</div><div class="w-t">WAKE UP!</div>
     <div class="w-s">${esc(fromName || 'Someone')} is calling you in the battle room</div>
-    <button type="button">😎 I'm awake!</button>`;
+    <button type="button">😎 I'm awake!</button></div>`;
   ov.querySelector('button').onclick = bmWakeStop;
   document.body.appendChild(ov);
   WAKE.overlay = ov;
@@ -14260,20 +14309,20 @@ function bmWakeOpen() {
   const others = Object.entries(B.players || {}).filter(([id, p]) => id !== B.myId && p);
   if (!others.length) { bmToast('No one else is in the room yet'); return; }
   bmWakeStyles();
+  const old = document.getElementById('bmWakePk'); if (old) old.remove();
   const ov = document.createElement('div');
-  ov.style.cssText = 'position:fixed;inset:0;z-index:2147483500;background:rgba(2,6,23,.78);display:flex;align-items:center;justify-content:center;padding:16px;';
+  ov.id = 'bmWakePk';
   const rows = others.sort(bmPlayerOrder).map(([id, p]) => `
-    <button data-id="${esc(id)}" style="display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:11px 14px;border-radius:12px;
-      cursor:pointer;text-align:left;color:#f1f5f9;font:600 15px system-ui,sans-serif;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.3);">
-      <span style="font-size:20px;">${p.avatar || '🎮'}</span><span style="flex:1;">${esc(p.name || 'Player')}</span><span>⏰</span>
+    <button type="button" class="wk-row" data-id="${esc(id)}">
+      <span style="font-size:20px;">${p.avatar || '🎮'}</span><span class="wk-n">${esc(p.name || 'Player')}</span><span>⏰</span>
     </button>`).join('');
   ov.innerHTML = `
-    <div style="width:100%;max-width:380px;max-height:85vh;overflow:auto;background:#0f172a;border:1px solid rgba(251,191,36,.55);border-radius:18px;padding:20px;color:#f1f5f9;font-family:system-ui,sans-serif;">
-      <div style="font-size:34px;text-align:center;">⏰</div>
-      <div style="font-size:18px;font-weight:800;text-align:center;margin:4px 0;">Wake up who?</div>
-      <div style="font-size:12px;text-align:center;color:rgba(148,163,184,.85);">Their screen will flash and a loud alarm will ring until they tap “I'm awake”.</div>
+    <div class="wk-card">
+      <div class="wk-ico">⏰</div>
+      <div class="wk-title">Wake up who?</div>
+      <div class="wk-sub">Their screen will flash and a loud alarm will ring until they tap “I'm awake”.</div>
       ${rows}
-      <button data-cancel="1" style="width:100%;margin-top:14px;padding:11px;border-radius:12px;cursor:pointer;background:transparent;color:#94a3b8;border:1px solid rgba(148,163,184,.3);font:600 14px system-ui,sans-serif;">Cancel</button>
+      <button type="button" class="wk-cancel" data-cancel="1">Cancel</button>
     </div>`;
   ov.addEventListener('click', e => {
     const b = e.target.closest('button');
@@ -17510,7 +17559,7 @@ function buildChatUI() {
         <button class="bm-vc-ctrl vc-on" id="bmVcMicBtn" title="Toggle Mic" onclick="vcToggleMic()">🎤</button>
         <button class="bm-vc-ctrl vc-on" id="bmVcSpkBtn" title="Toggle Speaker" onclick="vcToggleSpk()">🔊</button>
         <span class="bm-vc-status" id="bmVcStatus">🟢 CONNECTED</span>
-        <button class="bm-vc-leave-btn" style="background:linear-gradient(135deg,#fde047,#f59e0b);color:#1c1100;border-color:#f59e0b;" onclick="bmWakeOpen()">⏰ Wake Up</button>
+        <button class="bm-vc-leave-btn bm-wake-mini" onclick="bmWakeOpen()">⏰ Wake Up</button>
         <button class="bm-vc-leave-btn" onclick="vcLeave()">Leave Voice</button>
       </div>
       <div id="bmVcNcRow">
