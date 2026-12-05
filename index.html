@@ -15828,7 +15828,7 @@ const CAM = {
 };
 CAM.hidden = new Set();   // players whose video I switched off locally (only for me, nobody else is affected)
 CAM.miniIdx = 0;          // which of the "other" cameras the small box currently shows
-CAM.fit = (function(){ try { return localStorage.getItem('bm_cam_fit') || 'cover'; } catch (_) { return 'cover'; } })();
+CAM.fit = (function(){ try { return localStorage.getItem('bm_cam_fit_v2') || 'contain'; } catch (_) { return 'contain'; } })();
 const CAM_ICE = [
   { urls: 'stun:stun.l.google.com:19302' },
   { urls: 'stun:stun1.l.google.com:19302' },
@@ -15948,7 +15948,7 @@ const CAM_Q = {
   '240': { label: '240p',  w: 320,  h: 240, fps: 15, kbps: 200  },
   '360': { label: '360p',  w: 480,  h: 360, fps: 20, kbps: 400  },
   '480': { label: '480p',  w: 640,  h: 480, fps: 24, kbps: 700  },
-  '720': { label: '720p HD', w: 1280, h: 720, fps: 30, kbps: 1500 }
+  '720': { label: '720p HD', w: 1280, h: 960, fps: 30, kbps: 1500 }
 };
 function camQ() {
   let k = CAM.q;
@@ -16171,7 +16171,7 @@ function camMakeTile(key) {
       t._ar = vv.videoWidth / vv.videoHeight;
       // floating box not resized by the user yet → shape it like the big video so no black bars are wasted
       const fl = document.getElementById('bmCamFloat');
-      if (fl && CAM.floating && !fl._user && t.classList.contains('cf-main')) camFloatFitHeight(fl, t._ar);
+      if (fl && CAM.floating && t.classList.contains('cf-main')) { if (!fl._user) camFloatFitHeight(fl, t._ar); const ti = document.getElementById('cfTitle'); if (ti) ti.dataset.res = vv.videoWidth + '×' + vv.videoHeight; camTitle(); }
     };
     vv.addEventListener('loadedmetadata', setAr); vv.addEventListener('resize', setAr); vv.addEventListener('playing', setAr); }
   t.querySelector('.cam-pinb').addEventListener('click', (e) => { e.stopPropagation(); camPin(t.dataset.pid || 'me'); });
@@ -16183,6 +16183,10 @@ function camMakeTile(key) {
 const CF_EYE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const CF_EYE_OFF = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18 18 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
 
+function camTitle() {
+  const ti = document.getElementById('cfTitle'); if (!ti) return;
+  ti.textContent = (ti.dataset.nm || 'Cameras') + (ti.dataset.res ? ' · ' + ti.dataset.res : '');
+}
 function camFloatFitHeight(fl, ar) {
   if (!ar) return;
   const H = window.innerHeight;
@@ -16306,7 +16310,10 @@ function camRender() {
   fl.classList.toggle('cf-contain', CAM.fit === 'contain');
 
   const q = id => document.getElementById(id);
-  q('cfTitle').textContent = main ? main.name : 'Cameras';
+  { const ti = q('cfTitle'); ti.dataset.nm = main ? main.name : 'Cameras';
+    const mt = main && CAM.tiles.get(main.key), mv = mt && mt.querySelector('video');
+    ti.dataset.res = (mv && mv.videoWidth) ? mv.videoWidth + '×' + mv.videoHeight : ''; camTitle();
+    if (main && fl._mainPid !== main.pid) { fl._mainPid = main.pid; if (!fl._user && mt && mt._ar) camFloatFitHeight(fl, mt._ar); } }
   q('cfEmpty').classList.toggle('show', !main);
   q('cfEmpty').textContent = main ? '' : (wantAll.length ? '🙈 All videos are hidden — tap a name below to show one' : '📷 No cameras are on yet');
   const mb = q('cfMini'); mb.classList.toggle('show', !!mini);
@@ -16359,7 +16366,11 @@ function camBuildFloat() {
   $('#cfClose').addEventListener('click', () => camToggleFloat());
   $('#cfCam').addEventListener('click', () => camToggle());
   $('#cfFlip').addEventListener('click', () => camFlip());
-  $('#cfFit').addEventListener('click', () => { CAM.fit = CAM.fit === 'cover' ? 'contain' : 'cover'; try { localStorage.setItem('bm_cam_fit', CAM.fit); } catch (_) {} camRender(); });
+  $('#cfFit').addEventListener('click', () => {   // make the box exactly the shape of the video (original form, nothing cropped)
+    CAM.fit = 'contain'; fl._user = false; try { localStorage.removeItem('bm_cam_box'); } catch (_) {}
+    const mt = CAM.tiles.get(Object.keys(Object.fromEntries(CAM.tiles)).find(k => CAM.tiles.get(k).classList.contains('cf-main')));
+    camFloatFitHeight(fl, mt && mt._ar); camRender();
+  });
   $('#cfChips').addEventListener('click', (e) => {
     const c = e.target.closest('.cf-chip'); if (!c) return;
     const pid = c.dataset.pid;
