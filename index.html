@@ -15969,8 +15969,6 @@ function camDims() {
 function camVideoConstraints(facing) {
   const q = camQ(), d = camDims();
   return { facingMode: facing, width: { ideal: d.w }, height: { ideal: d.h }, aspectRatio: { ideal: d.w / d.h }, frameRate: { ideal: q.fps, max: q.fps } };
-<<<<<<< HEAD
-=======
 }
 // Many phones hand back a landscape (e.g. 640x480) frame even when held upright. Whatever the camera returns,
 // re-frame it here: upright phone -> centred 3:4 portrait, sideways phone -> 4:3 landscape. This stream is what we
@@ -15998,7 +15996,6 @@ async function camFrame(raw) {
   pipe.stop = () => { clearInterval(pipe.timer); try { raw.getTracks().forEach(t => t.stop()); } catch (_) {} v.srcObject = null; };
   const old = CAM._pipe; CAM._pipe = pipe; if (old) setTimeout(old.stop, 0);
   return cv.captureStream(fps);
->>>>>>> 8305d16 (Updated website)
 }
 // apply the chosen quality to the live camera + to every outgoing connection
 async function camApplyQuality() {
@@ -16389,10 +16386,7 @@ function camBuildFloat() {
       <button type="button" class="cf-nav prev" aria-label="Previous video">‹</button><button type="button" class="cf-nav next" aria-label="Next video">›</button><span id="cfCnt"></span></div>
     <div id="cfBar">
       <button type="button" class="cf-ib" id="cfCam"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/><path class="cf-slash" d="M2 2l20 20"/></svg></button>
-<<<<<<< HEAD
-=======
       <button type="button" class="cf-ib" id="cfMic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/><path class="cf-slash" d="M2 2l20 20"/></svg></button>
->>>>>>> 8305d16 (Updated website)
       <button type="button" class="cf-ib" id="cfFlip" title="Switch camera" style="display:none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15-6.7L3 8M3 3v5h5M3 12a9 9 0 0 0 15 6.7L21 16M21 21v-5h-5"/></svg></button>
       <div id="cfChips"></div>
     </div>
@@ -16403,13 +16397,6 @@ function camBuildFloat() {
   $('#cfClose').addEventListener('click', () => camToggleFloat());
   $('#cfCam').addEventListener('click', () => camToggle());
   $('#cfFlip').addEventListener('click', () => camFlip());
-<<<<<<< HEAD
-  $('#cfFit').addEventListener('click', () => {   // make the box exactly the shape of the video (original form, nothing cropped)
-    CAM.fit = 'contain'; fl._user = false; try { localStorage.removeItem('bm_cam_box'); } catch (_) {}
-    const mt = CAM.tiles.get(Object.keys(Object.fromEntries(CAM.tiles)).find(k => CAM.tiles.get(k).classList.contains('cf-main')));
-    camFloatFitHeight(fl, mt && mt._ar); camRender();
-  });
-=======
   $('#cfMic').addEventListener('click', () => {
     if (typeof VC !== 'undefined' && VC.active) vcToggleMic(); else if (typeof vcJoin === 'function') vcJoin();   // not in voice yet → join voice (asks for the mic)
     setTimeout(micSync, 150);
@@ -16430,7 +16417,6 @@ function camBuildFloat() {
     const mt = CAM.tiles.get(Object.keys(Object.fromEntries(CAM.tiles)).find(k => CAM.tiles.get(k).classList.contains('cf-main')));
     camFloatFitHeight(fl, mt && mt._ar); camRender();
   });
->>>>>>> 8305d16 (Updated website)
   $('#cfChips').addEventListener('click', (e) => {
     const c = e.target.closest('.cf-chip'); if (!c) return;
     const pid = c.dataset.pid;
@@ -17267,29 +17253,48 @@ function buildChatUI() {
 
   // Make chat panel itself draggable (by header)
   (function makePanelDraggable(panel, handle) {
-    let drag = false, dx = 0, dy = 0;
-    handle.addEventListener('mousedown', (e) => {
-      if (e.target.classList.contains('bm-ch-btn')) return;
-      drag = true;
+    // Always keep the whole box (especially its header = the drag handle) inside the screen.
+    const M = 6;
+    function keepOnScreen() {
+      if (!panel.classList.contains('bm-chat-open') || panel.classList.contains('bm-chat-center')) return;
+      const W = window.innerWidth, H = window.innerHeight;
+      panel.style.maxHeight = Math.max(120, H - 2 * M) + 'px';
+      const r = panel.getBoundingClientRect(); if (!r.width) return;
+      let left = r.left, top = r.top;
+      left = Math.min(Math.max(M, left), Math.max(M, W - r.width - M));
+      top  = Math.min(Math.max(M, top),  Math.max(M, H - r.height - M));
+      if (Math.abs(left - r.left) > 0.5 || Math.abs(top - r.top) > 0.5 || panel.style.top === '' || panel.style.top === 'auto') {
+        if (Math.abs(left - r.left) > 0.5 || Math.abs(top - r.top) > 0.5) {
+          panel.style.left = left + 'px'; panel.style.top = top + 'px'; panel.style.bottom = 'auto'; panel.style.right = 'auto';
+        }
+      }
+    }
+    window.bmChatKeepOnScreen = keepOnScreen;
+    handle.style.touchAction = 'none';
+    let drag = null;
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.bm-ch-btn') || panel.classList.contains('bm-chat-center')) return;
       const r = panel.getBoundingClientRect();
-      dx = e.clientX - r.left;
-      dy = e.clientY - r.top;
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
       panel.style.transition = 'none';
-      panel.style.left   = r.left + 'px';
-      panel.style.bottom = (window.innerHeight - r.bottom) + 'px';
-      panel.style.right  = 'auto';
-      panel.style.top    = 'auto';
+      panel.style.left = r.left + 'px'; panel.style.top = r.top + 'px'; panel.style.bottom = 'auto'; panel.style.right = 'auto';
+      try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+      e.preventDefault();
     });
-    document.addEventListener('mousemove', (e) => {
+    handle.addEventListener('pointermove', (e) => {
       if (!drag) return;
-      let nx = e.clientX - dx;
-      let nb = window.innerHeight - e.clientY - (panel.offsetHeight - dy);
-      nx = Math.max(0, Math.min(nx, window.innerWidth  - panel.offsetWidth));
-      nb = Math.max(0, Math.min(nb, window.innerHeight - panel.offsetHeight));
-      panel.style.left   = nx + 'px';
-      panel.style.bottom = nb + 'px';
+      const nx = Math.max(M, Math.min(e.clientX - drag.dx, window.innerWidth  - panel.offsetWidth  - M));
+      const ny = Math.max(M, Math.min(e.clientY - drag.dy, window.innerHeight - panel.offsetHeight - M));
+      panel.style.left = nx + 'px'; panel.style.top = ny + 'px';
     });
-    document.addEventListener('mouseup', () => { drag = false; panel.style.transition = ''; });
+    const end = () => { if (!drag) return; drag = null; panel.style.transition = ''; keepOnScreen(); };
+    handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+    // content grows (voice list, tabs) / screen rotates / panel opens → pull it back inside
+    if (window.ResizeObserver) new ResizeObserver(() => keepOnScreen()).observe(panel);
+    new MutationObserver(() => setTimeout(keepOnScreen, 30)).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', () => setTimeout(keepOnScreen, 100));
+    window.addEventListener('orientationchange', () => setTimeout(keepOnScreen, 400));
+    setTimeout(keepOnScreen, 50);
   })(panel, document.getElementById('bmChatHeader'));
 }
 
@@ -33559,13 +33564,10 @@ html:not(#px):not(#py):not(#pz) #bmCamFloat .cam-q-sel{flex:none;height:28px;max
 #bmCamFloat .cf-chip.hid .cf-nm{text-decoration:line-through}
 #bmCamFloat .cf-chip.off:not(.hid){opacity:.7}
 
-<<<<<<< HEAD
-=======
 #bmCamFloat #cfTop,#bmCamFloat #cfClose,#bmCamFloat #cfBar,#bmCamFloat .cf-nav,#bmCamFloat #cfCnt{transition:opacity .25s}
 #bmCamFloat:not(.cf-ui) #cfTop,#bmCamFloat:not(.cf-ui) #cfClose,#bmCamFloat:not(.cf-ui) #cfBar,#bmCamFloat:not(.cf-ui) .cf-nav,#bmCamFloat:not(.cf-ui) #cfCnt{opacity:0;pointer-events:none}
 #bmCamFloat #cfMic.off{background:rgba(225,29,72,.85);border-color:rgba(255,255,255,.5)}
 #bmCamFloat #cfMic .cf-slash{display:none}#bmCamFloat #cfMic.off .cf-slash{display:block}
->>>>>>> 8305d16 (Updated website)
 /* resize handles: every edge + corner, big enough for a finger */
 #bmCamFloat .cf-rz{position:absolute;z-index:9;touch-action:none}
 #bmCamFloat .cf-rz[data-dir="n"]{top:0;left:30px;right:50px;height:11px;cursor:ns-resize}
