@@ -15826,6 +15826,9 @@ const CAM = {
   meta: {},           // playerId -> { camOn }
   tiles: new Map(),   // 'me' | remote peerId -> tile element (kept so <video> never restarts on re-render)
 };
+CAM.hidden = new Set();   // players whose video I switched off locally (only for me, nobody else is affected)
+CAM.miniIdx = 0;          // which of the "other" cameras the small box currently shows
+CAM.fit = (function(){ try { return localStorage.getItem('bm_cam_fit') || 'cover'; } catch (_) { return 'cover'; } })();
 const CAM_ICE = [
   { urls: 'stun:stun.l.google.com:19302' },
   { urls: 'stun:stun1.l.google.com:19302' },
@@ -15952,22 +15955,34 @@ function camQ() {
   if (k === 'auto' || !CAM_Q[k]) k = CAM.peers.size >= 4 ? '360' : '480';   // Auto: balanced, drops a notch with many viewers
   return CAM_Q[k];
 }
-function camVideoConstraints(facing) {
+// ── Orientation: decide portrait/landscape from the DEVICE (screen), never from the track's current size.
+// (Reading the track size was the bug: once a landscape size had been applied it kept re-requesting landscape.)
+function camPortrait() {
+  try { if (screen.orientation && screen.orientation.type) return screen.orientation.type.indexOf('portrait') === 0; } catch (_) {}
+  return window.innerHeight >= window.innerWidth;
+}
+function camDims() {
   const q = camQ();
-  // NO width/height here: asking an upright phone for 640×480 squeezes it into a landscape frame.
-  // The camera starts in its natural orientation; camApplyQuality() then sizes it to match that orientation.
-  return { facingMode: facing, frameRate: { ideal: q.fps, max: q.fps } };
+  return camPortrait() ? { w: q.h, h: q.w } : { w: q.w, h: q.h };   // phone upright → 9:16-style frame, sideways → 16:9
+}
+function camVideoConstraints(facing) {
+  const q = camQ(), d = camDims();
+  return { facingMode: facing, width: { ideal: d.w }, height: { ideal: d.h }, aspectRatio: { ideal: d.w / d.h }, frameRate: { ideal: q.fps, max: q.fps } };
 }
 // apply the chosen quality to the live camera + to every outgoing connection
-function camApplyQuality() {
+async function camApplyQuality() {
   const q = camQ();
   const tr = CAM.myStream && CAM.myStream.getVideoTracks()[0];
   if (tr && tr.applyConstraints) {
-    const st = tr.getSettings ? tr.getSettings() : {};
-    const portrait = st.height > st.width;                       // phone held upright → swap so we keep its orientation
-    const w = portrait ? q.h : q.w, h = portrait ? q.w : q.h;
-    tr.applyConstraints({ width: { ideal: w }, height: { ideal: h }, frameRate: { ideal: q.fps, max: q.fps } }).catch(() => {}).then(() => camBoostAll());
-    return;
+    const d = camDims(), wantPortrait = d.h > d.w;
+    try { await tr.applyConstraints({ width: { ideal: d.w }, height: { ideal: d.h }, aspectRatio: { ideal: d.w / d.h }, frameRate: { ideal: q.fps, max: q.fps } }); } catch (_) {}
+    // some phones still hand back a sideways frame → insist on the exact shape once
+    try {
+      const st = tr.getSettings ? tr.getSettings() : {};
+      if (st.width && st.height && (st.height > st.width) !== wantPortrait) {
+        await tr.applyConstraints({ width: { exact: d.w }, height: { exact: d.h } });
+      }
+    } catch (_) {}
   }
   camBoostAll();
 }
@@ -16135,51 +16150,11 @@ function camUpdateControls() {
 }
 
 function camPin(pid) {
-  CAM.pinned = (CAM.pinned === pid) ? null : pid;   // pinning the pinned one again un-pins
-  CAM.userSized = CAM.userSized && false;            // let the box re-fit for the new layout
+  if (CAM.floating) { CAM._wantMini = CAM.mainPid; CAM.pinned = pid; }       // floating: tapping the small box swaps it with the big one
+  else CAM.pinned = (CAM.pinned === pid) ? null : pid;                        // docked: pinning the pinned one again un-pins
   camRender();
 }
 window.camPin = camPin;
-
-// ── Fullscreen: we fullscreen the TILE (not the <video>), so the phone browser doesn't auto-rotate to fit the video.
-// The picture only rotates when you press the ⟳ button.
-function camFsClean() {
-  try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (_) {}
-  CAM.tiles.forEach(t => { t.classList.remove('cam-fsmode', 'cam-pseudo', 'cam-rot'); const b = t.querySelector('.cam-fs'); if (b) { b.textContent = '⛶'; b.title = 'Fullscreen'; } });
-}
-async function camFullscreen(t) {
-  if (t.classList.contains('cam-fsmode')) {
-    if (document.fullscreenElement && document.exitFullscreen) { document.exitFullscreen().catch(() => {}); }
-    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) { try { document.webkitExitFullscreen(); } catch (_) {} }
-    camFsClean();
-    return;
-  }
-  t.classList.add('cam-fsmode');
-  const b = t.querySelector('.cam-fs'); if (b) { b.textContent = '✕'; b.title = 'Exit fullscreen'; }
-  let ok = false;
-  try {
-    if (t.requestFullscreen) { await t.requestFullscreen(); ok = true; }
-    else if (t.webkitRequestFullscreen) { t.webkitRequestFullscreen(); ok = true; }
-  } catch (_) {}
-  if (!ok) t.classList.add('cam-pseudo');          // iPhone etc.: fill the screen with a fixed overlay instead
-  // freeze the CURRENT orientation so the device/browser can't auto-rotate it
-  try { if (ok && screen.orientation && screen.orientation.lock) await screen.orientation.lock(screen.orientation.type.indexOf('portrait') === 0 ? 'portrait' : 'landscape'); } catch (_) {}
-}
-async function camRotate(t) {
-  // real screen rotation when the browser allows it (phones, in fullscreen) …
-  try {
-    if (document.fullscreenElement && screen.orientation && screen.orientation.lock) {
-      const portrait = screen.orientation.type.indexOf('portrait') === 0;
-      await screen.orientation.lock(portrait ? 'landscape' : 'portrait');
-      await new Promise(r => setTimeout(r, 350));
-      if (screen.orientation.type.indexOf('portrait') === 0 !== portrait) return;   // the screen really rotated
-    }
-  } catch (_) {}
-  t.classList.toggle('cam-rot');                    // … otherwise turn the picture 90°
-}
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) camFsClean(); });
-document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement) camFsClean(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const t = document.querySelector('.bm-cam-tile.cam-pseudo'); if (t) camFsClean(); } });
 
 function camMakeTile(key) {
   const t = document.createElement('div');
@@ -16187,29 +16162,75 @@ function camMakeTile(key) {
   t.innerHTML = `<video autoplay playsinline muted></video>
     <div class="cam-off-cover"><span class="cam-av">🎮</span><small>camera off</small></div>
     <div class="cam-name"></div>
-    <button class="cam-pinb" title="Pin this camera (big)" type="button">📌</button>
-    <button class="cam-rotb" title="Rotate screen" type="button">⟳</button>
-    <button class="cam-fs" title="Fullscreen" type="button">⛶</button>`;
+    <button class="cam-pinb" title="Pin this camera (big)" type="button">📌</button>`;
   t.dataset.key = key;
   { const vv = t.querySelector('video');
-    const setAr = () => { if (vv.videoWidth && vv.videoHeight) t.style.setProperty('--ar', vv.videoWidth + ' / ' + vv.videoHeight); };
+    const setAr = () => {
+      if (!(vv.videoWidth && vv.videoHeight)) return;
+      t.style.setProperty('--ar', vv.videoWidth + ' / ' + vv.videoHeight);
+      t._ar = vv.videoWidth / vv.videoHeight;
+      // floating box not resized by the user yet → shape it like the big video so no black bars are wasted
+      const fl = document.getElementById('bmCamFloat');
+      if (fl && CAM.floating && !fl._user && t.classList.contains('cf-main')) camFloatFitHeight(fl, t._ar);
+    };
     vv.addEventListener('loadedmetadata', setAr); vv.addEventListener('resize', setAr); vv.addEventListener('playing', setAr); }
   t.querySelector('.cam-pinb').addEventListener('click', (e) => { e.stopPropagation(); camPin(t.dataset.pid || 'me'); });
-  // while someone is pinned, tapping any of the tiny strip tiles pins that one instead
-  t.addEventListener('click', () => { if (CAM.pinned && !t.classList.contains('cam-pinned')) camPin(t.dataset.pid || 'me'); });
-  t.querySelector('.cam-fs').addEventListener('click', (e) => { e.stopPropagation(); camFullscreen(t); });
-  t.querySelector('.cam-rotb').addEventListener('click', (e) => { e.stopPropagation(); camRotate(t); });
+  // docked + someone pinned: tapping any thin-strip tile pins that one instead
+  t.addEventListener('click', () => { if (!CAM.floating && CAM.pinned && !t.classList.contains('cam-pinned')) camPin(t.dataset.pid || 'me'); });
   return t;
 }
 
+const CF_EYE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const CF_EYE_OFF = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18 18 0 0 1 5.1-5.9M9.9 5.1A10.4 10.4 0 0 1 12 5c7 0 11 7 11 7a18 18 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
+
+function camFloatFitHeight(fl, ar) {
+  if (!ar) return;
+  const H = window.innerHeight;
+  const h = Math.max(140, Math.min(H - 90, Math.round(fl.offsetWidth / ar)));
+  fl.style.height = h + 'px';
+  const r = fl.getBoundingClientRect();
+  if (r.bottom > H - 4) fl.style.top = Math.max(4, H - 4 - h) + 'px';
+  camClampMini();
+}
+function camFloatPlace(fl, ar) {
+  const W = window.innerWidth, H = window.innerHeight;
+  let box = null; try { box = JSON.parse(localStorage.getItem('bm_cam_box')); } catch (_) {}
+  let w, h;
+  if (box && box.w >= 100 && box.h >= 100) { w = Math.min(box.w, W - 8); h = Math.min(box.h, H - 8); fl._user = true; }
+  else { w = Math.min(W - 16, W < 600 ? Math.round(W * 0.62) : 320); h = Math.max(140, Math.min(H - 90, Math.round(w / (ar || 0.75)))); fl._user = false; }
+  fl.style.width = w + 'px'; fl.style.height = h + 'px';
+  fl.style.left = Math.max(4, W - w - 10) + 'px';
+  fl.style.top = Math.max(4, Math.min(H - h - 4, 76)) + 'px';
+  fl.style.right = 'auto';
+}
+function camClampMini() {
+  const fl = document.getElementById('bmCamFloat'), m = document.getElementById('cfMini');
+  if (!fl || !m || !m.classList.contains('show')) return;
+  const r = parseFloat(m.style.right), b = parseFloat(m.style.bottom);
+  const maxR = Math.max(4, fl.clientWidth - m.offsetWidth - 4), maxB = Math.max(4, fl.clientHeight - m.offsetHeight - 4);
+  m.style.right = Math.min(Math.max(4, isNaN(r) ? 8 : r), maxR) + 'px';
+  m.style.bottom = Math.min(Math.max(4, isNaN(b) ? 52 : b), maxB) + 'px';
+}
+function camClampFloat() {
+  const fl = document.getElementById('bmCamFloat'); if (!fl || !fl.classList.contains('show')) return;
+  const W = window.innerWidth, H = window.innerHeight;
+  const w = Math.min(fl.offsetWidth, W - 8), h = Math.min(fl.offsetHeight, H - 8);
+  fl.style.width = w + 'px'; fl.style.height = h + 'px';
+  fl.style.left = Math.min(Math.max(4, parseFloat(fl.style.left) || 4), W - w - 4) + 'px';
+  fl.style.top = Math.min(Math.max(4, parseFloat(fl.style.top) || 4), H - h - 4) + 'px';
+  camClampMini();
+}
+window.addEventListener('resize', () => setTimeout(camClampFloat, 150), { passive: true });
+window.addEventListener('orientationchange', () => setTimeout(camClampFloat, 450));
+
 function camRender() {
   const grid  = document.getElementById('bmCamGrid');
-  const dock  = document.getElementById('bmCamFloatGrid');
   const empty = document.getElementById('bmCamEmpty');
+  const fl    = document.getElementById('bmCamFloat');
   if (!grid) return;
   camUpdateControls();
 
-  // Wanted tiles, in order: me first, then remotes that are streaming
+  // Everyone who has a stream: me first, then remotes
   const wantAll = [];
   if (CAM.active && CAM.myStream) wantAll.push({ key: 'me', pid: 'me', stream: CAM.myStream, name: (B.myName || 'You') + ' (you)', avatar: B.myAvatar || '🎮', on: CAM.camOn });
   CAM.peers.forEach((p, peerId) => {
@@ -16217,49 +16238,95 @@ function camRender() {
     const m = CAM.meta[p.pid];
     wantAll.push({ key: peerId, pid: p.pid, stream: p.stream, name: p.name, avatar: p.avatar, on: !m || m.camOn !== false });
   });
+  if (CAM.pinned && !wantAll.some(w => w.pid === CAM.pinned)) CAM.pinned = null;   // forget the pin only when that player left
 
-  // a camera that is switched off gets NO box at all (yours or anyone else's)
-  const want = wantAll.filter(w => w.on);
-  const target = (CAM.floating && dock) ? dock : grid;
-  // drop the pin if that player left; pin layout only makes sense with 2+ cameras
-  if (CAM.pinned && !wantAll.some(w => w.pid === CAM.pinned)) CAM.pinned = null;   // forget the pin only when that player has left
-  const pinOn = !!CAM.pinned && want.length >= 2 && want.some(w => w.pid === CAM.pinned);
-  [grid, dock].forEach(g => { if (g) { g.classList.toggle('has-pin', pinOn); g.style.setProperty('--others', Math.max(1, want.length - 1)); } });
-  const keep = new Set(want.map(w => w.key));
+  const floating = !!(CAM.active && CAM.floating && fl);
+  const want = wantAll.filter(w => w.on);                                // a camera that is switched off gets NO box
+  const vis = floating ? want.filter(w => !CAM.hidden.has(w.pid)) : want; // floating: also drop the ones I switched off for myself
+  const pinOn = !floating && !!CAM.pinned && vis.length >= 2 && vis.some(w => w.pid === CAM.pinned);
+  grid.classList.toggle('has-pin', pinOn);
+  grid.style.setProperty('--others', Math.max(1, vis.length - 1));
+
+  const keep = new Set(vis.map(w => w.key));
   CAM.tiles.forEach((t, k) => { if (!keep.has(k)) { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); CAM.tiles.delete(k); } });
 
-  want.forEach(w => {
+  vis.forEach(w => {
     let t = CAM.tiles.get(w.key);
     if (!t) { t = camMakeTile(w.key); CAM.tiles.set(w.key, t); }
     const v = t.querySelector('video');
-    if (v.srcObject !== w.stream) { v.srcObject = w.stream; }
+    if (v.srcObject !== w.stream) v.srcObject = w.stream;
     t.querySelector('.cam-name').textContent = w.name;
     t.querySelector('.cam-av').textContent = w.avatar;
     t.dataset.pid = w.pid; t.title = w.name;
     t.classList.toggle('cam-isoff', !w.on);
-    t.classList.toggle('cam-pinned', !!pinOn && CAM.pinned === w.pid);
-    t.classList.toggle('cam-mini', !!pinOn && CAM.pinned !== w.pid);
+    t.classList.toggle('cam-pinned', !floating && !!pinOn && CAM.pinned === w.pid);
+    t.classList.toggle('cam-mini', !floating && !!pinOn && CAM.pinned !== w.pid);
     t.querySelector('.cam-pinb').title = (pinOn && CAM.pinned === w.pid) ? 'Un-pin' : 'Pin this camera (big)';
-    if (t.parentNode !== target) target.appendChild(t);   // moving keeps the stream alive
-    if (v.paused) v.play().catch(() => {});
   });
-  // keep order stable (me first)
-  want.forEach(w => { const t = CAM.tiles.get(w.key); if (t && t.parentNode === target) target.appendChild(t); });
 
-  if (empty) {
-    const onlyMe = want.length <= 1;
-    empty.classList.toggle('show', CAM.active && onlyMe);
-    empty.textContent = !(CAM.active && onlyMe) ? '' : (want.length === 0 ? '📷 No cameras are on' : '⏳ Waiting for other players to turn on their camera…');
+  if (!floating) {
+    vis.forEach(w => {
+      const t = CAM.tiles.get(w.key);
+      t.classList.remove('cf-main', 'cf-mini');
+      if (t.parentNode !== grid) grid.appendChild(t);                    // moving keeps the stream alive
+      const v = t.querySelector('video'); if (v.paused) v.play().catch(() => {});
+    });
+    vis.forEach(w => { const t = CAM.tiles.get(w.key); if (t && t.parentNode === grid) grid.appendChild(t); });   // stable order (me first)
+    if (empty) {
+      const onlyMe = want.length <= 1;
+      empty.classList.toggle('show', CAM.active && onlyMe);
+      empty.textContent = !(CAM.active && onlyMe) ? '' : (want.length === 0 ? '📷 No cameras are on' : '⏳ Waiting for other players to turn on their camera…');
+    }
+    if (fl) { fl.classList.remove('show'); fl._placed = false; }
+    return;
   }
 
-  const fl = document.getElementById('bmCamFloat');
-  if (fl) {
-    fl.classList.toggle('show', !!(CAM.active && CAM.floating && want.length));
-    // lay tiles out in a grid: 1 → 1 column, 2–4 → 2 columns, 5+ → 3 columns
-    const n = want.length, cols = n <= 1 ? 1 : n <= 4 ? 2 : 3;
-    if (dock) dock.style.setProperty('--cols', cols);
-    // unless the user has resized it themselves, make the box wide enough for the columns
-    if (!CAM.userSized) fl.style.width = Math.min(window.innerWidth - 12, pinOn ? 300 : (cols === 1 ? 178 : cols * 150 + 12)) + 'px';
+  // ───────────── floating window: one BIG video (pinned) + ONE small video you can flip through ─────────────
+  if (empty) { empty.classList.remove('show'); empty.textContent = ''; }
+  const stage = document.getElementById('cfStage'), slot = document.getElementById('cfMiniSlot'), stash = document.getElementById('cfStash');
+  const main = vis.find(w => w.pid === CAM.pinned) || vis.find(w => w.pid !== 'me') || vis[0] || null;
+  const others = vis.filter(w => w !== main);
+  if (CAM._wantMini) { const i = others.findIndex(w => w.pid === CAM._wantMini); if (i >= 0) CAM.miniIdx = i; CAM._wantMini = null; }
+  if (CAM.miniIdx >= others.length || CAM.miniIdx < 0) CAM.miniIdx = 0;
+  const mini = others[CAM.miniIdx] || null;
+  CAM.mainPid = main ? main.pid : null; CAM._miniPid = mini ? mini.pid : null; CAM._nOthers = others.length;
+
+  vis.forEach(w => {
+    const t = CAM.tiles.get(w.key);
+    const dest = w === main ? stage : (w === mini ? slot : stash);
+    t.classList.toggle('cf-main', w === main);
+    t.classList.toggle('cf-mini', w === mini);
+    if (t.parentNode !== dest) dest.appendChild(t);
+    const v = t.querySelector('video'); if (v.paused) v.play().catch(() => {});
+  });
+
+  const wasShown = fl.classList.contains('show');
+  fl.classList.add('show');
+  if (!wasShown || !fl._placed) { camFloatPlace(fl, main && CAM.tiles.get(main.key) && CAM.tiles.get(main.key)._ar); fl._placed = true; }
+  fl.classList.toggle('cf-contain', CAM.fit === 'contain');
+
+  const q = id => document.getElementById(id);
+  q('cfTitle').textContent = main ? main.name : 'Cameras';
+  q('cfEmpty').classList.toggle('show', !main);
+  q('cfEmpty').textContent = main ? '' : (wantAll.length ? '🙈 All videos are hidden — tap a name below to show one' : '📷 No cameras are on yet');
+  const mb = q('cfMini'); mb.classList.toggle('show', !!mini);
+  mb.classList.toggle('cf-single', others.length <= 1);
+  q('cfCnt').textContent = others.length ? (CAM.miniIdx + 1) + '/' + others.length : '';
+  if (mini) { if (isNaN(parseFloat(mb.style.right))) { mb.style.right = '8px'; mb.style.bottom = '52px'; } camClampMini(); }
+
+  const cb = q('cfCam'); cb.classList.toggle('off', !CAM.camOn); cb.title = CAM.camOn ? 'Turn my camera off' : 'Turn my camera on';
+  q('cfFlip').style.display = CAM.canFlip ? '' : 'none';
+
+  // people chips (tap = show / hide that person's video for ME only)
+  const sig = wantAll.map(w => w.pid + '|' + w.name + '|' + (CAM.hidden.has(w.pid) ? 1 : 0) + '|' + (w.on ? 1 : 0) + '|' + (main && main.pid === w.pid ? 1 : 0)).join('~');
+  const chips = q('cfChips');
+  if (chips._sig !== sig) {
+    chips._sig = sig;
+    chips.innerHTML = wantAll.map(w => {
+      const hid = CAM.hidden.has(w.pid);
+      const nm = w.pid === 'me' ? 'You' : w.name;
+      return `<button type="button" class="cf-chip${hid ? ' hid' : ''}${!w.on ? ' off' : ''}${main && main.pid === w.pid ? ' cur' : ''}" data-pid="${camEsc(w.pid)}" title="${hid ? 'Show' : 'Hide'} ${camEsc(nm)}'s video"><span class="cf-av">${camEsc(w.avatar)}</span><span class="cf-nm">${camEsc(nm)}</span>${hid ? CF_EYE_OFF : CF_EYE}</button>`;
+    }).join('');
   }
 }
 
@@ -16267,76 +16334,116 @@ function camBuildFloat() {
   if (document.getElementById('bmCamFloat')) return;
   const fl = document.createElement('div');
   fl.id = 'bmCamFloat';
+  const dirs = ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se'];
   fl.innerHTML = `
-    <div id="bmCamFloatHead"><span>📹 Cams</span>
+    <div id="cfStage"></div>
+    <div id="cfStash"></div>
+    <div id="cfEmpty"></div>
+    <div id="cfTop">
+      <span class="cf-dot"></span><span id="cfTitle">Cameras</span>
       <select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)"><option value="auto">Auto</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p HD</option></select>
-      <button type="button" title="Dock back into chat panel" onclick="camToggleFloat()">⤓</button>
+      <button type="button" class="cf-ib" id="cfFit" title="Fill the box / show whole picture"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
     </div>
-    <div id="bmCamFloatGrid"></div>
-    <div class="bm-rz rz-n"  data-dir="n"></div><div class="bm-rz rz-s"  data-dir="s"></div>
-    <div class="bm-rz rz-e"  data-dir="e"></div><div class="bm-rz rz-w"  data-dir="w"></div>
-    <div class="bm-rz rz-nw" data-dir="nw"></div><div class="bm-rz rz-ne" data-dir="ne"></div>
-    <div class="bm-rz rz-sw" data-dir="sw"></div><div class="bm-rz rz-se" data-dir="se" id="bmCamResize" title="Drag any edge or corner to resize · double-click to reset"></div>`;
+    <button type="button" id="cfClose" title="Close (back to the chat panel)" aria-label="Close"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div id="cfMini"><div id="cfMiniSlot"></div>
+      <button type="button" class="cf-nav prev" aria-label="Previous video">‹</button><button type="button" class="cf-nav next" aria-label="Next video">›</button><span id="cfCnt"></span></div>
+    <div id="cfBar">
+      <button type="button" class="cf-ib" id="cfCam"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/><path class="cf-slash" d="M2 2l20 20"/></svg></button>
+      <button type="button" class="cf-ib" id="cfFlip" title="Switch camera" style="display:none"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15-6.7L3 8M3 3v5h5M3 12a9 9 0 0 0 15 6.7L21 16M21 21v-5h-5"/></svg></button>
+      <div id="cfChips"></div>
+    </div>
+    ${dirs.map(d => `<div class="cf-rz" data-dir="${d}"${d === 'se' ? ' title="Drag any edge or corner to resize · double-tap to reset"' : ''}></div>`).join('')}`;
   document.body.appendChild(fl);
-  try { const w = parseInt(localStorage.getItem('bm_cam_w'), 10); if (w >= 120 && w <= 6000) { fl.style.width = w + 'px'; CAM.userSized = true; } } catch (_) {}
 
-  // drag by the header (mouse + touch via pointer events)
-  const head = fl.querySelector('#bmCamFloatHead');
-  let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
-  head.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('button,select')) return;
-    drag = true; sx = e.clientX; sy = e.clientY;
-    const r = fl.getBoundingClientRect(); ox = r.left; oy = r.top;
-    head.setPointerCapture(e.pointerId);
+  const $ = s => fl.querySelector(s);
+  $('#cfClose').addEventListener('click', () => camToggleFloat());
+  $('#cfCam').addEventListener('click', () => camToggle());
+  $('#cfFlip').addEventListener('click', () => camFlip());
+  $('#cfFit').addEventListener('click', () => { CAM.fit = CAM.fit === 'cover' ? 'contain' : 'cover'; try { localStorage.setItem('bm_cam_fit', CAM.fit); } catch (_) {} camRender(); });
+  $('#cfChips').addEventListener('click', (e) => {
+    const c = e.target.closest('.cf-chip'); if (!c) return;
+    const pid = c.dataset.pid;
+    if (CAM.hidden.has(pid)) CAM.hidden.delete(pid); else CAM.hidden.add(pid);
+    if (CAM.pinned === pid && CAM.hidden.has(pid)) CAM.pinned = null;
+    camRender();
   });
-  head.addEventListener('pointermove', (e) => {
+  const stepMini = (d) => { const n = CAM._nOthers || 0; if (n < 2) return; CAM.miniIdx = (CAM.miniIdx + d + n) % n; camRender(); };
+  fl.querySelectorAll('.cf-nav').forEach(b => {
+    b.addEventListener('pointerdown', e => e.stopPropagation());
+    b.addEventListener('click', e => { e.stopPropagation(); stepMini(b.classList.contains('prev') ? -1 : 1); });
+  });
+
+  // narrow box → hide the less important header controls so nothing overlaps
+  if (window.ResizeObserver) new ResizeObserver(() => { fl.classList.toggle('cf-narrow', fl.offsetWidth < 210); camClampMini(); }).observe(fl);
+
+  // ── move the whole box: drag the header or the big picture ──
+  let drag = null;
+  const startDrag = (e) => {
+    if (e.target.closest('button,select,.cf-rz,#cfMini,#cfBar')) return;
+    const r = fl.getBoundingClientRect();
+    drag = { x: e.clientX, y: e.clientY, l: r.left, t: r.top };
+    try { fl.setPointerCapture(e.pointerId); } catch (_) {}
+  };
+  fl.addEventListener('pointerdown', startDrag);
+  fl.addEventListener('pointermove', (e) => {
     if (!drag) return;
-    const nx = Math.max(0, Math.min(window.innerWidth  - fl.offsetWidth,  ox + e.clientX - sx));
-    const ny = Math.max(0, Math.min(window.innerHeight - 40,              oy + e.clientY - sy));
+    const nx = Math.min(Math.max(0, drag.l + e.clientX - drag.x), window.innerWidth - fl.offsetWidth);
+    const ny = Math.min(Math.max(0, drag.t + e.clientY - drag.y), window.innerHeight - fl.offsetHeight);
     fl.style.left = nx + 'px'; fl.style.top = ny + 'px'; fl.style.right = 'auto';
   });
-  const end = () => { drag = false; };
-  head.addEventListener('pointerup', end);
-  head.addEventListener('pointercancel', end);
+  const endDrag = () => { drag = null; };
+  fl.addEventListener('pointerup', endDrag); fl.addEventListener('pointercancel', endDrag);
 
-  // resize from any edge or corner. Tiles keep 4:3, so the box scales proportionally and the side opposite
-  // the one you drag stays put (drag the top edge up and the bottom edge stays where it is).
+  // ── the small video floats INSIDE the big one: drag it anywhere, tap it to make it the big one ──
+  const mini = $('#cfMini'); let md = null;
+  mini.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.cf-nav')) return;
+    e.stopPropagation();
+    md = { x: e.clientX, y: e.clientY, r: parseFloat(mini.style.right) || 8, b: parseFloat(mini.style.bottom) || 52, moved: false };
+    try { mini.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  mini.addEventListener('pointermove', (e) => {
+    if (!md) return;
+    const dx = e.clientX - md.x, dy = e.clientY - md.y;
+    if (!md.moved && Math.abs(dx) + Math.abs(dy) < 7) return;
+    md.moved = true;
+    mini.style.right = (md.r - dx) + 'px'; mini.style.bottom = (md.b - dy) + 'px';
+    camClampMini();
+  });
+  const mEnd = (e) => {
+    if (!md) return;
+    const tap = !md.moved; md = null;
+    if (tap && e.type === 'pointerup' && CAM._miniPid) camPin(CAM._miniPid);
+  };
+  mini.addEventListener('pointerup', mEnd); mini.addEventListener('pointercancel', mEnd);
+
+  // ── resize from ANY edge or corner, completely free (any size, any shape, up to the screen) ──
   let rz = null;
-  fl.querySelectorAll('.bm-rz').forEach(h => {
+  fl.querySelectorAll('.cf-rz').forEach(h => {
     h.addEventListener('pointerdown', (e) => {
       e.preventDefault(); e.stopPropagation();
       const r = fl.getBoundingClientRect();
-      fl.style.left = r.left + 'px'; fl.style.top = r.top + 'px'; fl.style.right = 'auto';
-      rz = { dir: h.dataset.dir, x: e.clientX, y: e.clientY, l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height };
-      h.setPointerCapture(e.pointerId);
+      rz = { dir: h.dataset.dir, x: e.clientX, y: e.clientY, l: r.left, t: r.top, r: r.right, b: r.bottom };
+      try { h.setPointerCapture(e.pointerId); } catch (_) {}
     });
     h.addEventListener('pointermove', (e) => {
       if (!rz) return;
-      const d = rz.dir, dx = e.clientX - rz.x, dy = e.clientY - rz.y;
-      const f = [];
-      if (d.includes('e')) f.push((rz.w + dx) / rz.w);
-      if (d.includes('w')) f.push((rz.w - dx) / rz.w);
-      if (d.includes('s')) f.push((rz.h + dy) / rz.h);
-      if (d.includes('n')) f.push((rz.h - dy) / rz.h);
-      let sc = Math.max.apply(null, f);
-      // keep inside the screen: room available on the side that grows
-      // pure top/bottom edge → box also widens, toward the roomier side; pure left/right edge → it also grows taller, toward the roomier side
-      const vOnly = d === 'n' || d === 's', hOnly = d === 'e' || d === 'w';
-      const anchorR = vOnly ? ((rz.l + rz.r) / 2 > window.innerWidth  / 2) : d.includes('w');
-      const anchorB = hOnly ? ((rz.t + rz.b) / 2 > window.innerHeight / 2) : d.includes('n');
-      const availW = anchorR ? rz.r : (window.innerWidth  - rz.l);
-      const availH = anchorB ? rz.b : (window.innerHeight - rz.t);
-      sc = Math.min(sc, availW / rz.w, availH / rz.h);   // only the screen limits the size now
-      sc = Math.max(sc, 120 / rz.w);
-      fl.style.width = Math.round(rz.w * sc) + 'px';
-      const nw = fl.offsetWidth, nh = fl.offsetHeight;
-      fl.style.left = Math.max(0, anchorR ? rz.r - nw : rz.l) + 'px';
-      fl.style.top  = Math.max(0, anchorB ? rz.b - nh : rz.t) + 'px';
+      const d = rz.dir, dx = e.clientX - rz.x, dy = e.clientY - rz.y, W = window.innerWidth, H = window.innerHeight, MIN = 100;
+      let l = rz.l, t = rz.t, r = rz.r, b = rz.b;
+      if (d.includes('e')) r = Math.min(W, Math.max(rz.l + MIN, rz.r + dx));
+      if (d.includes('w')) l = Math.max(0, Math.min(rz.r - MIN, rz.l + dx));
+      if (d.includes('s')) b = Math.min(H, Math.max(rz.t + MIN, rz.b + dy));
+      if (d.includes('n')) t = Math.max(0, Math.min(rz.b - MIN, rz.t + dy));
+      fl.style.left = l + 'px'; fl.style.top = t + 'px'; fl.style.right = 'auto';
+      fl.style.width = (r - l) + 'px'; fl.style.height = (b - t) + 'px';
+      camClampMini();
     });
-    const done = () => { if (!rz) return; rz = null; CAM.userSized = true; try { localStorage.setItem('bm_cam_w', parseInt(fl.style.width, 10)); } catch (_) {} };
-    h.addEventListener('pointerup', done);
-    h.addEventListener('pointercancel', done);
-    h.addEventListener('dblclick', () => { CAM.userSized = false; camRender(); try { localStorage.removeItem('bm_cam_w'); } catch (_) {} });
+    const done = () => {
+      if (!rz) return; rz = null; fl._user = true;
+      try { localStorage.setItem('bm_cam_box', JSON.stringify({ w: Math.round(fl.offsetWidth), h: Math.round(fl.offsetHeight) })); } catch (_) {}
+    };
+    h.addEventListener('pointerup', done); h.addEventListener('pointercancel', done);
+    h.addEventListener('dblclick', () => { try { localStorage.removeItem('bm_cam_box'); } catch (_) {} fl._user = false; fl._placed = false; camRender(); });
   });
 }
 
@@ -33191,7 +33298,7 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
   background:var(--gp-tx-06,rgba(255,255,255,.06));border:1px solid var(--gp-tx-25,rgba(255,255,255,.25));color:var(--gp-text,#f1f5f9)}
 #bmCamFloatGrid{display:flex;flex-direction:column;gap:6px;padding:6px}
 #bmCamFloat .bm-cam-tile{border-radius:10px}
-@media(max-width:480px){#bmCamFloat{width:132px;top:112px;right:8px}}
+
 </style>
 
 <style id="bmNcStyle">
@@ -33304,6 +33411,96 @@ html:not(#px):not(#py):not(#pz) .bm-cam-tile.cam-pinned .cam-pinb{background:lin
 .has-pin>.bm-cam-tile.cam-mini:hover{border-color:var(--gp-glow,#6f8cff)}
 .has-pin>.bm-cam-tile.cam-mini .cam-name,.has-pin>.bm-cam-tile.cam-mini .cam-fs,.has-pin>.bm-cam-tile.cam-mini .cam-pinb{display:none!important}
 .has-pin>.bm-cam-tile.cam-mini .cam-off-cover{font-size:10px}.has-pin>.bm-cam-tile.cam-mini .cam-off-cover small{display:none}
+</style>
+<style id="bmCamFloatV2">
+/* ═══ Floating camera window v2: one big (pinned) video, one small video inside it, free resize, no wasted space ═══ */
+#bmCamFloat{display:none;position:fixed;top:76px;left:8px;width:220px;height:300px;min-width:100px;min-height:100px;max-width:100vw;max-height:100vh;
+  z-index:100010;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.18);
+  touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#bmCamFloat.show{display:block}
+#bmCamFloat #cfStage{position:absolute;inset:0;background:#000;cursor:grab}
+#bmCamFloat #cfStage:active{cursor:grabbing}
+#bmCamFloat #cfStash{display:none}
+#bmCamFloat #cfEmpty{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px 18px;
+  color:#cbd5e1;font:600 12px/1.4 system-ui,sans-serif;pointer-events:none}
+#bmCamFloat #cfEmpty.show{display:flex}
+
+/* tiles inside the floating window */
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile{margin:0!important;max-height:none!important;box-shadow:none;transition:none}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile .cam-pinb{display:none!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-main{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;
+  border:0!important;border-radius:0!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-main video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat.cf-contain .bm-cam-tile.cf-main video{object-fit:contain!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-main .cam-name{display:none!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini{position:relative!important;width:100%!important;aspect-ratio:var(--ar,3/4)!important;
+  border:2px solid rgba(255,255,255,.9)!important;border-radius:12px!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini video{object-fit:cover!important}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .bm-cam-tile.cf-mini .cam-name{left:4px!important;bottom:4px!important;font-size:9px!important;padding:1px 6px!important;max-width:calc(100% - 8px)!important;
+  background:rgba(0,0,0,.6)!important;border:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#bmCamFloat .cf-mini .cam-off-cover{font-size:20px}#bmCamFloat .cf-mini .cam-off-cover small{display:none}
+
+/* header (overlay on the video) */
+#bmCamFloat #cfTop{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:6px;padding:9px 50px 20px 11px;
+  background:linear-gradient(to bottom,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
+#bmCamFloat #cfTop>*{pointer-events:auto}
+#bmCamFloat .cf-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.28);pointer-events:none}
+#bmCamFloat #cfTitle{flex:1;min-width:0;color:#fff;font:800 12px/1.1 system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.9);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#bmCamFloat .cf-ib{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff;
+  background:rgba(15,23,42,.58);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .12s,background .15s}
+#bmCamFloat .cf-ib:active{transform:scale(.9)}
+html:not(#px):not(#py):not(#pz) #bmCamFloat .cam-q-sel{flex:none;height:28px;max-width:64px;font-size:10.5px;border-radius:10px;
+  background:rgba(15,23,42,.62)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid rgba(255,255,255,.26)!important}
+#bmCamFloat.cf-narrow .cam-q-sel,#bmCamFloat.cf-narrow #cfFit{display:none}
+
+/* the beautiful close button, top-right corner */
+#bmCamFloat #cfClose{position:absolute;top:9px;right:9px;z-index:8;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;color:#fff;
+  background:linear-gradient(135deg,#ff6b8a 0%,#e11d48 100%);border:1.5px solid rgba(255,255,255,.55);
+  box-shadow:0 4px 14px rgba(225,29,72,.55),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+#bmCamFloat #cfClose:hover{transform:rotate(90deg) scale(1.1);box-shadow:0 6px 20px rgba(225,29,72,.75),inset 0 1px 0 rgba(255,255,255,.5)}
+#bmCamFloat #cfClose:active{transform:scale(.88)}
+
+/* small floating video INSIDE the big one */
+#bmCamFloat #cfMini{position:absolute;right:8px;bottom:52px;width:clamp(76px,30%,190px);z-index:5;display:none;cursor:grab;touch-action:none}
+#bmCamFloat #cfMini.show{display:block}
+#bmCamFloat #cfMiniSlot{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.6)}
+#bmCamFloat .cf-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:24px;height:34px;border:0;padding:0;display:grid;place-items:center;cursor:pointer;
+  color:#fff;font:700 20px/1 system-ui,sans-serif;background:rgba(0,0,0,.52)}
+#bmCamFloat .cf-nav.prev{left:0;border-radius:0 10px 10px 0}
+#bmCamFloat .cf-nav.next{right:0;border-radius:10px 0 0 10px}
+#bmCamFloat .cf-nav:active{background:rgba(37,99,235,.85)}
+#bmCamFloat #cfMini.cf-single .cf-nav,#bmCamFloat #cfMini.cf-single #cfCnt{display:none}
+#bmCamFloat #cfCnt{position:absolute;top:5px;left:50%;transform:translateX(-50%);z-index:3;padding:1px 7px;border-radius:999px;font:800 9px/1.5 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.6);pointer-events:none}
+
+/* bottom bar: my camera, flip, and one chip per person (tap = hide / show that video for me) */
+#bmCamFloat #cfBar{position:absolute;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:6px;padding:18px 30px 8px 8px;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0))}
+#bmCamFloat #cfCam.off{background:rgba(225,29,72,.85);border-color:rgba(255,255,255,.5)}
+#bmCamFloat #cfCam .cf-slash{display:none}#bmCamFloat #cfCam.off .cf-slash{display:block}
+#bmCamFloat #cfChips{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#bmCamFloat #cfChips::-webkit-scrollbar{display:none}
+#bmCamFloat .cf-chip{flex:none;display:flex;align-items:center;gap:5px;height:30px;max-width:130px;padding:0 9px 0 6px;border-radius:999px;cursor:pointer;color:#fff;
+  font:700 11px/1 system-ui,sans-serif;background:rgba(15,23,42,.62);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#bmCamFloat .cf-chip .cf-av{font-size:14px;line-height:1}
+#bmCamFloat .cf-chip .cf-nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bmCamFloat .cf-chip.cur{border-color:#60a5fa;box-shadow:inset 0 0 0 1px #60a5fa}
+#bmCamFloat .cf-chip.hid{opacity:.55}
+#bmCamFloat .cf-chip.hid .cf-nm{text-decoration:line-through}
+#bmCamFloat .cf-chip.off:not(.hid){opacity:.7}
+
+/* resize handles: every edge + corner, big enough for a finger */
+#bmCamFloat .cf-rz{position:absolute;z-index:9;touch-action:none}
+#bmCamFloat .cf-rz[data-dir="n"]{top:0;left:30px;right:50px;height:11px;cursor:ns-resize}
+#bmCamFloat .cf-rz[data-dir="s"]{bottom:0;left:28px;right:34px;height:11px;cursor:ns-resize}
+#bmCamFloat .cf-rz[data-dir="e"]{right:0;top:44px;bottom:34px;width:12px;cursor:ew-resize}
+#bmCamFloat .cf-rz[data-dir="w"]{left:0;top:30px;bottom:30px;width:12px;cursor:ew-resize}
+#bmCamFloat .cf-rz[data-dir="nw"]{top:0;left:0;width:30px;height:30px;cursor:nwse-resize}
+#bmCamFloat .cf-rz[data-dir="ne"]{top:0;right:0;width:13px;height:13px;cursor:nesw-resize}
+#bmCamFloat .cf-rz[data-dir="sw"]{bottom:0;left:0;width:28px;height:28px;cursor:nesw-resize}
+#bmCamFloat .cf-rz[data-dir="se"]{bottom:0;right:0;width:34px;height:34px;cursor:nwse-resize;
+  background:linear-gradient(135deg,transparent 54%,rgba(255,255,255,.9) 54% 62%,transparent 62% 74%,rgba(255,255,255,.9) 74% 82%,transparent 82%);
+  filter:drop-shadow(0 0 2px rgba(0,0,0,.7));opacity:.85}
+#bmCamFloat .cf-rz[data-dir="se"]:hover{opacity:1}
 </style>
 </body>
 
