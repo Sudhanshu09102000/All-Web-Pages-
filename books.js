@@ -1,4 +1,4 @@
-    (function () {
+(function () {
       'use strict';
 
       /* ==================================================================
@@ -161,6 +161,7 @@
         lockedHtml = document.documentElement.style.overflow;
         document.documentElement.style.overflow = 'hidden';
         view.scrollTop = 0;
+        setTimeout(function () { if (!window.pdfjsLib) ensurePdf(function () {}); }, 300);   /* load pdf.js now, not on first tap */
       }
       function closeLibrary() {
         closeViewer();
@@ -364,6 +365,29 @@
           if (lv) body.scrollTop = lv.top;
         });
       }
+      /* Saves the whole PDF in the browser (via sw.js) once page 1 is showing, so the next open,
+         download and "download with notes" are instant and work offline. */
+      var warmed = {};
+      function warmCache(it) {
+        try {
+          if (!('caches' in window) || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+          var u = new URL(it.url, location.href);
+          if (u.origin !== location.origin || warmed[u.href]) return;
+          var nc = navigator.connection;
+          if (nc && (nc.saveData || /2g$/.test(nc.effectiveType || ''))) return;
+          warmed[u.href] = 1;
+          setTimeout(function () {
+            caches.open('mockportal-pdfs-v1').then(function (c) { return c.match(u.href); }).then(function (hit) {
+              if (hit) return;
+              return fetch(u.href).then(function (r) {
+                if (!r.ok || !r.body) return;
+                var rd = r.body.getReader();
+                return (function pump() { return rd.read().then(function (d) { return d.done ? null : pump(); }); })();
+              });
+            }).catch(function () { delete warmed[u.href]; });
+          }, 1500);
+        } catch (e) {}
+      }
       function openPdf(it) {
         var my = token;
         if (docCache[it.url]) {                           /* already downloaded earlier → open straight away */
@@ -375,7 +399,7 @@
         ensurePdf(function (ok) {
           if (my !== token) return;
           if (!ok) return iframeFallback(it);
-          var task = pdfjsLib.getDocument({ url: it.url, disableAutoFetch: true, rangeChunkSize: 262144, isEvalSupported: false });
+          var task = pdfjsLib.getDocument({ url: it.url, disableAutoFetch: true, rangeChunkSize: 1048576, isEvalSupported: false });
           var lastMove = Date.now(), dead = false;
           task.onProgress = function (pr) {
             lastMove = Date.now();
@@ -392,7 +416,7 @@
             clearInterval(wd);
             if (dead) return;
             if (my !== token) { try { doc.destroy(); } catch (e) {} return; }
-            return startDoc(it, doc, my);
+            return startDoc(it, doc, my).then(function () { warmCache(it); });
           }).catch(function (err) {
             clearInterval(wd);
             if (dead || my !== token) return;
