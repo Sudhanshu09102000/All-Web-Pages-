@@ -6015,10 +6015,7 @@ window.rtView = {
 
               <span class="badge-soft" id="qCounterBadge" style="display: none;">Q 1/0</span>
               <span id="modeBadge" class="hud-mode-badge hud-mode-exam">🔒 EXAM</span>
-              <!-- PDF Tutor toggle -->
-              <button id="pdfTutorToggleBtn" class="btn btn-glass btn-sm" title="Open PDF Tutor panel" style="display:none;gap:5px;align-items:center;">
-                📄 PDF Tutor
-              </button>
+
 
               <!-- 🖼 Copy all image prompts → ChatGPT (one tab per prompt) -->
               <button id="copyImgPromptsBtn" class="btn btn-glass btn-sm" title="Copy all image prompts of this test and open one tab per prompt (ChatGPT for AI images, Google Images for real photos)" style="display:inline-flex;gap:6px;align-items:center;">
@@ -6887,7 +6884,11 @@ window.rtView = {
         <div class="bk-hero">
           <div class="bk-hero-top">
             <button type="button" class="bk-back" id="bkBack">← Back to portal</button>
-            <span class="bk-count" id="bkCount">0 FILES</span>
+            <span style="display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button type="button" class="bk-local" id="bkLocal">📂 Open file locally</button>
+              <span class="bk-count" id="bkCount">0 FILES</span>
+            </span>
+            <input type="file" id="bkLocalIn" hidden accept=".pdf,application/pdf,image/*,video/*,audio/*,.txt,.html,.htm,.md" />
           </div>
           <h2 class="bk-title">📚 Books and notes</h2>
           <div class="bk-sub">Your study library. Search a file, tap it, and read it in a window you can drag and resize to any size.</div>
@@ -6922,6 +6923,7 @@ window.rtView = {
               <button type="button" id="bkZfit" class="bk-hide-sm" aria-label="Fit width">Fit</button>
               <button type="button" id="bkZin" aria-label="Zoom in">+</button>
             </span>
+            <button type="button" id="bkDl" aria-label="Download PDF with my writing" title="Download this PDF with everything you wrote on it">⬇</button>
             <button type="button" id="bkMax" aria-label="Maximise or restore">⛶</button>
             <button type="button" id="bkClose" class="bk-x" aria-label="Close">✕</button>
           </div>
@@ -7114,6 +7116,15 @@ window.rtView = {
         cta.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLibrary(); } });
       }
       $('bkBack').addEventListener('click', closeLibrary);
+      $('bkLocal').addEventListener('click', function () { $('bkLocalIn').value = ''; $('bkLocalIn').click(); });
+      $('bkLocalIn').addEventListener('change', function () {
+        var f = this.files && this.files[0]; if (!f) return;
+        var ext = extOf(f.name);
+        if (!ext && /pdf/i.test(f.type)) ext = 'pdf';
+        var url = URL.createObjectURL(f);
+        openViewer({ i: -1, b: { title: f.name.replace(/\.[^.]+$/, ''), file: f.name, credits: 'Opened from this device' },
+                     ext: ext, kind: kindOf(ext), url: url, cat: 'Local', date: null });
+      });
 
       var st;
       searchEl.addEventListener('input', function () { clearTimeout(st); st = setTimeout(render, 80); });
@@ -7204,7 +7215,7 @@ window.rtView = {
       });
 
       /* ---------- viewer: content ---------- */
-      var pdfDoc = null, zoom = 1, fitMode = true, token = 0, observer = null, pageEls = [], firstVp = null, rtimer = 0;
+      var pdfDoc = null, pdfDocUrl = '', docCache = {}, docOrder = [], lastView = {}, zoom = 1, fitMode = true, token = 0, observer = null, pageEls = [], firstVp = null, rtimer = 0;
       var renderTasks = {}, rendered = {}, curItem = null;
 
       function msg(html) { body.innerHTML = '<div class="bk-msg">' + html + '</div>'; }
@@ -7250,7 +7261,6 @@ window.rtView = {
         curItem = null;
       }
       $('bkClose').addEventListener('click', closeViewer);
-      backdrop.addEventListener('pointerdown', function (e) { if (e.target === backdrop) closeViewer(); });
 
       /* ---------- viewer: PDF via PDF.js (works on phones too) ---------- */
       function ensurePdf(cb) {
@@ -7264,30 +7274,62 @@ window.rtView = {
         if (observer) { observer.disconnect(); observer = null; }
         Object.keys(renderTasks).forEach(function (k) { try { renderTasks[k].cancel(); } catch (e) {} });
         renderTasks = {}; rendered = {}; pageEls = []; firstVp = null;
-        if (pdfDoc) { try { pdfDoc.destroy(); } catch (e) {} pdfDoc = null; }
+        if (pdfDoc) {                                   /* keep the loaded document so re-opening is instant (no re-download) */
+          try { lastView[pdfDocUrl] = { top: body.scrollTop, zoom: zoom, fit: fitMode }; } catch (e) {}
+          docCache[pdfDocUrl] = pdfDoc;
+          docOrder = docOrder.filter(function (u) { return u !== pdfDocUrl; }); docOrder.push(pdfDocUrl);
+          while (docOrder.length > 3) { var old = docOrder.shift(); try { docCache[old].destroy(); } catch (e) {} delete docCache[old]; delete lastView[old]; }
+          pdfDoc = null;
+        }
       }
       function iframeFallback(it, why) {
         cleanupPdf(); setZoomUi(false);
         body.innerHTML = '<iframe class="bk-frame" src="' + esc(it.url) + '" title="' + esc(it.b.title) + '"></iframe>';
       }
 
+      function startDoc(it, doc, my) {
+        pdfDoc = doc; pdfDocUrl = it.url;
+        return doc.getPage(1).then(function (p) {
+          if (my !== token) return;
+          firstVp = p.getViewport({ scale: 1 });
+          var lv = lastView[it.url];
+          if (lv) { zoom = lv.zoom; fitMode = lv.fit; }
+          buildPages();
+          if (lv) body.scrollTop = lv.top;
+        });
+      }
       function openPdf(it) {
         var my = token;
-        msg('<div class="bk-spin"></div><div>Opening…</div>');
+        if (docCache[it.url]) {                           /* already downloaded earlier → open straight away */
+          var cd = docCache[it.url]; delete docCache[it.url];
+          docOrder = docOrder.filter(function (u) { return u !== it.url; });
+          return startDoc(it, cd, my).catch(function () { iframeFallback(it); });
+        }
+        msg('<div class="bk-spin"></div><div id="bkOpenTxt">Opening…</div>');
         ensurePdf(function (ok) {
           if (my !== token) return;
           if (!ok) return iframeFallback(it);
-          var task = pdfjsLib.getDocument({ url: it.url });
+          var task = pdfjsLib.getDocument({ url: it.url, disableAutoFetch: true, rangeChunkSize: 262144, isEvalSupported: false });
+          var lastMove = Date.now(), dead = false;
+          task.onProgress = function (pr) {
+            lastMove = Date.now();
+            var t = document.getElementById('bkOpenTxt');
+            if (t && pr && pr.total) t.textContent = 'Opening… ' + Math.min(99, Math.round(pr.loaded / pr.total * 100)) + '%  (' + (pr.total / 1048576).toFixed(1) + ' MB)';
+            else if (t && pr && pr.loaded) t.textContent = 'Opening… ' + (pr.loaded / 1048576).toFixed(1) + ' MB';
+          };
+          /* watchdog: if nothing arrives for 25 s, stop waiting and let the browser's own viewer take over */
+          var wd = setInterval(function () {
+            if (my !== token) { clearInterval(wd); return; }
+            if (Date.now() - lastMove > 25000) { dead = true; clearInterval(wd); try { task.destroy(); } catch (e) {} iframeFallback(it); }
+          }, 2000);
           task.promise.then(function (doc) {
+            clearInterval(wd);
+            if (dead) return;
             if (my !== token) { try { doc.destroy(); } catch (e) {} return; }
-            pdfDoc = doc;
-            return doc.getPage(1).then(function (p) {
-              if (my !== token) return;
-              firstVp = p.getViewport({ scale: 1 });
-              buildPages();
-            });
+            return startDoc(it, doc, my);
           }).catch(function (err) {
-            if (my !== token) return;
+            clearInterval(wd);
+            if (dead || my !== token) return;
             var name = err && err.name;
             if (name === 'MissingPDFException') return notFound(it);
             iframeFallback(it);        /* e.g. opened from file:// → let the browser's own viewer try */
@@ -7393,6 +7435,91 @@ window.rtView = {
         if (raf) return;
         raf = requestAnimationFrame(function () { raf = 0; updatePg(); });
       }, { passive: true });
+
+      /* ---------- download the PDF with the pen ink baked in ---------- */
+      var _pdfLibP = null;
+      function loadPdfLib() {
+        if (window.PDFLib) return Promise.resolve();
+        if (_pdfLibP) return _pdfLibP;
+        return (_pdfLibP = new Promise(function (res, rej) {
+          var s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+          s.onload = res; s.onerror = function () { _pdfLibP = null; rej(new Error('pdf-lib could not load')); };
+          document.head.appendChild(s);
+        }));
+      }
+      function saveBlob(blob, name) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }
+      function dlName(it) {
+        var n = (it.b.file || it.b.title || 'document').split('/').pop().replace(/\.pdf$/i, '');
+        return n + ' (with notes).pdf';
+      }
+      function plainDownload(it) {
+        var a = document.createElement('a'); a.href = it.url; a.download = (it.b.file || 'file').split('/').pop();
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+      function inkBBox(it) {                         /* rough content-space box of one ink item, or null if unknown */
+        var xs = [], ys = [], pad = (it.size || 4) * 4 + 12;
+        if (it.pts && it.pts.length) it.pts.forEach(function (q) { xs.push(q.x); ys.push(q.y); });
+        else if (it.a && it.b) { xs.push(it.a.x, it.b.x); ys.push(it.a.y, it.b.y); }
+        else if (it.t === 'text' && it.x != null) { var w = (it.fs || 16) * Math.max(8, String(it.text || it.s || '').length) ; xs.push(it.x, it.x + w); ys.push(it.y, it.y + (it.fs || 16) * 6); pad = 40; }
+        else return null;
+        return { x0: Math.min.apply(null, xs) - it.o0.x - pad, x1: Math.max.apply(null, xs) - it.o0.x + pad,
+                 y0: Math.min.apply(null, ys) - it.o0.y - pad, y1: Math.max.apply(null, ys) - it.o0.y + pad };
+      }
+      function isBlank(cv) {
+        var t = document.createElement('canvas'); t.width = 48; t.height = Math.max(1, Math.round(48 * cv.height / cv.width));
+        var c = t.getContext('2d'); c.drawImage(cv, 0, 0, t.width, t.height);
+        var d = c.getImageData(0, 0, t.width, t.height).data;
+        for (var i = 3; i < d.length; i += 4) if (d[i] > 8) return false;
+        return true;
+      }
+      var dlBusy = false;
+      $('bkDl').addEventListener('click', function () {
+        var it = curItem; if (!it || !it.url || dlBusy) return;
+        var ink = (window.__spInk && pdfDoc) ? window.__spInk.list(body) : [];
+        var free = (window.__spInk && pdfDoc) ? window.__spInk.list(null) : [];
+        var all = ink.concat(free);
+        if (!pdfDoc || !all.length) { plainDownload(it); return; }       /* nothing written → the original file */
+        dlBusy = true;
+        var btn = $('bkDl'), old = btn.textContent; btn.textContent = '…'; btn.disabled = true;
+        var br = body.getBoundingClientRect();
+        Promise.all([loadPdfLib(), fetch(it.url).then(function (r) { if (!r.ok) throw new Error('fetch'); return r.arrayBuffer(); })])
+          .then(function (res) {
+            var PL = window.PDFLib;
+            return PL.PDFDocument.load(res[1], { ignoreEncryption: true }).then(function (out) {
+              var outPages = out.getPages(), chain = Promise.resolve(), added = 0;
+              pageEls.forEach(function (el, idx) {
+                chain = chain.then(function () {
+                  var pr = el.getBoundingClientRect();
+                  var cx = pr.left - br.left - body.clientLeft + body.scrollLeft, cy = pr.top - br.top - body.clientTop + body.scrollTop;
+                  var mine = [];
+                  ink.forEach(function (g) { var bb = inkBBox(g); if (!bb || (bb.y1 >= cy && bb.y0 <= cy + pr.height && bb.x1 >= cx && bb.x0 <= cx + pr.width)) mine.push({ it: g, ox: -cx, oy: -cy }); });
+                  free.forEach(function (g) { mine.push({ it: g, ox: -pr.left, oy: -pr.top }); });
+                  if (!mine.length || !outPages[idx]) return;
+                  var k = Math.min(3, 3000 / pr.width);
+                  var cv = document.createElement('canvas'); cv.width = Math.round(pr.width * k); cv.height = Math.round(pr.height * k);
+                  var c = cv.getContext('2d'); c.scale(k, k);
+                  mine.forEach(function (m) { window.__spInk.paint(c, [m.it], m.ox, m.oy); });
+                  if (isBlank(cv)) return;
+                  return new Promise(function (r) { cv.toBlob(r, 'image/png'); }).then(function (bl) { return bl.arrayBuffer(); })
+                    .then(function (buf) { return out.embedPng(buf); })
+                    .then(function (img) {
+                      var pg = outPages[idx], sz = pg.getSize();
+                      pg.drawImage(img, { x: 0, y: 0, width: sz.width, height: sz.height }); added++;
+                    });
+                });
+              });
+              return chain.then(function () { return out.save(); });
+            });
+          })
+          .then(function (bytes) { saveBlob(new Blob([bytes], { type: 'application/pdf' }), dlName(it)); })
+          .catch(function () { plainDownload(it); })
+          .then(function () { dlBusy = false; btn.textContent = old; btn.disabled = false; });
+      });
 
       /* ---------- Esc + phone/browser Back button ---------- */
       document.addEventListener('keydown', function (e) {
@@ -20635,12 +20762,21 @@ body.qa-only-mode #qaToolbarRow {
     <div class="gd-actions">
       <button type="button" class="gd-btn" data-proxy="engineBackBtn"><span>←</span>Portal</button>
       <button type="button" class="gd-btn" data-proxy="examModeBtn"><span>🔁</span>Switch mode</button>
-      <button type="button" class="gd-btn" data-proxy="pdfTutorToggleBtn" id="gd-pdf" style="display:none;"><span>📄</span>PDF Tutor</button>
+      <button type="button" class="gd-btn" data-proxy="pdfTutorToggleBtn" id="gd-pdf" style="display:none!important;"><span>📄</span>PDF Tutor</button>
       <button type="button" class="gd-btn" data-proxy="bmEngineBtn" id="gd-battle" style="display:none;"><span>⚔️</span>Battle</button>
     </div>
   </div>
 
 
+
+  <!-- ⚔️ BATTLE MODE — always lives here (the old top-bar / portal buttons are hidden) -->
+  <div class="gcp-section" id="gcp-battle-section">
+    <div class="gcp-section-title">⚔️ Battle Mode</div>
+    <button class="gcp-btn accent-red" id="gcp-battle-btn" type="button">
+      <span class="gcp-icon">⚔️</span>
+      <span>Open Battle Mode</span>
+    </button>
+  </div>
 
   <!-- IMAGE PROMPTS -> ChatGPT -->
   <div class="gcp-section" id="gcp-imgprompt-section">
@@ -25367,6 +25503,21 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     viewStore = {}; viewKey = '__reset'; pages = [{ items: [], undo: [], redo: [] }]; cur = 0; sel = [];
     loadPage(); syncView();
   }
+  /* ink export for the Books reader: draws every stroke anchored to `anchor` into ctx.
+     ox/oy = where the anchor's content origin sits in ctx space (so ink lands on the right PDF page). */
+  window.__spInk = {
+    list: function (anchor) {
+      var seen = [], out = [];
+      function add(a) { (a || []).forEach(function (it) { if (it && it.o0 && seen.indexOf(it) < 0) { seen.push(it); if ((it.anc || null) === (anchor || null)) out.push(it); } }); }
+      try { savePage(); } catch (e) { }
+      pages.forEach(function (pg) { add(pg.items); });
+      add(items);
+      return out;
+    },
+    paint: function (ctx, list, ox, oy) {
+      list.forEach(function (it) { drawItem(ctx, it, { x: ox - it.o0.x, y: oy - it.o0.y }); });
+    }
+  };
   window.__spBoard = {
     sig: function () { return svSig(); }, busy: function () { return down || !!textEl; },
     export: exportView, import: importView, keys: keysFor, reset: boardReset,
@@ -34926,7 +35077,37 @@ html.lite-mode #booksView .bk-tag.new{background:#22c55e!important;border:1.5px 
 html.lite-mode #booksView .bk-open{color:#0369a1!important;-webkit-text-fill-color:#0369a1!important}
 html.lite-mode #booksView .bk-cover{background:linear-gradient(135deg,#0284c7,#4f46e5)!important;border:2px solid #000}
 html.lite-mode .bk-msg a{background:#4f46e5!important;border:2px solid #000;color:#fff!important}
+
+/* ⚔️ Battle Mode now lives only in the Control Panel */
+#bmEngineBtn,#bmPortalBtn,#gd-battle{display:none!important}
+#gcp-panel .gcp-btn.accent-red{background:linear-gradient(135deg,rgba(239,68,68,.35),rgba(249,115,22,.30))!important;border-color:rgba(248,113,113,.7)!important;color:#fff!important}
+html.lite-mode #gcp-panel .gcp-btn.accent-red{background:#ef4444!important;border:2px solid #000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.lite-mode #gcp-panel .gcp-btn.accent-red *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#bkDl{--c:var(--b-green)}
+html.lite-mode #bkDl{--c:#16a34a}
+
+/* PDF Tutor removed from tests */
+#pdfTutorPanel,#pdfTutorToggleBtn,#gd-pdf{display:none!important}
+/* open-file-locally button */
+#booksView .bk-local{border:1px solid var(--b-teal);border-radius:12px;padding:.5rem .95rem;font-weight:800;font-size:.9rem;cursor:pointer;
+  background:linear-gradient(135deg,rgba(20,184,166,.45),rgba(56,189,248,.35))!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+#booksView .bk-local:hover{background:linear-gradient(135deg,#14b8a6,#0ea5e9)!important}
+html.lite-mode #booksView .bk-local{background:#14b8a6!important;border:2px solid #000!important;color:#000!important;-webkit-text-fill-color:#000!important;box-shadow:2px 2px 0 #000!important}
 </style>
+
+<script>
+(function(){
+  function wire(){
+    var b=document.getElementById('gcp-battle-btn'); if(!b||b._w) return; b._w=1;
+    b.addEventListener('click',function(){
+      var x=document.getElementById('gcp-close-btn'); if(x) x.click();
+      setTimeout(function(){ if(typeof window.openBattleModal==='function') window.openBattleModal(); },60);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
+  setTimeout(wire,800);
+})();
+</script>
 </body>
 
 
