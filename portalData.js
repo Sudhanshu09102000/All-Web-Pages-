@@ -247,14 +247,14 @@ window.BOOKS_DATA = [
   /* DEMO EXAMPLE — works with the sample file PDFs/Demo_Notes.pdf.
      Delete this block once you add your own books. */
   {
-    title:       'Demo Notes – How to use Books and notes',
-    file:        'Demo_Notes.pdf',
-    category:    'Demo',
+    title:       'Maths book by S Chand',
+    file:        'Maths_book_by_S_Chand.pdf',
+    category:    'Maths',
     uploaded:    '2026-12-06',
-    credits:     'Mock Test Portal',
-    description: 'A sample PDF so you can try search, the resizable window and zoom.',
-    tags:        ['demo', 'sample', 'help'],
-    pages:       '3 pages'
+    credits:     'S Chand',
+    description: 'Quantitative Aptitude for Competitive Examinations (fully solved) by Dr. R.S. Aggarwal. Covers the new examination pattern.',
+    tags:        ['maths', 'quant', 'aptitude', 'ssc'],
+    pages:       '961 pages'
   },
 
 ];
