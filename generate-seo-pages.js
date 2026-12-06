@@ -114,6 +114,8 @@ function loadPortalData() {
   }
   const source = fs.readFileSync(DATA_FILE, 'utf8');
   const sandbox = {};
+  sandbox.window = sandbox;   /* portalData.js also sets window.BOOKS_DATA / window.BOOKS_FOLDER */
+  sandbox.self = sandbox;
   vm.runInNewContext(
     source + '\n;globalThis.__MOCKPORTAL_DATA = PORTAL_DATA;',
     sandbox,
