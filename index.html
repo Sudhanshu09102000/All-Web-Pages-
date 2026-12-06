@@ -31862,6 +31862,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
         '<div class="au-stat"><b>' + hlCount() + '</b><small>Highlights</small></div></div>' +
         '<p class="au-sub">Your ticks and highlights are saved to this account — log in on any device to continue.</p>' +
         '<hr class="au-hr"><div class="au-f"><span>Change password</span>' +
+        '<input type="text" name="username" autocomplete="username" value="' + esc(AU.email) + '" readonly tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
         '<input class="au-in" id="auOld" type="password" placeholder="Current password" autocomplete="current-password" style="margin-bottom:8px">' +
         '<input class="au-in" id="auNew" type="password" placeholder="New password (min 8)" autocomplete="new-password"></div>' +
         '<div class="au-err" id="auErr"></div>' +
@@ -34295,6 +34296,20 @@ html.lite-mode #bkDl{--c:#16a34a}
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
+</script>
+<script>
+/* Chrome's password manager sometimes drops the saved e-mail into the first text box (the search box). Clear it. */
+(function(){
+  function clean(){
+    var q=document.getElementById('searchInput');
+    if(q && q!==document.activeElement && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q.value.trim())){
+      q.value=''; try{ q.dispatchEvent(new Event('input',{bubbles:true})); }catch(e){}
+    }
+  }
+  [300,1200,3000].forEach(function(t){ setTimeout(clean,t); });
+  document.addEventListener('click',function(){ setTimeout(clean,150); },true);
+  window.addEventListener('pageshow',function(){ setTimeout(clean,200); });
+})();
 </script>
 </body>
 
