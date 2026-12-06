@@ -13054,17 +13054,17 @@ window.cpCaptionImages = function (body) {
   var base = 'https://www.gstatic.com/firebasejs/10.12.2/';
   var files = ['firebase-app-compat.js', 'firebase-database-compat.js', 'firebase-auth-compat.js'];
   var have = [function(){ return !!window.firebase; }, function(){ return !!(window.firebase && firebase.database); }, function(){ return !!(window.firebase && firebase.auth); }];
-  var loading = false, tries = 0;
+  var loading = false, tries = 0, useLocal = true;      /* lib/firebase/ is tried first, then Google's CDN */
   function finish(){ try { if (window.__fbLateInit) window.__fbLateInit(); } catch(e){} }
   function load(){
     if (loading) return;
     if (have[0]() && have[1]() && have[2]()) { finish(); return; }
     loading = true; var i = 0;
-    function fail(s){ try { s.remove(); } catch(e){} loading = false; tries++; setTimeout(load, Math.min(30000, 2000 * tries)); }
+    function fail(s){ try { s.remove(); } catch(e){} loading = false; if (useLocal) { useLocal = false; load(); return; } tries++; setTimeout(load, Math.min(30000, 2000 * tries)); }
     (function next(){
       while (i < files.length && have[i]()) i++;
       if (i >= files.length) { loading = false; tries = 0; finish(); return; }
-      var s = document.createElement('script'); s.src = base + files[i]; s.async = true;
+      var s = document.createElement('script'); s.src = (useLocal ? 'lib/firebase/' : base) + files[i]; s.async = true;
       var to = setTimeout(function(){ s.onload = s.onerror = null; fail(s); }, 15000);
       s.onload = function(){ clearTimeout(to); i++; next(); };
       s.onerror = function(){ clearTimeout(to); fail(s); };
@@ -31940,10 +31940,25 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     else m = 'Something went wrong (' + (c || 'unknown') + '). Please try again.';
     showErr(m);
   }
-  function needFb() { if (initFb()) return false; showErr('Could not reach the login service. Check your internet and reload.'); return true; }
+  var fbWait = 0;
+  function needFb(retry) {
+    if (initFb()) return false;
+    if (fbWait) return true;                                   /* already waiting */
+    try { if (window.__fbLoad) window.__fbLoad(); } catch (e) {}
+    showErr(''); busy(true, 'Connecting to login service…');
+    var t0 = Date.now();
+    fbWait = setInterval(function () {
+      if (initFb()) { clearInterval(fbWait); fbWait = 0; busy(false); if (retry) retry(); return; }
+      if (Date.now() - t0 > 25000) {
+        clearInterval(fbWait); fbWait = 0; busy(false);
+        showErr('Could not reach the login service. Check your internet (or turn off VPN / try another network) and press Log in again.');
+      } else if ((Date.now() - t0) % 5000 < 500) { try { if (window.__fbLoad) window.__fbLoad(); } catch (e) {} }
+    }, 400);
+    return true;
+  }
 
   function doLogin() {
-    if (needFb()) return;
+    if (needFb(doLogin)) return;
     var em = normEmail(val('auEm')), pw = val('auPw');
     if (!em) return showErr('Enter a valid email address.');
     if (!pw) return showErr('Enter your password.');
@@ -31956,7 +31971,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       .catch(authError).then(function () { busy(false); });
   }
   function doSignup() {
-    if (needFb()) return;
+    if (needFb(doSignup)) return;
     var name = val('auName').trim(), em = normEmail(val('auEm')), pw = val('auPw'), pw2 = val('auPw2');
     if (name.length < 2) return showErr('Enter your name.');
     if (!em) return showErr('Enter a valid email address.');
@@ -31985,7 +32000,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     fb.auth.signOut().then(function () { mode = 'signup'; note = ''; renderDlg(); });
   }
   function doForgot() {
-    if (needFb()) return;
+    if (needFb(doForgot)) return;
     var em = normEmail(val('auEm'));
     if (!em) return showErr('Enter the email you signed up with.');
     showErr(''); busy(true, 'Sending…');
@@ -31994,7 +32009,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       .then(function () { busy(false); });
   }
   function doLegacyLogin() {
-    if (needFb()) return;
+    if (needFb(doLegacyLogin)) return;
     var ph = normPhone(val('auPh')), pw = val('auPw');
     if (!ph) return showErr('Enter the 10-digit number you registered with.');
     if (!pw) return showErr('Enter your password.');

@@ -1,9 +1,10 @@
 /* Mock Portal service worker — makes the portal + reader open offline.
    App files: network first (so updates show up), cache as fallback.
    lib/ files: cache first.  PDFs / range requests / other sites: untouched. */
-var CACHE = 'mockportal-v1';
+var CACHE = 'mockportal-v2';
 var CORE = ['./', 'index.html', 'books.css', 'books.js', 'portalData.js',
-            'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/pdf-lib.min.js'];
+            'lib/pdf.min.js', 'lib/pdf.worker.min.js', 'lib/pdf-lib.min.js',
+            'lib/firebase/firebase-app-compat.js', 'lib/firebase/firebase-database-compat.js', 'lib/firebase/firebase-auth-compat.js'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () {}); }));
