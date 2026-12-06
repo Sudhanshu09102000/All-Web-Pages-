@@ -214,3 +214,47 @@ const PORTAL_DATA = [
     ]
   }
 ];
+
+/* =====================================================================
+   📚 BOOKS AND NOTES  (shown in the "Books and notes" section of index.html)
+   ---------------------------------------------------------------------
+   Whenever you upload a new book / PDF:
+     1. Copy the file into the  PDFs  folder (next to index.html).
+     2. Paste one block at the TOP of the list below and edit it.
+        Every block ends with a comma.
+   ===================================================================== */
+
+/* Folder that holds your files (keep the slash at the end) */
+window.BOOKS_FOLDER = 'PDFs/';
+
+window.BOOKS_DATA = [
+
+  /* ---------- TEMPLATE — copy this block for each new file ----------
+  {
+    title:       'Class IX Biology – Diseases: Cause and Control', // name shown on the card
+    file:        'Biology_Diseases.pdf',   // exact file name inside PDFs/ (capitals and spaces matter)
+    category:    'Biology',                // makes the filter buttons (Biology, Maths, English…)
+    uploaded:    '2026-12-06',             // date uploaded: YYYY-MM-DD
+    credits:     'Concise Biology, Selina Publishers',  // author / publisher / source
+    description: 'Short one-line summary of the file.',
+    tags:        ['class 9', 'icse', 'diseases'],       // extra search words (optional)
+    pages:       '24 pages'                // optional
+  },
+  ------------------------------------------------------------------- */
+
+  /* ↓↓ add your real files below this line ↓↓ */
+
+  /* DEMO EXAMPLE — works with the sample file PDFs/Demo_Notes.pdf.
+     Delete this block once you add your own books. */
+  {
+    title:       'Demo Notes – How to use Books and notes',
+    file:        'Demo_Notes.pdf',
+    category:    'Demo',
+    uploaded:    '2026-12-06',
+    credits:     'Mock Test Portal',
+    description: 'A sample PDF so you can try search, the resizable window and zoom.',
+    tags:        ['demo', 'sample', 'help'],
+    pages:       '3 pages'
+  },
+
+];

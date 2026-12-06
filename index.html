@@ -5102,6 +5102,17 @@ window.rtView = {
 
         <div id="subjectsGrid" class="row g-3 g-md-4"></div>
 
+        <!-- 📚 BOOKS AND NOTES — entry banner -->
+        <div id="bkOpenCta" class="bk-cta" role="button" tabindex="0" aria-label="Open Books and notes">
+          <div class="bk-cta-ic" aria-hidden="true">📚</div>
+          <div class="bk-cta-body">
+            <div class="bk-eyebrow">LIBRARY</div>
+            <h2 class="bk-cta-title">Books and notes</h2>
+            <div class="bk-cta-sub">Open your PDFs and study files in a beautiful, resizable reading window. Search any file instantly.</div>
+          </div>
+          <button type="button" class="bk-cta-btn">Open library →</button>
+        </div>
+
         <!-- 🎯 CUSTOM TEST BUILDER — entry banner -->
         <div id="ctbOpenCard" class="ctb-cta" role="button" tabindex="0" aria-label="Open Custom Test Builder">
           <div class="ctb-cta-icon" aria-hidden="true">🎯</div>
@@ -6678,6 +6689,733 @@ window.rtView = {
       }
     </script>
     <script>window.__gpIdle(function(){window.__gpLoad("https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit");},1500);</script>
+
+    <!-- =====================================================================
+         📚 BOOKS AND NOTES  (library of PDFs / files shown in a resizable window)
+         ---------------------------------------------------------------------
+         HOW TO ADD A FILE
+           1. Copy the file into the  PDFs/  folder (next to index.html).
+           2. Add ONE block for it inside  portalData.js  (the BOOKS_DATA list).
+         ===================================================================== -->
+    <style id="bkStyles">
+      /* ---------- home-page banner ---------- */
+      .bk-cta{position:relative;overflow:hidden;margin-bottom:1.6rem;border-radius:22px;
+        padding:clamp(1.1rem,3vw,1.7rem) clamp(1.1rem,3vw,2rem);display:flex;align-items:center;
+        gap:clamp(.9rem,2.5vw,1.6rem);flex-wrap:wrap;cursor:pointer;isolation:isolate;
+        background:radial-gradient(120% 140% at 0% 0%,rgba(56,189,248,.25),transparent 60%),
+                   radial-gradient(90% 120% at 100% 100%,rgba(250,204,21,.14),transparent 65%),
+                   linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+        border:1px solid rgba(56,189,248,.45);
+        box-shadow:0 0 50px rgba(56,189,248,.14),0 18px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1);
+        transition:transform .2s ease,box-shadow .2s ease}
+      .bk-cta:hover{transform:translateY(-2px)}
+      .bk-cta-ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;flex:none;
+        background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 10px 26px rgba(14,165,233,.4)}
+      .bk-cta-body{flex:1 1 260px;min-width:0}
+      .bk-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#38bdf8;margin-bottom:4px}
+      .bk-cta-title{font-size:clamp(1.25rem,3.4vw,1.7rem);font-weight:800;margin:0 0 4px;color:var(--txt)}
+      .bk-cta-sub{font-size:.92rem;color:var(--muted);line-height:1.5}
+      .bk-cta-btn{border:0;border-radius:14px;padding:.75rem 1.3rem;font-weight:800;color:#fff;cursor:pointer;
+        background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 10px 24px rgba(99,102,241,.4)}
+      html.lite-mode .bk-cta{background:#fff!important;border:2px solid #000!important;box-shadow:none!important}
+      html.lite-mode .bk-cta-ic,html.lite-mode .bk-cta-btn{background:#000!important;box-shadow:none!important;color:#fff!important}
+      html.lite-mode .bk-cta-title,html.lite-mode .bk-cta-sub,html.lite-mode .bk-eyebrow{color:#000!important}
+
+      /* ---------- full-screen library ---------- */
+      #booksView{--bk-bg:#0a1020;--bk-panel:rgba(255,255,255,.055);--bk-panel2:rgba(255,255,255,.09);
+        --bk-line:rgba(255,255,255,.14);--bk-txt:#f1f5f9;--bk-mut:rgba(241,245,249,.68);
+        --bk-acc:#38bdf8;--bk-acc2:#6366f1;--bk-onacc:#fff;
+        position:fixed;inset:0;z-index:1500;display:none;overflow:auto;overscroll-behavior:contain;
+        background:radial-gradient(900px 500px at 10% -10%,rgba(14,165,233,.18),transparent 60%),
+                   radial-gradient(800px 500px at 100% 0%,rgba(99,102,241,.18),transparent 60%),var(--bk-bg);
+        color:var(--bk-txt);-webkit-overflow-scrolling:touch}
+      #booksView.open{display:block}
+      html.lite-mode #booksView{--bk-bg:#fff;--bk-panel:#fff;--bk-panel2:#f1f1f1;--bk-line:#000;--bk-txt:#000;
+        --bk-mut:#333;--bk-acc:#000;--bk-acc2:#000;--bk-onacc:#fff;background:#fff}
+      #booksView *{box-sizing:border-box}
+      .bk-wrap{max-width:1180px;margin:0 auto;padding:clamp(14px,3vw,34px)}
+
+      .bk-hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(1.2rem,3.5vw,2.2rem);
+        border:1px solid var(--bk-line);background:linear-gradient(135deg,var(--bk-panel2),var(--bk-panel));margin-bottom:1.1rem}
+      .bk-hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+        background:radial-gradient(circle,rgba(56,189,248,.28),transparent 70%);pointer-events:none}
+      html.lite-mode .bk-hero::after{display:none}
+      .bk-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+      .bk-back{display:inline-flex;align-items:center;gap:6px;padding:.5rem .95rem;border-radius:12px;cursor:pointer;
+        border:1px solid var(--bk-line);background:var(--bk-panel);color:var(--bk-txt);font-weight:700;font-size:.9rem}
+      .bk-back:hover{background:var(--bk-panel2)}
+      .bk-count{font-size:12px;font-weight:800;letter-spacing:1px;padding:5px 12px;border-radius:999px;
+        border:1px solid var(--bk-line);color:var(--bk-acc)}
+      html.lite-mode .bk-count{color:#000}
+      .bk-title{margin:.9rem 0 .2rem;font-size:clamp(1.7rem,5vw,2.5rem);font-weight:900;line-height:1.1;
+        background:linear-gradient(135deg,#fff 20%,#7dd3fc 60%,#a5b4fc);-webkit-background-clip:text;background-clip:text;
+        -webkit-text-fill-color:transparent}
+      html.lite-mode .bk-title{background:none;-webkit-text-fill-color:#000;color:#000}
+      .bk-sub{color:var(--bk-mut);max-width:620px;line-height:1.55}
+
+      .bk-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:.8rem;position:sticky;top:0;z-index:5;
+        padding:10px;border-radius:18px;border:1px solid var(--bk-line);background:var(--bk-bg)}
+      .bk-search{flex:1 1 260px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:14px;
+        border:1px solid var(--bk-line);background:var(--bk-panel)}
+      .bk-search input{flex:1;min-width:0;height:44px;background:transparent;border:0;outline:0;color:var(--bk-txt);font-size:1rem}
+      .bk-search input::placeholder{color:var(--bk-mut)}
+      .bk-search:focus-within{border-color:var(--bk-acc);box-shadow:0 0 0 3px rgba(56,189,248,.2)}
+      html.lite-mode .bk-search:focus-within{box-shadow:none;border-width:2px}
+      .bk-clear{border:0;background:transparent;color:var(--bk-mut);font-size:18px;cursor:pointer;display:none}
+      .bk-sort{height:44px;border-radius:14px;border:1px solid var(--bk-line);background:var(--bk-panel);color:var(--bk-txt);padding:0 10px;font-weight:600}
+      .bk-sort option{color:#000;background:#fff}
+      .bk-cats{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%}
+      .bk-cat{padding:.35rem .85rem;border-radius:999px;border:1px solid var(--bk-line);background:var(--bk-panel);
+        color:var(--bk-txt);font-size:.84rem;font-weight:700;cursor:pointer}
+      .bk-cat.on{background:linear-gradient(135deg,var(--bk-acc),var(--bk-acc2));color:var(--bk-onacc);border-color:transparent}
+      html.lite-mode .bk-cat.on{background:#000}
+      .bk-note{font-size:.84rem;color:var(--bk-mut);margin:.2rem .2rem .8rem}
+
+      /* ---------- file rows ---------- */
+      .bk-list{display:flex;flex-direction:column;gap:12px;padding-bottom:40px}
+      .bk-item{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(250px,320px);gap:16px;align-items:stretch;
+        padding:14px;border-radius:20px;border:1px solid var(--bk-line);background:linear-gradient(135deg,var(--bk-panel2),var(--bk-panel));
+        cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;text-align:left;color:var(--bk-txt);width:100%}
+      .bk-item:hover,.bk-item:focus-visible{transform:translateY(-2px);border-color:var(--bk-acc);outline:0;
+        box-shadow:0 14px 34px rgba(0,0,0,.35)}
+      html.lite-mode .bk-item{border-width:1.5px}
+      .bk-cover{width:72px;min-height:96px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:4px;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+      .bk-cover b{font-size:28px;line-height:1}
+      .bk-cover span{font-size:10px;font-weight:900;letter-spacing:1px;background:rgba(0,0,0,.28);padding:2px 7px;border-radius:99px}
+      html.lite-mode .bk-cover{background:#000!important}
+      .bk-main{min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center}
+      .bk-name{font-size:1.08rem;font-weight:800;line-height:1.3;margin:0;word-break:break-word}
+      .bk-name mark,.bk-desc mark{background:rgba(250,204,21,.75);color:#000;border-radius:4px;padding:0 2px}
+      .bk-desc{font-size:.9rem;color:var(--bk-mut);line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:2;
+        -webkit-box-orient:vertical;overflow:hidden}
+      .bk-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+      .bk-tag{font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;border:1px solid var(--bk-line);color:var(--bk-mut)}
+      .bk-tag.cat{color:var(--bk-acc);border-color:var(--bk-acc)}
+      html.lite-mode .bk-tag.cat{color:#000}
+      .bk-tag.new{background:#22c55e;border-color:#22c55e;color:#04210f}
+      html.lite-mode .bk-tag.new{background:#000;border-color:#000;color:#fff}
+      .bk-open{margin-top:2px;font-size:.82rem;font-weight:800;color:var(--bk-acc)}
+      html.lite-mode .bk-open{color:#000}
+
+      .bk-info{display:grid;grid-template-columns:1fr;gap:8px;align-content:center}
+      .bk-sec{display:flex;align-items:flex-start;gap:10px;padding:8px 11px;border-radius:13px;border:1px solid var(--bk-line);
+        background:var(--bk-panel);min-width:0}
+      .bk-sec i{font-style:normal;font-size:16px;line-height:1.3;flex:none}
+      .bk-sec div{min-width:0}
+      .bk-sec small{display:block;font-size:10px;font-weight:800;letter-spacing:1px;color:var(--bk-mut);text-transform:uppercase}
+      .bk-sec span{display:block;font-size:.88rem;font-weight:700;word-break:break-word;line-height:1.35}
+      .bk-sec em{font-style:normal;font-weight:600;color:var(--bk-mut);font-size:.78rem}
+
+      .bk-empty{text-align:center;padding:48px 16px;border:1px dashed var(--bk-line);border-radius:20px;color:var(--bk-mut)}
+      .bk-empty b{display:block;font-size:1.1rem;color:var(--bk-txt);margin-bottom:6px}
+      .bk-empty code{display:inline-block;margin-top:8px;text-align:left;white-space:pre-wrap;padding:8px 10px;border-radius:10px;
+        background:var(--bk-panel2);color:var(--bk-txt);font-size:.78rem}
+
+      @media (max-width:820px){
+        .bk-item{grid-template-columns:60px minmax(0,1fr);gap:12px}
+        .bk-cover{width:60px;min-height:80px}
+        .bk-info{grid-column:1 / -1;grid-template-columns:1fr 1fr}
+        .bk-info .bk-sec:first-child{grid-column:1 / -1}
+      }
+      @media (max-width:430px){.bk-info{grid-template-columns:1fr}}
+
+      /* ---------- resizable viewer window ---------- */
+      #bkBackdrop{position:fixed;inset:0;z-index:1600;display:none;background:rgba(2,6,23,.72)}
+      #bkBackdrop.open{display:block}
+      html.lite-mode #bkBackdrop{background:rgba(0,0,0,.55)}
+      .bk-win{position:absolute;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;
+        background:#0b1220;color:#f1f5f9;border:1px solid rgba(255,255,255,.22);
+        box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(56,189,248,.25)}
+      html.lite-mode .bk-win{background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+      .bk-win.max{border-radius:0}
+      .bk-bar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;cursor:grab;touch-action:none;flex:none;
+        background:linear-gradient(135deg,rgba(14,165,233,.25),rgba(99,102,241,.25));border-bottom:1px solid rgba(255,255,255,.16)}
+      html.lite-mode .bk-bar{background:#fff;border-bottom:2px solid #000}
+      .bk-bar:active{cursor:grabbing}
+      .bk-bar-t{flex:1;min-width:0}
+      .bk-bar-t b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .bk-bar-t small{display:block;font-size:.72rem;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .bk-ctl{display:flex;gap:6px;align-items:center;flex:none}
+      .bk-ctl button,.bk-ctl .bk-pg{min-width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+        background:rgba(255,255,255,.1);color:inherit;font-weight:800;cursor:pointer;font-size:.85rem;padding:0 8px;touch-action:manipulation}
+      .bk-ctl button:hover{background:rgba(255,255,255,.2)}
+      .bk-ctl .bk-pg{display:inline-flex;align-items:center;cursor:default;font-weight:700;white-space:nowrap}
+      .bk-ctl .bk-x{background:#ef4444;border-color:#ef4444;color:#fff}
+      html.lite-mode .bk-ctl button,html.lite-mode .bk-ctl .bk-pg{background:#fff;border:1.5px solid #000;color:#000}
+      html.lite-mode .bk-ctl .bk-x{background:#000;color:#fff}
+      .bk-zoom-only{display:inline-flex;gap:6px}
+      .bk-body{position:relative;flex:1;min-height:0;overflow:auto;background:#1e293b;-webkit-overflow-scrolling:touch;
+        overscroll-behavior:contain}
+      html.lite-mode .bk-body{background:#e5e5e5}
+      .bk-pages{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px;min-width:min-content}
+      .bk-page{position:relative;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.4);flex:none}
+      html.lite-mode .bk-page{box-shadow:0 0 0 1px #000}
+      .bk-page canvas{display:block;width:100%;height:100%}
+      .bk-page .bk-pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#94a3b8;font-weight:700;font-size:.85rem}
+      .bk-frame{width:100%;height:100%;border:0;background:#fff;display:block}
+      .bk-media{display:flex;align-items:center;justify-content:center;min-height:100%;padding:12px}
+      .bk-media img,.bk-media video{max-width:100%;max-height:100%;border-radius:8px}
+      .bk-msg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:100%;padding:24px;
+        text-align:center;line-height:1.5;color:#e2e8f0}
+      html.lite-mode .bk-msg{color:#000}
+      .bk-msg a{color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1);padding:.55rem 1.1rem;border-radius:12px;font-weight:800;text-decoration:none}
+      html.lite-mode .bk-msg a{background:#000}
+      .bk-spin{width:34px;height:34px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#38bdf8;animation:bkspin .8s linear infinite}
+      @keyframes bkspin{to{transform:rotate(360deg)}}
+
+      .bk-rz{position:absolute;z-index:3;touch-action:none}
+      .bk-rz[data-d="n"]{top:-5px;left:16px;right:16px;height:12px;cursor:ns-resize}
+      .bk-rz[data-d="s"]{bottom:-5px;left:16px;right:16px;height:12px;cursor:ns-resize}
+      .bk-rz[data-d="e"]{right:-5px;top:16px;bottom:16px;width:12px;cursor:ew-resize}
+      .bk-rz[data-d="w"]{left:-5px;top:16px;bottom:16px;width:12px;cursor:ew-resize}
+      .bk-rz[data-d="ne"]{top:-5px;right:-5px;width:26px;height:26px;cursor:nesw-resize}
+      .bk-rz[data-d="nw"]{top:-5px;left:-5px;width:26px;height:26px;cursor:nwse-resize}
+      .bk-rz[data-d="sw"]{bottom:-5px;left:-5px;width:26px;height:26px;cursor:nesw-resize}
+      .bk-rz[data-d="se"]{bottom:-5px;right:-5px;width:30px;height:30px;cursor:nwse-resize}
+      .bk-grip{position:absolute;right:5px;bottom:5px;width:18px;height:18px;pointer-events:none;opacity:.85;
+        background:linear-gradient(135deg,transparent 50%,#38bdf8 50%,#38bdf8 58%,transparent 58%,transparent 70%,#38bdf8 70%,#38bdf8 78%,transparent 78%)}
+      html.lite-mode .bk-grip{background:linear-gradient(135deg,transparent 50%,#000 50%,#000 58%,transparent 58%,transparent 70%,#000 70%,#000 78%,transparent 78%)}
+      .bk-win.max .bk-rz,.bk-win.max .bk-grip{display:none}
+      @media (hover:none){.bk-rz[data-d="e"]{width:20px;right:-8px}.bk-rz[data-d="w"]{width:20px;left:-8px}
+        .bk-rz[data-d="n"]{height:20px;top:-8px}.bk-rz[data-d="s"]{height:20px;bottom:-8px}.bk-rz[data-d="se"]{width:44px;height:44px}}
+      @media (max-width:560px){.bk-hide-sm{display:none!important}.bk-bar{padding-left:10px}}
+    </style>
+
+    <div id="booksView" role="dialog" aria-modal="true" aria-label="Books and notes">
+      <div class="bk-wrap">
+        <div class="bk-hero">
+          <div class="bk-hero-top">
+            <button type="button" class="bk-back" id="bkBack">← Back to portal</button>
+            <span class="bk-count" id="bkCount">0 FILES</span>
+          </div>
+          <h2 class="bk-title">📚 Books and notes</h2>
+          <div class="bk-sub">Your study library. Search a file, tap it, and read it in a window you can drag and resize to any size.</div>
+        </div>
+
+        <div class="bk-tools">
+          <label class="bk-search">
+            <span aria-hidden="true">🔍</span>
+            <input id="bkSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Search by name, subject, credits, tag…" />
+            <button type="button" class="bk-clear" id="bkClear" aria-label="Clear search">✕</button>
+          </label>
+          <select class="bk-sort" id="bkSort" aria-label="Sort files">
+            <option value="new">Newest first</option>
+            <option value="old">Oldest first</option>
+            <option value="az">Name A → Z</option>
+          </select>
+          <div class="bk-cats" id="bkCats"></div>
+        </div>
+        <div class="bk-note" id="bkNote"></div>
+        <div class="bk-list" id="bkList"></div>
+      </div>
+    </div>
+
+    <div id="bkBackdrop">
+      <div class="bk-win" id="bkWin" role="dialog" aria-modal="true" aria-label="File viewer">
+        <div class="bk-bar" id="bkBar">
+          <div class="bk-bar-t"><b id="bkWinTitle">File</b><small id="bkWinSub"></small></div>
+          <div class="bk-ctl">
+            <span class="bk-pg bk-hide-sm" id="bkPg"></span>
+            <span class="bk-zoom-only" id="bkZoomGrp">
+              <button type="button" id="bkZout" aria-label="Zoom out">−</button>
+              <button type="button" id="bkZfit" class="bk-hide-sm" aria-label="Fit width">Fit</button>
+              <button type="button" id="bkZin" aria-label="Zoom in">+</button>
+            </span>
+            <button type="button" id="bkMax" aria-label="Maximise or restore">⛶</button>
+            <button type="button" id="bkClose" class="bk-x" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div class="bk-body" id="bkBody"></div>
+        <div class="bk-rz" data-d="n"></div><div class="bk-rz" data-d="s"></div>
+        <div class="bk-rz" data-d="e"></div><div class="bk-rz" data-d="w"></div>
+        <div class="bk-rz" data-d="ne"></div><div class="bk-rz" data-d="nw"></div>
+        <div class="bk-rz" data-d="sw"></div><div class="bk-rz" data-d="se"></div>
+        <div class="bk-grip"></div>
+      </div>
+    </div>
+
+    <script id="bkScript">
+    (function () {
+      'use strict';
+
+      /* ==================================================================
+         1.  YOUR FILES  —  edit  portalData.js  (NOT this file)
+         ------------------------------------------------------------------
+         portalData.js must define  BOOKS_DATA  (a list of books) and,
+         optionally,  BOOKS_FOLDER  (default 'PDFs/').
+         ================================================================== */
+      var bkFolder = 'PDFs/';
+      var bkData = [];
+      function readBooksConfig() {
+        /* plain global lookups: work whether portalData.js uses  const / let / var / window.  */
+        var d = (typeof BOOKS_DATA !== 'undefined') ? BOOKS_DATA : [];
+        var f = (typeof BOOKS_FOLDER !== 'undefined') ? BOOKS_FOLDER : '';
+        bkData = Array.isArray(d) ? d : [];
+        if (typeof f === 'string' && f) bkFolder = f;
+      }
+
+      /* ==================================================================
+         2.  Everything below is the engine – no need to edit
+         ================================================================== */
+      var DEMO = [
+        { title: 'Sample · Class IX Biology – Diseases: Cause and Control', file: '', category: 'Biology', uploaded: todayStr(-2),
+          credits: 'Concise Biology', description: 'Demo card. Add your real files in portalData.js (BOOKS_DATA) and these demo cards disappear.', tags: ['demo'], pages: '' , demo: true },
+        { title: 'Sample · SSC CGL Maths Formula Sheet', file: '', category: 'Maths', uploaded: todayStr(-20),
+          credits: 'Your name here', description: 'Demo card showing how a file looks in the list.', tags: ['demo'], pages: '', demo: true },
+        { title: 'Sample · English Vocabulary Notes', file: '', category: 'English', uploaded: todayStr(-60),
+          credits: 'Compiled notes', description: 'Demo card showing how a file looks in the list.', tags: ['demo'], pages: '', demo: true }
+      ];
+
+      var $ = function (id) { return document.getElementById(id); };
+      var view = $('booksView'), listEl = $('bkList'), searchEl = $('bkSearch'), catsEl = $('bkCats');
+      var sortEl = $('bkSort'), noteEl = $('bkNote'), countEl = $('bkCount'), clearBtn = $('bkClear');
+      var backdrop = $('bkBackdrop'), win = $('bkWin'), bar = $('bkBar'), body = $('bkBody');
+      var activeCat = 'All', items = [], lockedHtml = '';
+
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function todayStr(offsetDays) {
+        var d = new Date(); d.setDate(d.getDate() + (offsetDays || 0));
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function regEsc(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+      function parseDate(s) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+        return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+      }
+      function fmtDate(d) {
+        try { return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+        catch (e) { return d.toDateString(); }
+      }
+      function ago(d) {
+        var days = Math.round((new Date().setHours(0, 0, 0, 0) - d.getTime()) / 864e5);
+        if (days <= 0) return 'today';
+        if (days === 1) return 'yesterday';
+        if (days < 30) return days + ' days ago';
+        if (days < 365) return Math.round(days / 30) + ' mo ago';
+        return Math.round(days / 365) + ' yr ago';
+      }
+      function extOf(f) { var m = /\.([a-z0-9]+)(?:[?#].*)?$/i.exec(f || ''); return m ? m[1].toLowerCase() : ''; }
+      function kindOf(ext) {
+        if (ext === 'pdf') return 'pdf';
+        if (/^(png|jpe?g|webp|gif|svg|bmp|avif)$/.test(ext)) return 'image';
+        if (/^(mp4|webm|mov|m4v)$/.test(ext)) return 'video';
+        if (/^(mp3|wav|ogg|m4a|aac)$/.test(ext)) return 'audio';
+        if (/^(txt|html?|md)$/.test(ext)) return 'frame';
+        return 'other';
+      }
+      var ICON = { pdf: '📕', image: '🖼️', video: '🎬', audio: '🎧', frame: '📄', other: '📎' };
+      var GRAD = ['#0ea5e9,#6366f1', '#f97316,#e11d48', '#10b981,#0ea5e9', '#a855f7,#ec4899', '#f59e0b,#ef4444', '#14b8a6,#3b82f6'];
+      function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h); }
+      function urlOf(f) {
+        if (!f) return '';
+        if (/^(https?:)?\/\//i.test(f)) return f;
+        return bkFolder + f.split('/').map(encodeURIComponent).join('/');
+      }
+
+      function prepare() {
+        var src = (bkData && bkData.length) ? bkData : DEMO;
+        items = src.map(function (b, i) {
+          var ext = extOf(b.file);
+          var d = parseDate(b.uploaded);
+          var hay = [b.title, b.file, b.category, b.credits, b.description, (b.tags || []).join(' '), b.uploaded, ext].join(' ').toLowerCase();
+          return { i: i, b: b, ext: ext, kind: kindOf(ext), date: d, hay: hay, url: urlOf(b.file),
+                   cat: b.category || 'General' };
+        });
+      }
+
+      function buildCats() {
+        var cats = ['All'];
+        items.forEach(function (it) { if (cats.indexOf(it.cat) < 0) cats.push(it.cat); });
+        if (cats.indexOf(activeCat) < 0) activeCat = 'All';
+        catsEl.innerHTML = cats.length > 2 ? cats.map(function (c) {
+          return '<button type="button" class="bk-cat' + (c === activeCat ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</button>';
+        }).join('') : '';
+      }
+
+      function highlight(text, toks) {
+        var out = esc(text);
+        toks.forEach(function (t) {
+          if (!t) return;
+          out = out.replace(new RegExp('(' + regEsc(esc(t)) + ')(?![^<]*>)', 'ig'), '<mark>$1</mark>');
+        });
+        return out;
+      }
+
+      function render() {
+        var q = searchEl.value.trim().toLowerCase();
+        var toks = q.split(/\s+/).filter(Boolean);
+        clearBtn.style.display = q ? 'block' : 'none';
+        var out = items.filter(function (it) {
+          if (activeCat !== 'All' && it.cat !== activeCat) return false;
+          return toks.every(function (t) { return it.hay.indexOf(t) >= 0; });
+        });
+        var s = sortEl.value;
+        out.sort(function (a, b) {
+          if (s === 'az') return a.b.title.localeCompare(b.b.title);
+          var da = a.date ? a.date.getTime() : 0, db = b.date ? b.date.getTime() : 0;
+          return s === 'old' ? da - db : db - da;
+        });
+
+        countEl.textContent = items.length + (items.length === 1 ? ' FILE' : ' FILES');
+        var demo = !(bkData && bkData.length);
+        noteEl.textContent = demo ? 'Showing demo cards — add your files in portalData.js (BOOKS_DATA) to replace them.'
+          : (q || activeCat !== 'All') ? out.length + ' of ' + items.length + ' files match' : '';
+
+        if (!out.length) {
+          listEl.innerHTML = '<div class="bk-empty"><b>No files found</b>Try another word, or choose “All”.</div>';
+          return;
+        }
+        listEl.innerHTML = out.map(function (it) {
+          var b = it.b, g = GRAD[hash(it.cat) % GRAD.length];
+          var isNew = it.date && (Date.now() - it.date.getTime()) < 14 * 864e5;
+          var fname = b.file || '—';
+          return '<button type="button" class="bk-item" data-i="' + it.i + '" aria-label="Open ' + esc(b.title) + '">' +
+            '<div class="bk-cover" style="background:linear-gradient(135deg,' + g + ')"><b>' + ICON[it.kind] + '</b><span>' + esc((it.ext || 'file').toUpperCase()) + '</span></div>' +
+            '<div class="bk-main">' +
+              '<h3 class="bk-name">' + highlight(b.title, toks) + '</h3>' +
+              (b.description ? '<p class="bk-desc">' + highlight(b.description, toks) + '</p>' : '') +
+              '<div class="bk-tags"><span class="bk-tag cat">' + esc(it.cat) + '</span>' +
+                (isNew ? '<span class="bk-tag new">NEW</span>' : '') +
+                (b.tags || []).slice(0, 3).map(function (t) { return '<span class="bk-tag">#' + esc(t) + '</span>'; }).join('') + '</div>' +
+              '<div class="bk-open">Open in reader →</div>' +
+            '</div>' +
+            '<div class="bk-info">' +
+              '<div class="bk-sec"><i>📁</i><div><small>File name</small><span>' + esc(fname) + (b.pages ? ' <em>· ' + esc(b.pages) + '</em>' : '') + '</span></div></div>' +
+              '<div class="bk-sec"><i>🗓️</i><div><small>Uploaded</small><span>' + (it.date ? esc(fmtDate(it.date)) + ' <em>· ' + esc(ago(it.date)) + '</em>' : '—') + '</span></div></div>' +
+              '<div class="bk-sec"><i>✍️</i><div><small>Credits</small><span>' + esc(b.credits || '—') + '</span></div></div>' +
+            '</div></button>';
+        }).join('');
+      }
+
+      /* ---------- open / close library ---------- */
+      function openLibrary() {
+        readBooksConfig();
+        prepare(); buildCats(); render();
+        view.classList.add('open');
+        lockedHtml = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = 'hidden';
+        view.scrollTop = 0;
+      }
+      function closeLibrary() {
+        closeViewer();
+        view.classList.remove('open');
+        document.documentElement.style.overflow = lockedHtml;
+      }
+      window.openBooks = openLibrary;
+      window.closeBooks = closeLibrary;
+
+      var cta = $('bkOpenCta');
+      if (cta) {
+        cta.addEventListener('click', openLibrary);
+        cta.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLibrary(); } });
+      }
+      $('bkBack').addEventListener('click', closeLibrary);
+
+      var st;
+      searchEl.addEventListener('input', function () { clearTimeout(st); st = setTimeout(render, 80); });
+      clearBtn.addEventListener('click', function () { searchEl.value = ''; render(); searchEl.focus(); });
+      sortEl.addEventListener('change', render);
+      catsEl.addEventListener('click', function (e) {
+        var t = e.target.closest('.bk-cat'); if (!t) return;
+        activeCat = t.getAttribute('data-c'); buildCats(); render();
+      });
+      listEl.addEventListener('click', function (e) {
+        var t = e.target.closest('.bk-item'); if (!t) return;
+        openViewer(items[+t.getAttribute('data-i')]);
+      });
+
+      /* keep portal shortcuts (1-4, arrows, space…) from firing while the library is open */
+      ['keydown', 'keyup', 'keypress'].forEach(function (ev) {
+        view.addEventListener(ev, function (e) { e.stopPropagation(); });
+        backdrop.addEventListener(ev, function (e) { e.stopPropagation(); });
+      });
+
+      /* ---------- viewer window: geometry ---------- */
+      var KEY = 'bkWinRect', MINW = 300, MINH = 240, maxed = false, prevRect = null;
+      function vw() { return window.innerWidth; }
+      function vh() { return window.innerHeight; }
+      function setRect(r) {
+        var w = Math.max(MINW, Math.min(r.w, vw())), h = Math.max(MINH, Math.min(r.h, vh()));
+        var x = Math.max(0, Math.min(r.x, vw() - Math.min(w, vw()))), y = Math.max(0, Math.min(r.y, vh() - Math.min(h, vh())));
+        win.style.left = x + 'px'; win.style.top = y + 'px'; win.style.width = w + 'px'; win.style.height = h + 'px';
+      }
+      function getRect() { return { x: win.offsetLeft, y: win.offsetTop, w: win.offsetWidth, h: win.offsetHeight }; }
+      function defaultRect() {
+        var small = vw() < 700;
+        var w = small ? vw() - 12 : Math.min(1100, vw() - 48), h = small ? vh() - 12 : Math.min(vh() - 40, 900);
+        return { x: Math.round((vw() - w) / 2), y: Math.round((vh() - h) / 2), w: w, h: h };
+      }
+      function loadRect() {
+        try { var r = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (r && r.w > 0 && r.h > 0) return r; } catch (e) {}
+        return defaultRect();
+      }
+      function saveRect() { if (maxed) return; try { localStorage.setItem(KEY, JSON.stringify(getRect())); } catch (e) {} }
+
+      function setMax(on) {
+        if (on && !maxed) { prevRect = getRect(); maxed = true; win.classList.add('max'); setRect({ x: 0, y: 0, w: vw(), h: vh() }); }
+        else if (!on && maxed) { maxed = false; win.classList.remove('max'); setRect(prevRect || defaultRect()); }
+        scheduleRerender();
+      }
+      $('bkMax').addEventListener('click', function () { setMax(!maxed); });
+      bar.addEventListener('dblclick', function (e) { if (!e.target.closest('button')) setMax(!maxed); });
+
+      /* drag by title bar */
+      bar.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button') || maxed) return;
+        e.preventDefault();
+        var sx = e.clientX, sy = e.clientY, r = getRect();
+        bar.setPointerCapture(e.pointerId);
+        function mv(ev) { setRect({ x: r.x + ev.clientX - sx, y: r.y + ev.clientY - sy, w: r.w, h: r.h }); }
+        function up() { bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up);
+          bar.removeEventListener('pointercancel', up); saveRect(); }
+        bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+      });
+
+      /* resize from any edge / corner (mouse + touch) */
+      Array.prototype.forEach.call(win.querySelectorAll('.bk-rz'), function (h) {
+        h.addEventListener('pointerdown', function (e) {
+          if (maxed) return;
+          e.preventDefault(); e.stopPropagation();
+          var d = h.getAttribute('data-d'), sx = e.clientX, sy = e.clientY, r = getRect();
+          h.setPointerCapture(e.pointerId);
+          function mv(ev) {
+            var dx = ev.clientX - sx, dy = ev.clientY - sy, x = r.x, y = r.y, w = r.w, hh = r.h;
+            if (d.indexOf('e') >= 0) w = r.w + dx;
+            if (d.indexOf('s') >= 0) hh = r.h + dy;
+            if (d.indexOf('w') >= 0) { w = r.w - dx; if (w < MINW) { w = MINW; } x = r.x + (r.w - w); }
+            if (d.indexOf('n') >= 0) { hh = r.h - dy; if (hh < MINH) { hh = MINH; } y = r.y + (r.h - hh); }
+            setRect({ x: x, y: y, w: w, h: hh });
+            scheduleRerender();
+          }
+          function up() { h.removeEventListener('pointermove', mv); h.removeEventListener('pointerup', up);
+            h.removeEventListener('pointercancel', up); saveRect(); }
+          h.addEventListener('pointermove', mv); h.addEventListener('pointerup', up); h.addEventListener('pointercancel', up);
+        });
+      });
+      window.addEventListener('resize', function () {
+        if (!backdrop.classList.contains('open')) return;
+        if (maxed) setRect({ x: 0, y: 0, w: vw(), h: vh() }); else setRect(getRect());
+        scheduleRerender();
+      });
+
+      /* ---------- viewer: content ---------- */
+      var pdfDoc = null, zoom = 1, fitMode = true, token = 0, observer = null, pageEls = [], firstVp = null, rtimer = 0;
+      var renderTasks = {}, rendered = {}, curItem = null;
+
+      function msg(html) { body.innerHTML = '<div class="bk-msg">' + html + '</div>'; }
+      function setZoomUi(show) { $('bkZoomGrp').style.display = show ? 'inline-flex' : 'none'; }
+
+      function openViewer(it) {
+        if (!it) return;
+        curItem = it; token++;
+        var b = it.b;
+        $('bkWinTitle').textContent = b.title;
+        $('bkWinSub').textContent = [b.file, b.credits].filter(Boolean).join('  ·  ');
+        $('bkPg').textContent = '';
+        backdrop.classList.add('open');
+        maxed = false; win.classList.remove('max');
+        setRect(loadRect());
+        zoom = 1; fitMode = true; cleanupPdf();
+        setZoomUi(false);
+
+        if (b.demo || !it.url) {
+          msg('<div style="font-size:42px">📚</div><b>This is a demo card</b><div style="max-width:380px;opacity:.85">Add your real file to the <code>PDFs</code> folder and register it in <code>BOOKS_DATA</code> inside <code>portalData.js</code> — it will open here, in this resizable window.</div>');
+          return;
+        }
+        if (it.kind === 'pdf') return openPdf(it);
+        if (it.kind === 'image') { body.innerHTML = '<div class="bk-media"><img alt="' + esc(b.title) + '" src="' + esc(it.url) + '" draggable="false"></div>'; wireError(body.querySelector('img'), it); return; }
+        if (it.kind === 'video') { body.innerHTML = '<div class="bk-media"><video controls playsinline controlslist="nodownload" src="' + esc(it.url) + '"></video></div>'; return; }
+        if (it.kind === 'audio') { body.innerHTML = '<div class="bk-media"><audio controls controlslist="nodownload" src="' + esc(it.url) + '"></audio></div>'; return; }
+        if (it.kind === 'frame') { body.innerHTML = '<iframe class="bk-frame" src="' + esc(it.url) + '" title="' + esc(b.title) + '"></iframe>'; return; }
+        msg('<div style="font-size:42px">📎</div><b>' + esc((it.ext || 'This').toUpperCase()) + ' files can’t be previewed in the browser</b>' +
+            '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">Open file</a>');
+      }
+      function wireError(img, it) {
+        if (!img) return;
+        img.addEventListener('error', function () { notFound(it); });
+      }
+      function notFound(it) {
+        msg('<div style="font-size:42px">🔍</div><b>File not found</b><div style="max-width:420px;opacity:.85">Could not load <code>' + esc(it.b.file) +
+            '</code>. Check that it is inside the <code>' + esc(bkFolder) + '</code> folder and that the name matches exactly (capital letters count).</div>');
+      }
+      function closeViewer() {
+        token++; cleanupPdf();
+        backdrop.classList.remove('open');
+        body.innerHTML = '';
+        curItem = null;
+      }
+      $('bkClose').addEventListener('click', closeViewer);
+      backdrop.addEventListener('pointerdown', function (e) { if (e.target === backdrop) closeViewer(); });
+
+      /* ---------- viewer: PDF via PDF.js (works on phones too) ---------- */
+      function ensurePdf(cb) {
+        if (window.pdfjsLib) return cb(true);
+        if (typeof window.__gpEnsurePdf === 'function') {
+          var done = false, t = setTimeout(function () { if (!done) { done = true; cb(!!window.pdfjsLib); } }, 12000);
+          window.__gpEnsurePdf(function () { if (done) return; done = true; clearTimeout(t); cb(!!window.pdfjsLib); });
+        } else cb(false);
+      }
+      function cleanupPdf() {
+        if (observer) { observer.disconnect(); observer = null; }
+        Object.keys(renderTasks).forEach(function (k) { try { renderTasks[k].cancel(); } catch (e) {} });
+        renderTasks = {}; rendered = {}; pageEls = []; firstVp = null;
+        if (pdfDoc) { try { pdfDoc.destroy(); } catch (e) {} pdfDoc = null; }
+      }
+      function iframeFallback(it, why) {
+        cleanupPdf(); setZoomUi(false);
+        body.innerHTML = '<iframe class="bk-frame" src="' + esc(it.url) + '" title="' + esc(it.b.title) + '"></iframe>';
+      }
+
+      function openPdf(it) {
+        var my = token;
+        msg('<div class="bk-spin"></div><div>Opening…</div>');
+        ensurePdf(function (ok) {
+          if (my !== token) return;
+          if (!ok) return iframeFallback(it);
+          var task = pdfjsLib.getDocument({ url: it.url });
+          task.promise.then(function (doc) {
+            if (my !== token) { try { doc.destroy(); } catch (e) {} return; }
+            pdfDoc = doc;
+            return doc.getPage(1).then(function (p) {
+              if (my !== token) return;
+              firstVp = p.getViewport({ scale: 1 });
+              buildPages();
+            });
+          }).catch(function (err) {
+            if (my !== token) return;
+            var name = err && err.name;
+            if (name === 'MissingPDFException') return notFound(it);
+            iframeFallback(it);        /* e.g. opened from file:// → let the browser's own viewer try */
+          });
+        });
+      }
+
+      function pageWidth() { return Math.max(160, (fitMode ? body.clientWidth - 24 : (body.clientWidth - 24) * zoom)); }
+
+      function buildPages() {
+        var n = pdfDoc.numPages, w = pageWidth(), h = w * firstVp.height / firstVp.width;
+        body.innerHTML = '<div class="bk-pages" id="bkPages"></div>';
+        var host = $('bkPages'), frag = document.createDocumentFragment();
+        pageEls = [];
+        for (var i = 1; i <= n; i++) {
+          var el = document.createElement('div');
+          el.className = 'bk-page'; el.setAttribute('data-p', i);
+          el.style.width = w + 'px'; el.style.height = h + 'px';
+          el.innerHTML = '<span class="bk-pn">Page ' + i + '</span>';
+          frag.appendChild(el); pageEls.push(el);
+        }
+        host.appendChild(frag);
+        setZoomUi(true);
+        updatePg();
+        observePages();
+      }
+
+      function observePages() {
+        if (observer) observer.disconnect();
+        observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) renderPage(+en.target.getAttribute('data-p')); });
+        }, { root: body, rootMargin: '700px 0px' });
+        pageEls.forEach(function (el) { observer.observe(el); });
+      }
+
+      function renderPage(num) {
+        if (rendered[num] || !pdfDoc) return;
+        rendered[num] = true;
+        var my = token, doc = pdfDoc, el = pageEls[num - 1], w = pageWidth();
+        doc.getPage(num).then(function (page) {
+          if (my !== token || doc !== pdfDoc) return;
+          var vp1 = page.getViewport({ scale: 1 });
+          var cssScale = w / vp1.width;
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var maxSide = 4096, k = Math.min(dpr, maxSide / (vp1.width * cssScale), maxSide / (vp1.height * cssScale));
+          var vp = page.getViewport({ scale: cssScale * k });
+          var cv = document.createElement('canvas');
+          cv.width = Math.floor(vp.width); cv.height = Math.floor(vp.height);
+          el.style.width = w + 'px'; el.style.height = (w * vp1.height / vp1.width) + 'px';
+          var rt = page.render({ canvasContext: cv.getContext('2d'), viewport: vp });
+          renderTasks[num] = rt;
+          return rt.promise.then(function () {
+            if (my !== token || doc !== pdfDoc) return;
+            var old = el.querySelector('canvas'); if (old) old.remove();
+            var pn = el.querySelector('.bk-pn'); if (pn) pn.remove();
+            el.appendChild(cv);
+            delete renderTasks[num];
+          });
+        }).catch(function () { rendered[num] = false; });
+      }
+
+      function rerender() {
+        if (!pdfDoc || !firstVp) return;
+        var ratio = body.scrollHeight ? body.scrollTop / body.scrollHeight : 0;
+        Object.keys(renderTasks).forEach(function (k) { try { renderTasks[k].cancel(); } catch (e) {} });
+        renderTasks = {}; rendered = {};
+        var w = pageWidth(), h = w * firstVp.height / firstVp.width;
+        pageEls.forEach(function (el, i) {
+          var c = el.querySelector('canvas');
+          el.style.width = w + 'px'; el.style.height = h + 'px';
+          if (c) { c.style.width = '100%'; }          /* old bitmap stays, scaled, until the sharp one replaces it */
+          if (!c && !el.querySelector('.bk-pn')) el.innerHTML = '<span class="bk-pn">Page ' + (i + 1) + '</span>';
+        });
+        body.scrollTop = ratio * body.scrollHeight;
+        observePages();
+      }
+      function scheduleRerender() {
+        if (!pdfDoc) return;
+        clearTimeout(rtimer);
+        rtimer = setTimeout(rerender, 140);
+      }
+
+      function setZoom(z, fit) {
+        fitMode = !!fit; zoom = Math.max(.5, Math.min(4, z));
+        rerender();
+      }
+      $('bkZin').addEventListener('click', function () { setZoom((fitMode ? 1 : zoom) + .25, false); });
+      $('bkZout').addEventListener('click', function () { setZoom((fitMode ? 1 : zoom) - .25, false); });
+      $('bkZfit').addEventListener('click', function () { setZoom(1, true); });
+
+      function updatePg() {
+        if (!pdfDoc || !pageEls.length) return;
+        var mid = body.scrollTop + body.clientHeight / 3, cur = 1;
+        for (var i = 0; i < pageEls.length; i++) {
+          var el = pageEls[i];
+          if (el.offsetTop + el.offsetHeight > mid) { cur = i + 1; break; }
+          cur = i + 1;
+        }
+        $('bkPg').textContent = cur + ' / ' + pdfDoc.numPages;
+      }
+      var raf = 0;
+      body.addEventListener('scroll', function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () { raf = 0; updatePg(); });
+      }, { passive: true });
+
+      /* ---------- Esc + phone/browser Back button ---------- */
+      document.addEventListener('keydown', function (e) {
+        if (!view.classList.contains('open')) return;
+        if (e.key === 'Escape') {
+          e.stopPropagation();
+          if (backdrop.classList.contains('open')) closeViewer(); else closeLibrary();
+        } else if (backdrop.classList.contains('open') && pdfDoc && (e.key === '+' || e.key === '=')) {
+          $('bkZin').click();
+        } else if (backdrop.classList.contains('open') && pdfDoc && e.key === '-') {
+          $('bkZout').click();
+        }
+      }, true);
+
+      /* registered before the portal's own back-guard, so it can claim the event first */
+      window.addEventListener('popstate', function (e) {
+        if (!view.classList.contains('open')) return;
+        history.pushState({ appGuard: true }, '', location.pathname);   /* keep the guard's history entry */
+        if (backdrop.classList.contains('open')) closeViewer(); else closeLibrary();
+        e.stopImmediatePropagation();
+      });
+    })();
+    </script>
 
     <!-- Portal data (controls all navigation) -->
     <script src="portalData.js"></script>
@@ -13640,16 +14378,16 @@ function buildUI() {
         <div class="bm-hint">✅ Firebase connected — works across devices &amp; networks</div>
       </div>
       <div id="bmPlayerList"></div>
-      <div id="bmHostCtrl" style="display:none;margin-top:12px;">
-        <div id="bmDirectLinkBox" style="display:none;margin-bottom:12px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(59,130,246,.07));border:1px solid rgba(59,130,246,.35);">
-          <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:rgba(59,130,246,.8);margin-bottom:7px;">⚡ DIRECT INVITE LINK</div>
-          <div style="font-size:11px;color:rgba(148,163,184,.6);margin-bottom:8px;line-height:1.5;">Share this link — anyone who opens it will land directly in your battle room. They just need to enter their name.</div>
+      <div id="bmDirectLinkBox" style="display:none;margin-top:12px;margin-bottom:4px;padding:12px 14px;border-radius:13px;background:linear-gradient(135deg,rgba(37,99,235,.1),rgba(59,130,246,.07));border:1px solid rgba(59,130,246,.35);">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;color:rgba(59,130,246,.8);margin-bottom:7px;">⚡ COPY BATTLE ROOM LINK</div>
+          <div style="font-size:11px;color:rgba(148,163,184,.6);margin-bottom:8px;line-height:1.5;">Share this link with friends — anyone who opens it lands directly in this battle room. They just need to enter their name.</div>
           <div style="display:flex;gap:6px;align-items:center;">
             <input id="bmDirectLinkInput" readonly style="flex:1;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.3);border:1px solid rgba(59,130,246,.3);color:#93c5fd;font-size:11px;font-family:monospace;outline:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" />
             <button id="bmCopyLinkBtn" onclick="bmCopyDirectLink()" style="flex-shrink:0;padding:7px 13px;border-radius:9px;border:1px solid rgba(59,130,246,.55);background:rgba(59,130,246,.18);color:#3b82f6;font-size:12px;font-weight:800;cursor:pointer;transition:all .15s;white-space:nowrap;">📋 Copy</button>
           </div>
           <div id="bmLinkCopiedMsg" style="display:none;margin-top:6px;font-size:11px;color:#22c55e;font-weight:700;text-align:center;">✅ Link copied to clipboard!</div>
         </div>
+      <div id="bmHostCtrl" style="display:none;margin-top:12px;">
         <div id="bmTestStatus" class="bm-warn">⏳ Checking test status...</div>
         <button class="bm-btn bm-green bm-full" id="bmStartBtn" style="margin-top:10px;font-size:16px;padding:13px;">
           🚀 Start Battle!
@@ -14125,7 +14863,8 @@ function bmApplyHostUI(wasHost) {
   const gw = document.getElementById('bmGuestWait');
   if (hc) hc.style.display = B.isHost ? 'block' : 'none';
   if (gw) gw.style.display = B.isHost ? 'none'  : 'block';
-  if (B.isHost) { try { bmShowDirectLink(); } catch (_) {} try { updateTestStatus(); } catch (_) {} }
+  try { bmShowDirectLink(); } catch (_) {}
+  if (B.isHost) { try { updateTestStatus(); } catch (_) {} }
   try { ssRenderUI(); } catch (_) {}
   if (B.isHost && !wasHost) bmToast('👑 You are now the host of this room');
 }
@@ -15962,6 +16701,7 @@ function showLobby() {
   document.getElementById('bmCodeDisplay').textContent = B.roomCode;
   document.getElementById('bmHostCtrl').style.display   = B.isHost ? 'block' : 'none';
   document.getElementById('bmGuestWait').style.display  = B.isHost ? 'none'  : 'block';
+  try { bmShowDirectLink(); } catch (_) {}   // link box for host AND waiting guests
   updateTestStatus();
   renderPlayerList();
   bmWakeInjectLobbyBtn();
