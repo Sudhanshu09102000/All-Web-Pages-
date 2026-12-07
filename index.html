@@ -13943,6 +13943,49 @@ function closeModal() {
 }
 window.closeBattleModal = closeModal;
 
+// ── PRESENCE ──────────────────────────────────────────────────────────────────
+// Anyone (host included) who closes the tab / browser disappears from the room at once.
+//  • pagehide  → instant REST delete of players/{me}  (does not wait for Firebase to notice the dead socket)
+//  • onDisconnect → server-side delete (safety net, re-armed after every reconnect)
+//  • if the node was removed while we are still alive (network blip) we put ourselves back
+// When the host vanishes, bmSyncHost() on the other clients promotes the earliest-joined player.
+let _bmRejoinAt = 0;
+function bmRejoin() {
+  const now = Date.now();
+  if (now - _bmRejoinAt < 3000) return;
+  if (!B.db || !B.roomCode || B._leaving || !B._myJoinData) return;
+  _bmRejoinAt = now;
+  const mine = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
+  mine.set(Object.assign({}, B._myJoinData, { isHost: !!B.isHost }))
+      .then(() => mine.onDisconnect().remove())
+      .catch(() => {});
+}
+function bmPresenceStart() {
+  if (!B.db || !B.roomCode) return;
+  if (B._presRef && B._presCb) { try { B._presRef.off('value', B._presCb); } catch (_) {} }
+  const ref = B.db.ref('.info/connected');
+  const cb = snap => {
+    if (snap.val() !== true || !B.roomCode || B._leaving) return;
+    const mine = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
+    mine.onDisconnect().remove().catch(() => {});
+    mine.once('value').then(s => { if (!s.exists()) bmRejoin(); }).catch(() => {});
+  };
+  ref.on('value', cb);
+  B._presRef = ref; B._presCb = cb;
+  B.listeners.push({ r: ref, cb });
+}
+function bmLeaveBeacon() {
+  try {
+    if (!B.roomCode || B._leaving || !B.myId) return;
+    const url = `${FIREBASE_CONFIG.databaseURL}/battle_rooms/${B.roomCode}/players/${B.myId}.json`;
+    try { fetch(url, { method: 'DELETE', keepalive: true }).catch(() => {}); } catch (_) {}
+    try { navigator.sendBeacon && navigator.sendBeacon(url + '?x-http-method-override=DELETE', ''); } catch (_) {}
+    try { B.db && B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`).remove(); } catch (_) {}
+  } catch (_) {}
+}
+window.addEventListener('pagehide', bmLeaveBeacon);
+window.addEventListener('pageshow', e => { if (e.persisted) bmRejoin(); });   // page restored from back/forward cache
+
 // ── CREATE ────────────────────────────────────────────────────────────────────
 async function doCreate() {
   const name = document.getElementById('bmName').value.trim();
@@ -14034,6 +14077,8 @@ async function bmLoadRoundQuestions() {
 function listenRoom() {
   // Start chat for this room (auto-connect, no extra code needed)
   startChatForRoom(B.roomCode);
+  B._leaving = false;
+  bmPresenceStart();
 
   const base = `battle_rooms/${B.roomCode}`;
   B._roundSeeded = false;
@@ -14041,6 +14086,8 @@ function listenRoom() {
   // Players list — fires for ALL player updates
   dbListen(`${base}/players`, (data) => {
     B.players = data || {};
+    if (B.players[B.myId]) B._myJoinData = Object.assign({}, B.players[B.myId]);          // remember my latest state
+    else if (B.roomCode && !B._leaving && B._myJoinData) bmRejoin();                       // I was dropped while still here → come back
     bmSyncHost();   // keep exactly one host: auto-promote if the room has none
 
     // Keep my own score label in sync (during a battle my local score is the truth)
@@ -14517,6 +14564,7 @@ async function doLeave() {
   }
 
   const code = B.roomCode, me = B.myId, db = B.db;
+  B._leaving = true;   // stops presence self-heal / beacon from re-adding or double-removing me
   bmWakeStop();
   dbStopAll();
   stopChat();
@@ -14535,6 +14583,7 @@ async function doLeave() {
     }
   } catch(_){}
   bmStopAnswers();
+  B._myJoinData = null; B._presRef = null; B._presCb = null;
   B.active = false; B.roomCode = ''; B.players = {}; B.isHost = false;
   B.round = null; B._roundSeeded = false; B.myScore = 0; B.resultsDismissed = false; B.allAnswers = {};
   document.getElementById('bmLobby').style.display  = 'none';
@@ -22832,7 +22881,7 @@ html.lite-mode #sp-boardtag button:hover{background:#e5e5e5!important}
 #sp-bar .sp-dot span{display:block;border-radius:50%;background:#fff}
 #sp-toast{position:fixed;left:50%;top:18px;transform:translateX(-50%) translateY(-8px);z-index:2147482600;background:rgba(17,24,39,.94);color:#f1f5f9;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 16px;font:600 13px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #sp-toast.sp-show{opacity:1;transform:translateX(-50%) translateY(0)}
-#sp-text{position:fixed;z-index:2147482400;margin:0;padding:2px 4px;min-width:120px;background:rgba(0,0,0,.18);border:1.5px dashed rgba(255,255,255,.7);outline:none;resize:none;overflow:hidden;white-space:pre;font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.25;border-radius:4px}
+#sp-text-tip{position:fixed;z-index:2147482401;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 10px;background:rgba(15,23,42,.94);color:#e2e8f0;font:12px/1.2 Inter,system-ui,sans-serif;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap}#sp-text-tip button{border:0;background:#22c55e;color:#fff;font:600 12px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:6px;cursor:pointer}#sp-text{position:fixed;z-index:2147482400;margin:0;padding:2px 4px;min-width:120px;background:rgba(0,0,0,.18);border:1.5px dashed rgba(255,255,255,.7);outline:none;resize:none;overflow:hidden;white-space:pre;font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.25;border-radius:4px}
 #sp-toast.sp-mini{top:auto;bottom:10px;left:auto;right:10px;transform:none;padding:3px 10px;font-size:11px;box-shadow:none}
 #sp-toast.sp-mini.sp-show{opacity:.6;transform:none}
 #sp-bar .sp-pg{font:700 12px Inter,system-ui,sans-serif;min-width:38px;text-align:center;color:#fff}
@@ -23204,6 +23253,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   }
 
   function drawItem(c, it, sh) {
+    if (it._editing) return;          // text being edited is shown by the textarea instead
     c.save();
     var sft = sh || shiftOf(it); if (sft.x || sft.y) c.translate(sft.x, sft.y);
     c.lineCap = 'round'; c.lineJoin = 'round';
@@ -23317,6 +23367,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     else if (op.k === 'xf') { op.list.forEach(function (d) { applySnap(d.item, d.before); }); }
     else if (op.k === 'addm') { op.list.forEach(function (it) { var i = items.indexOf(it); if (i > -1) items.splice(i, 1); }); }
     else if (op.k === 'clear') { items = op.list.slice(); }
+    else if (op.k === 'edit') { op.item.text = op.before; }
     redoStack.push(op); rebuild(); render(); markDirty();
   }
   function redo() {
@@ -23327,6 +23378,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     else if (op.k === 'xf') { op.list.forEach(function (d) { applySnap(d.item, d.after); }); }
     else if (op.k === 'addm') { op.list.forEach(function (it) { items.push(it); }); }
     else if (op.k === 'clear') { items = []; }
+    else if (op.k === 'edit') { op.item.text = op.after; }
     undoStack.push(op); rebuild(); render(); markDirty();
   }
   function clearAll() {
@@ -23369,6 +23421,11 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   }
 
   cv.addEventListener('contextmenu', function (e) { if (drawMode) e.preventDefault(); });
+  cv.addEventListener('dblclick', function (e) {            // double-click a text (Select tool) → edit it
+    if (!drawMode || exporting || tool !== 'select') return;
+    var th = textHitAt(e.clientX, e.clientY);
+    if (th) { e.preventDefault(); editText(th); }
+  });
 
   cv.addEventListener('pointerdown', function (e) {
     if (!drawMode || exporting) return;
@@ -23380,7 +23437,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     if (e.pointerType === 'mouse' && e.button === 2) liveTool = 'eraser';           // right-click = quick eraser
     if (e.pointerType === 'pen' && (e.buttons & 32)) liveTool = 'eraser';           // pen eraser end
     if (liveTool === 'laser') { down = true; cv.setPointerCapture(e.pointerId); moveLaser(e); laser.style.transform = 'translate(-50%,-50%) scale(1.5)'; return; }
-    if (liveTool === 'text') { openText(e.clientX, e.clientY); return; }
+    if (liveTool === 'text') { var th = textHitAt(e.clientX, e.clientY); if (th) editText(th); else openText(e.clientX, e.clientY); return; }
     if (liveTool === 'select') { selDown(e); return; }
     if (liveTool === 'shape') { shapeDown(e); return; }
     down = true; cv.setPointerCapture(e.pointerId);
@@ -23520,41 +23577,77 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   }
 
   /* ───────── text tool ───────── */
-  function openText(x, y) {
-    var fs = Math.max(18, size * 5 + 8);
-    textEl = document.createElement('textarea');
-    textEl.id = 'sp-text'; textEl.rows = 1; textEl.spellcheck = false;
-    textEl.style.left = x + 'px'; textEl.style.top = y + 'px';
-    textEl.style.color = color; textEl.style.fontSize = fs + 'px';
-    textEl._pos = { x: x + 4 + 1.5, y: y + 2 + 1.5, fs: fs, color: color };
-    var TA = makeAnchor(x, y); textEl._anc = TA.anc; textEl._o0 = TA.o0;
-    textEl.placeholder = 'Type…  Enter = place · Shift+Enter = new line · Esc = cancel';
-    textEl.style.width = '260px';
-    document.body.appendChild(textEl);
+  function textHitAt(x, y) { var h = topHit({ x: x, y: y }, 4); return h && h.t === 'text' ? h : null; }
+  function editText(it) {
+    if (!it || it.t !== 'text') return;
+    if (textEl) commitText();
+    var sf = withOC(function () { return shiftOf(it); });
+    openText(it.x + sf.x - 5.5, it.y + sf.y - 3.5, it);
+  }
+  function closeTextUi(el) {
+    if (el.parentNode) el.parentNode.removeChild(el);
+    if (el._tip && el._tip.parentNode) el._tip.parentNode.removeChild(el._tip);
+  }
+  function openText(x, y, ex) {
+    var fs = ex ? ex.fs : Math.max(18, size * 5 + 8), col = ex ? ex.color : color;
+    if (ex) { ex._editing = true; sel = []; rebuild(); render(); }
+    var me = document.createElement('textarea'); textEl = me;
+    me.id = 'sp-text'; me.rows = 1; me.spellcheck = false;
+    me.style.left = x + 'px'; me.style.top = y + 'px';
+    me.style.color = col; me.style.fontSize = fs + 'px';
+    me._ex = ex || null;
+    me._pos = ex ? { x: ex.x, y: ex.y, fs: fs, color: col } : { x: x + 4 + 1.5, y: y + 2 + 1.5, fs: fs, color: col };
+    if (!ex) { var TA = makeAnchor(x, y); me._anc = TA.anc; me._o0 = TA.o0; }
+    else me.value = ex.text;
+    me.placeholder = 'Type…  Enter = new line · Ctrl+Enter = place · Esc = cancel';
+    me.style.width = '260px';
+    document.body.appendChild(me);
+    var tip = document.createElement('div'); tip.id = 'sp-text-tip';
+    tip.innerHTML = '<span>Enter = new line · Esc = cancel</span><button type="button">✓ Done</button>';
+    tip.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    tip.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+    tip.querySelector('button').addEventListener('click', function () { if (textEl === me) commitText(); });
+    document.body.appendChild(tip); me._tip = tip;
     var fit = function () {
-      textEl.style.height = 'auto'; textEl.style.height = textEl.scrollHeight + 'px';
-      textEl.style.width = Math.max(120, Math.min(textEl.scrollWidth + 8, window.innerWidth - x - 8)) + 'px';
+      me.style.height = 'auto'; me.style.height = me.scrollHeight + 'px';
+      me.style.width = Math.max(120, Math.min(me.scrollWidth + 8, window.innerWidth - x - 8)) + 'px';
+      var r = me.getBoundingClientRect(), th = tip.offsetHeight || 28;
+      var ty = r.bottom + 6; if (ty + th > window.innerHeight - 4) ty = Math.max(4, r.top - th - 6);
+      tip.style.left = Math.max(4, Math.min(window.innerWidth - tip.offsetWidth - 4, r.left)) + 'px'; tip.style.top = ty + 'px';
     };
-    textEl.addEventListener('input', fit);
-    textEl.addEventListener('keydown', function (e) {
+    me.addEventListener('input', fit);
+    me.addEventListener('keydown', function (e) {
       e.stopPropagation();
-      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); commitText(); }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); commitText(); }   // plain Enter = new line (default)
       else if (e.key === 'Escape') { e.preventDefault(); cancelText(); }
     });
-    textEl.addEventListener('blur', function () { setTimeout(commitText, 0); });
-    setTimeout(function () { if (textEl) { textEl.focus(); fit(); } }, 0);
+    me.addEventListener('blur', function () { setTimeout(function () { if (textEl === me) commitText(); }, 0); });
+    setTimeout(function () { if (textEl === me) { me.focus(); try { me.setSelectionRange(me.value.length, me.value.length); } catch (_) { } fit(); } }, 0);
   }
   function commitText() {
     if (!textEl) return;
     var el = textEl; textEl = null;
-    var v = el.value.replace(/\s+$/, '');
-    var pos = el._pos;
-    if (el.parentNode) el.parentNode.removeChild(el);
+    var v = el.value.replace(/\s+$/, ''), pos = el._pos, ex = el._ex;
+    closeTextUi(el);
+    if (ex) {                                            // editing an existing text
+      ex._editing = false;
+      if (!v) {
+        var ix = items.indexOf(ex);
+        if (ix > -1) { items.splice(ix, 1); pushOp({ k: 'del', list: [{ item: ex, idx: ix }] }); toast('Text deleted  (Ctrl+Z to bring back)', true); }
+      } else if (v !== ex.text) {
+        var before = ex.text; ex.text = v; pushOp({ k: 'edit', item: ex, before: before, after: v });
+      }
+      rebuild(); render(); return;
+    }
     if (!v) return;
     var it = { t: 'text', text: v, x: pos.x, y: pos.y, fs: pos.fs, color: pos.color, size: size, anc: el._anc, o0: el._o0 };
     items.push(it); pushOp({ k: 'add', item: it }); drawItem(bctx, it); render();
   }
-  function cancelText() { if (!textEl) return; var el = textEl; textEl = null; if (el.parentNode) el.parentNode.removeChild(el); }
+  function cancelText() {
+    if (!textEl) return;
+    var el = textEl; textEl = null; closeTextUi(el);
+    if (el._ex) { el._ex._editing = false; rebuild(); render(); }
+  }
 
   /* ═══════════════════════════════════════════════════════════════════
      SHAPES LIBRARY  +  SELECT / MOVE / RESIZE / ROTATE
@@ -24222,6 +24315,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   var selbar = document.createElement('div');
   selbar.id = 'sp-selbar';
   selbar.innerHTML = '<span class="sp-sel-n" id="sp-sel-n"></span>' +
+    '<button type="button" data-sel="edit" title="Edit text — or double-click it">✎</button>' +
     '<button type="button" data-sel="rl" title="Rotate left 15°">⟲</button>' +
     '<button type="button" data-sel="rr" title="Rotate right 15°">⟳</button>' +
     '<button type="button" data-sel="sm" title="Smaller">−</button>' +
@@ -24230,12 +24324,13 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     '<button type="button" data-sel="del" title="Delete — Del">🗑️</button>' +
     '<button type="button" data-sel="x" title="Deselect — Esc">✕</button>';
   document.body.appendChild(selbar);
-  var selNum = selbar.querySelector('#sp-sel-n');
+  var selNum = selbar.querySelector('#sp-sel-n'), selEdit = selbar.querySelector('[data-sel="edit"]');
   var SEL_NAME = { pen: 'writing', highlight: 'highlight', line: 'line', arrow: 'arrow', rect: 'rectangle', ellipse: 'circle', text: 'text', shape: 'figure' };
   selbar.addEventListener('mousedown', function (e) { e.preventDefault(); });
   selbar.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var a = b.dataset.sel;
-    if (a === 'rl') rotateSel(-15); else if (a === 'rr') rotateSel(15);
+    if (a === 'edit') { if (sel.length === 1 && sel[0].t === 'text') editText(sel[0]); }
+    else if (a === 'rl') rotateSel(-15); else if (a === 'rr') rotateSel(15);
     else if (a === 'sm') scaleSel(0.9); else if (a === 'bg') scaleSel(1.1);
     else if (a === 'dup') dupSel(); else if (a === 'del') deleteSel(); else if (a === 'x') clearSel();
   });
@@ -24243,6 +24338,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     var g = (drawMode && !barHidden && sel.length && !(selDrag && selDrag.moved) && !marquee) ? selGeom() : null;
     if (!g) { selbar.classList.remove('sp-show'); return; }
     selNum.textContent = sel.length > 1 ? sel.length + ' items' : (SEL_NAME[sel[0].t] || '');
+    selEdit.style.display = (sel.length === 1 && sel[0].t === 'text') ? '' : 'none';
     selbar.classList.add('sp-show');
     var w = selbar.offsetWidth || 280, h = selbar.offsetHeight || 40;
     var x = Math.max(8, Math.min(W - w - 8, (g.x0 + g.x1) / 2 - w / 2)), y = g.y1 + 14;
