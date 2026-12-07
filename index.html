@@ -14074,7 +14074,42 @@ async function bmLoadRoundQuestions() {
   }
 }
 
+/* ── Join / leave sound: a soft chime when another player enters, a lower one when they exit ── */
+let _bmSfxCtx = null;
+function bmChime(kind) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!_bmSfxCtx) _bmSfxCtx = new AC();
+    const ctx = _bmSfxCtx;
+    if (ctx.state === 'suspended') ctx.resume();
+    const notes = kind === 'join' ? [660, 880] : [660, 440];     // join = rising, leave = falling
+    const t0 = ctx.currentTime + 0.01;
+    notes.forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      const t = t0 + i * 0.13;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.25);
+    });
+  } catch (_) {}
+}
+function bmSoundDiff(players) {
+  const ids = Object.keys(players || {});
+  const prev = B._prevIds;
+  B._prevIds = ids;
+  if (!prev || B._leaving) return;                                // first snapshot = people already here, stay quiet
+  const joined = ids.some(id => id !== B.myId && prev.indexOf(id) < 0);
+  const left   = prev.some(id => id !== B.myId && ids.indexOf(id) < 0);
+  if (joined) bmChime('join');
+  else if (left) bmChime('leave');
+}
+
 function listenRoom() {
+  B._prevIds = null;
   // Start chat for this room (auto-connect, no extra code needed)
   startChatForRoom(B.roomCode);
   B._leaving = false;
@@ -14086,6 +14121,7 @@ function listenRoom() {
   // Players list — fires for ALL player updates
   dbListen(`${base}/players`, (data) => {
     B.players = data || {};
+    bmSoundDiff(B.players);
     if (B.players[B.myId]) B._myJoinData = Object.assign({}, B.players[B.myId]);          // remember my latest state
     else if (B.roomCode && !B._leaving && B._myJoinData) bmRejoin();                       // I was dropped while still here → come back
     bmSyncHost();   // keep exactly one host: auto-promote if the room has none
@@ -31537,6 +31573,19 @@ html.lite-mode #auToast{background:#fff;color:#000;border:1px solid #000}
 #hudDock .au-dbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;height:24px;min-height:0!important;margin:0!important;padding:0 8px!important;font-size:12px!important;font-weight:800!important;line-height:1;white-space:nowrap;border:0!important;border-radius:8px!important;box-shadow:none!important;transform:none!important;background:transparent!important;color:#60a5fa!important;cursor:pointer;user-select:none}
 #hudDock .au-dbtn:hover{background:rgba(59,130,246,.22)!important}
 #hudDock .au-dbtn.on{background:rgba(250,204,21,.28)!important;color:#fde047!important}
+#hudDock .au-cnt{display:none;font-size:11px;font-weight:900;margin-left:2px}
+#hudDock #auDoneBtn.done .au-cnt{display:inline}
+@media (max-width:576px){#hudDock #auDoneBtn.done .au-cnt{margin-left:0}}
+.au-revb{flex:none;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;color:#22c55e;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4)}
+html.lite-mode .au-revb{background:#fff!important;color:#000!important;border:1px solid #000!important}
+.au-revmenu{position:fixed;z-index:100003;min-width:210px;padding:8px;border-radius:14px;background:#fff;color:#0e1526;border:1px solid #e3e8f4;box-shadow:0 18px 50px -12px rgba(16,24,60,.45);font:600 .86rem/1.3 system-ui,sans-serif}
+.au-revmenu .rm-h{padding:6px 10px 8px;font-size:.8rem;color:#586177}
+.au-revmenu .rm-h b{color:#16a34a}
+.au-revmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px;margin:0;border:0;border-radius:9px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.au-revmenu button:hover{background:#f1f5fb}
+.au-revmenu button span{font-size:.75rem;color:#16a34a;font-weight:700}
+.au-revmenu .rm-off{color:#dc2626;border-top:1px solid #eef1f7;border-radius:0 0 9px 9px;margin-top:4px}
+
 #hudDock #auDoneBtn.done{background:rgba(34,197,94,.28)!important;color:#4ade80!important}
 html.lite-mode #hudDock .au-dbtn{color:#000!important;-webkit-text-fill-color:#000!important}
 html.lite-mode #hudDock .au-dbtn.on{background:#fde047!important}
@@ -31670,12 +31719,12 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   }
 
   /* ───────────────────────── account state ───────────────────────── */
-  var AU = { uid: null, name: '', email: '', phone: '', done: {}, hl: {}, ready: false, resume: null, hlOn: false, hv: 0, warned: false, after: null };
+  var AU = { uid: null, name: '', email: '', phone: '', done: {}, rev: {}, hl: {}, ready: false, resume: null, hlOn: false, hv: 0, warned: false, after: null };
   window.getLoggedInName = function () {
     try { return ((AU && AU.name) || (fb && fb.auth && fb.auth.currentUser && fb.auth.currentUser.displayName) || '').trim(); } catch (e) { return ''; }
   };
   var LS = 'mp_acct_v1_';
-  function cacheSave() { try { localStorage.setItem(LS + AU.uid, JSON.stringify({ done: AU.done, hl: AU.hl, name: AU.name, resume: AU.resume, resDirty: !!AU.resDirty })); } catch (e) {} }
+  function cacheSave() { try { localStorage.setItem(LS + AU.uid, JSON.stringify({ done: AU.done, rev: AU.rev, hl: AU.hl, name: AU.name, resume: AU.resume, resDirty: !!AU.resDirty })); } catch (e) {} }
   function cacheLoad(uid) { try { return JSON.parse(localStorage.getItem(LS + uid) || 'null'); } catch (e) { return null; } }
   function uref(path) { return fb.db.ref('users/' + AU.uid + (path ? '/' + path : '')); }
   function syncFail(e) {
@@ -31715,18 +31764,71 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   }
   function testKey(t) { return keyOf(t.fileKey, t.subjectTitle, t.topicName, t.subtopicName); }
 
+  /* Revision count: a chapter that was already ticked before this feature existed has no 'rev' entry → counts as 1 time. */
+  function revCount(key) { return AU.rev[key] || (AU.done[key] ? 1 : 0); }
+  function timesTxt(n) { return n === 1 ? '1 time' : n + ' times'; }
   function setDone(key, on) {
-    if (on) { AU.done[key] = Date.now(); rset('done/' + key, AU.done[key]); }
-    else { delete AU.done[key]; rset('done/' + key, null); }
+    if (on) {
+      AU.done[key] = Date.now(); rset('done/' + key, AU.done[key]);
+      AU.rev[key] = 1; rset('rev/' + key, 1);
+    } else {
+      delete AU.done[key]; rset('done/' + key, null);
+      delete AU.rev[key]; rset('rev/' + key, null);
+    }
     cacheSave();
     refreshProgress();
   }
-  function toggleDone(key) {
+  function setRev(key, n) {
+    if (n < 1) { setDone(key, false); return; }
+    if (!AU.done[key]) { AU.done[key] = Date.now(); rset('done/' + key, AU.done[key]); }
+    AU.rev[key] = n; rset('rev/' + key, n);
+    cacheSave();
+    refreshProgress();
+  }
+  function toggleDone(key, anchor) {
     if (!AU.uid) { openAuth('login', 'Log in to tick off chapters and track your syllabus.'); return; }
     if (!AU.ready) { toast('Loading your account…'); return; }
-    var on = !AU.done[key];
-    setDone(key, on);
-    toast(on ? '✅ Marked as done' : '↩️ Marked as not done', 1400);
+    if (AU.done[key]) { openRevMenu(key, anchor); return; }      // already done → revise again / undo / not done
+    setDone(key, true);
+    toast('✅ Marked as done · revised 1 time', 1600);
+  }
+
+  /* small popup shown when a chapter that is already done is tapped */
+  var revMenu = null;
+  function closeRevMenu() {
+    if (revMenu) { revMenu.remove(); revMenu = null; }
+    document.removeEventListener('pointerdown', revOutside, true);
+    document.removeEventListener('keydown', revKey, true);
+  }
+  function revOutside(e) { if (revMenu && !revMenu.contains(e.target)) closeRevMenu(); }
+  function revKey(e) { if (e.key === 'Escape') closeRevMenu(); }
+  function openRevMenu(key, anchor) {
+    closeRevMenu();
+    var n = revCount(key);
+    var m = document.createElement('div'); m.className = 'au-revmenu'; revMenu = m;
+    m.innerHTML = '<div class="rm-h">✅ Revised <b>' + timesTxt(n) + '</b></div>' +
+      '<button type="button" data-a="plus">🔁 Revised again <span>→ ' + timesTxt(n + 1) + '</span></button>' +
+      (n > 1 ? '<button type="button" data-a="minus">➖ Undo one <span>→ ' + timesTxt(n - 1) + '</span></button>' : '') +
+      '<button type="button" data-a="off" class="rm-off">↩️ Mark as not done</button>';
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      e.stopPropagation();
+      var a = b.getAttribute('data-a');
+      if (a === 'plus')  { setRev(key, n + 1); toast('🔁 Revised ' + timesTxt(n + 1), 1500); }
+      if (a === 'minus') { setRev(key, n - 1); toast('Revised ' + timesTxt(n - 1), 1500); }
+      if (a === 'off')   { setDone(key, false); toast('↩️ Marked as not done', 1400); }
+      closeRevMenu();
+    });
+    document.body.appendChild(m);
+    var r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : { left: innerWidth / 2 - 100, bottom: innerHeight / 2, top: innerHeight / 2, right: innerWidth / 2 };
+    var mw = m.offsetWidth, mh = m.offsetHeight;
+    var left = Math.max(8, Math.min(innerWidth - mw - 8, r.left));
+    var top = r.bottom + 6; if (top + mh > innerHeight - 8) top = Math.max(8, r.top - mh - 6);
+    m.style.left = left + 'px'; m.style.top = top + 'px';
+    setTimeout(function () {
+      document.addEventListener('pointerdown', revOutside, true);
+      document.addEventListener('keydown', revKey, true);
+    }, 0);
   }
 
   /* ───────────────────────── UI: ticks, progress, chips ───────────────────────── */
@@ -31760,6 +31862,14 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       var on = any && !!AU.done[b.getAttribute('data-k')];
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       var row = b.closest('.subtopic-row'); if (row) row.classList.toggle('au-done', on);
+      if (row) {                                                    // "×2" revision badge beside the tick
+        var rb = row.querySelector('.au-revb'), c = on ? revCount(b.getAttribute('data-k')) : 0;
+        if (!c) { if (rb) rb.remove(); }
+        else {
+          if (!rb) { rb = document.createElement('span'); rb.className = 'au-revb'; b.insertAdjacentElement('afterend', rb); }
+          rb.textContent = '🔁 ×' + c; rb.title = 'Revised ' + timesTxt(c);
+        }
+      }
     });
     var subj = curSubject(), area = $('#topicsArea');
     if (subj && area) {
@@ -31823,12 +31933,13 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       return d;
     }
     var done = mk('auDoneBtn', '✓', 'Mark done', 'Mark this chapter as done / not done');
+    var cnt = document.createElement('span'); cnt.className = 'au-cnt'; done.appendChild(cnt);
     var sep = document.createElement('span'); sep.className = 'hud-sep'; sep.setAttribute('aria-hidden', 'true');
     dock.insertBefore(done, anchor); dock.insertBefore(sep, anchor);
     function act(fn) { return function (e) { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); e.stopPropagation(); fn(); }; }
     [['click', 'keydown']].forEach(function (evs) {
       evs.forEach(function (ev) {
-        done.addEventListener(ev, act(function () { var t = curTest(); if (t && !t.custom) toggleDone(testKey(t)); }));
+        done.addEventListener(ev, act(function () { var t = curTest(); if (t && !t.custom) toggleDone(testKey(t), done); }));
       });
     });
     updateDock();
@@ -31840,8 +31951,10 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     if (show) {
       var on = !!AU.uid && !!AU.done[testKey(t)];
       d.classList.toggle('done', on);
-      $('.au-tx', d).textContent = on ? 'Done' : 'Mark done';
-      d.title = on ? 'Done — tap to undo' : 'Mark this chapter as done';
+      var c = on ? revCount(testKey(t)) : 0;
+      $('.au-tx', d).textContent = on ? 'Revised' : 'Mark done';
+      var cn = $('.au-cnt', d); if (cn) cn.textContent = c ? '×' + c : '';
+      d.title = on ? 'Revised ' + timesTxt(c) + ' — tap to revise again or undo' : 'Mark this chapter as done';
     }
     var h = $('#auHlBtn'); if (h) h.classList.toggle('on', AU.hlOn);
   }
@@ -32217,7 +32330,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     var b = e.target.closest && e.target.closest('.au-tick');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    toggleDone(b.getAttribute('data-k'));
+    toggleDone(b.getAttribute('data-k'), b);
   }, true);
 
   /* ───────────────────────── HIGHLIGHTS: text-quote anchoring ───────────────────────── */
@@ -32605,7 +32718,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       try { if (AU.uid) sessionStorage.removeItem('mp_resume_shown_' + AU.uid); } catch (e) {}
       stopResumeLive(); AU.resDirty = false; resShownFor = null;
       closeResumeBox(true);
-      AU.uid = null; AU.name = ''; AU.email = ''; AU.phone = ''; AU.done = {}; AU.hl = {}; AU.ready = false; AU.resume = null;
+      AU.uid = null; AU.name = ''; AU.email = ''; AU.phone = ''; AU.done = {}; AU.rev = {}; AU.hl = {}; AU.ready = false; AU.resume = null;
       if (!g) AU.after = null;
       AU.hv++;
       setHlMode(false); clearMarks(); renderAll();
@@ -32624,15 +32737,15 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     if (!AU.uid) { try { clearGuestWork(); } catch (e) { console.warn('[accounts] guest cleanup failed', e); } }
     AU.uid = user.uid; AU.email = user.email || ''; AU.phone = ''; AU.name = user.displayName || AU.name || '';
     var c = cacheLoad(user.uid);
-    AU.done = (c && c.done) || {}; AU.hl = (c && c.hl) || {}; if (c && c.name && !AU.name) AU.name = c.name;
+    AU.done = (c && c.done) || {}; AU.rev = (c && c.rev) || {}; AU.hl = (c && c.hl) || {}; if (c && c.name && !AU.name) AU.name = c.name;
     AU.resume = (c && c.resume) || null; AU.resDirty = !!(c && c.resDirty && c.resume);
     AU.ready = false; AU.hv++;
     renderAll();
     var uid = user.uid;
-    Promise.all(['done', 'hl', 'profile', 'resume'].map(function (k) { return uref(k).once('value'); })).then(function (snaps) {
+    Promise.all(['done', 'hl', 'profile', 'resume', 'rev'].map(function (k) { return uref(k).once('value'); })).then(function (snaps) {
       if (uid !== AU.uid) return;
       var v = { done: snaps[0].val(), hl: snaps[1].val(), profile: snaps[2].val(), resume: snaps[3].val() };
-      AU.done = v.done || {}; AU.hl = v.hl || {};
+      AU.done = v.done || {}; AU.hl = v.hl || {}; AU.rev = snaps[4].val() || {};
       /* MULTI-DEVICE: the cloud copy is the truth. Local progress only wins if it was never uploaded AND is newer
          (so a stale cache on this device can't hide, or resurrect, progress made on another device). */
       var rem = (v.resume && v.resume.fileKey) ? v.resume : null;
