@@ -16927,6 +16927,7 @@ function camBuildFloat() {
       <select class="cam-q-sel" title="Video quality you send (lower = smoother)" onchange="camSetQuality(this.value)"><option value="auto">Auto</option><option value="240">240p</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p HD</option></select>
       <button type="button" class="cf-ib" id="cfGrid" title="Show everyone in equal boxes"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
       <button type="button" class="cf-ib" id="cfFit" title="Fill the box / show whole picture"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+      <button type="button" class="cf-ib" id="cfPip" title="Pop out — keep Comms &amp; cameras visible over other tabs and apps" onclick="bmPipToggle()"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><rect x="11" y="10" width="8" height="6" rx="1" fill="currentColor"/></svg></button>
     </div>
     <button type="button" id="cfClose" title="Close (back to the chat panel)" aria-label="Close"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div id="cfMini"><div id="cfMiniSlot"></div>
@@ -17673,6 +17674,7 @@ function buildChatUI() {
         <span class="bm-ch-live-dot"></span>
         <span id="bmChatRoom">—</span>
       </div>
+      <div class="bm-ch-btn" id="bmChatPipBtn" title="Pop out — keep Comms &amp; cameras visible over other tabs and apps" onclick="bmPipToggle()">⧉</div>
       <div class="bm-ch-btn" id="bmChatMinBtn" title="Minimise">−</div>
       <div class="bm-ch-btn" id="bmChatCloseBtn" title="Close">✕</div>
     </div>
@@ -34311,6 +34313,332 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   window.addEventListener('pageshow',function(){ setTimeout(clean,200); });
 })();
 </script>
+<style id="bmPipBtnCss">
+#bmCamFloat #cfPip svg{pointer-events:none}
+#bmChatPipBtn{font-size:13px;line-height:1}
+</style>
+<script id="bmPipScript">
+/* ═══════════════════════════════════════════════════════════════════════════
+   POP-OUT DOCK — keeps Battle Comms + the floating camera box visible over
+   other browser tabs and other apps (Document Picture-in-Picture, Chrome/Edge 116+).
+   The real elements are MOVED into a small always-on-top window, so chat, voice,
+   screen-share and camera keep working exactly as before. Closing the window
+   (or pressing ⧉ again) puts everything back on the page.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  var DPIP = window.documentPictureInPicture || null;
+  var pip = null, st = null;
+  var LS_USED = 'bm_pip_used', LS_AUTO = 'bm_pip_auto';
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function toast(m) { try { if (typeof bmToast === 'function') bmToast(m); } catch (e) {} }
+  function isOpen() { return !!(pip && st && !pip.closed); }
+  function inRoom() { try { return typeof B !== 'undefined' && !!B.roomCode; } catch (e) { return false; } }
+
+  /* ── lookups: elements that live in the pop-out window are still found by the page's own code ── */
+  var _gid = document.getElementById.bind(document);
+  var _qs  = document.querySelector.bind(document);
+  var _qsa = document.querySelectorAll.bind(document);
+  document.getElementById = function (id) {
+    var r = _gid(id); if (r || !isOpen()) return r;
+    try { return pip.document.getElementById(id); } catch (e) { return null; }
+  };
+  document.querySelector = function (s) {
+    var r = _qs(s); if (r || !isOpen()) return r;
+    try { return pip.document.querySelector(s); } catch (e) { return null; }
+  };
+  document.querySelectorAll = function (s) {
+    var a = _qsa(s); if (!isOpen()) return a;
+    try {
+      var b = pip.document.querySelectorAll(s); if (!b.length) return a;
+      return Array.prototype.slice.call(a).concat(Array.prototype.slice.call(b));
+    } catch (e) { return a; }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ── animation frames: when this tab is hidden, run the voice meters on the pop-out window's clock ── */
+  var _raf = window.requestAnimationFrame.bind(window), _caf = window.cancelAnimationFrame.bind(window);
+  var rmap = {}, rid = 1e9;
+  window.requestAnimationFrame = function (cb) {
+    if (isOpen() && document.hidden && pip.requestAnimationFrame) {
+      var id = ++rid, ent = { w: 'pip', cb: cb, h: 0 };
+      ent.h = pip.requestAnimationFrame(function (t) { delete rmap[id]; cb(t); });
+      rmap[id] = ent; return id;
+    }
+    return _raf(cb);
+  };
+  window.cancelAnimationFrame = function (id) {
+    var e = rmap[id];
+    if (e) { try { (e.w === 'pip' ? pip.cancelAnimationFrame : _caf)(e.h); } catch (x) {} delete rmap[id]; }
+    else _caf(id);
+  };
+  function kickLoops() {
+    try { if (typeof VC !== 'undefined' && VC.active && typeof vcStartLoop === 'function') { if (VC.rafId) cancelAnimationFrame(VC.rafId); vcStartLoop(); } } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (isOpen()) kickLoops(); });
+
+  /* ── inline on…="" handlers would be compiled inside the pop-out window (where the page's functions
+        don't exist) → turn them into normal listeners that run in this page ── */
+  function bindAttr(el, type, code) {
+    var fn; try { fn = new Function('event', code); } catch (e) { return; }
+    el.addEventListener(type, function (ev) { var r = fn.call(this, ev); if (r === false) ev.preventDefault(); });
+  }
+  function rehome(root) {
+    if (!root || root.nodeType !== 1) return;
+    var list = [root].concat(Array.prototype.slice.call(root.querySelectorAll('*')));
+    list.forEach(function (el) {
+      for (var i = el.attributes.length - 1; i >= 0; i--) {
+        var a = el.attributes[i];
+        if (a.name.length > 2 && a.name.slice(0, 2) === 'on') { var t = a.name.slice(2), c = a.value; el.removeAttribute(a.name); bindAttr(el, t, c); }
+      }
+    });
+  }
+
+  /* ── make the pop-out window look exactly like the page ── */
+  var PIP_CSS =
+    'html,body#bmPipBody{margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-height:0!important;max-width:none!important;overflow:hidden!important;transform:none!important;filter:none!important;zoom:1!important}' +
+    'body#bmPipBody{display:flex!important;flex-direction:column!important;position:static!important;background-image:none!important;background-color:var(--gp-box1,#0b1020)!important;color:var(--gp-text,#f1f5f9)!important}' +
+    'html::before,html::after,body#bmPipBody::before,body#bmPipBody::after{display:none!important;content:none!important}' +
+    'body#bmPipBody>#bmCamFloat#bmCamFloat#bmCamFloat,body#bmPipBody>#bmChatPanel#bmChatPanel#bmChatPanel{position:relative!important;inset:auto!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;width:100%!important;min-width:0!important;max-width:none!important;max-height:none!important;height:auto!important;transform:none!important;opacity:1!important;margin:0!important;border-radius:0!important;box-shadow:none!important;flex-shrink:1!important;flex-basis:0!important;min-height:0!important;pointer-events:auto!important;transition:none!important}' +
+    'body#bmPipBody>#bmCamFloat#bmCamFloat#bmCamFloat{flex-grow:5!important;min-height:140px!important}' +
+    'body#bmPipBody>#bmChatPanel#bmChatPanel#bmChatPanel{flex-grow:4!important;border-top:1px solid rgba(255,255,255,.18)!important}' +
+    'body#bmPipBody #bmChatMinBtn,body#bmPipBody #bmCamFloat .cf-rz{display:none!important}' +
+    'body#bmPipBody #bmChatBody,body#bmPipBody #bmVoiceBody,body#bmPipBody #bmScreenBody,body#bmPipBody #bmCamBody{max-height:none!important}' +
+    'body#bmPipBody #bmCamFloat #cfStage{cursor:default!important}';
+
+  function mirror(from, to, skipId) {
+    Array.prototype.slice.call(to.attributes).forEach(function (a) { if (!from.hasAttribute(a.name)) to.removeAttribute(a.name); });
+    Array.prototype.slice.call(from.attributes).forEach(function (a) {
+      if (skipId && a.name === 'id') return;
+      try { if (to.getAttribute(a.name) !== a.value) to.setAttribute(a.name, a.value); } catch (e) {}
+    });
+  }
+  function syncAttrs() {
+    if (!isOpen()) return;
+    var d = pip.document;
+    mirror(document.documentElement, d.documentElement, false);
+    mirror(document.body, d.body, true);
+    d.body.id = 'bmPipBody';
+  }
+  function syncStyles() {
+    if (!isOpen()) return;
+    var d = pip.document, anchor = d.getElementById('bmPipCss');
+    Array.prototype.slice.call(d.head.querySelectorAll('[data-bm-clone]')).forEach(function (n) { n.remove(); });
+    Array.prototype.slice.call(_qsa('style, link[rel~="stylesheet"]')).forEach(function (n) {
+      var c;
+      if (n.tagName === 'LINK') {
+        c = d.createElement('link'); c.rel = 'stylesheet'; c.href = n.href;
+        c.media = (n.media === 'print' && n.hasAttribute('onload')) ? 'all' : (n.media || 'all');
+      } else {
+        var txt = '';
+        try { if (n.sheet && n.sheet.cssRules) txt = Array.prototype.map.call(n.sheet.cssRules, function (r) { return r.cssText; }).join('\n'); } catch (e) {}
+        if (!txt) txt = n.textContent;
+        c = d.createElement('style'); c.textContent = txt; if (n.media) c.media = n.media;
+      }
+      c.setAttribute('data-bm-clone', '1');
+      d.head.insertBefore(c, anchor);
+    });
+  }
+
+  /* ── the camera box scales its buttons with its size; its own ResizeObserver can't see into the other window ── */
+  function fitCam() {
+    var fl = $('bmCamFloat'); if (!fl || !isOpen()) return;
+    var w = fl.offsetWidth, h = fl.offsetHeight; if (!w || !h) return;
+    var sc = Math.max(0.5, Math.min(1, Math.min(w / 300, h / 260)));
+    fl._s = sc; fl.style.setProperty('--cfs', sc.toFixed(3));
+    fl.classList.toggle('cf-narrow', w < 150); fl.classList.toggle('cf-tiny', sc < 0.62);
+    try { if (typeof camTitle === 'function') camTitle(); if (typeof camClampMini === 'function') camClampMini(); } catch (e) {}
+  }
+
+  function mediaState(el) {
+    return Array.prototype.slice.call(el.querySelectorAll('video,audio')).map(function (m) { return { m: m, src: m.srcObject, playing: !m.paused || m.autoplay }; });
+  }
+  function reviveMedia(list) {
+    list.forEach(function (x) {
+      try { if (!x.m.srcObject && x.src) x.m.srcObject = x.src; if (x.playing) { var p = x.m.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    });
+  }
+
+  function setButtons() {
+    var open = isOpen();
+    var b = _gid('bmChatPipBtn') || (pip && !pip.closed && pip.document.getElementById('bmChatPipBtn'));
+    var c = _gid('cfPip') || (pip && !pip.closed && pip.document.getElementById('cfPip'));
+    var t = open ? 'Put back on the page' : 'Pop out — keep Comms & cameras visible over other tabs and apps';
+    if (b) { b.title = t; b.textContent = open ? '⤶' : '⧉'; }
+    if (c) c.title = t;
+  }
+
+  /* ── OPEN ── */
+  async function openPip() {
+    if (isOpen()) return;
+    if (!inRoom()) { toast('Join a battle room first, then pop out Comms'); return; }
+    if (!DPIP) { return fallbackVideoPip(); }
+    var w;
+    try { w = await DPIP.requestWindow({ width: 400, height: 660 }); }
+    catch (e) { toast('Could not open the pop-out window (' + ((e && e.name) || 'blocked') + ')'); return; }
+    var panel = $('bmChatPanel'), fl = $('bmCamFloat');
+    if (!panel && !fl) { try { w.close(); } catch (e) {} return; }
+
+    pip = w;
+    st = { panelStyle: panel ? panel.getAttribute('style') : null, flStyle: fl ? fl.getAttribute('style') : null,
+           wasOpen: !!(panel && panel.classList.contains('bm-chat-open')), wasMini: !!(typeof CHAT !== 'undefined' && CHAT.minimized),
+           prevFloating: (typeof CAM !== 'undefined') ? CAM.floating : false, forcedFloat: false, media: [], obs: [], timer: 0, done: false };
+    var d = w.document;
+    d.title = '⚔️ Battle Comms';
+    var meta = d.createElement('meta'); meta.name = 'viewport'; meta.content = 'width=device-width,initial-scale=1'; d.head.appendChild(meta);
+    var ov = d.createElement('style'); ov.id = 'bmPipCss'; ov.textContent = PIP_CSS; d.head.appendChild(ov);
+    syncAttrs(); syncStyles();
+
+    /* make sure both things are in a showable state */
+    try {
+      if (panel && !panel.classList.contains('bm-chat-open') && typeof openChat === 'function') openChat();
+      if (typeof CHAT !== 'undefined' && CHAT.minimized && typeof toggleChatMinimize === 'function') toggleChatMinimize();
+      if (panel) panel.classList.remove('bm-chat-center', 'bm-chat-mini');
+      var bd = _gid('bmChatBackdrop'); if (bd) bd.classList.remove('show');
+      if (typeof CAM !== 'undefined' && CAM.active && !CAM.floating) { CAM.floating = true; st.forcedFloat = true; }
+    } catch (e) {}
+
+    /* move the real elements (listeners, streams and state travel with them) */
+    [fl, panel].forEach(function (el) { if (el) { st.media = st.media.concat(mediaState(el)); rehome(el); } });
+    if (fl) d.body.appendChild(fl);
+    if (panel) d.body.appendChild(panel);
+    reviveMedia(st.media);
+
+    /* new nodes created later (chat messages, voice cards, chips…) get the same inline-handler fix */
+    var mo = new MutationObserver(function (ms) {
+      ms.forEach(function (m) {
+        if (m.type === 'childList') Array.prototype.forEach.call(m.addedNodes, rehome);
+        else if (m.type === 'attributes') rehome(m.target);
+      });
+    });
+    mo.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['onclick', 'onchange', 'oninput', 'onkeydown', 'onkeyup', 'onsubmit', 'onmousedown', 'onmouseup', 'onpointerdown', 'ontouchstart', 'onfocus', 'onblur', 'ondblclick', 'oncontextmenu'] });
+    st.obs.push(mo);
+
+    /* keep theme / appearance in sync while the window is open */
+    var ma = new MutationObserver(syncAttrs);
+    ma.observe(document.documentElement, { attributes: true }); ma.observe(document.body, { attributes: true });
+    st.obs.push(ma);
+    var tmr = 0;
+    var ms2 = new MutationObserver(function (ms) {
+      var hit = ms.some(function (m) {
+        if (m.type === 'characterData') return !!(m.target.parentNode && m.target.parentNode.tagName === 'STYLE');
+        return Array.prototype.some.call(m.addedNodes, function (n) { return n.tagName === 'STYLE' || n.tagName === 'LINK'; }) ||
+               Array.prototype.some.call(m.removedNodes, function (n) { return n.tagName === 'STYLE' || n.tagName === 'LINK'; });
+      });
+      if (hit) { clearTimeout(tmr); tmr = setTimeout(syncStyles, 300); }
+    });
+    ms2.observe(document.head, { childList: true, subtree: true, characterData: true });
+    ms2.observe(document.body, { childList: true });
+    st.obs.push(ms2);
+
+    if (fl && w.ResizeObserver) { var ro = new w.ResizeObserver(fitCam); ro.observe(fl); st.obs.push(ro); }
+    w.addEventListener('resize', fitCam);
+    w.addEventListener('pagehide', restore);
+
+    st.timer = setInterval(function () {
+      if (!isOpen()) return;
+      if (!inRoom()) { closePip(); return; }
+      var p = $('bmChatPanel'), f = $('bmCamFloat');
+      var chatOn = p && p.classList.contains('bm-chat-open'), camOn = f && f.classList.contains('show');
+      if (!chatOn && !camOn) closePip();      // everything was closed inside the pop-out → nothing left to show
+    }, 700);
+
+    lsSet(LS_USED, '1');
+    try { if (typeof camRender === 'function') camRender(); } catch (e) {}
+    fitCam(); setButtons(); kickLoops();
+    setTimeout(function () { reviveMedia(st && st.media || []); fitCam(); }, 250);
+  }
+
+  /* ── PUT EVERYTHING BACK ── */
+  function restore() {
+    if (!st || st.done) return;
+    st.done = true;
+    var s = st, w = pip;
+    var panel = null, fl = null;
+    try { panel = w.document.getElementById('bmChatPanel'); fl = w.document.getElementById('bmCamFloat'); } catch (e) {}
+    s.obs.forEach(function (o) { try { o.disconnect(); } catch (e) {} });
+    clearInterval(s.timer);
+    try { w.removeEventListener('resize', fitCam); } catch (e) {}
+    s.media = []; [panel, fl].forEach(function (el) { if (el) s.media = s.media.concat(mediaState(el)); });
+
+    if (panel) document.body.appendChild(panel);
+    if (fl) document.body.appendChild(fl);
+    pip = null; st = null;                       // from here on lookups use the page again
+
+    if (panel) { if (s.panelStyle === null) panel.removeAttribute('style'); else panel.setAttribute('style', s.panelStyle); }
+    if (fl)    { if (s.flStyle === null) fl.removeAttribute('style'); else fl.setAttribute('style', s.flStyle); }
+    reviveMedia(s.media);
+
+    /* frames that were queued on the pop-out window go back to this page */
+    Object.keys(rmap).forEach(function (k) {
+      var e = rmap[k]; if (e.w !== 'pip') return;
+      try { w.cancelAnimationFrame(e.h); } catch (x) {}
+      e.w = 'main'; e.h = _raf(function (t) { delete rmap[k]; e.cb(t); });
+    });
+
+    try {
+      if (typeof CAM !== 'undefined' && s.forcedFloat && CAM.floating) CAM.floating = s.prevFloating;
+      var finished = _gid('bmFinished'); finished = finished && finished.classList.contains('bm-fin-active');
+      if (panel) {
+        if (finished) panel.classList.add('bm-chat-center');
+        if (!s.wasOpen && panel.classList.contains('bm-chat-open') && typeof closeChat === 'function') closeChat();
+      }
+      if (typeof camRender === 'function') camRender();
+      if (typeof camClampFloat === 'function') camClampFloat();
+      if (typeof window.bmChatKeepOnScreen === 'function') window.bmChatKeepOnScreen();
+      var inp = _gid('bmChatInput'); if (inp && inp.blur) inp.blur();
+    } catch (e) {}
+    setButtons(); kickLoops();
+  }
+  function closePip() {
+    var w = pip; restore();
+    try { if (w && !w.closed) w.close(); } catch (e) {}
+  }
+
+  /* ── browsers without Document PiP: at least float the camera as a normal video PiP ── */
+  function fallbackVideoPip() {
+    var vid = null;
+    try {
+      if (typeof CAM !== 'undefined' && CAM.tiles) {
+        CAM.tiles.forEach(function (t, k) { var v = t.querySelector('video'); if (v && v.srcObject && (!vid || (k !== 'me' && vid._me))) { vid = v; vid._me = (k === 'me'); } });
+      }
+    } catch (e) {}
+    if (vid && document.pictureInPictureEnabled && vid.requestPictureInPicture) {
+      vid.requestPictureInPicture().then(function () {
+        toast('Camera is floating outside the tab. (Chat pop-out needs desktop Chrome or Edge.)');
+      }).catch(function () { toast('This browser can\u2019t pop out Comms. Use desktop Chrome or Edge 116+.'); });
+    } else {
+      toast('Pop-out needs desktop Chrome or Edge 116+ (turn the camera on to float just the video elsewhere).');
+    }
+  }
+
+  window.bmPipToggle = function () { if (isOpen()) closePip(); else openPip(); };
+  window.bmPipOpen = openPip; window.bmPipClose = closePip;
+
+  /* right-click the ⧉ button → turn "auto pop-out when I switch tabs" on/off */
+  document.addEventListener('contextmenu', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('#bmChatPipBtn,#cfPip'); if (!b) return;
+    e.preventDefault();
+    var on = lsGet(LS_AUTO) !== '0'; lsSet(LS_AUTO, on ? '0' : '1');
+    toast(on ? 'Auto pop-out when switching tabs: OFF' : 'Auto pop-out when switching tabs: ON');
+  });
+
+  /* Chrome 134+: while a tab is using the camera/mic and you switch away, it asks us to open the window by itself */
+  try {
+    if (navigator.mediaSession && DPIP) {
+      navigator.mediaSession.setActionHandler('enterpictureinpicture', function () {
+        if (lsGet(LS_USED) !== '1' || lsGet(LS_AUTO) === '0' || !inRoom()) return;
+        var live = (typeof CAM !== 'undefined' && CAM.active) || (typeof VC !== 'undefined' && VC.active);
+        if (live) openPip();
+      });
+    }
+  } catch (e) {}
+
+  window.addEventListener('beforeunload', function () { try { if (isOpen()) restore(); if (pip) pip.close(); } catch (e) {} });
+})();
+</script>
+
 </body>
 
 
