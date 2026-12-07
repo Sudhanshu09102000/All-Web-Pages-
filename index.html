@@ -27503,6 +27503,25 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
   }, true);
 
+  /* ── HIT-TEST GUARD: nothing may reach the page behind the card while the finger/mouse is over the card ──
+     (covers pointerdown / pointerup / touchstart too, which the shield above does not) */
+  function evPoint(e) {
+    var t = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]) || e;
+    return (t && typeof t.clientX === 'number') ? { x: t.clientX, y: t.clientY } : null;
+  }
+  ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'dblclick'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      if (inCard(e.target)) return;                                   // the card's own controls keep working
+      var shown = pop.classList.contains('wd-show');
+      if (!shown && (Date.now() - cardTouchAt) > 700) return;
+      var r = pop.getBoundingClientRect(), pt = evPoint(e);
+      if (!pt || !r.width || !r.height) return;
+      if (pt.x < r.left || pt.x > r.right || pt.y < r.top || pt.y > r.bottom) return;
+      e.preventDefault && e.cancelable && e.preventDefault();
+      e.stopPropagation(); e.stopImmediatePropagation();
+    }, true);
+  });
+
   /* anything that moves the page or changes the question closes everything */
   document.addEventListener('scroll', function (e) {
     if (e.target && e.target.nodeType === 1 && pop.contains(e.target)) return;
