@@ -16510,6 +16510,19 @@ function camVideoConstraints(facing) {
 // Many phones hand back a landscape (e.g. 640x480) frame even when held upright. Whatever the camera returns,
 // re-frame it here: upright phone -> centred 3:4 portrait, sideways phone -> 4:3 landscape. This stream is what we
 // show AND send, so everyone sees the same shape.
+// A normal setInterval is slowed to ~1 call/second (then 1/minute) once this tab is in the background — exactly when
+// Comms is popped out. A Worker's timer is not throttled, so the camera keeps its full frame rate.
+function camTicker(fn, ms) {
+  let id = null, w = null, url = null, dead = false;
+  const fallback = () => { if (!dead && id === null) id = setInterval(fn, ms); };
+  try {
+    url = URL.createObjectURL(new Blob(['setInterval(function(){postMessage(1)},' + ms + ')'], { type: 'text/javascript' }));
+    w = new Worker(url);
+    w.onmessage = () => { if (!dead) fn(); };
+    w.onerror = () => { try { w.terminate(); } catch (_) {} w = null; fallback(); };
+  } catch (_) { fallback(); }
+  return () => { dead = true; if (id !== null) clearInterval(id); try { w && w.terminate(); } catch (_) {} try { url && URL.revokeObjectURL(url); } catch (_) {} };
+}
 async function camFrame(raw) {
   const cv = document.createElement('canvas');
   if (!cv.captureStream) return raw;
@@ -16529,8 +16542,8 @@ async function camFrame(raw) {
     cx.drawImage(v, x, y, w, h, 0, 0, w, h);
   };
   draw();
-  const pipe = { raw, v, timer: setInterval(draw, Math.round(1000 / fps)) };
-  pipe.stop = () => { clearInterval(pipe.timer); try { raw.getTracks().forEach(t => t.stop()); } catch (_) {} v.srcObject = null; };
+  const pipe = { raw, v, stopTick: camTicker(draw, Math.round(1000 / fps)) };
+  pipe.stop = () => { pipe.stopTick(); try { raw.getTracks().forEach(t => t.stop()); } catch (_) {} v.srcObject = null; };
   const old = CAM._pipe; CAM._pipe = pipe; if (old) setTimeout(old.stop, 0);
   return cv.captureStream(fps);
 }
@@ -17798,7 +17811,8 @@ function buildChatUI() {
 
   // Wire header click to toggle minimize
   document.getElementById('bmChatHeader').addEventListener('click', (e) => {
-    if (e.target.id === 'bmChatMinBtn' || e.target.id === 'bmChatCloseBtn') return;
+    if (e.target.closest && e.target.closest('.bm-ch-btn')) return;   // ⧉ / − / ✕ handle themselves (⧉ used to also minimise the chat)
+    if (e.currentTarget.ownerDocument !== document) return;            // popped out: the pop-out window is always full size
     toggleChatMinimize();
   });
   document.getElementById('bmChatMinBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleChatMinimize(); });
