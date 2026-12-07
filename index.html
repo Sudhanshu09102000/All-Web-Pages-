@@ -13206,6 +13206,14 @@ function injectStyles() {
     color:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;font-size:15px;
   }
   .bm-label { display:block;color:rgba(148, 163, 184,.65);font-size:12px;margin:10px 0 5px; }
+  .bm-noname { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px;cursor:pointer;user-select:none;font-size:13px;font-weight:700; }
+  .bm-noname input { position:absolute;opacity:0;pointer-events:none; }
+  .bm-switch { position:relative;flex:0 0 auto;width:44px;height:24px;border-radius:999px;background:rgba(148,163,184,.35);transition:background .2s; }
+  .bm-switch::after { content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:transform .2s; }
+  .bm-noname input:checked + .bm-switch { background:#10b981; }
+  .bm-noname input:checked + .bm-switch::after { transform:translateX(20px); }
+  .bm-noname input:focus-visible + .bm-switch { outline:2px solid #3b82f6;outline-offset:2px; }
+  #bmName:disabled { opacity:.5;cursor:not-allowed; }
   .bm-input {
     width:100%;padding:10px 13px;border-radius:11px;box-sizing:border-box;
     background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
@@ -13702,6 +13710,10 @@ function buildUI() {
     <div id="bmSetup">
       <label class="bm-label">Your Name</label>
       <input id="bmName" class="bm-input" placeholder="Enter your name..." maxlength="24"/>
+      <label class="bm-noname" for="bmNoName">
+        <span>Enter without name</span>
+        <input type="checkbox" id="bmNoName"/><span class="bm-switch"></span>
+      </label>
       <div class="bm-row">
         <button class="bm-btn bm-blue"   id="bmCreateBtn">🏠 Create Room</button>
         <button class="bm-btn bm-purple" id="bmJoinShowBtn">🔗 Join Room</button>
@@ -13919,13 +13931,72 @@ function addBattleButtons() {
   }
 }
 
+// ── NAME AUTOFILL + "ENTER WITHOUT NAME" ─────────────────────────────────────
+function bmGuestName() {
+  let g = '';
+  try { g = sessionStorage.getItem('_bmGuestName') || ''; } catch (e) {}
+  if (!g) {
+    g = 'Guest-' + Math.floor(1000 + Math.random() * 9000);
+    try { sessionStorage.setItem('_bmGuestName', g); } catch (e) {}
+  }
+  return g;
+}
+function bmResolveName() {
+  const t = document.getElementById('bmNoName');
+  if (t && t.checked) return bmGuestName();
+  const n = document.getElementById('bmName');
+  return n ? n.value.trim() : '';
+}
+// Fill the name box from the logged-in account (only if empty / not typed by the person)
+function bmAutoFillName() {
+  try {
+    const inp = document.getElementById('bmName');
+    const tg  = document.getElementById('bmNoName');
+    if (!inp || inp._userTyped || (tg && tg.checked) || inp.value.trim()) return false;
+    const ln = window.getLoggedInName && window.getLoggedInName();
+    if (!ln) return false;
+    inp.value = ln.slice(0, 24);
+    return true;
+  } catch (e) { return false; }
+}
+function bmBindNameUI() {
+  const inp = document.getElementById('bmName');
+  const tg  = document.getElementById('bmNoName');
+  if (!inp || !tg || tg._bound) return;
+  tg._bound = true;
+  inp.addEventListener('input', () => { inp._userTyped = true; });
+  tg.addEventListener('change', () => {
+    if (tg.checked) {
+      inp._savedVal = inp.value;
+      inp.value = '';
+      inp.disabled = true;
+      inp.placeholder = 'Joining as ' + bmGuestName();
+    } else {
+      inp.disabled = false;
+      inp.placeholder = 'Enter your name...';
+      inp.value = inp._savedVal || '';
+      if (!inp.value.trim()) { inp._userTyped = false; bmAutoFillName(); }
+      inp.focus();
+    }
+  });
+  // Login finishes AFTER the page (and the invite modal) has loaded → fill the name as soon as it's known
+  window.addEventListener('au-state', bmAutoFillName);
+  let tries = 0;
+  const iv = setInterval(() => {
+    if (bmAutoFillName() || ++tries > 40) clearInterval(iv);   // check every 0.3 s for up to 12 s
+  }, 300);
+  bmAutoFillName();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(bmBindNameUI, 0));
+else setTimeout(bmBindNameUI, 0);
+new MutationObserver((m, ob) => { if (document.getElementById('bmNoName')) { bmBindNameUI(); ob.disconnect(); } })
+  .observe(document.documentElement, { childList: true, subtree: true });
+
 // ── MODAL OPEN/CLOSE ─────────────────────────────────────────────────────────
 function openModal() {
   document.getElementById('bmOverlay').classList.add('open');
   try {
-    const _bn = document.getElementById('bmName');
-    const _ln = window.getLoggedInName && window.getLoggedInName();
-    if (_bn && _ln && !_bn.value.trim()) _bn.value = _ln.slice(0, 24);
+    bmBindNameUI(); bmAutoFillName();
   } catch (e) {}
   // Check firebase
   if (!B.db && !initFirebase()) {
@@ -13988,7 +14059,7 @@ window.addEventListener('pageshow', e => { if (e.persisted) bmRejoin(); });   //
 
 // ── CREATE ────────────────────────────────────────────────────────────────────
 async function doCreate() {
-  const name = document.getElementById('bmName').value.trim();
+  const name = bmResolveName();
   if (!name) { alert('Enter your name first!'); return; }
   if (!B.db && !initFirebase()) { showFbHelp(); return; }
 
@@ -14013,7 +14084,7 @@ async function doCreate() {
   setTimeout(() => bmShowDirectLink(), 100);
 }
 async function doJoin() {
-  const name = document.getElementById('bmName').value.trim();
+  const name = bmResolveName();
   const code = (document.getElementById('bmCodeInput').value || '').trim().toUpperCase();
   if (!name) { alert('Enter your name first!'); return; }
   if (!code) { alert('Enter the room code!'); return; }
@@ -16317,7 +16388,7 @@ function runAutoJoinIfNeeded() {
           ${_autoJoinCode}
         </div>
         <div style="color:rgba(148,163,184,.7);font-size:11px;margin-top:4px;">
-          Enter your name and tap <strong style="color:#4ade80;">\u26d4\ufe0f Join Battle \u2192</strong>
+          Enter your name (or switch on \u201cEnter without name\u201d) and tap <strong style="color:#4ade80;">\u26d4\ufe0f Join Battle \u2192</strong>
         </div>`;
       setupDiv.insertBefore(banner, setupDiv.firstChild);
     }
@@ -16332,6 +16403,7 @@ function runAutoJoinIfNeeded() {
       joinBtn.style.padding    = '13px';
     }
 
+    try { bmBindNameUI(); bmAutoFillName(); } catch (e) {}
     // Enter key on name field \u2192 join immediately
     if (nameInput && !nameInput._autoJoinBound) {
       nameInput._autoJoinBound = true;
