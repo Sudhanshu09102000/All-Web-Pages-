@@ -29495,7 +29495,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
     return (s || String(p || '')).slice(0, 200);
   }
   function urlFor(x) {
-    if (isGoogleItem(x.prompt)) return GOOGLE_IMG + encodeURIComponent(googleQuery(x.prompt));
+    if (isGoogleItem(x.prompt)) return GOOGLE_IMG + encodeURIComponent((googleQuery(x.prompt) + ' ' + (x.name || '')).trim());   // image file name (1.png, thumbnail.png …) is added at the end of the search text
     return CHATGPT + encodeURIComponent((/^(create|generate|draw|make|design|produce|illustrate)\b/i.test(x.prompt) ? '' : PREFIX) + promptText(x));
   }
 
@@ -29561,7 +29561,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
       if (x.page) { var pg = document.createElement('span'); pg.className = 'cip-page'; pg.textContent = x.page; meta.appendChild(pg); }
       var tx = document.createElement('div'); tx.className = 'cip-text'; tx.textContent = txt;
       var left = document.createElement('div'); left.className = 'cip-left'; left.appendChild(meta); left.appendChild(tx);
-      var go = document.createElement('span'); var gItem = isGoogleItem(x.prompt); go.className = 'cip-go' + (gItem ? ' g' : ''); go.innerHTML = gItem ? G_SVG : GPT_SVG; a.title = gItem ? 'Search on Google Images: ' + googleQuery(x.prompt) : x.prompt;
+      var go = document.createElement('span'); var gItem = isGoogleItem(x.prompt); go.className = 'cip-go' + (gItem ? ' g' : ''); go.innerHTML = gItem ? G_SVG : GPT_SVG; a.title = gItem ? 'Search on Google Images: ' + googleQuery(x.prompt) + ' ' + x.name : x.prompt;
       a.appendChild(left); a.appendChild(go);
 
       row.appendChild(chk); row.appendChild(a); box.appendChild(row);
