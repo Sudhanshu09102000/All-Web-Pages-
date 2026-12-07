@@ -16403,6 +16403,29 @@ function runAutoJoinIfNeeded() {
       joinBtn.style.padding    = '13px';
     }
 
+    // Discard button — drop the invite and go back to the normal Battle Mode screen
+    if (joinBtn && !document.getElementById('bmDiscardBtn')) {
+      const d = document.createElement('button');
+      d.id = 'bmDiscardBtn';
+      d.type = 'button';
+      d.className = 'bm-btn bm-full';
+      d.textContent = '\u{1F5D1}\uFE0F Discard invite';
+      d.style.cssText = 'margin-top:10px;background:transparent;border:1px solid rgba(239,68,68,.55);color:#ef4444;font-weight:700;';
+      d.onclick = function () {
+        const banner = document.getElementById('bmAutoJoinBanner');
+        if (banner) banner.remove();
+        codeInput.value = '';
+        joinArea.style.display = 'none';
+        const jsb = document.getElementById('bmJoinShowBtn'); if (jsb) jsb.style.display = '';
+        const cb  = document.getElementById('bmCreateBtn');   if (cb)  cb.style.display  = '';
+        joinBtn.removeAttribute('style'); joinBtn.style.marginTop = '10px';
+        joinBtn.textContent = 'Join \u2192';
+        d.remove();
+        closeModal();
+      };
+      joinBtn.insertAdjacentElement('afterend', d);
+    }
+
     try { bmBindNameUI(); bmAutoFillName(); } catch (e) {}
     // Enter key on name field \u2192 join immediately
     if (nameInput && !nameInput._autoJoinBound) {
