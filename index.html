@@ -34992,6 +34992,15 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 #gpvModal .gpv-transport{flex-wrap:nowrap;gap:12px}
 #gpvModal .gpv-transport button{min-width:84px;padding:12px 16px;font-size:15px!important}
 #gpvModal .gpv-transport button[data-a=play]{min-width:128px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;border-radius:999px}
+#gpvView{flex-shrink:0;display:flex;justify-content:center;align-items:center;max-width:100%}
+#gpvModal .gpv-over{display:none}
+#gpvModal #gpvView.gpv-full{position:fixed;inset:0;z-index:5;background:#000;width:100%;height:100%}
+#gpvModal #gpvView.gpv-full #gpvStage{width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0;border-radius:0;box-shadow:none}
+#gpvModal #gpvView.gpv-full canvas{object-fit:contain}
+#gpvModal #gpvView.gpv-full .gpv-over{display:flex;gap:8px;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));white-space:nowrap;transition:opacity .3s}
+#gpvModal #gpvView.gpv-full .gpv-over button{background:rgba(16,23,58,.82);padding:11px 14px}
+#gpvModal #gpvView.gpv-full.gpv-idle .gpv-over{opacity:0;pointer-events:none}
+#gpvModal #gpvView.gpv-full.gpv-idle{cursor:none}
 #gpvStage{flex-shrink:0;border-radius:16px;overflow:hidden;border:1px solid #252f5e;background:#000;box-shadow:0 20px 60px -20px #000}
 #gpvStage canvas{width:100%;height:100%;display:block}
 #gpvModal .gpv-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:100%;max-width:820px}
@@ -35165,11 +35174,29 @@ function splitTall(m){
   })});
   return out;
 }
+/* text for the VOICE only: symbols, arrows, ticks and emoji become a pause, never words */
+function speakable(s){
+  return String(s||'')
+    .replace(/\*\*/g,'')
+    .replace(/°\s*C\b/g,' degrees Celsius ').replace(/°\s*F\b/g,' degrees Fahrenheit ').replace(/°/g,' degrees ')
+    .replace(/(\d)\s*[–—]\s*(?=\d)/g,'$1 to ')
+    .replace(/<?[-=]+>|<[-=]+/g,', ')                                   /* -> => <-> <- */
+    .replace(/(\d)\s*([=+×÷<>−])\s*(?=\d)/g,'$1 $2\u0001 ')              /* keep real maths between numbers */
+    .replace(/&/g,' and ')
+    .replace(/(?![\u0001])([=<>])(?!\u0001)/g,', ')
+    .replace(/\u0001/g,'')
+    .replace(/[\p{Extended_Pictographic}\p{So}←-⇿⟰-⟿⤀-⥿⬀-⯿️⃣]/gu,function(c){return /\d/.test(c)?c:', '})
+    .replace(/[•·‣◦|\\~^_*#`{}\[\]()«»"“”„]/g,', ')
+    .replace(/\s[-–—]+\s|[–—]/g,', ')
+    .replace(/\s+/g,' ')
+    .replace(/\s*,(\s*,)+/g,',').replace(/\s+([,.;:!?।])/g,'$1').replace(/([.;:!?।])\s*,/g,'$1').replace(/,\s*([.;:!?।])/g,'$1')
+    .replace(/^[\s,.;:]+|[\s,;:]+$/g,'');
+}
 function speechFor(b){
   var parts=b.type==='row'?pick(b,'title').concat(b.body?pick(b,'body'):[]):pick(b,'en');
   var by={};parts.forEach(function(p){by[p.l]=(by[p.l]?by[p.l]+'. ':'')+p.t});
   var pre=b.type==='note'?({MNEMONIC:'Here is a trick. ',EXAMPLE:'For example. ',NOTE:'Remember this. ',FORMULA:'The formula. '}[b.tag]||''):'';
-  return Object.keys(by).map(function(l){return {l:l,t:(l==='en'?pre:'')+by[l].replace(/\*\*/g,'').replace(/→/g,' to ').replace(/&/g,' and ').replace(/\s*•\s*/g,'. ')}});
+  return Object.keys(by).map(function(l){return {l:l,t:speakable((l==='en'?pre:'')+by[l])}}).filter(function(x){return /[\p{L}\p{N}]/u.test(x.t)});
 }
 function estimate(sp){return sp.reduce(function(a,s){return a+s.t.length/(14*M.rate)+.5},0)}
 
@@ -35305,7 +35332,7 @@ function speakScene(i,from){
   if(sc.kind==='page'){
     var first=0;sc.items.forEach(function(m,n){if(m.sp.length&&m.live<=(from||0))first=n});
     sc.items.forEach(function(m,n){if(n>=first&&m.sp.length){m.live=1e9;m.sp.forEach(function(s,n){queue.push({s:s,m:n===0?m:null})})}})}
-  else sc.sp.forEach(function(s){queue.push({s:s})});
+  else sc.sp.forEach(function(s){queue.push({s:{l:s.l,t:speakable(s.t)}})});
   var j=0;sc.done=false;sc.doneAt=null;duck(true);
   var next=function(){
     if(!M||tok!==M.tok)return;
@@ -35351,7 +35378,20 @@ function loadImg(src){
 
 /* ───────── 7. window ───────── */
 var fmtTime=function(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
-function setPlaying(v){M.playing=v;M.ui.play.textContent=v?'⏸ Pause':'▶ Play'}
+function setPlaying(v){M.playing=v;M.ui.play.textContent=M.ui.fplay.textContent=v?'⏸ Pause':'▶ Play';wake()}
+/* full screen: real full screen where the browser allows it, a full-window view otherwise (iPhone) */
+function isFull(){return !!M&&M.ui.view.classList.contains('gpv-full')}
+function wake(){if(!M)return;clearTimeout(M.idle);M.ui.view.classList.remove('gpv-idle');
+  if(isFull()&&M.playing)M.idle=setTimeout(function(){if(M&&M.playing)M.ui.view.classList.add('gpv-idle')},2500)}
+function setFull(on){
+  if(!M)return;var v=M.ui.view;v.classList.toggle('gpv-full',on);
+  try{
+    if(on){var req=v.requestFullscreen||v.webkitRequestFullscreen;
+      if(req){var p=req.call(v);if(p&&p.then)p.then(function(){if(M&&screen.orientation&&screen.orientation.lock)screen.orientation.lock(M.fmt==='16:9'?'landscape':'portrait').catch(function(){})}).catch(function(){})}}
+    else if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);
+  }catch(e){}
+  wake();
+}
 function reset(){stopSpeech();musicStop();setPlaying(false);M.T=0;M.cur=-1;retime()}
 function sizeStage(){var p=M.fmt==='9:16';M.ui.stage.style.cssText=p?'height:min(68vh,calc(92vw*16/9));aspect-ratio:9/16':'width:min(94vw,820px,calc(62vh*16/9));aspect-ratio:16/9';
   M.ui.root.querySelectorAll('[data-f]').forEach(function(b){b.classList.toggle('on',b.dataset.f===M.fmt)})}
@@ -35369,7 +35409,7 @@ async function rebuild(){
   layout();sizeStage();M.ready=true;
   if(M.mode!=='en'&&syn&&syn.getVoices().length&&!voiceFor(M.lang))M.ui.st.textContent='This device has no voice for this language, so the translated lines may be silent. Microsoft Edge has more voices.';M.ui.ex.disabled=M.ui.play.disabled=false;
 }
-function lock(v){M.ui.root.querySelectorAll('[data-a=back],[data-a=fwd]').forEach(function(b){b.disabled=v})}
+function lock(v){M.ui.root.querySelectorAll('[data-a=back],[data-a=fwd],[data-a=fback],[data-a=ffwd]').forEach(function(b){b.disabled=v})}
 function pickMime(){return ['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(function(m){return window.MediaRecorder&&MediaRecorder.isTypeSupported(m)})||''}
 async function exportVideo(){
   var mine=M,u=M.ui;
@@ -35427,15 +35467,15 @@ function tick(now){
   m.raf=requestAnimationFrame(tick);
 }
 function close(){
-  if(!M)return;var m=M;stopSpeech();musicStop();cancelAnimationFrame(m.raf);document.removeEventListener('keydown',m.key,true);
+  if(!M)return;if(isFull())setFull(false);clearTimeout(M.idle);var m=M;document.removeEventListener('fullscreenchange',m.onFs);document.removeEventListener('webkitfullscreenchange',m.onFs);stopSpeech();musicStop();cancelAnimationFrame(m.raf);document.removeEventListener('keydown',m.key,true);
   if(m.rec&&m.rec.state!=='inactive'){var r=m.rec;M=null;r.stop()}
   M=null;m.ui.root.remove();document.body.style.overflow=m.overflow;
 }
 async function open(meta){
   if(M)return;
   var root=document.createElement('div');root.id='gpvModal';root.className='notranslate';root.setAttribute('translate','no');
-  root.innerHTML='<div class="gpv-head"><b></b><button data-a="close">✕ Close</button></div><div id="gpvStage"><canvas></canvas></div>'+
-   '<div class="gpv-bar"><button data-f="9:16">9:16 Reels</button><button data-f="16:9">16:9 YouTube</button><input type="range" data-a="seek" min="0" max="1000" value="0" style="flex:1 1 100%"><span data-a="time">0:00</span></div>'+
+  root.innerHTML='<div class="gpv-head"><b></b><button data-a="close">✕ Close</button></div><div id="gpvView"><div id="gpvStage"><canvas></canvas></div><div class="gpv-over"><button data-a="fback">⏪ 5s</button><button data-a="fplay">▶ Play</button><button data-a="ffwd">5s ⏩</button><button data-a="fexit">✕ Exit</button></div></div>'+
+   '<div class="gpv-bar"><button data-f="9:16">9:16 Reels</button><button data-f="16:9">16:9 YouTube</button><button data-a="full" title="Full screen (F)">⛶ Full screen</button><input type="range" data-a="seek" min="0" max="1000" value="0" style="flex:1 1 100%"><span data-a="time">0:00</span></div>'+
    '<div class="gpv-bar gpv-transport"><button data-a="back" title="Back 5 seconds (←)">⏪ 5s</button><button data-a="play" title="Play / Pause (Space)">▶ Play</button><button data-a="fwd" title="Forward 5 seconds (→)">5s ⏩</button></div>'+
    '<div class="gpv-bar"><select data-a="mode"></select><select data-a="lang"></select></div>'+
    '<div class="gpv-bar"><label class="gpv-b">🖼 Load images<input type="file" data-a="img" accept="image/*" multiple hidden></label><label class="gpv-b">🎵 Add music<input type="file" data-a="mus" accept="audio/*" hidden></label><button class="go" data-a="ex">⬇ Export video</button></div>'+
@@ -35446,7 +35486,7 @@ async function open(meta){
   var outer=(window.state&&window.state.dualLang)||'';
   M={cv:cv,g:cv.getContext('2d'),title:meta.subtopicName,subject:meta.subjectTitle,fmt:'9:16',lang:outer||'hi',mode:outer?'both':'en',imgs:{},rate:.96,tok:0,T:0,cur:-1,pages:[],qs:0,ready:false,playing:false,rec:null,
      last:performance.now(),overflow:document.body.style.overflow,
-     ui:{root:root,stage:root.querySelector('#gpvStage'),play:q('play'),seek:q('seek'),time:q('time'),ex:q('ex'),vo:q('vo'),mo:q('mo'),voice:q('voice'),mode:q('mode'),lang:q('lang'),st:root.querySelector('#gpvSt')}};
+     ui:{root:root,view:root.querySelector('#gpvView'),stage:root.querySelector('#gpvStage'),play:q('play'),fplay:q('fplay'),seek:q('seek'),time:q('time'),ex:q('ex'),vo:q('vo'),mo:q('mo'),voice:q('voice'),mode:q('mode'),lang:q('lang'),st:root.querySelector('#gpvSt')}};
   var mine=M,u=M.ui;
   var names=Array.from(document.querySelectorAll('#dualLangDropdown .dlang-item[data-lang]')).filter(function(e){return e.dataset.lang}).map(function(e){return [e.dataset.lang,e.textContent.trim()]});
   if(!names.length)names=[['hi','Hindi']];
@@ -35454,7 +35494,8 @@ async function open(meta){
   u.mode.innerHTML='<option value="en">English only</option><option value="tr">Translated only</option><option value="both">English + Translation</option>';u.mode.value=M.mode;
   u.lang.style.display=M.mode==='en'?'none':'';
   M.key=function(e){e.stopPropagation();
-    if(e.key==='Escape'){e.preventDefault();close();return}
+    if(e.key==='Escape'){e.preventDefault();if(isFull())setFull(false);else close();return}
+    if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();setFull(!isFull());return}
     var tag=(e.target&&e.target.tagName)||'';
     if(/^(SELECT|INPUT|TEXTAREA)$/.test(tag))return;
     if(e.key==='ArrowLeft'){e.preventDefault();seekTo(M.T-5)}
@@ -35464,6 +35505,14 @@ async function open(meta){
   document.body.appendChild(root);document.body.style.overflow='hidden';sizeStage();
   u.ex.disabled=u.play.disabled=true;
   q('close').onclick=close;
+  q('full').onclick=function(){setFull(true)};
+  q('fexit').onclick=function(){setFull(false)};
+  q('fplay').onclick=togglePlay;
+  q('fback').onclick=function(){seekTo(M.T-5);wake()};
+  q('ffwd').onclick=function(){seekTo(M.T+5);wake()};
+  u.view.addEventListener('pointermove',wake);u.view.addEventListener('pointerdown',wake);
+  M.onFs=function(){if(M&&!document.fullscreenElement&&!document.webkitFullscreenElement&&isFull()){M.ui.view.classList.remove('gpv-full','gpv-idle')}};
+  document.addEventListener('fullscreenchange',M.onFs);document.addEventListener('webkitfullscreenchange',M.onFs);
   root.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){if(M.rec||!M.ready)return;M.fmt=b.dataset.f;reset();layout();sizeStage()}});
   u.play.onclick=togglePlay;
   q('back').onclick=function(){seekTo(M.T-5)};
@@ -35480,7 +35529,7 @@ async function open(meta){
       if(hit)M.imgs[hit]=im;else{M.imgs[n]=im;if(M.pages[0])M.pages[0].blocks.push({type:'img',src:n,en:''})}})})).then(function(){if(M===mine&&M.ready){reset();layout()}})};
   q('mus').onchange=function(e){var f=e.target.files[0];if(!f)return;musicStop();aInit();au=new Audio(URL.createObjectURL(f));au.loop=true;ac.createMediaElementSource(au).connect(bus)};
   u.ex.onclick=exportVideo;
-  q('script').onclick=function(){var out=M.scenes.map(function(s,i){var t=s.kind==='page'?s.items.reduce(function(a,m){return a.concat(m.sp)},[]):s.sp;return 'SCENE '+(i+1)+(s.pg?' — '+s.pg.title:'')+'\n'+t.map(function(x){return x.t}).join('\n')+'\n'}).join('\n');
+  q('script').onclick=function(){var out=M.scenes.map(function(s,i){var t=s.kind==='page'?s.items.reduce(function(a,m){return a.concat(m.sp)},[]):s.sp.map(function(x){return {t:speakable(x.t)}});return 'SCENE '+(i+1)+(s.pg?' — '+s.pg.title:'')+'\n'+t.map(function(x){return x.t}).join('\n')+'\n'}).join('\n');
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/plain'}));a.download='narration.txt';a.click()};
   fillVoices();if(syn)syn.onvoiceschanged=fillVoices;else{u.vo.checked=false;u.vo.disabled=true}
 
@@ -35497,7 +35546,7 @@ async function open(meta){
   if(missing)u.st.textContent=missing+' image(s) could not be loaded. Use “Load images” and pick the same file names.';
   M.raf=requestAnimationFrame(tick);
 }
-window.GPVideo={open:open,close:close,_state:function(){return M},_render:function(t){M.T=t;render(t)},_parse:parseHtml};
+window.GPVideo={open:open,close:close,_say:speakable,_state:function(){return M},_render:function(t){M.T=t;render(t)},_parse:parseHtml};
 })();
 </script>
 
