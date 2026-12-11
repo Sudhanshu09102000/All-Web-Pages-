@@ -35141,6 +35141,7 @@ async function translateAll(lang,onStep){
   var jobs=[];
   M.pages.forEach(function(p){jobs.push([p,'title',p.title]);p.blocks.forEach(function(b){
     if(b.type==='img')return;
+    if(b.type==='note'&&b.tag)jobs.push([b,'tag',b.tag]);
     if(b.type==='row'){jobs.push([b,'title',b.title]);if(b.body)jobs.push([b,'body',b.body])}else jobs.push([b,'en',b.en])})});
   var i=0,done=0,failed=0;
   async function worker(){while(i<jobs.length&&M){var j=jobs[i++];j[0].tr=j[0].tr||{};var key=lang+'|'+j[1];
@@ -35150,6 +35151,7 @@ async function translateAll(lang,onStep){
   return failed;
 }
 /* what to show / speak for a field, according to the language mode */
+function tagText(b){var tr=M.lang&&b.tr?b.tr[M.lang+'|tag']:'';if(M.mode==='en'||!tr)return b.tag;return M.mode==='tr'?tr:b.tag+' • '+tr}
 function pick(obj,field){
   var en=obj[field]||'',tr=M.lang&&obj.tr?obj.tr[M.lang+'|'+field]:'';
   if(M.mode==='en'||!tr)return [{t:en,l:'en'}];
@@ -35315,7 +35317,7 @@ function drawBlock(m,y,e,acc){
   if(b.type!=='head'){rr(g,x,y,w,m.h,24*k);g.fillStyle=b.type==='note'?rgba(col,.17):'rgba(255,255,255,.07)';g.fill();g.strokeStyle=rgba(col,b.type==='note'?.9:.4);g.lineWidth=2;g.stroke();
     if(b.type!=='note'){g.fillStyle=col;rr(g,x,y+14*k,9*k,Math.max(10,m.h-28*k),5*k);g.fill()}}
   var tx=x+m.pad,yy=y+(b.type==='head'?8*k:m.pad*.8);
-  if(b.type==='note'){g.font=F(26*k*M.fs,800);g.textBaseline='top';g.fillStyle=col;g.fillText(b.tag,tx,yy);yy+=m.tagH}
+  if(b.type==='note'){g.font=F(26*k*M.fs,800);g.textBaseline='top';g.fillStyle=col;g.fillText(tagText(b),tx,yy);yy+=m.tagH}
   if(b.type==='item'){g.fillStyle=col;g.beginPath();g.arc(tx+8*k,yy+m.paras[0].s*.55,8*k,0,7);g.fill();tx+=32*k}
   m.paras.forEach(function(p){yy+=p.gap;p.w=w-m.pad*2-(b.type==='item'?32*k:0);p.L.forEach(function(L){line(g,L,tx,yy,p);yy+=p.lh})});
   if(b.type==='head'){g.fillStyle=acc;rr(g,x+m.pad,y+m.h-6*k,150*k,5*k,3*k);g.fill()}
@@ -35573,7 +35575,7 @@ function close(){
 async function open(meta){
   if(M)return;
   var root=document.createElement('div');root.id='gpvModal';root.className='notranslate';root.setAttribute('translate','no');
-  root.innerHTML='<div class="gpv-head"><b></b><button data-a="close">✕ Close</button></div><div id="gpvView"><div id="gpvStage"><canvas></canvas></div><div class="gpv-over"><div class="gpv-skrow"><span class="gpv-tc">0:00</span><div class="gpv-sk"><i class="gpv-sk-rng"></i><i class="gpv-sk-fill"></i><i class="gpv-sk-a"></i><i class="gpv-sk-b"></i><i class="gpv-sk-th"></i></div><span class="gpv-td">0:00</span></div><div class="gpv-ob"><button data-a="fback">⏪ 5s</button><button data-a="fplay">▶ Play</button><button data-a="ffwd">5s ⏩</button><button data-a="fexit">✕ Exit</button></div><div class="gpv-ob"><button class="gpv-clip" data-m="s" title="Mark where the clip starts ( [ )">[ Start</button><button class="gpv-clip" data-m="e" title="Mark where the clip ends ( ] )">End ]</button><button class="gpv-clip gpv-rec" data-m="rec" title="Record only the marked part. No start mark = from the current position. No end mark = until you press Finish or the video ends.">⏺ Record part</button><button class="gpv-clip" data-m="clr" title="Clear start / end marks">↺</button><button data-a="ffinish" class="fin" style="display:none">⏹ Finish recording</button></div></div><div class="gpv-toast"></div></div>'+
+  root.innerHTML='<div class="gpv-head"><b></b><button data-a="close">✕ Close</button></div><div id="gpvView"><div id="gpvStage"><canvas></canvas></div><div class="gpv-over"><div class="gpv-skrow"><span class="gpv-tc">0:00</span><div class="gpv-sk"><i class="gpv-sk-rng"></i><i class="gpv-sk-fill"></i><i class="gpv-sk-a"></i><i class="gpv-sk-b"></i><i class="gpv-sk-th"></i></div><span class="gpv-td">0:00</span></div><div class="gpv-ob"><button data-a="fback">⏪ 5s</button><button data-a="fplay">▶ Play</button><button data-a="ffwd">5s ⏩</button><button data-a="fexit">✕ Exit</button></div><div class="gpv-ob"><select data-a="fmode" title="Language shown in the video"></select><select data-a="flang" title="Translation language"></select></div><div class="gpv-ob"><button class="gpv-clip" data-m="s" title="Mark where the clip starts ( [ )">[ Start</button><button class="gpv-clip" data-m="e" title="Mark where the clip ends ( ] )">End ]</button><button class="gpv-clip gpv-rec" data-m="rec" title="Record only the marked part. No start mark = from the current position. No end mark = until you press Finish or the video ends.">⏺ Record part</button><button class="gpv-clip" data-m="clr" title="Clear start / end marks">↺</button><button data-a="ffinish" class="fin" style="display:none">⏹ Finish recording</button></div></div><div class="gpv-toast"></div></div>'+
    '<div class="gpv-bar"><button data-f="9:16">9:16 Reels</button><button data-f="16:9">16:9 YouTube</button><button data-a="full" title="Full screen (F)">⛶ Full screen</button></div>'+
    '<div class="gpv-bar"><div class="gpv-skrow"><span class="gpv-tc">0:00</span><div class="gpv-sk"><i class="gpv-sk-rng"></i><i class="gpv-sk-fill"></i><i class="gpv-sk-a"></i><i class="gpv-sk-b"></i><i class="gpv-sk-th"></i></div><span class="gpv-td">0:00</span></div></div>'+
    '<div class="gpv-bar gpv-transport"><button data-a="back" title="Back 5 seconds (←)">⏪ 5s</button><button data-a="play" title="Play / Pause (Space)">▶ Play</button><button data-a="fwd" title="Forward 5 seconds (→)">5s ⏩</button></div>'+
@@ -35585,7 +35587,7 @@ async function open(meta){
   root.querySelector('b').textContent='🎬 '+meta.subtopicName;
   var cv=root.querySelector('canvas');
   var outer=(window.state&&window.state.dualLang)||'';
-  M={cv:cv,g:cv.getContext('2d'),title:meta.subtopicName,subject:meta.subjectTitle,fmt:'9:16',lang:outer||'hi',mode:outer?'both':'en',imgs:{},rate:.96,tok:0,T:0,cur:-1,pages:[],qs:0,ready:false,playing:false,rec:null,
+  M={cv:cv,g:cv.getContext('2d'),title:meta.subtopicName,subject:meta.subjectTitle,fmt:'9:16',lang:outer||'hi',mode:'both',imgs:{},rate:.96,tok:0,T:0,cur:-1,pages:[],qs:0,ready:false,playing:false,rec:null,
      last:performance.now(),overflow:document.body.style.overflow,
      ui:{root:root,view:root.querySelector('#gpvView'),stage:root.querySelector('#gpvStage'),play:q('play'),fplay:q('fplay'),ex:q('ex'),vo:q('vo'),mo:q('mo'),voice:q('voice'),mode:q('mode'),lang:q('lang'),st:root.querySelector('#gpvSt')}};
   var mine=M,u=M.ui;
@@ -35630,8 +35632,10 @@ async function open(meta){
   /* status messages are also shown as a small toast while in full screen */
   var toast=root.querySelector('.gpv-toast'),toastT=0;
   new MutationObserver(function(){var t=u.st.textContent;if(!t||/^Recording/.test(t)){toast.classList.remove('on');return}toast.textContent=t;toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('on')},7000)}).observe(u.st,{childList:true,characterData:true,subtree:true});
-  var change=function(){if(M.rec)return;M.mode=u.mode.value;M.lang=u.lang.value;u.lang.style.display=M.mode==='en'?'none':'';rebuild()};
-  u.mode.onchange=u.lang.onchange=change;
+  var fm=q('fmode'),fl=q('flang');fm.innerHTML=u.mode.innerHTML;fl.innerHTML=u.lang.innerHTML;fm.value=u.mode.value;fl.value=u.lang.value;fl.style.display=u.lang.style.display;
+  var change=function(e){if(M.rec)return;var src=e&&e.target,ff=src===fm||src===fl,mv=ff?fm.value:u.mode.value,lv=ff?fl.value:u.lang.value;
+    u.mode.value=fm.value=mv;u.lang.value=fl.value=lv;M.mode=mv;M.lang=lv;u.lang.style.display=fl.style.display=mv==='en'?'none':'';rebuild()};
+  u.mode.onchange=u.lang.onchange=fm.onchange=fl.onchange=change;
   u.vo.onchange=function(){if(!M.rec)reset()};
   u.mo.onchange=function(){if(M.playing)u.mo.checked?musicStart():musicStop()};
   q('rate').oninput=function(e){M.rate=+e.target.value};
