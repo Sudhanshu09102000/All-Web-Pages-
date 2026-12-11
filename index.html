@@ -39,7 +39,17 @@
   </style>
 
   <!-- ===== Content protection: behaviour ===== -->
-  <script>
+  <script id="gpvKeyGuard">
+/* Chapter video player: gets first access to its own shortcuts (Space, F, arrows, [ ], Esc) while it is open,
+   so other global key handlers (e.g. the pen tool's Space toggle) cannot swallow them. */
+(function(){
+  var KEYS={' ':1,'f':1,'F':1,'[':1,']':1,'ArrowLeft':1,'ArrowRight':1,'Escape':1};
+  window.addEventListener('keydown',function(e){var f=window.__gpvKey;if(!f||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(KEYS[e.key]||e.code==='Space'){f(e);e.stopImmediatePropagation()}},true);
+  window.addEventListener('keyup',function(e){var f=window.__gpvKeyUp;if(f&&(e.key===' '||e.code==='Space')){f(e);e.stopImmediatePropagation()}},true);
+})();
+</script>
+<script>
   (function () {
     var PROTECT = true;            // set to false while developing locally
     if (!PROTECT) return;
@@ -35556,7 +35566,7 @@ function tick(now){
   m.raf=requestAnimationFrame(tick);
 }
 function close(){
-  if(!M)return;if(isFull())setFull(false);clearTimeout(M.idle);var m=M;document.removeEventListener('fullscreenchange',m.onFs);document.removeEventListener('webkitfullscreenchange',m.onFs);stopSpeech();musicStop();cancelAnimationFrame(m.raf);document.removeEventListener('keydown',m.key,true);document.removeEventListener('keyup',m.keyup,true);
+  if(!M)return;if(isFull())setFull(false);clearTimeout(M.idle);var m=M;document.removeEventListener('fullscreenchange',m.onFs);document.removeEventListener('webkitfullscreenchange',m.onFs);stopSpeech();musicStop();cancelAnimationFrame(m.raf);document.removeEventListener('keydown',m.key,true);document.removeEventListener('keyup',m.keyup,true);window.__gpvKey=window.__gpvKeyUp=null;
   if(m.rec&&m.rec.state!=='inactive'){var r=m.rec;M=null;r.stop()}
   M=null;m.ui.root.remove();document.body.style.overflow=m.overflow;
 }
@@ -35586,7 +35596,7 @@ async function open(meta){
   u.lang.style.display=M.mode==='en'?'none':'';
   M.key=function(e){e.stopPropagation();wake();
     if(e.key==='Escape'){e.preventDefault();if(isFull())setFull(false);else close();return}
-    if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey){e.preventDefault();setFull(!isFull());return}
+    if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!/^(SELECT|TEXTAREA|INPUT)$/.test((e.target&&e.target.tagName)||'')){e.preventDefault();setFull(!isFull());return}
     var tag=(e.target&&e.target.tagName)||'',ty=(e.target&&e.target.type)||'';
     if(e.key===' '||e.code==='Space'){
       var typing=tag==='TEXTAREA'||tag==='SELECT'||(tag==='INPUT'&&/^(text|search|number|email|url|password)$/.test(ty));
@@ -35596,7 +35606,7 @@ async function open(meta){
     else if(e.key==='ArrowRight'){e.preventDefault();seekTo(M.T+5)}
     else if(e.key===' '&&tag!=='BUTTON'){e.preventDefault();togglePlay()}};
   M.keyup=function(e){if(e.key===' '||e.code==='Space'){var t=e.target||{},tg=t.tagName||'';if(tg==='TEXTAREA'||tg==='SELECT'||(tg==='INPUT'&&/^(text|search|number|email|url|password)$/.test(t.type||'')))return;e.preventDefault();e.stopPropagation()}};
-  document.addEventListener('keydown',M.key,true);document.addEventListener('keyup',M.keyup,true);
+  document.addEventListener('keydown',M.key,true);document.addEventListener('keyup',M.keyup,true);window.__gpvKey=M.key;window.__gpvKeyUp=M.keyup;
   document.body.appendChild(root);document.body.style.overflow='hidden';sizeStage();
   u.ex.disabled=u.play.disabled=true;
   q('close').onclick=close;
