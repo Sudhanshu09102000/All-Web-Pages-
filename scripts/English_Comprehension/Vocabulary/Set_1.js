@@ -534,7 +534,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Calli" comes from the Greek word for beauty, so a calligrapher is a writer of beautiful letters.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/1.png" alt="Illustration of the word calligrapher: A calm young woman in a simple kurta sits at a wooden desk, dipping a long pen into an ink pot and wr" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">calligrapher</mark> dipped her pen carefully and wrote the invitation in flowing letters.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -563,7 +563,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Think "caco" = bad (like a cacophony is a bad sound) and "graphy" = writing, so cacography is bad writing.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/2.png" alt="Illustration of the word cacography: A worried chemist in a white coat holds a doctor's prescription full of messy, unreadable scribbles, sc" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The doctor's <mark class="vc-hl">cacography</mark> made the prescription impossible for the chemist to read.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -592,7 +592,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Think "carto" = map and "grapher" = one who draws, so a cartographer draws maps.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/3.png" alt="Illustration of the word cartographer: A focused man sits at a big table covered with a half-drawn map, holding a ruler and fine pen; a sate" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Satellite images help a modern <mark class="vc-hl">cartographer</mark> update city maps within days.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -620,7 +620,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>philatelist</b> paid a huge sum for a rare stamp at the auction. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">As a young <b>philatelist</b>, he kept every stamp from his pen friends in an album.</p></li><li><span class="vc-n">3</span><p class="vc-s">The <b>philatelist</b> checked the tiny edges of the stamp with a magnifying glass.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/4.png" alt="Illustration of the word philatelist: A delighted collector in an auction hall raises a numbered paddle to bid for a tiny rare postage stamp" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">philatelist</mark> paid a huge sum for a rare stamp at the auction.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -648,7 +648,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">No historian can work without the patient help of a good <b>archivist</b>. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>archivist</b> wore white gloves to handle the fragile papers from the old court.</p></li><li><span class="vc-n">3</span><p class="vc-s">An <b>archivist</b> must keep old files safe from damp, insects and fire.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/5.png" alt="Illustration of the word archivist: A careful woman in white cotton gloves lifts a fragile old document from a labelled box in a quiet archi" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">No historian can work without the patient help of a good <mark class="vc-hl">archivist</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -677,7 +677,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Numisma" is the Latin word for coin, so a numismatist is a coin person.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/6.png" alt="Illustration of the word numismatist: An elderly collector with round glasses studies a shiny ancient silver coin with a magnifying glass un" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">numismatist</mark> examined the ancient silver coin under a bright lamp.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -705,7 +705,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The finance minister visited the <b>mint</b> to see how new coins are made. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Workers at the <b>mint</b> stamp the design on each shiny metal disc.</p></li><li><span class="vc-n">3</span><p class="vc-s">Old coins were once struck by hand at the royal <b>mint</b> in the fort.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/7.png" alt="Illustration of the word mint: Inside a government coin factory, workers in safety gear watch a machine stamping shiny round metal discs int" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The finance minister visited the <mark class="vc-hl">mint</mark> to see how new coins are made.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -734,7 +734,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Nykt" is the Greek word for night and "phobia" means fear.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/8.png" alt="Illustration of the word nyctophobia: A young girl sits up in bed at night with a blanket pulled to her chin and wide frightened eyes, while" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Because of her <mark class="vc-hl">nyctophobia</mark>, Riya always sleeps with a small lamp switched on.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -763,7 +763,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Agora" is the Greek word for a market place, which is a wide, busy, open space.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/9.png" alt="Illustration of the word agoraphobia: A nervous man stands in a doorway looking out at a wide, busy town square full of people; he grips the" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Suffering from <mark class="vc-hl">agoraphobia</mark>, the poet rarely left his small room for years.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -792,7 +792,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Xeno" is the Greek word for stranger, and "phobia" means fear.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/10.png" alt="Illustration of the word xenophobia: In a town street, a group of worried locals stand with crossed arms and angry faces, glaring at a famil" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The film shows how <mark class="vc-hl">xenophobia</mark> slowly poisoned a once-friendly town.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -821,7 +821,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Gyne" is the Greek word for woman, and "phobia" means fear.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/11.png" alt="Illustration of the word gynophobia: On a street corner a nervous young man steps back with wide eyes and raised hands, sweating, while a po" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His <mark class="vc-hl">gynophobia</mark> made him nervous even when a woman simply asked him for directions.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -850,7 +850,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Di" means two and "gamos" means marriage, so a digamist has married twice.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/12.png" alt="Illustration of the word digamist: A smiling middle-aged king in royal robes stands with a gentle new queen at the palace gate while courtie" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">In the old story, the king, a <mark class="vc-hl">digamist</mark>, brought a new queen to the palace.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -879,7 +879,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Claustrum" is the Latin word for a closed place.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/13.png" alt="Illustration of the word claustrophobia: A frightened woman stands at the door of a small, crowded lift with her hand on her chest and a wor" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q"><mark class="vc-hl">Claustrophobia</mark> made her take the stairs instead of the crowded, narrow lift.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -908,7 +908,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Lexicon" means a dictionary or the words of a language.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/14.png" alt="Illustration of the word lexicographer: A patient scholar sits at a desk piled with open dictionaries and index cards, writing a word meanin" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">lexicographer</mark> spent ten years collecting meanings for the new Hindi dictionary.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -937,7 +937,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Etymon" is the Greek word for the true meaning of a word.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/15.png" alt="Illustration of the word etymology: A teacher points to a chalkboard where a word is drawn as a tree, its roots labelled with old languages " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">etymology</mark> of "salary" goes back to the Latin word for salt.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -966,7 +966,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Entomon" is the Greek word for insect, so entomology is the study of insects.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/16.png" alt="Illustration of the word entomology: A scientist in a lab coat studies a beetle through a large microscope; pinned butterflies in glass case" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The university's <mark class="vc-hl">entomology</mark> department tracks insects that damage the wheat crop.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -995,7 +995,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Philo" means love and "logos" means word, so a philologist is a lover of words.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/17.png" alt="Illustration of the word philologist: A scholar with a grey beard studies two old manuscripts in different scripts at a lamp-lit table, writ" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">philologist</mark> spent years decoding the grammar of a forgotten tribal language.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1024,7 +1024,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Neo" means new and "logos" means word, so neology is the use of new words.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/18.png" alt="Illustration of the word neology: A group of cheerful teenagers sit in a cafe looking at their phones, and glowing new made-up words float a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Text messaging has speeded up <mark class="vc-hl">neology</mark>, creating new words almost every month.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1053,7 +1053,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Palaios" is the Greek word for old, so a paleographer studies old writing.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/19.png" alt="Illustration of the word paleographer: A scholar with a magnifying glass bends over a fragile old parchment with faded writing under a brigh" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">paleographer</mark> slowly read the faded writing on the medieval parchment.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1081,7 +1081,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The newspaper's clever <b>coinage</b> "staycation" soon appeared in many dictionaries. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">"Brunch" is a clever <b>coinage</b> made from the words "breakfast" and "lunch".</p></li><li><span class="vc-n">3</span><p class="vc-s">The writer's latest <b>coinage</b> spread quickly across social media.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/20.png" alt="Illustration of the word coinage: A smiling journalist in a newsroom holds up a poster with a funny new made-up word written in big letters," loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The newspaper's clever <mark class="vc-hl">coinage</mark> "staycation" soon appeared in many dictionaries.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1110,7 +1110,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Orator comes from the Latin word for speaking, so an orator is a speaker.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/21.png" alt="Illustration of the word orator: A confident young man stands at a podium on a stage, one hand raised in a strong gesture, while a packed ha" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The young <mark class="vc-hl">orator</mark> held the whole hall silent with his powerful opening line.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1139,7 +1139,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Demos" means people and "agogos" means leader, but a demagogue leads people by stirring their feelings, not by honest plans.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/22.png" alt="Illustration of the word demagogue: A loud man in a fancy jacket stands on a wooden box in a town square, waving his fist and shouting, whil" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">demagogue</mark> promised free everything and blamed outsiders for every problem in town.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1168,7 +1168,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Think "ped" for child and "agogue" for leader, so a pedagogue leads children in learning.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/23.png" alt="Illustration of the word pedagogue: An elderly teacher with round glasses and a long wooden pointer stands beside a blackboard in a small du" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The village <mark class="vc-hl">pedagogue</mark> taught three generations from one dusty classroom.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1197,7 +1197,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Synagogue comes from a Greek word meaning "a gathering together".</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/24.png" alt="Illustration of the word synagogue: A peaceful old stone building with tall arched windows of coloured stained glass stands on a quiet city " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The old <mark class="vc-hl">synagogue</mark> in the city is known for its stained glass windows.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1226,7 +1226,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Eloquent comes from Latin words meaning "to speak out".</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/25.png" alt="Illustration of the word eloquent: A passionate young woman stands at a lakeside meeting and speaks with an open hand, while a crowd of vill" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Her <mark class="vc-hl">eloquent</mark> speech about saving the lake moved even the strongest critics.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1254,7 +1254,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The first cuckoo's call is a <b>harbinger</b> of spring in the countryside. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Dark clouds on the horizon are often the <b>harbinger</b> of the monsoon.</p></li><li><span class="vc-n">3</span><p class="vc-s">Experts see rising prices as a <b>harbinger</b> of tougher times.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/26.png" alt="Illustration of the word harbinger: A farmer stands in a green field and looks up with a smile at a cuckoo bird sitting on a branch of a blo" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The first cuckoo's call is a <mark class="vc-hl">harbinger</mark> of spring in the countryside.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1282,7 +1282,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The royal <b>herald</b> blew his trumpet and read the king's order aloud. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The town <b>herald</b> shouted the news of the festival through the market.</p></li><li><span class="vc-n">3</span><p class="vc-s">The <b>herald</b> rode ahead to announce the coming of the prince.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/27.png" alt="Illustration of the word herald: A royal messenger in a bright coat stands in a busy market blowing a long trumpet and holding an unrolled s" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The royal <mark class="vc-hl">herald</mark> blew his trumpet and read the king's order aloud.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1311,7 +1311,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Emissary comes from the Latin word "to send out".</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/28.png" alt="Illustration of the word emissary: A tired traveller in a long coat rides a horse along a mountain road holding a sealed letter, with a guar" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">As a trusted <mark class="vc-hl">emissary</mark>, he carried secret letters across the mountain border.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1340,7 +1340,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Archaios" is the Greek word for ancient.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/29.png" alt="Illustration of the word archaism: A student sits at a desk with an old open play book, looking puzzled at a faded old-fashioned word on the" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Shakespeare's plays contain an <mark class="vc-hl">archaism</mark> on almost every page, so students keep glossaries beside them.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1368,7 +1368,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The mechanic's <b>jargon</b> left me completely confused about what was wrong with my scooter. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The legal <b>jargon</b> in the contract was too hard for ordinary readers.</p></li><li><span class="vc-n">3</span><p class="vc-s">Good teachers avoid <b>jargon</b> and explain ideas in simple words.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/30.png" alt="Illustration of the word jargon: A confused young man stands at a repair shop counter scratching his head, while a mechanic in overalls spea" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The mechanic's <mark class="vc-hl">jargon</mark> left me completely confused about what was wrong with my scooter.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1396,7 +1396,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Pickpockets in the old city spoke a secret <b>argot</b> to hide their plans. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Prisoners in the old jail developed their own <b>argot</b> so the guards could not follow.</p></li><li><span class="vc-n">3</span><p class="vc-s">The detective learned the gang's <b>argot</b> to understand their secret messages.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/31.png" alt="Illustration of the word argot: In a dim alley at night, three men in caps whisper close together, one making a quiet hand signal, while a s" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Pickpockets in the old city spoke a secret <mark class="vc-hl">argot</mark> to hide their plans.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1425,7 +1425,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Neo" means new, so a neologism is a new word.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/32.png" alt="Illustration of the word neologism: A cheerful teenager takes a picture of herself with a phone held at arm's length, smiling, while a glowi" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The word "selfie" was once a <mark class="vc-hl">neologism</mark>, but now everyone uses it.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1454,7 +1454,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">A "colloquy" is a talk, so a colloquialism is a word of casual talk.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/33.png" alt="Illustration of the word colloquialism: Two friends sit on a park bench laughing and chatting casually with relaxed hands; a speech bubble a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Her speech was full of friendly <mark class="vc-hl">colloquialisms</mark>, which made the crowd feel at home.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1482,7 +1482,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The farmer spoke in a rural <b>dialect</b> that city visitors found hard to follow. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">People in the hills speak a <b>dialect</b> that sounds very different from city speech.</p></li><li><span class="vc-n">3</span><p class="vc-s">The novel uses a rural <b>dialect</b> to show how its characters really talk.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/34.png" alt="Illustration of the word dialect: A smiling farmer in a turban speaks with a village woman in a green field while a puzzled city visitor wit" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The farmer spoke in a rural <mark class="vc-hl">dialect</mark> that city visitors found hard to follow.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1511,7 +1511,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">It is Latin for "it does not follow".</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/35.png" alt="Illustration of the word non sequitur: At a press conference, a reporter asks a serious question with a budget chart behind the stage, while" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">When asked about the budget, his reply about cricket was a complete <mark class="vc-hl">non sequitur</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1540,7 +1540,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Equi" means equal and "vocare" means to call, so a word with two equal meanings.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/36.png" alt="Illustration of the word equivocation: A nervous official stands at a podium with a slippery smile and a raised hand, while thin foggy swirl" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The minister's <mark class="vc-hl">equivocation</mark> on the tax question made reporters even more suspicious.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1569,7 +1569,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Tauto" is the Greek word for same, so a tautology says the same thing again.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/37.png" alt="Illustration of the word tautology: An editor with a red pen sits at a desk and crosses out a repeated phrase on a printed page, where the s" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The editor cut the <mark class="vc-hl">tautology</mark> from the report to make it shorter.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1597,7 +1597,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Farmers once planted crops by checking the weather notes in the village <b>almanac</b>. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The old <b>almanac</b> listed the days of the festivals and the best time for sowing.</p></li><li><span class="vc-n">3</span><p class="vc-s">Dad bought a new <b>almanac</b> every January to check the holidays and tides.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/38.png" alt="Illustration of the word almanac: A farmer in a field holds up a thick yearly book open to a page with a calendar and a small sun and rain s" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Farmers once planted crops by checking the weather notes in the village <mark class="vc-hl">almanac</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1626,7 +1626,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Chronos" is the Greek word for time, so a chronicle lists events in time order.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/39.png" alt="Illustration of the word chronicle: A monk in a simple robe sits in a stone room writing in a large old book with a quill by candlelight; be" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The monk kept a <mark class="vc-hl">chronicle</mark> of every flood and famine in the kingdom.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1654,7 +1654,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The shopkeeper noted every sale in his big <b>ledger</b> before closing the shop. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The accountant checked every line of the <b>ledger</b> to find the missing money.</p></li><li><span class="vc-n">3</span><p class="vc-s">An old <b>ledger</b> showed that the shop once sold milk for two coins.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/40.png" alt="Illustration of the word ledger: A shopkeeper with a pen sits at a wooden counter in the evening writing sales in a big thick account book w" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The shopkeeper noted every sale in his big <mark class="vc-hl">ledger</mark> before closing the shop.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1683,7 +1683,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Epi" means upon and "graphein" means to write, so epigraphy is the study of writing upon stone.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/41.png" alt="Illustration of the word epigrapher: An expert kneels beside a tall stone pillar covered in carved ancient letters, pressing a sheet of pape" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">epigrapher</mark> read the ancient king's orders carved on a rock pillar.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1712,7 +1712,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Epi" means upon and "taphos" means tomb, so an epitaph is writing upon a tomb.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/42.png" alt="Illustration of the word epitaph: A quiet old graveyard at sunset where a visitor with folded hands stands before a simple stone grave carve" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">epitaph</mark> on his grave said simply, "He loved the mountains."</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1740,7 +1740,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The village doctor was the <b>epitome</b> of kindness, treating the poor without any fee. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">With her honesty and courage, she is the <b>epitome</b> of a true leader.</p></li><li><span class="vc-n">3</span><p class="vc-s">That old palace is the <b>epitome</b> of royal grandeur.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/43.png" alt="Illustration of the word epitome: A kind village doctor with a stethoscope sits in a small clinic and gently treats a poor old man, with a h" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The village doctor was the <mark class="vc-hl">epitome</mark> of kindness, treating the poor without any fee.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1769,7 +1769,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Epi" means upon and "logos" means word, so an epilogue is words added at the end.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/44.png" alt="Illustration of the word epilogue: On a theatre stage, the main actor in costume stands alone in a single spotlight speaking to the audience" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The play ended with an <mark class="vc-hl">epilogue</mark> spoken by the main actor.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1798,7 +1798,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">The Stoics were ancient Greek thinkers who taught calm acceptance of pain and trouble.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/45.png" alt="Illustration of the word stoic: A weathered old farmer stands calmly in a dry, cracked field with his arms folded, looking at withered crops" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">stoic</mark> old farmer accepted the failed harvest without a single complaint.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1827,7 +1827,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Sanguis" is the Latin word for blood; people with a warm, rosy face were thought to be cheerful.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/46.png" alt="Illustration of the word sanguine: A coach in a tracksuit smiles confidently on a training ground, giving a thumbs-up to his team while a sc" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Despite the poor results, the coach remained <mark class="vc-hl">sanguine</mark> about the next match.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1855,7 +1855,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>anchorite</b> lived in a mountain cave and prayed for most of the day. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>anchorite</b> left the busy city to live alone in a forest hut.</p></li><li><span class="vc-n">3</span><p class="vc-s">Villagers sometimes left food at the cave of the <b>anchorite</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/47.png" alt="Illustration of the word anchorite: A thin old man with a long beard sits cross-legged inside a mountain cave with folded hands in prayer, a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">anchorite</mark> lived in a mountain cave and prayed for most of the day.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1884,7 +1884,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Re" means back and "claudere" means to close, so a recluse has closed himself away.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/48.png" alt="Illustration of the word recluse: A lonely man peeks out through a slightly open door of a quiet house hidden among tall dense trees, with a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The famous writer lived as a <mark class="vc-hl">recluse</mark> in a house hidden by tall trees.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1913,7 +1913,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Askesis" is the Greek word for training, so an ascetic trains himself to live with very little.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/49.png" alt="Illustration of the word ascetic: A calm thin man in plain cloth sleeps on a bare floor mat in a tiny empty hut, with only a water pot and a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">ascetic</mark> slept on the bare floor and ate only one simple meal a day.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1942,7 +1942,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Re" means back and "clinare" means to lean, so to recline is to lean back.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/50.png" alt="Illustration of the word recline: A relaxed grandfather leans far back in a cane chair on a sunny veranda with his feet on a stool and a boo" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">After lunch, grandfather loved to <mark class="vc-hl">recline</mark> on the cane chair and read.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1970,7 +1970,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>mystic</b> sat by the river for hours, lost in silent prayer. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>mystic</b> believed that silence leads a person closer to the divine.</p></li><li><span class="vc-n">3</span><p class="vc-s">The poet and <b>mystic</b> taught the love of God through simple songs.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/51.png" alt="Illustration of the word mystic: A peaceful man with closed eyes sits cross-legged on a rock at the edge of a quiet river at dawn in deep me" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">mystic</mark> sat by the river for hours, lost in silent prayer.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1998,7 +1998,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>charlatan</b> sold coloured water as a cure for every disease. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>charlatan</b> in a bright coat promised to make people rich in a week.</p></li><li><span class="vc-n">3</span><p class="vc-s">The villagers realised too late that the so-called doctor was a <b>charlatan</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/52.png" alt="Illustration of the word charlatan: A smooth-talking man in a bright coat stands on a cart at a village fair holding up a bottle of coloured" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">charlatan</mark> sold coloured water as a cure for every disease.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2027,7 +2027,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">A masquerade is a party where guests wear masks, so to masquerade is to wear a false face.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/53.png" alt="Illustration of the word masquerade: A suspicious man in a postman's cap and a bag walks up to a building gate and presses the bell with a f" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The thief tried to <mark class="vc-hl">masquerade</mark> as a postman to enter the building.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2056,7 +2056,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Omni" means all and "scientia" means knowledge, so omniscient means all-knowing.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/54.png" alt="Illustration of the word omniscient: A glowing wise wizard in a star-covered robe sits on a tall tower and looks down over a whole kingdom, " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">omniscient</mark> narrator of the novel knows what every character secretly thinks.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2085,7 +2085,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Ubique" is the Latin word for everywhere.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/55.png" alt="Illustration of the word ubiquitous: A busy street crossing seen from above where almost every walking person, rider and shopkeeper is holdi" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Mobile phones are <mark class="vc-hl">ubiquitous</mark>; you see them in almost every hand.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2114,7 +2114,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Immanent" has "in" in its start: it stays inside.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/56.png" alt="Illustration of the word immanent: A poet sits on a river bank holding a small smooth pebble in his open palm and looking at it with wonder," loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The poet felt a quiet beauty <mark class="vc-hl">immanent</mark> in even the smallest pebble.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2143,7 +2143,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Imminent" rhymes with "in a minute": something that comes in a minute.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/57.png" alt="Illustration of the word imminent: A fishing village seen from the shore where dark storm clouds fill the sky and strong wind bends the palm" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Black clouds warned that a heavy storm was <mark class="vc-hl">imminent</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2172,7 +2172,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Eminent comes from a Latin word meaning to stand out, so an eminent person stands out above others.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/58.png" alt="Illustration of the word eminent: A respected elderly scientist in a white coat cuts a ribbon at the door of a new science laboratory, with " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The college invited an <mark class="vc-hl">eminent</mark> scientist to open its new laboratory.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2201,7 +2201,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Im" means not and "passe" means pass, so an impasse is a road you cannot pass.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/59.png" alt="Illustration of the word impasse: Two groups of negotiators in suits sit on opposite sides of a long table with folded arms and stubborn fac" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The talks ended in an <mark class="vc-hl">impasse</mark> when neither side would change its demand.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2229,7 +2229,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The heavy rain turned the village road into a <b>quagmire</b> of sticky mud. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The company sank into a <b>quagmire</b> of debts and court cases.</p></li><li><span class="vc-n">3</span><p class="vc-s">Our cart wheels stuck in a <b>quagmire</b> after the night's rain.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/60.png" alt="Illustration of the word quagmire: A bullock cart with its wheels stuck deep in thick sticky mud on a village road after heavy rain, while t" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The heavy rain turned the village road into a <mark class="vc-hl">quagmire</mark> of sticky mud.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2258,7 +2258,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">King Pyrrhus of ancient Greece won battles against Rome but lost so many soldiers that another such win would have ruined him.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/61.png" alt="Illustration of the word Pyrrhic: A football team celebrates holding a trophy on a pitch, but three players sit or lie on the ground wearing" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The team won the final, but with three injured stars it was a <mark class="vc-hl">Pyrrhic</mark> victory.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2287,7 +2287,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">It comes from the Latin words "in promptu", meaning "in readiness", but now it means done on the spot.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/62.png" alt="Illustration of the word impromptu: At sunset, a group of friends sit around a bonfire on a beach, one strumming a guitar and another tappin" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Friends gave an <mark class="vc-hl">impromptu</mark> concert on the beach when the evening turned cool.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2316,7 +2316,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Ex tempore" is Latin for "out of the time", meaning spoken at that moment.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/63.png" alt="Illustration of the word extempore: A smiling student stands on a stage with a small slip of paper handed to him moments ago, starting to sp" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Students enjoyed the <mark class="vc-hl">extempore</mark> speaking contest, where topics were handed out on the spot.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2344,7 +2344,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Only a <b>pedant</b> would argue about a comma while the building was on fire. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>pedant</b> corrected the speaker's grammar in the middle of a wedding toast.</p></li><li><span class="vc-n">3</span><p class="vc-s">A <b>pedant</b> often misses the main idea because he is busy with small rules.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/64.png" alt="Illustration of the word pedant: At a wedding feast, an uptight man in glasses raises a finger to correct the speaker's grammar with a stiff" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Only a <mark class="vc-hl">pedant</mark> would argue about a comma while the building was on fire.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2373,7 +2373,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Sur" means above, so surrealism goes above reality into dreams.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/65.png" alt="Illustration of the word surrealism: A dreamlike painting on an easel showing soft melting clocks draped over a tree branch and a desert tab" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A painting of melting clocks in a desert is a classic work of <mark class="vc-hl">surrealism</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2402,7 +2402,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Verus" is the Latin word for true, so verism shows life as it truly is.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/66.png" alt="Illustration of the word verism: A film crew shoots a scene on a narrow dusty street with real tired workers, peeling walls and a plain bull" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Critics admired the film's <mark class="vc-hl">verism</mark>, from its dusty streets to its tired faces.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2431,7 +2431,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Verus" is the Latin word for true, so veracity is the quality of being true.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/67.png" alt="Illustration of the word veracity: In a courtroom, a judge leans forward with a thoughtful frown and looks closely at a nervous witness stan" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The judge questioned the <mark class="vc-hl">veracity</mark> of the witness's story.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2460,7 +2460,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">The word comes from the name of the writer Leopold von Sacher-Masoch.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/68.png" alt="Illustration of the word masochist: A cheerful man with bare feet steps along a hot sandy road in a desert under a bright sun carrying a hea" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Only a <mark class="vc-hl">masochist</mark> would run a marathon barefoot on hot sand for fun.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2489,7 +2489,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">The word comes from the name of the French writer the Marquis de Sade.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/69.png" alt="Illustration of the word sadist: A cruel older boy in a school playground grins unkindly while a group of small crying children back away fr" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Nobody liked the <mark class="vc-hl">sadist</mark> who teased smaller children until they cried.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2517,7 +2517,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The village <b>savant</b> knew the history of every temple in the district. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The young <b>savant</b> solved the hardest puzzle in her class within minutes.</p></li><li><span class="vc-n">3</span><p class="vc-s">The king asked the court <b>savant</b> to explain the movement of the stars.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/70.png" alt="Illustration of the word savant: A wise old scholar sits among a ring of attentive villagers in front of an old temple, pointing to carved w" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The village <mark class="vc-hl">savant</mark> knew the history of every temple in the district.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2546,7 +2546,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Virtuoso comes from an Italian word for skill and excellence.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/71.png" alt="Illustration of the word virtuoso: A violinist in a black suit plays on a concert stage with fast, flowing bow movements and closed eyes, wh" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The violin <mark class="vc-hl">virtuoso</mark> played so fast that the audience held its breath.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2575,7 +2575,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Ad" means towards and "ludere" means to play, so an allusion is a playful touch towards something.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/72.png" alt="Illustration of the word allusion: At a dinner table, a man smiles slyly and lifts a finger while telling a joke, a faint outline of a ten-h" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His remark about "a modern Ravana" was an <mark class="vc-hl">allusion</mark> to the greedy contractor.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2604,7 +2604,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Elusion" comes from "elude"; both carry the idea of slipping away.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/73.png" alt="Illustration of the word elusion: A thief in a dark cap slips through a narrow gap between two market stalls at night while two police offic" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The thief's <mark class="vc-hl">elusion</mark> of the police lasted three weeks.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2633,7 +2633,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Illusion" comes from a Latin word meaning to mock or trick the eye.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/74.png" alt="Illustration of the word illusion: A tired traveller walks on a hot straight road in a desert and sees a shimmering blue pool of water far a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The shimmering water on the hot road is only an <mark class="vc-hl">illusion</mark> of the desert heat.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2662,7 +2662,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Elude" comes from a Latin word meaning to play a trick on someone and get away.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/75.png" alt="Illustration of the word elude: A clever fox hides inside a hollow log in a forest while two hunters with rifles and a hunting dog walk past" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The fox managed to <mark class="vc-hl">elude</mark> the hunters by hiding in a hollow log.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2691,7 +2691,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"An" means without and "archos" means ruler, so an anarchist wants to live without a ruler.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/76.png" alt="Illustration of the word anarchist: A bold young man stands on a platform in a busy street holding a flag with a crossed-out crown symbol an" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Police arrested the <mark class="vc-hl">anarchist</mark> for urging the crowd to ignore every law.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2719,7 +2719,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The coach, a <b>realist</b>, told the team they were not yet ready for the finals. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>realist</b> plans for problems instead of hoping they will not come.</p></li><li><span class="vc-n">3</span><p class="vc-s">As a <b>realist</b>, she counted the cost before buying the house.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/77.png" alt="Illustration of the word realist: A thoughtful coach with a clipboard stands in front of a seated sports team in a changing room, talking ho" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The coach, a <mark class="vc-hl">realist</mark>, told the team they were not yet ready for the finals.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2748,7 +2748,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">The word comes from an old English song that urged war with the phrase "by jingo".</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/78.png" alt="Illustration of the word jingoistic: An angry speaker in a loud suit stands on a stage waving a large national flag and shouting into a micr" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">jingoistic</mark> speaker demanded war and shouted that no other country mattered.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2777,7 +2777,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Reverie comes from an old French word meaning to dream or wander in thought.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/79.png" alt="Illustration of the word reverie: A young woman sits by a window with her chin on her hand, gazing at soft clouds in the sky with a dreamy s" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A sudden knock at the door broke her <mark class="vc-hl">reverie</mark> by the window.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2806,7 +2806,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Eu" is the Greek prefix for good, so euphoria is a good feeling.</p></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_1/80.png" alt="Illustration of the word euphoria: A group of mountaineers in bright jackets stand on a snowy summit at sunrise with their arms raised and b" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The mountaineers felt pure <mark class="vc-hl">euphoria</mark> on reaching the summit at dawn.</p></div></div>
+      </div>
       </div></div>
     `
   },

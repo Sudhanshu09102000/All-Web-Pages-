@@ -533,7 +533,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A <b>semiotic</b> study of road signs shows how colours quickly tell drivers what to do. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The professor explained the <b>semiotic</b> meaning of the dove in the painting.</p></li><li><span class="vc-n">3</span><p class="vc-s">Every flag carries a <b>semiotic</b> message about the history and pride of a nation.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/1.png" alt="Illustration of the word semiotic: a driver at a crossroads looking at colourful traffic signs with arrows and pictograms, thoughtful face, " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A <mark class="vc-hl">semiotic</mark> study of road signs shows how colours quickly tell drivers what to do.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -561,7 +561,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The hotel room was <b>immaculate</b>, with fresh sheets and not a speck of dust. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The minister has an <b>immaculate</b> record, with no charge of corruption against him.</p></li><li><span class="vc-n">3</span><p class="vc-s">She wore an <b>immaculate</b> white gown that shone under the chandelier lights.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/2.png" alt="Illustration of the word immaculate: a pleased guest entering a bright hotel room with a perfectly made bed, shining floor and fresh flowers" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The hotel room was <mark class="vc-hl">immaculate</mark>, with fresh sheets and not a speck of dust.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -589,7 +589,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Floppy disks are now <b>obsolete</b>, as everyone saves files on pen drives or clouds. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The company shut down its <b>obsolete</b> machines and installed new computers.</p></li><li><span class="vc-n">3</span><p class="vc-s">Many words in old poetry have become <b>obsolete</b> and appear only in dictionaries.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/3.png" alt="Illustration of the word obsolete: a puzzled boy holding an old floppy disk beside a modern laptop and a small pen drive on a desk." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Floppy disks are now <mark class="vc-hl">obsolete</mark>, as everyone saves files on pen drives or clouds.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -617,7 +617,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The coach was a <b>martinet</b> who fined players for arriving even one minute late.</p></li><li><span class="vc-n">2</span><p class="vc-s">Our principal is no <b>martinet</b>; she listens before she punishes anyone.</p></li><li><span class="vc-n">3</span><p class="vc-s">The captain, a born <b>martinet</b>, inspected every button on the soldiers' uniforms. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/4.png" alt="Illustration of the word martinet: a stern army captain closely inspecting the shining buttons of a stiff soldier on a parade ground." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The captain, a born <mark class="vc-hl">martinet</mark>, inspected every button on the soldiers' uniforms.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -645,7 +645,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>maverick</b> chef ignored every recipe and invented dishes nobody had imagined. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>maverick</b> scientist, he challenged the accepted theory and was laughed at first.</p></li><li><span class="vc-n">3</span><p class="vc-s">The party leaders were annoyed by the <b>maverick</b> who voted against his own party.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/5.png" alt="Illustration of the word maverick: a chef in a busy kitchen tossing unusual ingredients into a pan while other chefs follow recipe books." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">maverick</mark> chef ignored every recipe and invented dishes nobody had imagined.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -673,7 +673,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">It is <b>customary</b> in India to remove shoes before entering a home. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The manager gave the <b>customary</b> speech at the end of the annual meeting.</p></li><li><span class="vc-n">3</span><p class="vc-s">Offering tea to guests is <b>customary</b> in most families across the country.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/6.png" alt="Illustration of the word customary: a family at a doorway with shoes lined up outside and a guest greeted with folded hands." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">It is <mark class="vc-hl">customary</mark> in India to remove shoes before entering a home.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -701,7 +701,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">His <b>orthodox</b> family does not allow any change in the old wedding rituals. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The doctor rejected <b>orthodox</b> methods and tried a new way to treat the disease.</p></li><li><span class="vc-n">3</span><p class="vc-s">Critics called the film unusual because it broke every <b>orthodox</b> rule of storytelling.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/7.png" alt="Illustration of the word orthodox: elderly grandparents in traditional clothes sternly watching a young couple, ritual items on a table." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His <mark class="vc-hl">orthodox</mark> family does not allow any change in the old wedding rituals.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -729,7 +729,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The young poet, an <b>iconoclast</b>, mocked every tradition that his teachers admired.</p></li><li><span class="vc-n">2</span><p class="vc-s">As an <b>iconoclast</b>, the editor printed stories that challenged powerful beliefs.</p></li><li><span class="vc-n">3</span><p class="vc-s">Historians remember him as an <b>iconoclast</b> who shattered the old ideas of art. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/8.png" alt="Illustration of the word iconoclast: a bold painter smashing a cracked classical plaster bust with a hammer while old art critics gasp." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Historians remember him as an <mark class="vc-hl">iconoclast</mark> who shattered the old ideas of art.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -757,7 +757,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A <b>conformist</b> at school, he wore the same style and said what others said. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The company needs creative people, not <b>conformists</b> who never question anything.</p></li><li><span class="vc-n">3</span><p class="vc-s">Society often rewards the <b>conformist</b> and doubts the person who thinks differently.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/9.png" alt="Illustration of the word conformist: rows of identical students in the same uniform and posture, one boy in the centre copying his neighbour" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A <mark class="vc-hl">conformist</mark> at school, he wore the same style and said what others said.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -785,7 +785,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">She lived a <b>bohemian</b> life, painting by day and singing in small cafes by night. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>bohemian</b> writer ignored fixed routines and slept whenever the story arrived.</p></li><li><span class="vc-n">3</span><p class="vc-s">The old quarter of the city is famous for its <b>bohemian</b> artists and poets.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/10.png" alt="Illustration of the word bohemian: a woman painter in a cluttered attic studio with colourful scarves, an easel and a guitar at dusk." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">She lived a <mark class="vc-hl">bohemian</mark> life, painting by day and singing in small cafes by night.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -813,7 +813,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">All students must <b>conform</b> to the school rules about uniform and timing. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Many young people <b>conform</b> to trends just to feel accepted by friends.</p></li><li><span class="vc-n">3</span><p class="vc-s">The building does not <b>conform</b> to the safety standards set by the government.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/11.png" alt="Illustration of the word conform: school students in a line at the gate while a guard checks their ties and shoes." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">All students must <mark class="vc-hl">conform</mark> to the school rules about uniform and timing.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -841,7 +841,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Half the patients got the real drug and half got a <b>placebo</b> without knowing. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The patient felt better after taking a <b>placebo</b>, as he believed it was medicine.</p></li><li><span class="vc-n">3</span><p class="vc-s">Researchers use a <b>placebo</b> to check whether a new medicine really works.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/12.png" alt="Illustration of the word placebo: a nurse handing small white pills to two groups of patients in a clinic while a researcher takes notes." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Half the patients got the real drug and half got a <mark class="vc-hl">placebo</mark> without knowing.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -869,7 +869,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The nurse gave <b>palliative</b> care to ease the old man's pain at home. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>palliative</b> measure may calm the crisis, but it cannot solve the real problem.</p></li><li><span class="vc-n">3</span><p class="vc-s">Rain brought only <b>palliative</b> relief to the farmers during the long drought.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/13.png" alt="Illustration of the word palliative: a nurse gently adjusting a pillow and holding the hand of an elderly man in a calm bedroom." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The nurse gave <mark class="vc-hl">palliative</mark> care to ease the old man's pain at home.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -897,7 +897,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The doctor gave him an <b>anodyne</b> to ease the pain of the broken arm.</p></li><li><span class="vc-n">2</span><p class="vc-s">Soft music was an <b>anodyne</b> for her tired mind after the exam. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">To the grieving poet, the quiet river was an <b>anodyne</b> for sorrow.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/14.png" alt="Illustration of the word anodyne: a tired student lying with closed eyes listening to soft music through headphones in a calm evening room." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Soft music was an <mark class="vc-hl">anodyne</mark> for her tired mind after the exam.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -925,7 +925,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The old well has fallen into <b>desuetude</b> since water pipes reached the village. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Many traditional crafts have sunk into <b>desuetude</b> as factories make cheaper goods.</p></li><li><span class="vc-n">3</span><p class="vc-s">After years of <b>desuetude</b>, the grand library was reopened for the public.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/15.png" alt="Illustration of the word desuetude: a dry old stone well covered with creepers and moss in a quiet village, a modern tap in the background." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The old well has fallen into <mark class="vc-hl">desuetude</mark> since water pipes reached the village.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -953,7 +953,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">After a long <b>hiatus</b>, the singer came back with a new album.</p></li><li><span class="vc-n">2</span><p class="vc-s">There was a <b>hiatus</b> in the talks when both sides left the room.</p></li><li><span class="vc-n">3</span><p class="vc-s">The teacher's illness caused a month-long <b>hiatus</b> in our classes. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/16.png" alt="Illustration of the word hiatus: a quiet empty classroom with chairs stacked, a wall calendar with crossed-out days and sunlight through the" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The teacher's illness caused a month-long <mark class="vc-hl">hiatus</mark> in our classes.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -981,7 +981,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Many great folk singers have faded into <b>oblivion</b> without leaving any record.</p></li><li><span class="vc-n">2</span><p class="vc-s">The old actor lived in <b>oblivion</b>, forgotten by the audience that once cheered him.</p></li><li><span class="vc-n">3</span><p class="vc-s">The ancient city sank into <b>oblivion</b> after its river dried up. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/17.png" alt="Illustration of the word oblivion: a ruined ancient city half buried in sand beside a dry riverbed, a lone traveller looking at it." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The ancient city sank into <mark class="vc-hl">oblivion</mark> after its river dried up.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1009,7 +1009,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The country faced an <b>interregnum</b> after the king died without naming a successor.</p></li><li><span class="vc-n">2</span><p class="vc-s">During the <b>interregnum</b>, the council ran the government until the new leader arrived. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The long <b>interregnum</b> between the two prime ministers caused confusion in the state.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/18.png" alt="Illustration of the word interregnum: an empty royal throne in a grand hall with council members arguing around it and a crown on a cushion." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">During the <mark class="vc-hl">interregnum</mark>, the council ran the government until the new leader arrived.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1037,7 +1037,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The poet wrote an <b>elegy</b> for his friend who had passed away in the war.</p></li><li><span class="vc-n">2</span><p class="vc-s">The school choir sang a soft <b>elegy</b> at the funeral of the old teacher. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Gray's famous poem is an <b>elegy</b> written in a quiet country churchyard.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/19.png" alt="Illustration of the word elegy: a children's choir in black singing softly at a funeral with candles and a garlanded photo frame." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The school choir sang a soft <mark class="vc-hl">elegy</mark> at the funeral of the old teacher.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1065,7 +1065,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The principal delivered an <b>encomium</b> praising the topper's hard work and honesty. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The newspaper printed an <b>encomium</b> to the late scientist on his birthday.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her speech was less a report than an <b>encomium</b> to the brave firefighters.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/20.png" alt="Illustration of the word encomium: a principal on stage with a microphone and a medal applauding a proud girl topper, students clapping." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The principal delivered an <mark class="vc-hl">encomium</mark> praising the topper's hard work and honesty.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1093,7 +1093,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In his famous <b>soliloquy</b>, Hamlet asks whether it is better to live or die.</p></li><li><span class="vc-n">2</span><p class="vc-s">Alone on the stage, the actor delivered a long <b>soliloquy</b> about lost love. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">She talked to the mirror in a quiet <b>soliloquy</b> before the big interview.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/21.png" alt="Illustration of the word soliloquy: a lone actor on a dim stage under a single spotlight speaking with a hand on his chest, empty theatre se" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Alone on the stage, the actor delivered a long <mark class="vc-hl">soliloquy</mark> about lost love.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1121,7 +1121,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A bitter <b>schism</b> divided the party into two groups after the election. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>schism</b> in the church began over a small change in prayer.</p></li><li><span class="vc-n">3</span><p class="vc-s">Both families tried to heal the <b>schism</b> that ended their long friendship.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/22.png" alt="Illustration of the word schism: a large group of people in a hall splitting into two angry sides facing each other with a wide gap between " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A bitter <mark class="vc-hl">schism</mark> divided the party into two groups after the election.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1149,7 +1149,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The leader's <b>apostasy</b> shocked his followers, as he left the party he founded. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">In some ages, <b>apostasy</b> from the state religion was punished harshly.</p></li><li><span class="vc-n">3</span><p class="vc-s">Switching sides at the last moment was seen as <b>apostasy</b> by his old friends.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/23.png" alt="Illustration of the word apostasy: a politician removing his party scarf and walking out of a rally while stunned supporters watch." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The leader's <mark class="vc-hl">apostasy</mark> shocked his followers, as he left the party he founded.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1177,7 +1177,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Saying the Earth moves around the Sun was once called <b>heresy</b>. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">To the strict elders, questioning old customs was close to <b>heresy</b>.</p></li><li><span class="vc-n">3</span><p class="vc-s">The scientist's new theory was dismissed as <b>heresy</b> by the old guard.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/24.png" alt="Illustration of the word heresy: a scientist in an old robe pointing to a model of the Sun with circling planets while stern elders frown." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Saying the Earth moves around the Sun was once called <mark class="vc-hl">heresy</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1205,7 +1205,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A <b>bigot</b> refuses to listen to anyone who follows a different religion.</p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>bigot</b> shouted at his neighbour only because of the neighbour's language. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">She is no <b>bigot</b>; she respects people from every culture and faith.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/25.png" alt="Illustration of the word bigot: an angry man shouting over a fence at a calm neighbour in traditional clothes, tense mood." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">bigot</mark> shouted at his neighbour only because of the neighbour's language.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1233,7 +1233,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The villagers called him a <b>heretic</b> for refusing to follow their old rituals. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Once a <b>heretic</b>, the thinker is now praised as a great reformer.</p></li><li><span class="vc-n">3</span><p class="vc-s">The king punished the <b>heretic</b> who spoke against the royal faith.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/26.png" alt="Illustration of the word heretic: a lone man standing before an angry village crowd that points at him near a festival fire." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The villagers called him a <mark class="vc-hl">heretic</mark> for refusing to follow their old rituals.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1261,7 +1261,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">He took an <b>analgesic</b> to ease his headache before the long meeting. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Aspirin is a common <b>analgesic</b> found in nearly every home medicine box.</p></li><li><span class="vc-n">3</span><p class="vc-s">The surgeon gave an <b>analgesic</b> so that the patient felt no pain after the operation.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/27.png" alt="Illustration of the word analgesic: a man at an office desk holding his forehead with a glass of water and a tablet strip, relieved expressi" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">He took an <mark class="vc-hl">analgesic</mark> to ease his headache before the long meeting.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1289,7 +1289,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The nurse gave him a <b>sedative</b> so that he could sleep through the night.</p></li><li><span class="vc-n">2</span><p class="vc-s">Warm milk is a mild <b>sedative</b> that helps many people relax at bedtime.</p></li><li><span class="vc-n">3</span><p class="vc-s">Under the <b>sedative</b>, the frightened patient slowly became calm and quiet. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/28.png" alt="Illustration of the word sedative: a patient in a hospital bed growing calm with drooping eyes, a nurse adjusting a drip, soft night light." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Under the <mark class="vc-hl">sedative</mark>, the frightened patient slowly became calm and quiet.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1317,7 +1317,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The vet used a <b>tranquilizer</b> to calm the frightened elephant before moving it. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Her doctor warned her not to depend on a <b>tranquilizer</b> every time she felt worried.</p></li><li><span class="vc-n">3</span><p class="vc-s">The patient, under a strong <b>tranquilizer</b>, stayed peaceful during the long journey.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/29.png" alt="Illustration of the word tranquilizer: a veterinarian giving an injection to a calm elephant in a forest clearing with rangers nearby." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The vet used a <mark class="vc-hl">tranquilizer</mark> to calm the frightened elephant before moving it.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1345,7 +1345,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Long, empty summer holidays filled the lazy teenager with <b>ennui</b>.</p></li><li><span class="vc-n">2</span><p class="vc-s">Despite his wealth, the prince suffered from <b>ennui</b> and wished for adventure. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">A sense of <b>ennui</b> crept over the clerk as he filed the same forms daily.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/30.png" alt="Illustration of the word ennui: a bored young prince slouching on a grand chair in a rich palace hall, chin on hand, yawning." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Despite his wealth, the prince suffered from <mark class="vc-hl">ennui</mark> and wished for adventure.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1373,7 +1373,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The heavy meal put the whole family into a lazy <b>torpor</b> on the sofa.</p></li><li><span class="vc-n">2</span><p class="vc-s">Bears fall into a deep <b>torpor</b> during the cold winter months. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The minister's speech shook the officials out of their <b>torpor</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/31.png" alt="Illustration of the word torpor: a brown bear curled up asleep inside a snowy cave while snow falls outside." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Bears fall into a deep <mark class="vc-hl">torpor</mark> during the cold winter months.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1401,7 +1401,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>tedium</b> of copying long lists made the clerk yawn all afternoon. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Travelling by bus for twelve hours was pure <b>tedium</b> for the children.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her lively stories broke the <b>tedium</b> of the long winter evenings.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/32.png" alt="Illustration of the word tedium: a clerk yawning while copying from a tall pile of papers at a desk with a wall clock showing late afternoon" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">tedium</mark> of copying long lists made the clerk yawn all afternoon.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1429,7 +1429,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>weary</b> travellers dropped their bags and slept as soon as they arrived.</p></li><li><span class="vc-n">2</span><p class="vc-s">She was <b>weary</b> of hearing the same excuse every single morning.</p></li><li><span class="vc-n">3</span><p class="vc-s">A <b>weary</b> smile crossed the doctor's face after the long night shift. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/33.png" alt="Illustration of the word weary: a doctor in scrubs with a tired smile sitting in a hospital corridor at dawn holding a cup of tea." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A <mark class="vc-hl">weary</mark> smile crossed the doctor's face after the long night shift.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1457,7 +1457,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Be <b>wary</b> of strangers who offer you free gifts on the road.</p></li><li><span class="vc-n">2</span><p class="vc-s">The cat was <b>wary</b> of the new dog and stayed near the door. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Investors grew <b>wary</b> of the bank after the sudden rise in its debts.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/34.png" alt="Illustration of the word wary: a cat crouched near a doorway watching a large dog enter a living room cautiously." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The cat was <mark class="vc-hl">wary</mark> of the new dog and stayed near the door.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1485,7 +1485,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The patient's cancer went into <b>remission</b> after months of careful treatment. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The prisoner earned a <b>remission</b> of six months for good behaviour.</p></li><li><span class="vc-n">3</span><p class="vc-s">There was a short <b>remission</b> of the fever before it rose again.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/35.png" alt="Illustration of the word remission: a smiling patient in a hospital room holding a report while the doctor and family smile with relief." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The patient's cancer went into <mark class="vc-hl">remission</mark> after months of careful treatment.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1513,7 +1513,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The judge gave the prisoner a last-minute <b>reprieve</b> from the death sentence.</p></li><li><span class="vc-n">2</span><p class="vc-s">The cool evening breeze was a welcome <b>reprieve</b> from the burning heat. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The tenants got a one-month <b>reprieve</b> before they had to leave the house.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/36.png" alt="Illustration of the word reprieve: a sweating man resting under a tree as a cool evening breeze moves the leaves at sunset." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The cool evening breeze was a welcome <mark class="vc-hl">reprieve</mark> from the burning heat.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1541,7 +1541,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The government announced an <b>amnesty</b> for people who surrendered illegal firearms.</p></li><li><span class="vc-n">2</span><p class="vc-s">After the war, the new ruler declared a general <b>amnesty</b> for rebel soldiers.</p></li><li><span class="vc-n">3</span><p class="vc-s">Citizens who declare hidden income under the <b>amnesty</b> scheme will not face jail. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/37.png" alt="Illustration of the word amnesty: a relieved man handing documents to a tax officer who stamps them at an office counter." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Citizens who declare hidden income under the <mark class="vc-hl">amnesty</mark> scheme will not face jail.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1569,7 +1569,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">His <b>perfidy</b> shocked the team, as he sold their secret plans to rivals. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The king never forgave the <b>perfidy</b> of the minister he had trusted most.</p></li><li><span class="vc-n">3</span><p class="vc-s">In the epic, the general's <b>perfidy</b> led to the fall of the fort.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/38.png" alt="Illustration of the word perfidy: a man secretly handing a sealed envelope to a stranger in a dark alley while a colleague watches shocked f" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His <mark class="vc-hl">perfidy</mark> shocked the team, as he sold their secret plans to rivals.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1597,7 +1597,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Leonardo da Vinci was a <b>polymath</b>: a painter, an inventor and a scientist. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Our teacher is a <b>polymath</b>, equally at ease with poetry, physics and music.</p></li><li><span class="vc-n">3</span><p class="vc-s">A true <b>polymath</b>, she solved maths problems and then composed songs at night.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/39.png" alt="Illustration of the word polymath: a Renaissance-style scholar at a desk surrounded by paintings, sketches of flying machines, a globe and a" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Leonardo da Vinci was a <mark class="vc-hl">polymath</mark>: a painter, an inventor and a scientist.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1625,7 +1625,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The child <b>prodigy</b> played the piano on stage when she was only six. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A chess <b>prodigy</b>, he defeated experienced masters while still in school.</p></li><li><span class="vc-n">3</span><p class="vc-s">The village was proud of its young <b>prodigy</b>, who solved problems nobody else could.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/40.png" alt="Illustration of the word prodigy: a six-year-old girl playing a grand piano on a stage while an amazed adult audience watches." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The child <mark class="vc-hl">prodigy</mark> played the piano on stage when she was only six.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1653,7 +1653,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>dissident</b> was jailed for criticising the ruler's policies in newspapers.</p></li><li><span class="vc-n">2</span><p class="vc-s">Writers and <b>dissidents</b> often face danger when they speak against power.</p></li><li><span class="vc-n">3</span><p class="vc-s">Millions admired the <b>dissident</b> who stood alone against the powerful regime. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/41.png" alt="Illustration of the word dissident: a lone man holding a lantern standing bravely in a town square before a line of grim officials." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Millions admired the <mark class="vc-hl">dissident</mark> who stood alone against the powerful regime.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1681,7 +1681,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Grandmother told us a <b>tale</b> of a clever fox every night. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The newspaper printed a sad <b>tale</b> of a family that lost its home in the flood.</p></li><li><span class="vc-n">3</span><p class="vc-s">Ancient <b>tales</b> of kings and heroes were passed on by village singers.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/42.png" alt="Illustration of the word tale: a grandmother telling a story to wide-eyed children sitting around a lamp in a cosy room." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Grandmother told us a <mark class="vc-hl">tale</mark> of a clever fox every night.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1709,7 +1709,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">His <b>antediluvian</b> ideas about women's education surprised the modern audience.</p></li><li><span class="vc-n">2</span><p class="vc-s">The office still used <b>antediluvian</b> machines that were slow and noisy. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Critics called the law <b>antediluvian</b> and demanded a modern replacement.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/43.png" alt="Illustration of the word antediluvian: an old office full of huge noisy typewriters and machines with bored workers." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The office still used <mark class="vc-hl">antediluvian</mark> machines that were slow and noisy.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1737,7 +1737,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">'Honesty is the best policy' is a <b>maxim</b> every child learns at school.</p></li><li><span class="vc-n">2</span><p class="vc-s">The old teacher lived by the <b>maxim</b> that hard work beats talent. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Writers often begin chapters with a wise <b>maxim</b> from a famous thinker.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/44.png" alt="Illustration of the word maxim: an old teacher smiling at his desk while a few students listen to him in a sunny classroom." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The old teacher lived by the <mark class="vc-hl">maxim</mark> that hard work beats talent.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1765,7 +1765,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A political <b>pundit</b> explained the election result on the television news. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The cricket <b>pundit</b> predicted a win for the home team.</p></li><li><span class="vc-n">3</span><p class="vc-s">Local <b>pundits</b> gathered in the temple to explain the ancient texts.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/45.png" alt="Illustration of the word pundit: a well-dressed commentator speaking in a TV studio with unlabeled bar charts glowing behind him." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A political <mark class="vc-hl">pundit</mark> explained the election result on the television news.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1793,7 +1793,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The neighbour was a <b>meddler</b> who gave advice about everyone's family matters. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">No one likes a <b>meddler</b> who pokes into private decisions.</p></li><li><span class="vc-n">3</span><p class="vc-s">He called the officer a <b>meddler</b> for interfering in a settled dispute.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/46.png" alt="Illustration of the word meddler: a nosy neighbour leaning over a garden fence listening to a family's conversation." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The neighbour was a <mark class="vc-hl">meddler</mark> who gave advice about everyone's family matters.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1821,7 +1821,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The guard stopped the <b>interloper</b> who tried to join the private party. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">She felt like an <b>interloper</b> at the family function of strangers.</p></li><li><span class="vc-n">3</span><p class="vc-s">Wildlife officers removed the <b>interloper</b> from the protected forest.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/47.png" alt="Illustration of the word interloper: a guard stopping a casually dressed man at the entrance of an elegant party." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The guard stopped the <mark class="vc-hl">interloper</mark> who tried to join the private party.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1849,7 +1849,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">As an <b>epicure</b>, he travelled the world to taste rare cheeses and fine wines.</p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>epicure</b> sent back the dish because the sauce lacked balance. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Only a true <b>epicure</b> can tell the difference between two types of tea.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/48.png" alt="Illustration of the word epicure: a refined gentleman in a restaurant tasting a spoonful from a dish with a thoughtful frown while a waiter " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">epicure</mark> sent back the dish because the sauce lacked balance.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1877,7 +1877,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>sybarite</b> lived in a palace with silk beds and a personal chef. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A true <b>sybarite</b>, she spent holidays only in five-star resorts and spas.</p></li><li><span class="vc-n">3</span><p class="vc-s">The monk was no <b>sybarite</b>; he slept on the floor and ate simply.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/49.png" alt="Illustration of the word sybarite: a man reclining on silk cushions in a luxurious palace room while a chef serves platters." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">sybarite</mark> lived in a palace with silk beds and a personal chef.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1905,7 +1905,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>hedonist</b> spent his whole salary on parties and holidays every month. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>hedonist</b> lives for the moment and avoids all pain and effort.</p></li><li><span class="vc-n">3</span><p class="vc-s">Poets often described the rich prince as a careless <b>hedonist</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/50.png" alt="Illustration of the word hedonist: a happy young man at a lavish party with dancing friends and colourful drinks." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">hedonist</mark> spent his whole salary on parties and holidays every month.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1933,7 +1933,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Thousands of <b>revelers</b> filled the streets on the night of the festival. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>reveler</b> danced until sunrise at his friend's wedding.</p></li><li><span class="vc-n">3</span><p class="vc-s">The quiet town woke to the songs of happy <b>revelers</b> returning home.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/51.png" alt="Illustration of the word reveler: crowds of people dancing in a festival street under hanging lanterns at night." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Thousands of <mark class="vc-hl">revelers</mark> filled the streets on the night of the festival.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1961,7 +1961,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>glutton</b> ate five plates of rice and still asked for more.</p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>glutton</b> for sweets, the boy emptied the whole jar in one evening.</p></li><li><span class="vc-n">3</span><p class="vc-s">The king, a known <b>glutton</b>, ordered a feast of twenty dishes for himself. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/52.png" alt="Illustration of the word glutton: a plump king at a long banquet table piled with twenty dishes, reaching for more food." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The king, a known <mark class="vc-hl">glutton</mark>, ordered a feast of twenty dishes for himself.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -1989,7 +1989,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>aesthete</b> spent hours in the gallery admiring a single painting. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">As an <b>aesthete</b>, she chose every cup and curtain in her home with care.</p></li><li><span class="vc-n">3</span><p class="vc-s">Only an <b>aesthete</b> could notice the delicate curve in the old temple carving.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/53.png" alt="Illustration of the word aesthete: a person standing before a large abstract painting in a quiet gallery, studying it closely in soft light." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">aesthete</mark> spent hours in the gallery admiring a single painting.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2017,7 +2017,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The wine <b>connoisseur</b> could name the village by tasting one sip.</p></li><li><span class="vc-n">2</span><p class="vc-s">A true art <b>connoisseur</b>, he knew every painter in the museum by style. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Tea <b>connoisseurs</b> pay high prices for rare leaves from the mountain gardens.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/54.png" alt="Illustration of the word connoisseur: a man in a suit holding a wine glass up to the light in a cellar, studying its colour." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A true art <mark class="vc-hl">connoisseur</mark>, he knew every painter in the museum by style.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2045,7 +2045,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">He looked down into the <b>abyss</b> below the narrow mountain bridge.</p></li><li><span class="vc-n">2</span><p class="vc-s">After losing everything, the family felt they were falling into an <b>abyss</b> of despair.</p></li><li><span class="vc-n">3</span><p class="vc-s">Divers explored the dark ocean <b>abyss</b> where sunlight never reaches. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/55.png" alt="Illustration of the word abyss: scuba divers with torches descending into a dark deep ocean trench with faint blue light." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Divers explored the dark ocean <mark class="vc-hl">abyss</mark> where sunlight never reaches.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2073,7 +2073,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The climbers tied a rope to cross the dangerous <b>crevasse</b> safely. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A hidden <b>crevasse</b> swallowed the snow bridge during the heavy storm.</p></li><li><span class="vc-n">3</span><p class="vc-s">The guide warned them of every <b>crevasse</b> along the glacier.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/56.png" alt="Illustration of the word crevasse: mountaineers roped together crossing a blue-ice crack on a glacier with snowy peaks behind." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The climbers tied a rope to cross the dangerous <mark class="vc-hl">crevasse</mark> safely.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2101,7 +2101,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The river rushes through a deep <b>gorge</b> before reaching the plains.</p></li><li><span class="vc-n">2</span><p class="vc-s">Tourists took photos from the bridge over the narrow <b>gorge</b>. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The ancient fort stood at the edge of a rocky <b>gorge</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/57.png" alt="Illustration of the word gorge: tourists on a bridge taking photos of a deep narrow rocky gorge with a river far below." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Tourists took photos from the bridge over the narrow <mark class="vc-hl">gorge</mark>.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2129,7 +2129,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The committee passed a motion of <b>censure</b> against the careless official. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The press raised a storm of <b>censure</b> against the minister's remark.</p></li><li><span class="vc-n">3</span><p class="vc-s">The film received widespread <b>censure</b> for its careless treatment of history.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/58.png" alt="Illustration of the word censure: committee members at a table raising hands to vote while an official bows his head, stern faces." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The committee passed a motion of <mark class="vc-hl">censure</mark> against the careless official.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2157,7 +2157,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The leader's <b>denunciation</b> of corruption won applause from the crowd. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A sharp <b>denunciation</b> of the cruel rule appeared on the front page.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her <b>denunciation</b> of the crime made the police act quickly.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/59.png" alt="Illustration of the word denunciation: a leader at a podium pointing firmly while a large crowd claps in an open ground with plain flags." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The leader's <mark class="vc-hl">denunciation</mark> of corruption won applause from the crowd.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2185,7 +2185,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The court read out the <b>indictment</b> against the accused before the trial began. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The grand jury issued an <b>indictment</b> for fraud against the company head.</p></li><li><span class="vc-n">3</span><p class="vc-s">The report was a serious <b>indictment</b> of the failing school system.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/60.png" alt="Illustration of the word indictment: a courtroom where a judge reads papers aloud, an accused stands, lawyers sit around." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The court read out the <mark class="vc-hl">indictment</mark> against the accused before the trial began.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2213,7 +2213,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The project was held in <b>abeyance</b> until the funds were released.</p></li><li><span class="vc-n">2</span><p class="vc-s">The law remained in <b>abeyance</b> for years because no one enforced it.</p></li><li><span class="vc-n">3</span><p class="vc-s">He kept his plans in <b>abeyance</b> while waiting for the exam result. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/61.png" alt="Illustration of the word abeyance: an anxious young man at a desk with his plans papers put away in a drawer, waiting beside his phone." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">He kept his plans in <mark class="vc-hl">abeyance</mark> while waiting for the exam result.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2241,7 +2241,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The seeds stayed in <b>dormancy</b> until the first rains arrived.</p></li><li><span class="vc-n">2</span><p class="vc-s">After years of <b>dormancy</b>, the volcano suddenly became active. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The club's <b>dormancy</b> ended when new members joined in the spring.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/62.png" alt="Illustration of the word dormancy: a green-sided volcano with a thin wisp of smoke, villagers farming peacefully below." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">After years of <mark class="vc-hl">dormancy</mark>, the volcano suddenly became active.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2269,7 +2269,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The general called the soldier a <b>renegade</b> after he joined the enemy.</p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>renegade</b> leader broke away from his party and formed a rival group. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">In the film, a <b>renegade</b> detective ignores the rules to catch criminals.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/63.png" alt="Illustration of the word renegade: a man walking out of a group meeting at a table through a door while his colleagues stare angrily." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">renegade</mark> leader broke away from his party and formed a rival group.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2297,7 +2297,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">She chose <b>anthropology</b> to understand how tribes live and keep their customs.</p></li><li><span class="vc-n">2</span><p class="vc-s">The museum of <b>anthropology</b> displays tools used by early humans. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">His book on <b>anthropology</b> compares marriage customs in distant cultures.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/64.png" alt="Illustration of the word anthropology: a museum hall with glass cases of ancient stone tools and pottery while a student sketches." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The museum of <mark class="vc-hl">anthropology</mark> displays tools used by early humans.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2325,7 +2325,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Orwell's Animal Farm is an <b>allegory</b> about power and greed.</p></li><li><span class="vc-n">2</span><p class="vc-s">The poem is an <b>allegory</b> in which the river stands for life. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Each character in the play is an <b>allegory</b> for a human weakness.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/65.png" alt="Illustration of the word allegory: a calm painterly landscape with a river and a small boat carrying a lone traveller, symbolic mood." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The poem is an <mark class="vc-hl">allegory</mark> in which the river stands for life.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2353,7 +2353,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The judge showed <b>clemency</b> because the thief was a young first-time offender. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The prisoners begged the king for <b>clemency</b> before their sentence.</p></li><li><span class="vc-n">3</span><p class="vc-s">The new governor's <b>clemency</b> towards rebels earned him the people's love.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/66.png" alt="Illustration of the word clemency: a judge looking kindly down at a young man standing with folded hands in a courtroom." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The judge showed <mark class="vc-hl">clemency</mark> because the thief was a young first-time offender.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2381,7 +2381,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The prisoner was freed on <b>parole</b> after serving seven years of his sentence. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">He must report to the police every week while he is on <b>parole</b>.</p></li><li><span class="vc-n">3</span><p class="vc-s">The board refused <b>parole</b> because he showed no change of heart.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/67.png" alt="Illustration of the word parole: a man leaving prison gates carrying a small bag while his family waits with open arms." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The prisoner was freed on <mark class="vc-hl">parole</mark> after serving seven years of his sentence.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2409,7 +2409,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In an <b>oligarchy</b>, a handful of rich families decide what the country does. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Critics said the republic had turned into an <b>oligarchy</b> of powerful businessmen.</p></li><li><span class="vc-n">3</span><p class="vc-s">Ancient Sparta is often cited as an example of <b>oligarchy</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/68.png" alt="Illustration of the word oligarchy: a few well-dressed people deciding at a large table while ordinary people wait outside a window." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">In an <mark class="vc-hl">oligarchy</mark>, a handful of rich families decide what the country does.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2437,7 +2437,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In a <b>theocracy</b>, priests make laws and claim to speak for God.</p></li><li><span class="vc-n">2</span><p class="vc-s">The old kingdom was a <b>theocracy</b> where the high priest was also the ruler. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Many nations today separate religion from the state and avoid <b>theocracy</b>.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/69.png" alt="Illustration of the word theocracy: a high priest in robes seated on a throne in a temple hall giving orders to officials." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The old kingdom was a <mark class="vc-hl">theocracy</mark> where the high priest was also the ruler.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2465,7 +2465,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Under <b>autocracy</b>, one ruler's word becomes the law and no one may object.</p></li><li><span class="vc-n">2</span><p class="vc-s">The people overthrew the <b>autocracy</b> and elected a government of their own. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Fear and silence are the tools of <b>autocracy</b> in every age.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/70.png" alt="Illustration of the word autocracy: people celebrating in a city square as a large stern statue of a ruler is lowered by cranes." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The people overthrew the <mark class="vc-hl">autocracy</mark> and elected a government of their own.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2493,7 +2493,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The spy sent his message in a <b>cipher</b> that only his chief could read. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Students struggled to break the <b>cipher</b> and read the hidden note.</p></li><li><span class="vc-n">3</span><p class="vc-s">Without the key, the old <b>cipher</b> looked like a row of strange marks.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/71.png" alt="Illustration of the word cipher: a man at a candlelit desk studying a coded paper of strange marks with a magnifying glass, long shadows." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The spy sent his message in a <mark class="vc-hl">cipher</mark> that only his chief could read.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2521,7 +2521,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The saint sent a long <b>epistle</b> to his followers across the sea. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The king's <b>epistle</b> reached the governor after a month at sea.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her thoughtful <b>epistle</b> explained why she had left the city.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/72.png" alt="Illustration of the word epistle: a monk writing a long letter with a quill by candlelight in a simple stone cell." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The saint sent a long <mark class="vc-hl">epistle</mark> to his followers across the sea.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2549,7 +2549,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The coach launched into a <b>diatribe</b> against the careless players.</p></li><li><span class="vc-n">2</span><p class="vc-s">His angry <b>diatribe</b> against the government lasted over an hour. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">She sat patiently through her neighbour's <b>diatribe</b> about loud music.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/73.png" alt="Illustration of the word diatribe: an angry man on a platform ranting with a clenched fist at a hall of tired listeners." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His angry <mark class="vc-hl">diatribe</mark> against the government lasted over an hour.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2577,7 +2577,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In a <b>plutocracy</b>, money decides who makes the laws.</p></li><li><span class="vc-n">2</span><p class="vc-s">Critics feared the country was sliding into a <b>plutocracy</b> ruled by billionaires. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The old republic became a <b>plutocracy</b> when only the rich could hold office.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/74.png" alt="Illustration of the word plutocracy: a few rich men in suits at a big table stacked with gold coins, ordinary citizens watching from outside" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Critics feared the country was sliding into a <mark class="vc-hl">plutocracy</mark> ruled by billionaires.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2605,7 +2605,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In a <b>meritocracy</b>, the best candidate gets the job, not the boss's relative. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Competitive exams are meant to build a <b>meritocracy</b> in public service.</p></li><li><span class="vc-n">3</span><p class="vc-s">The firm's <b>meritocracy</b> rewarded hard-working juniors with fast promotions.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/75.png" alt="Illustration of the word meritocracy: an interview panel shaking hands with a confident young candidate who is selected, other candidates cl" loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">In a <mark class="vc-hl">meritocracy</mark>, the best candidate gets the job, not the boss's relative.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2633,7 +2633,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>aristocracy</b> lived in grand palaces while peasants worked their lands. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Members of the <b>aristocracy</b> were once given titles such as duke and earl.</p></li><li><span class="vc-n">3</span><p class="vc-s">The revolution stripped the <b>aristocracy</b> of its land and power.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/76.png" alt="Illustration of the word aristocracy: richly dressed nobles at a palace ball while peasants watch from outside the gate." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">aristocracy</mark> lived in grand palaces while peasants worked their lands.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2661,7 +2661,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The leader's powerful <b>rhetoric</b> moved the crowd to tears and cheers. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">His speech was full of <b>rhetoric</b> but had no real plan for the city.</p></li><li><span class="vc-n">3</span><p class="vc-s">Students of law learn <b>rhetoric</b> to argue their cases with force.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/77.png" alt="Illustration of the word rhetoric: a speaker with a raised hand at a podium moving a crowd at an outdoor rally." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The leader's powerful <mark class="vc-hl">rhetoric</mark> moved the crowd to tears and cheers.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2689,7 +2689,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The minister was surrounded by <b>sycophants</b> who agreed with every word he said.</p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>sycophant</b> laughs at the boss's jokes even when they are not funny. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">She refused to be a <b>sycophant</b> and gave her honest opinion to the director.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/78.png" alt="Illustration of the word sycophant: a smiling man clapping at his boss's weak joke in an office meeting while the boss beams and colleagues " loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A <mark class="vc-hl">sycophant</mark> laughs at the boss's jokes even when they are not funny.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2717,7 +2717,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>obdurate</b> manager refused to change his decision despite every request. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Neither side was ready to compromise, as both remained <b>obdurate</b> in the talks.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her <b>obdurate</b> heart did not soften even at the child's tears.</p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/79.png" alt="Illustration of the word obdurate: a stern manager with crossed arms shaking his head while employees plead at his desk." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">obdurate</mark> manager refused to change his decision despite every request.</p></div></div>
+      </div>
       </div></div>
     `
   },
@@ -2745,7 +2745,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The beauty of a rainbow is <b>ephemeral</b>; it fades within minutes.</p></li><li><span class="vc-n">2</span><p class="vc-s">Fame in films can be <b>ephemeral</b>, as audiences quickly move on.</p></li><li><span class="vc-n">3</span><p class="vc-s">Morning dew is <b>ephemeral</b> and vanishes as soon as the sun rises. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
       <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/80.png" alt="Illustration of the word ephemeral: glittering dewdrops on a green leaf in early morning light as the sun rises." loading="lazy"></figure>
-      <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Morning dew is <mark class="vc-hl">ephemeral</mark> and vanishes as soon as the sun rises.</p></div></div>
+      </div>
       </div></div>
     `
   },
