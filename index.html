@@ -35552,7 +35552,7 @@ window.GPVideo={open:open,close:close,_say:speakable,_state:function(){return M}
 
 <style id="chapterRowFix">
 /* ═════ Chapter rows — clean layout on phone + desktop ═════ */
-html:not(#px) .subtopic-row{display:grid;grid-template-columns:36px minmax(0,1fr) 62px auto auto;grid-template-areas:"tick btn rev video share";align-items:center;column-gap:8px;min-width:0;max-width:100%}
+html:not(#px) .subtopic-row{display:grid!important;grid-template-columns:36px minmax(0,1fr) 62px auto auto;grid-template-areas:"tick btn rev video share";align-items:center;column-gap:8px!important;row-gap:0!important;min-width:0;max-width:100%}
 html:not(#px) .subtopic-row .au-tick{grid-area:tick}
 html:not(#px) .subtopic-row .subtopic-btn{grid-area:btn}
 html:not(#px) .subtopic-row .au-revb{grid-area:rev;justify-self:start}
@@ -35561,7 +35561,7 @@ html:not(#px) .subtopic-row .share-btn{grid-area:share}
 html:not(#px) .subtopic-row .subtopic-btn{flex:1 1 0;min-width:0;width:auto;display:flex!important;align-items:center;justify-content:space-between;gap:10px;
   padding:.6rem .85rem;min-height:44px;text-align:left;transform:none!important}
 html:not(#px) .subtopic-row .subtopic-btn:hover{transform:none!important}
-html:not(#px) .subtopic-row .st-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;font-size:.95rem;line-height:1.3;font-weight:600}
+html:not(#px) .subtopic-row .st-name{flex:1 1 auto;min-width:0;display:block!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere;word-break:normal;font-size:.95rem;line-height:1.3;font-weight:600}
 html:not(#px) .subtopic-row .subtopic-btn .pill{float:none!important;flex:none;margin:0;white-space:nowrap;font-size:.74rem!important;padding:.2rem .65rem!important;font-weight:700}
 html:not(#px) .subtopic-row .au-tick{width:36px;height:36px;align-self:center}
 html:not(#px) .subtopic-row .au-revb{margin:0;align-self:center}
@@ -35571,14 +35571,14 @@ html:not(#px) .subtopic-row .share-btn{align-self:center}
 /* phone: name on top (1–2 full lines), all buttons in one tidy strip below */
 @media (max-width:640px){
   html:not(#px) .subtopic-row{
-    display:grid;grid-template-columns:40px auto minmax(0,1fr) auto auto;
+    display:grid!important;grid-template-columns:40px auto minmax(0,1fr) auto auto;
     grid-template-areas:"name name name name name" "tick rev start video share";
-    column-gap:8px;row-gap:10px;align-items:center;
+    column-gap:8px!important;row-gap:10px!important;align-items:center;
     padding:12px;border-radius:18px;margin-top:12px!important;
     background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.25)}
   html:not(#px) .subtopic-row .subtopic-btn{display:contents!important}
   html:not(#px) .subtopic-row .st-name{grid-area:name;font-size:1rem;line-height:1.35;font-weight:700;cursor:pointer;
-    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+    display:block!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
   html:not(#px) .subtopic-row .subtopic-btn .pill{grid-area:start;justify-self:stretch;text-align:center;cursor:pointer;
     height:40px;min-height:0!important;padding:0 .5rem!important;box-sizing:border-box;line-height:1;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:.9rem!important;font-weight:800;
     background:#3b82f6!important;color:#fff!important;border-color:#3b82f6!important;box-shadow:0 4px 12px -6px #3b82f6}
