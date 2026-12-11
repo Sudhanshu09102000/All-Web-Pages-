@@ -5,5 +5,7 @@ git push origin main
 
 python -m http.server 5500 --bind 127.0.0.1
 
+py -m http.server 5500
+
 node generate-seo-pages.js --dry-run
 node generate-seo-pages.js 
