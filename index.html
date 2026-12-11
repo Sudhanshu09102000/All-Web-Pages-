@@ -35042,6 +35042,28 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 #gpvModal #gpvView.gpv-full .gpv-over button.gpv-rec{background:linear-gradient(135deg,#ff2d55,#e60026)}
 #gpvModal .gpv-toast{display:none}
 #gpvModal #gpvView.gpv-full .gpv-toast.on{display:block;position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);max-width:min(92vw,640px);padding:10px 16px;border-radius:14px;background:rgba(6,10,28,.85);color:#fff;-webkit-text-fill-color:#fff;font:600 13px/1.4 system-ui,sans-serif;text-align:center;z-index:6;pointer-events:none}
+/* ── Studio follows the Control Panel theme (everything except the video picture) ── */
+#gpvModal{background-color:var(--gp-bg1,#060a1c);background-image:linear-gradient(160deg,var(--gp-bg1-tint,#060a1c) 0%,var(--gp-bg2-tint,#050816) 100%),var(--gp-bg-img,none);background-size:cover,cover;background-position:center,center;background-repeat:no-repeat,no-repeat;background-attachment:fixed,fixed;color:var(--gp-text,#e8ecf8);font-family:var(--gp-font,inherit)}
+#gpvModal .gpv-head b{color:var(--gp-text,#f6dc95)!important;-webkit-text-fill-color:var(--gp-text,#f6dc95)}
+#gpvModal .gpv-bar>span,#gpvModal .gpv-bar>label:not(.gpv-b){color:var(--gp-text,#e8ecf8)!important;-webkit-text-fill-color:var(--gp-text,#e8ecf8)}
+#gpvModal .gpv-skrow span{color:var(--gp-text,#e8ecf8)!important;-webkit-text-fill-color:var(--gp-text,#e8ecf8);text-shadow:none}
+#gpvModal button,#gpvModal .gpv-b,#gpvModal select{font-family:var(--gp-font,inherit);background-color:var(--gp-box1,#10173a);background-image:linear-gradient(135deg,var(--gp-box1-tint,#10173a),var(--gp-box2-tint,#0b1030)),var(--gp-box-img,none);background-size:cover,cover;border-color:var(--gp-boxb,#2c376c);color:var(--gp-text,#e8ecf8)!important;-webkit-text-fill-color:var(--gp-text,#e8ecf8);box-shadow:inset 0 0 0 999px var(--gp-tx-06,transparent)}
+#gpvModal select option{background:var(--gp-box1,#10173a);color:var(--gp-text,#e8ecf8)}
+#gpvModal button.on,#gpvModal .gpv-transport button[data-a=play],#gpvModal button.go{background-image:none;background-color:var(--gp-accent2,#6366f1);border:1px solid var(--gp-glow,#6366f1);color:var(--gp-accent-fg,#fff)!important;-webkit-text-fill-color:var(--gp-accent-fg,#fff);box-shadow:none}
+#gpvModal #gpvView.gpv-full .gpv-over{background:color-mix(in srgb,var(--gp-box1,#060a1c) 82%,transparent);border:1px solid var(--gp-boxb,transparent)}
+#gpvModal #gpvView.gpv-full .gpv-over button{background:linear-gradient(135deg,var(--gp-box1-tint,#10173a),var(--gp-box2-tint,#0b1030));background-color:var(--gp-box1,#10173a)}
+#gpvModal #gpvView.gpv-full .gpv-over button.gpv-rec{background:linear-gradient(135deg,#ff2d55,#e60026)}
+#gpvModal .gpv-sk::before{background:var(--gp-tx-25,rgba(255,255,255,.25))}
+#gpvModal .gpv-sk-fill{background:var(--gp-glow,#f6dc95)}
+#gpvModal .gpv-sk-th{background:var(--gp-text,#fff);box-shadow:0 0 0 3px var(--gp-glow-40,rgba(246,220,149,.55)),0 2px 6px rgba(0,0,0,.5)}
+#gpvModal input[type=range],#gpvModal input[type=checkbox]{accent-color:var(--gp-glow,#d9a441)}
+#gpvModal #gpvView.gpv-full .gpv-toast.on{background:color-mix(in srgb,var(--gp-box1,#060a1c) 92%,transparent);border:1px solid var(--gp-boxb,transparent);color:var(--gp-text,#fff);-webkit-text-fill-color:var(--gp-text,#fff)}
+#gpvSt{color:var(--gp-text,#aab4d6)!important;-webkit-text-fill-color:var(--gp-text,#aab4d6);opacity:.8}
+#gpvStage{border-color:var(--gp-boxb,#252f5e)}
+/* Light Mode fix: active/primary buttons (16:9 YouTube, Play, Export video) were white-on-white */
+html.lite-mode #gpvModal button.on,html.lite-mode #gpvModal .gpv-transport button[data-a=play],html.lite-mode #gpvModal button.go{background:#000!important;background-color:#000!important;background-image:none!important;border:1px solid #000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.lite-mode #gpvModal button.gpv-rec,html.lite-mode #gpvModal button.fin{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.lite-mode #gpvModal #gpvView.gpv-full .gpv-over button.on{background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
 <script id="gpVideoJs">
 (function(){
@@ -35587,7 +35609,7 @@ async function open(meta){
   root.querySelector('b').textContent='🎬 '+meta.subtopicName;
   var cv=root.querySelector('canvas');
   var outer=(window.state&&window.state.dualLang)||'';
-  M={cv:cv,g:cv.getContext('2d'),title:meta.subtopicName,subject:meta.subjectTitle,fmt:'9:16',lang:outer||'hi',mode:'both',imgs:{},rate:.96,tok:0,T:0,cur:-1,pages:[],qs:0,ready:false,playing:false,rec:null,
+  M={cv:cv,g:cv.getContext('2d'),title:meta.subtopicName,subject:meta.subjectTitle,fmt:'9:16',lang:outer||'hi',mode:outer?'both':'en',imgs:{},rate:.96,tok:0,T:0,cur:-1,pages:[],qs:0,ready:false,playing:false,rec:null,
      last:performance.now(),overflow:document.body.style.overflow,
      ui:{root:root,view:root.querySelector('#gpvView'),stage:root.querySelector('#gpvStage'),play:q('play'),fplay:q('fplay'),ex:q('ex'),vo:q('vo'),mo:q('mo'),voice:q('voice'),mode:q('mode'),lang:q('lang'),st:root.querySelector('#gpvSt')}};
   var mine=M,u=M.ui;
@@ -35614,6 +35636,8 @@ async function open(meta){
   q('close').onclick=close;
   q('full').onclick=function(){setFull(true)};
   q('fexit').onclick=function(){setFull(false)};
+  /* double-click the video: enter full screen, double-click again to exit */
+  u.view.addEventListener('dblclick',function(e){if(e.target.closest&&e.target.closest('.gpv-over,button,select,input,label'))return;e.preventDefault();setFull(!isFull())});
   q('fplay').onclick=togglePlay;
   q('fback').onclick=function(){seekTo(M.T-5);wake()};
   q('ffwd').onclick=function(){seekTo(M.T+5);wake()};
