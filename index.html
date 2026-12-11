@@ -35550,6 +35550,45 @@ window.GPVideo={open:open,close:close,_say:speakable,_state:function(){return M}
 })();
 </script>
 
+<style id="chapterRowFix">
+/* ═════ Chapter rows — clean layout on phone + desktop ═════ */
+html:not(#px) .subtopic-row{display:grid;grid-template-columns:36px minmax(0,1fr) 62px auto auto;grid-template-areas:"tick btn rev video share";align-items:center;column-gap:8px;min-width:0;max-width:100%}
+html:not(#px) .subtopic-row .au-tick{grid-area:tick}
+html:not(#px) .subtopic-row .subtopic-btn{grid-area:btn}
+html:not(#px) .subtopic-row .au-revb{grid-area:rev;justify-self:start}
+html:not(#px) .subtopic-row .gpv-btn{grid-area:video}
+html:not(#px) .subtopic-row .share-btn{grid-area:share}
+html:not(#px) .subtopic-row .subtopic-btn{flex:1 1 0;min-width:0;width:auto;display:flex!important;align-items:center;justify-content:space-between;gap:10px;
+  padding:.6rem .85rem;min-height:44px;text-align:left;transform:none!important}
+html:not(#px) .subtopic-row .subtopic-btn:hover{transform:none!important}
+html:not(#px) .subtopic-row .st-name{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;word-break:normal;font-size:.95rem;line-height:1.3;font-weight:600}
+html:not(#px) .subtopic-row .subtopic-btn .pill{float:none!important;flex:none;margin:0;white-space:nowrap;font-size:.74rem!important;padding:.2rem .65rem!important;font-weight:700}
+html:not(#px) .subtopic-row .au-tick{width:36px;height:36px;align-self:center}
+html:not(#px) .subtopic-row .au-revb{margin:0;align-self:center}
+html:not(#px) .subtopic-row .gpv-btn{align-self:center;height:36px;padding:0 .85rem;font-size:.76rem;line-height:1;border-radius:10px;display:inline-flex;align-items:center;gap:4px}
+html:not(#px) .subtopic-row .share-btn{align-self:center}
+
+/* phone: card per chapter — name on top (full width), compact action strip below */
+@media (max-width:640px){
+  html:not(#px) .subtopic-row{
+    display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;
+    grid-template-areas:"tick btn btn btn" ". rev video share";
+    column-gap:8px;row-gap:2px;align-items:center;
+    padding:8px 8px 8px 8px;border-radius:16px;margin-top:10px!important;
+    background:rgba(148,163,184,.07);border:1px solid rgba(148,163,184,.22)}
+  html:not(#px) .subtopic-row .au-tick{grid-area:tick;align-self:start;margin-top:4px}
+  html:not(#px) .subtopic-row .subtopic-btn{grid-area:btn;background:transparent!important;border:0!important;box-shadow:none!important;padding:.35rem .25rem;min-height:40px}
+  html:not(#px) .subtopic-row .au-revb{grid-area:rev;justify-self:start}
+  html:not(#px) .subtopic-row .gpv-btn{grid-area:video;height:34px}
+  html:not(#px) .subtopic-row .share-btn{width:34px;height:34px}
+  html:not(#px) .subtopic-row .share-btn{grid-area:share}
+  html:not(#px) .subtopic-row .st-name{font-size:.98rem}
+  html:not(#px) .subtopic-row.au-done{background:rgba(34,197,94,.07);border-color:rgba(34,197,94,.35)}
+}
+html.lite-mode .subtopic-row{border-color:#000!important}
+html.lite-mode .subtopic-row .subtopic-btn{border-color:#000!important}
+@media (max-width:640px){html.lite-mode .subtopic-row{background:#fff!important}}
+</style>
 </body>
 
 
