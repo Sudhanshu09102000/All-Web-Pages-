@@ -39,7 +39,9 @@
   </style>
 
   <!-- ===== Content protection: behaviour ===== -->
-  <script id="gpvKeyGuard">
+  <script>/* chapter video: sees Back before the portal's back guard */
+window.addEventListener("popstate",function(e){if(window.__ytwPop)window.__ytwPop(e)});</script>
+<script id="gpvKeyGuard">
 /* Chapter video player: gets first access to its own shortcuts (Space, F, arrows, [ ], Esc) while it is open,
    so other global key handlers (e.g. the pen tool's Space toggle) cannot swallow them. */
 (function(){
@@ -7169,6 +7171,7 @@ window.rtView = {
           const rows = tg.subtopics.map((st, si) => `
       <div class="subtopic-row d-flex align-items-center gap-2 mt-2" data-s="${si}">
         <button type="button" class="subtopic-btn flex-grow-1" data-act="start"><span class="st-name">${escapeHtml(st.name)}</span> <span class="pill float-end">Start</span></button>
+        <button type="button" class="ytw-btn" data-act="watch" aria-label="Watch chapter video" title="Watch chapter video"><svg viewBox="0 0 28 20" width="24" height="17" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5 19 10l-8 4.5z" fill="#fff"/></svg><span>Watch</span></button>
         <button type="button" class="gpv-btn" data-act="video" title="Make a video of this chapter">🎬 Video</button>
         <button type="button" class="share-btn" data-act="share" title="Copy direct link to this test">🔗</button>
       </div>`).join('');
@@ -7437,7 +7440,9 @@ window.rtView = {
             if (a === 'gclear') { g.input.value = ''; g.input.dispatchEvent(new Event('input', { bubbles: true })); g.input.focus(); return; }
             const row = act.closest('.subtopic-row'); if (!row) return;
             const st = g.tg.subtopics[+row.dataset.s];
-            if (a === 'video') {
+            if (a === 'watch') {
+              if (window.GPWatch) window.GPWatch.open({ subject: SXE.subject.title, topic: g.tg.name, name: st.name, file: st.file });
+            } else if (a === 'video') {
               if (window.GPVideo) window.GPVideo.open({ subjectTitle: SXE.subject.title, topicName: g.tg.name, subtopicName: st.name, fileKey: st.file });
             } else if (a === 'start') {
               startTestFromPortal({ subjectTitle: SXE.subject.title, topicName: g.tg.name, subtopicName: st.name, fileKey: st.file });
@@ -35732,6 +35737,176 @@ html.lite-mode .subtopic-row{border-color:#000!important}
 html.lite-mode .subtopic-row .subtopic-btn{border-color:#000!important}
 @media (max-width:640px){html.lite-mode .subtopic-row{background:#fff!important}}
 </style>
+<style id="chapterWatchCss">
+/* ═════ Chapter "Watch" button + YouTube player ═════ */
+html:not(#px) .subtopic-row{grid-template-columns:36px minmax(0,1fr) 62px auto auto auto;grid-template-areas:"tick btn rev watch video share"}
+html:not(#px) body .subtopic-row .ytw-btn{grid-area:watch;align-self:center;height:36px;padding:0 .8rem 0 .65rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;
+  border-radius:10px;border:1px solid rgba(255,0,51,.38);background:linear-gradient(180deg,rgba(255,0,51,.07),rgba(255,0,51,.17));color:inherit;font:700 .76rem/1 Inter,system-ui,sans-serif;transition:border-color .15s,box-shadow .15s}
+html:not(#px) body .subtopic-row .ytw-btn:hover{border-color:#ff0033;box-shadow:0 6px 18px -8px #ff0033}
+html:not(#px) body .subtopic-row .ytw-btn:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media (max-width:640px){
+  html:not(#px) .subtopic-row{grid-template-columns:40px auto minmax(0,1fr) auto auto auto;grid-template-areas:"name name name name name name" "tick rev start watch video share"}
+  html:not(#px) body .subtopic-row .ytw-btn{width:44px;height:40px;padding:0;border-radius:12px}
+  html:not(#px) body .subtopic-row .ytw-btn span{display:none}
+}
+
+#ytwOv{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,12,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#ytwOv.on{display:flex}
+#ytwOv .ytw-card{width:min(980px,100%,calc((100vh - 190px) * 16 / 9));min-width:min(300px,100%);max-height:100%;overflow:auto;border-radius:20px;background:#0d111c;color:#f4efe2;
+  border:1px solid rgba(212,175,55,.38);box-shadow:0 40px 100px -30px #000,0 0 80px -40px rgba(212,175,55,.55)}
+#ytwOv.on .ytw-card{animation:ytwIn .25s ease-out}
+@keyframes ytwIn{from{opacity:0;transform:scale(.97)}}
+#ytwOv .ytw-head,#ytwOv .ytw-foot{display:flex;align-items:center;gap:12px;padding:14px 16px}
+#ytwOv .ytw-titles{flex:1;min-width:0}
+html:not(#px) body #ytwOv h2{margin:0;font:700 1.25rem/1.25 'Cormorant Garamond',Merriweather,serif;color:#f4efe2!important;-webkit-text-fill-color:#f4efe2!important;overflow-wrap:anywhere}
+#ytwOv .ytw-path{margin-top:3px;font:500 .78rem/1.35 Inter,system-ui,sans-serif;color:#9aa3b5}
+html:not(#px) body #ytwOv .ytw-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#f4efe2!important;-webkit-text-fill-color:#f4efe2!important;font-size:22px;line-height:1;cursor:pointer}
+#ytwOv .ytw-stage{position:relative;aspect-ratio:16/9;background:#000;border-block:1px solid rgba(212,175,55,.22)}
+#ytwOv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#ytwOv .ytw-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;background:radial-gradient(circle at 50% 40%,#1a2033,#07090f 75%);font:500 .85rem/1.4 Inter,system-ui,sans-serif;color:#9aa3b5}
+#ytwOv .ytw-msg b{font:700 1.3rem/1.3 'Cormorant Garamond',Merriweather,serif;color:#f4efe2}
+#ytwOv .ytw-foot{justify-content:flex-end}
+#ytwOv [hidden]{display:none!important}
+html:not(#px) body #ytwOv .ytw-app{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;background:linear-gradient(180deg,#ff2b4f,#d4002a);color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none;font:700 .85rem Inter,system-ui,sans-serif;box-shadow:0 10px 24px -12px #ff0033}
+#ytwOv :focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+@media (max-width:640px){#ytwOv{padding:10px}#ytwOv .ytw-card{width:100%}#ytwOv .ytw-app{width:100%;justify-content:center}}
+@media (orientation:landscape) and (max-height:500px){#ytwOv .ytw-path{display:none}#ytwOv .ytw-head,#ytwOv .ytw-foot{padding:7px 12px}}
+@media (prefers-reduced-motion:reduce){#ytwOv.on .ytw-card{animation:none}}
+/* the site's light theme forces dark text; the player is always dark */
+html:not(#px):not(#py):not(#pz) body #ytwOv :is(h2,.ytw-x,.ytw-msg b){color:#f4efe2!important;-webkit-text-fill-color:#f4efe2!important;text-shadow:none!important}
+html:not(#px):not(#py):not(#pz) body #ytwOv :is(.ytw-path,.ytw-msg span){color:#aab3c5!important;-webkit-text-fill-color:#aab3c5!important;text-shadow:none!important}
+html:not(#px):not(#py):not(#pz) body #ytwOv .ytw-app{color:#fff!important;-webkit-text-fill-color:#fff!important}
+</style>
+
+<script id="chapterWatchJs">
+/* In each chapter file (scripts/<file>.js) add, outside window.TEST_DATA:
+     window.VIDEO_IFRAME = `<iframe ... src="https://www.youtube.com/embed/VIDEO_ID" ...></iframe>`;   */
+(function () {
+  var ov, q, token = 0, last = null, pushed = false, swallow = false;
+
+  /* accepts the full iframe code, or just a YouTube link */
+  function parse(code) {
+    if (typeof code !== 'string') return null;
+    var m = code.match(/\bsrc\s*=\s*["']([^"']+)["']/i), u;
+    try { u = new URL((m ? m[1] : code).trim().replace(/&amp;/g, '&').replace(/^\/\//, 'https://')); } catch (e) { return null; }
+    var host = u.hostname.replace(/^(www|m)\./, '');
+    if (!/^(youtube\.com|youtube-nocookie\.com|youtu\.be)$/.test(host)) return null;
+    var id = host === 'youtu.be' ? u.pathname.slice(1) : (u.searchParams.get('v') || (u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/) || [])[1]);
+    var list = u.searchParams.get('list');
+    if (id === 'videoseries' || !/^[\w-]{11}$/.test(id || '')) id = null;
+    if (list && !/^[\w-]+$/.test(list)) list = null;
+    if (!id && !list) return null;
+    var start = parseInt(u.searchParams.get('start') || u.searchParams.get('t'), 10) || 0;
+    return { id: id, list: list, start: start };
+  }
+
+  /* read VIDEO_IFRAME without touching the running test's globals */
+  function read(file) {
+    var src = 'scripts/' + file + '.js';
+    return fetch(src, { cache: 'no-cache' }).then(function (r) {
+      if (r.status === 404) return '';
+      if (!r.ok) throw new Error(r.status);
+      return r.text().then(function (text) {
+        var fw = {};
+        try { new Function('window', 'self', 'globalThis', text)(fw, fw, fw); } catch (e) { console.warn('video: error in ' + src, e); }
+        return fw.VIDEO_IFRAME || '';
+      });
+    }).catch(function () {               // e.g. opened from disk, where fetch is blocked
+      return new Promise(function (res, rej) {
+        var prev = window.TEST_DATA, s = document.createElement('script');
+        window.VIDEO_IFRAME = undefined;
+        function done(ok) { var v = window.VIDEO_IFRAME || ''; window.VIDEO_IFRAME = undefined; window.TEST_DATA = prev; s.remove(); ok ? res(v) : rej(new Error('load')); }
+        s.onload = function () { done(true); }; s.onerror = function () { done(false); };
+        s.src = src; document.body.appendChild(s);
+      });
+    });
+  }
+
+  function build() {
+    ov = document.createElement('div'); ov.id = 'ytwOv';
+    ov.innerHTML = '<div class="ytw-card" role="dialog" aria-modal="true" aria-labelledby="ytwTitle">' +
+      '<div class="ytw-head"><div class="ytw-titles"><h2 id="ytwTitle"></h2><div class="ytw-path"></div></div><button type="button" class="ytw-x" aria-label="Close video">×</button></div>' +
+      '<div class="ytw-stage"></div>' +
+      '<div class="ytw-foot"><a class="ytw-app" target="_blank" rel="noopener"><svg viewBox="0 0 28 20" width="26" height="19" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#fff"/><path d="M11 5.5 19 10l-8 4.5z" fill="#e0002d"/></svg>Open in YouTube</a></div></div>';
+    document.body.appendChild(ov);
+    q = function (s) { return ov.querySelector(s); };
+    q('.ytw-x').onclick = close;
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    q('.ytw-app').addEventListener('click', function (e) {
+      var a = e.currentTarget, web = a.href, f = q('iframe');
+      if (f) f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');   // no double audio
+      if (/Android/i.test(navigator.userAgent)) {          // go straight to the app; falls back to the website
+        e.preventDefault();
+        location.href = 'intent://' + web.replace(/^https:\/\//, '') + '#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+      }
+    });
+  }
+
+  function message(title, sub) {
+    var d = document.createElement('div'); d.className = 'ytw-msg'; d.setAttribute('role', 'status');
+    var b = document.createElement('b'); b.textContent = title;
+    var t = document.createElement('span'); t.textContent = sub || '';
+    d.append(b, t); q('.ytw-stage').replaceChildren(d);
+  }
+
+  function play(v, name) {
+    var f = document.createElement('iframe');
+    var p = 'autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (v.start ? '&start=' + v.start : '') + (v.list ? '&list=' + v.list : '');
+    f.title = name;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen; web-share';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.youtube.com/embed/' + (v.id || 'videoseries') + '?' + p;
+    q('.ytw-stage').replaceChildren(f);
+    var a = q('.ytw-app');
+    a.href = v.id ? 'https://www.youtube.com/watch?v=' + v.id + (v.list ? '&list=' + v.list : '') + (v.start ? '&t=' + v.start + 's' : '')
+                  : 'https://www.youtube.com/playlist?list=' + v.list;
+    q('.ytw-foot').hidden = false;
+  }
+
+  function open(c) {
+    if (!ov) build();
+    var mine = ++token;
+    last = document.activeElement;
+    q('#ytwTitle').textContent = c.name;
+    q('.ytw-path').textContent = c.subject + ' • ' + c.topic;
+    q('.ytw-foot').hidden = true;
+    message('Loading video…');
+    ov.classList.add('on');
+    if (!pushed) { history.pushState({ ytw: 1 }, ''); pushed = true; }
+    q('.ytw-x').focus();
+    read(c.file).then(function (code) {
+      if (mine !== token) return;
+      var v = parse(code);
+      if (v) play(v, c.name); else message('No video available', 'A video for this chapter has not been added yet.');
+    }).catch(function () {
+      if (mine === token) message('Video could not load', 'Check your connection, then close this and try again.');
+    });
+  }
+
+  function hide() {
+    token++; ov.classList.remove('on'); q('.ytw-stage').replaceChildren();   // removing the iframe stops playback
+    if (last && last.focus) last.focus();
+  }
+  function close() {
+    hide();
+    if (pushed) { pushed = false; swallow = true; history.back(); }
+  }
+
+  /* phone Back button closes the player, without reaching the portal's own back guard */
+  window.__ytwPop = function (e) {
+    if (swallow) { swallow = false; e.stopImmediatePropagation(); return; }
+    if (ov && ov.classList.contains('on')) { pushed = false; hide(); e.stopImmediatePropagation(); }
+  };
+  window.addEventListener('keydown', function (e) {
+    if (!ov || !ov.classList.contains('on')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    if (e.key !== 'Tab') e.stopImmediatePropagation();   // page shortcuts stay quiet behind the player
+  }, true);
+
+  window.GPWatch = { open: open };
+})();
+</script>
 </body>
 
 
