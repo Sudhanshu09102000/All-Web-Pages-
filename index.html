@@ -7170,7 +7170,7 @@ window.rtView = {
           const n = tg.subtopics.length;
           const rows = tg.subtopics.map((st, si) => `
       <div class="subtopic-row d-flex align-items-center gap-2 mt-2" data-s="${si}">
-        <button type="button" class="subtopic-btn flex-grow-1" data-act="start"><span class="st-name">${escapeHtml(st.name)}</span> <span class="pill float-end">Start</span></button>
+        <button type="button" class="subtopic-btn flex-grow-1" data-act="start"><span class="st-name">${escapeHtml(st.name)}</span> <span class="pill float-end" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click()}">Start</span></button>
         <button type="button" class="ytw-btn" data-act="watch" aria-label="Watch chapter video" title="Watch chapter video"><svg viewBox="0 0 28 20" width="24" height="17" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0033"/><path d="M11 5.5 19 10l-8 4.5z" fill="#fff"/></svg><span>Watch</span></button>
         <button type="button" class="gpv-btn" data-act="video" title="Make a video of this chapter">🎬 Video</button>
         <button type="button" class="share-btn" data-act="share" title="Copy direct link to this test">🔗</button>
@@ -35736,6 +35736,31 @@ html:not(#px) .subtopic-row .share-btn{align-self:center}
 html.lite-mode .subtopic-row{border-color:#000!important}
 html.lite-mode .subtopic-row .subtopic-btn{border-color:#000!important}
 @media (max-width:640px){html.lite-mode .subtopic-row{background:#fff!important}}
+</style>
+<style id="chapterMergeCss">
+/* ═════ Chapter rows: Start + Video joined, nothing gets squeezed ═════ */
+html:not(#px):not(#py) body .subtopic-row{display:flex!important;flex-wrap:nowrap;align-items:center;column-gap:0!important;row-gap:10px!important;margin-top:10px!important}
+html:not(#px):not(#py) body .subtopic-row .subtopic-btn{display:contents!important}
+html:not(#px):not(#py) body .subtopic-row .st-name{order:2;flex:1 1 auto;min-width:0;margin:0 10px;cursor:pointer}
+html:not(#px):not(#py) body .subtopic-row .au-tick{order:1;flex:none}
+html:not(#px):not(#py) body .subtopic-row .au-revb{order:3;flex:none;white-space:nowrap;margin:0 10px 0 0}
+html:not(#px):not(#py) body .subtopic-row :is(.subtopic-btn .pill,.gpv-btn){order:4;flex:0 0 108px;height:42px;min-height:0!important;box-sizing:border-box;margin:0;padding:0 8px!important;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:visible;font-size:.9rem!important;font-weight:800;line-height:1;cursor:pointer;transform:none}
+html:not(#px):not(#py) body .subtopic-row .subtopic-btn .pill{border-radius:12px 0 0 12px!important;background:#2563eb!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;box-shadow:none}
+html:not(#px):not(#py) body .subtopic-row .gpv-btn{border-radius:0 12px 12px 0!important;box-shadow:none}
+html:not(#px):not(#py) body .subtopic-row :is(.subtopic-btn .pill,.gpv-btn):focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+html:not(#px):not(#py) body .subtopic-row .ytw-btn{order:5;flex:none;height:42px;margin-left:8px}
+html:not(#px):not(#py) body .subtopic-row .share-btn{order:6;flex:none;height:42px;width:42px;margin-left:8px}
+@media (max-width:640px){
+  /* name, then the joined Start | Video bar, then the small buttons */
+  html:not(#px):not(#py) body .subtopic-row{flex-wrap:wrap}
+  html:not(#px):not(#py) body .subtopic-row .st-name{order:1;flex:0 0 100%;margin:0}
+  html:not(#px):not(#py) body .subtopic-row :is(.subtopic-btn .pill,.gpv-btn){order:2;flex:1 1 50%;height:46px;font-size:.95rem!important}
+  html:not(#px):not(#py) body .subtopic-row .au-tick{order:3}
+  html:not(#px):not(#py) body .subtopic-row .au-revb{order:4;margin:0 0 0 8px}
+  html:not(#px):not(#py) body .subtopic-row .ytw-btn{order:5;margin-left:auto;width:64px}
+  html:not(#px):not(#py) body .subtopic-row .share-btn{order:6}
+}
+html:not(#px):not(#py) body .subtopic-row.ssx-hide{display:none!important}
 </style>
 <style id="chapterWatchCss">
 /* ═════ Chapter "Watch" button + YouTube player ═════ */
