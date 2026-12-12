@@ -1,3 +1,6 @@
+/* ── Chapter video (read by the site's Watch button). Keep this FIRST in the file, before any code that can throw. Replace the video ID with an embeddable video. ── */
+window.VIDEO_IFRAME = `<iframe width="1059" height="595" src="https://www.youtube.com/embed/tVe-cw_toEo" title="Gangs of Wasseypur (2012) Full Hindi Movie | Manoj Bajpayee | Nawazuddin Siddiqui" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+
 /* ═══ SNIPPET 1 — put first in every file ═══ */
 /* ── STYLE SNIPPET: hides the thumbnail box and the "Open Thumbnail & YouTube Kit" link on page 1 (the chapter icon still opens the studio) ── */
 (function () {
@@ -519,7 +522,6 @@ window.TEST_DATA = {
         <li><b>Words 76 to 80</b><br>Anarchist, Realist, Jingoistic, Reverie, Euphoria. For every word you learn the meaning, the Hindi meaning, synonyms, antonyms and three example sentences with a picture, and then you solve two exam questions.</li>
       </ul>
       <div class="cp-note exam"><b>Why it matters:</b> synonym, antonym, one-word substitution and fill-in-the-blank questions carry a steady number of marks in every Staff Selection Commission Combined Graduate Level paper, so each word you learn well is a mark you can win.</div>
-      <iframe width="1059" height="595" style="display:block;width:100%;max-width:1059px;height:auto;aspect-ratio:16/9;margin:18px auto;border-radius:12px" src="https://www.youtube.com/embed/tVe-cw_toEo" title="Gangs of Wasseypur (2012) Full Hindi Movie | Manoj Bajpayee | Nawazuddin Siddiqui" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     `
   },
   2: {
