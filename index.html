@@ -35684,7 +35684,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
     var old=out[id]; if(old){delete out[id];old.close();}
     var c=peer.call(v,mine,{metadata:{from:B.myId,name:B.myName||'Player'}});
     if(!c)return; c.born=Date.now(); out[id]=c;
-    var pc=c.peerConnection, snd=pc&&pc.getSenders()[0];
+    var pc=c.peerConnection, snd=pc&&pc.getSenders().filter(function(x){return x.track&&x.track.kind==='video';})[0];
     if(snd)setTimeout(function(){try{var q=snd.getParameters();if(q.encodings&&q.encodings[0]){q.encodings[0].maxBitrate=1200000;snd.setParameters(q).catch(function(){});}}catch(e){}},1500);
   }
   function heal(){
@@ -35698,15 +35698,22 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   function show(id,name,stream){
     var f=tiles[id];
     if(!f){f=tiles[id]=document.createElement('figure');f.innerHTML='<video autoplay playsinline muted></video><figcaption></figcaption>';el('msGrid').appendChild(f);
-      f.firstChild.onclick=function(){var v=this;(v.requestFullscreen||v.webkitEnterFullscreen||function(){}).call(v);};}
-    f.lastChild.textContent=name;f.firstChild.srcObject=stream;f.firstChild.play().catch(function(){});
+      f.firstChild.onclick=function(){var v=this;if(v.muted&&!wantMute(id))v.muted=false;(v.requestFullscreen||v.webkitEnterFullscreen||function(){}).call(v);};}
+    f.lastChild.textContent=name;f.firstChild.srcObject=stream;
+    var vd=f.firstChild;vd.muted=wantMute(id);
+    vd.play().catch(function(){vd.muted=true;vd.play().catch(function(){});});
   }
+  /* Audio rules: never play your own share back to yourself; while you share WITH sound, mute others' screens so system-audio capture can't create a feedback loop. */
+  function wantMute(id){return id===B.myId||!!(mine&&mine.getAudioTracks().length);}
+  function syncMute(){Object.keys(tiles).forEach(function(k){var v=tiles[k].firstChild;v.muted=wantMute(k);if(!v.muted)v.play().catch(function(){});});}
   async function start(){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){el('msNote').textContent='This device cannot share its screen. You can still watch others. Use a computer to share.';return;}
     if(!ref){el('msNote').textContent='Join a battle room first.';return;}
-    try{mine=await navigator.mediaDevices.getDisplayMedia({video:{width:{max:1280},height:{max:720},frameRate:{max:15}},audio:false});}catch(e){return;}
+    try{mine=await navigator.mediaDevices.getDisplayMedia({video:{width:{max:1280},height:{max:720},frameRate:{max:15}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:'include',selfBrowserSurface:'include',suppressLocalAudioPlayback:false});}catch(e){return;}
     var t=mine.getVideoTracks()[0];t.contentHint='detail';t.onended=stop;
     show(B.myId,'You',mine);el('msBtn').textContent='⏹ Stop sharing';
+    if(!mine.getAudioTracks().length)el('msNote').textContent='Sharing without sound. To include audio, stop and share again, then tick "Also share system audio" (Entire Screen or Chrome Tab).';
+    syncMute();
     announce();Object.keys(viewers).forEach(callOne);
   }
   function announce(){
@@ -35718,7 +35725,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
     if(!mine)return;mine.getTracks().forEach(function(t){t.stop();});mine=null;
     Object.values(out).forEach(function(c){c&&c.close();});out={};
     if(ref)ref.child('live/'+B.myId).remove();
-    drop(B.myId);el('msBtn').textContent='📺 Share my screen';
+    drop(B.myId);el('msBtn').textContent='📺 Share my screen';syncMute();
   }
   function leave(){
     stop();if(ref){ref.child('viewers').off();ref.child('live').off();ref.child('viewers/'+B.myId).remove();}
