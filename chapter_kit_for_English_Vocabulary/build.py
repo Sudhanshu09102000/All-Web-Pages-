@@ -2,6 +2,9 @@
 """build.py <Field> <Subject> <Chapter_Name> [parts_dir=parts] [out_root=.]
    Reads parts/meta.json (entry 1) + parts/p*.txt (shorthand), writes
    scripts/<Chapter_Name>/<Chapter_Name>.js (+ image_list.txt) and runs validate.js.
+   Optional: parts/video.txt = the chapter's YouTube iframe code (or just a youtube.com / youtu.be link).
+   If the file exists and is not empty, build.py writes window.VIDEO_IFRAME as the FIRST line of the .js
+   (it must come before the snippets, which throw inside the site's Watch loader). No file = no video line.
 build.py --scan <file> [...]   list source-reference phrases ("as given in the notes" ...) with line numbers
 build.py --fix  <file> [...]   remove the easy ones automatically (keeps a .bak copy), then list what is left
 VOCABULARY MODE: if the parts files contain "@@V word | POS | accent | icon" entries, each word becomes one premium word page
@@ -221,6 +224,31 @@ e = sn.find("/* ═══ SNIPPET 4"); e = c if e < 0 else e
 snip_base = sn[a:b].rstrip() + "\n\n" + sn[b:d].rstrip() + "\n\n" + sn[d:e].rstrip() + "\n"
 snip_vocab = sn[e:c].rstrip() + "\n"
 
+# ---- optional chapter video: parts/video.txt (iframe code or a YouTube link). Missing or empty file = no video ----
+def video_block(pdir):
+    f = os.path.join(pdir, "video.txt")
+    if not os.path.exists(f): return "", "none"
+    raw = open(f, encoding="utf-8").read().strip()
+    if not raw or raw.lower() in ("no", "none", "skip", "-"): return "", "none"
+    m = re.search(r"""\bsrc\s*=\s*["']([^"']+)["']""", raw)
+    url = (m.group(1) if m else raw).strip().replace("&amp;", "&")
+    mm = re.search(r"(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:embed/|shorts/|live/)|[?&]v=)([\w-]{11})(?![\w-])", url)
+    ls = re.search(r"[?&]list=([\w-]+)", url)
+    if not mm and not ls:
+        raise SystemExit("video.txt: no YouTube video id or playlist found. Send the full <iframe ...> code or a youtube.com / youtu.be link.")
+    if m and raw.lower().lstrip().startswith("<iframe"):
+        code = raw if raw.lower().rstrip().endswith("</iframe>") else raw + "</iframe>"   # keep the user's own iframe code
+    else:
+        src = "https://www.youtube.com/embed/" + (mm.group(1) if mm else "videoseries") + ("?list=" + ls.group(1) if ls else "")
+        code = ('<iframe width="1059" height="595" src="%s" title="YouTube video player" frameborder="0" '
+                'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+                'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>') % src
+    code = code.replace("\\", "\\\\").replace("`", "\\`").replace("${", "\\${")
+    return ("/* Chapter video (read by the site's Watch button). Keep this FIRST in the file, before any code that can throw. */\n"
+            "window.VIDEO_IFRAME = `%s`;\n\n" % code), (mm.group(1) if mm else "playlist " + ls.group(1))
+
+VID, vid_info = video_block(pdir)
+
 entries = []
 for f in sorted(glob.glob(os.path.join(pdir, "p*.txt")), key=lambda p: int(re.sub(r"\D", "", os.path.basename(p)) or 0)):
     cur = None
@@ -326,9 +354,10 @@ L.append("window.IMG_PROMPTS = Object.assign(window.IMG_PROMPTS || {}, {\n" + ",
 L.append("/* CHANGE LOG\n" + "\n".join("   - " + x for x in (M.get("changelog") or ["No corrections to the book's content."])) + "\n*/\n")
 outdir = os.path.join(root, "scripts", chap); os.makedirs(outdir, exist_ok=True)
 out = os.path.join(outdir, chap + ".js")
-open(out, "w", encoding="utf-8").write(snip + "\n" + "\n".join(L))
+open(out, "w", encoding="utf-8").write(VID + snip + "\n" + "\n".join(L))
 open(os.path.join(outdir, "image_list.txt"), "w", encoding="utf-8").write("Save every image in  %s\n\n" % img + "\n".join(lst) + "\n")
 nf, nr = sum(v["t"] in ("fig", "scene") for v in ALL.values()), sum(v["t"] == "real" for v in ALL.values())
+print("video:", vid_info)
 print("written:", out, "| concepts", nc, "| questions", nq, "| images", len(ALL), "(AI %d, download %d, +thumbnail) | tags length" % (nf, nr), total())
 r = subprocess.run(["node", os.path.join(HERE, "validate.js"), out], capture_output=True, text=True)
 print((r.stdout + r.stderr).strip())

@@ -57,6 +57,13 @@ for (const k of keys) {
     if (/\boptions?\s*\(?[1-4a-d]\b/i.test(e.exptext || "")) E(k + ": explanation must not mention option numbers or letters (options are shuffled)");
   }
 }
+// optional chapter video: window.VIDEO_IFRAME must be valid and must be the FIRST thing in the file
+if (sb.VIDEO_IFRAME !== undefined) {
+  const raw = fs.readFileSync(file, "utf8"), v = sb.VIDEO_IFRAME, at = raw.indexOf("window.VIDEO_IFRAME");
+  if (typeof v !== "string" || !/<iframe[^>]+src=["'](?:https?:)?\/\/(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)\//i.test(v)) E("VIDEO_IFRAME must be a YouTube <iframe ... src=\"https://www.youtube.com/embed/ID\"> string");
+  const first = ["SNIPPET 1", "window.TEST_DATA"].map((t) => raw.indexOf(t)).filter((i) => i >= 0);
+  if (first.some((i) => i < at)) E("window.VIDEO_IFRAME must be the FIRST line of the file (above the snippets), or the Watch button cannot read it");
+}
 const e1 = D[1];
 if (!e1 || e1.type !== "concept") E("entry 1 must be concept");
 else {
