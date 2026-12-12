@@ -18954,7 +18954,16 @@ async function ssStartSharing() {
         logicalSurface: true,
         cursor: 'always',                   // always show cursor
       },
-      audio: false,
+      // Ask Chrome to show the "Also share system audio" checkbox.
+      // Raw audio (no echo-cancel / noise-suppress / AGC) keeps music & videos clean.
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl:  false,
+      },
+      systemAudio: 'include',               // show the system-audio option in the picker
+      selfBrowserSurface: 'include',
+      suppressLocalAudioPlayback: false,    // sharer can still hear their own audio
     });
   } catch(e) {
     // User cancelled or denied — clean up Firebase entry
@@ -18974,6 +18983,15 @@ async function ssStartSharing() {
 
   SS.myStream  = stream;
   SS.isSharing = true;
+
+  // Tell the sharer if they forgot to tick "Also share system audio" in the picker
+  if (stream.getAudioTracks().length === 0) {
+    const t = document.createElement('div');
+    t.textContent = '🔇 Sharing without audio. To include sound, share again and tick "Also share system audio" (Entire Screen or Chrome Tab).';
+    t.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);max-width:90vw;background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:2147483647;box-shadow:0 4px 18px rgba(0,0,0,.4);';
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 7000);
+  }
 
   // Stop sharing if user ends from browser UI
   vTrack && vTrack.addEventListener('ended', () => ssStopSharing());
@@ -19734,6 +19752,7 @@ setTimeout(addBattleButtons, 600);
 setTimeout(addBattleButtons, 1800);
 
 
+window.__bm = { B: B, ICE: CAM_ICE, get append() { return appendChatMessage; }, set append(f) { appendChatMessage = f; } };
 })(); // end IIFE
 </script>
 
@@ -35651,7 +35670,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
     });
   }
   /* ── everyone can share their screen at the same time ── */
-  var born=0,room=null,ref=null,peer=null,mine=null,viewers={},live={},out={},tiles={},root;
+  var B,CAM_ICE,born=0,room=null,ref=null,peer=null,mine=null,viewers={},live={},out={},tiles={},root;
   function el(id){return root.querySelector('#'+id);}
   function ui(body){
     if(root&&root.parentNode===body)return;
@@ -35709,6 +35728,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
     if(peer)peer.destroy(); out={}; born=Date.now();    peer=new Peer(undefined,{debug:0,config:{iceServers:CAM_ICE}});
     peer.on('open',function(id){var m=ref.child('viewers/'+B.myId);m.onDisconnect().remove();m.set(id);announce();});
     peer.on('disconnected',function(){if(!peer.destroyed)peer.reconnect();});
+    peer.on('connection',function(c){if(window.__msRecv)window.__msRecv(c);});
     peer.on('call',function(c){var i=c.metadata||{};c.answer();c.on('stream',function(s){show(i.from,i.name,s);});});
   }
   function join(){
@@ -35718,10 +35738,12 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
     ref.child('viewers').on('child_removed',function(s){delete viewers[s.key];if(out[s.key])out[s.key].close();delete out[s.key];});
     ref.child('live').on('child_removed',function(s){drop(s.key);});
   }
+  window.__ms={peer:function(){return peer;},others:function(){return Object.keys(viewers).filter(function(k){return k!==B.myId;}).map(function(k){return viewers[k];});}};
   setInterval(function(){
+    if(window.__bm){B=__bm.B;CAM_ICE=__bm.ICE;}
     var p=document.getElementById('bmChatPanel');if(p)resizable(p);
     var body=document.getElementById('bmScreenBody');if(body)ui(body);
-    var ok=typeof B!=='undefined'&&B.db&&B.roomCode&&B.myId&&window.Peer&&root;
+    var ok=B&&B.db&&B.roomCode&&B.myId&&window.Peer&&root;
     if(room&&(!ok||B.roomCode!==room))leave();
     if(ok&&!room)join();
     if(peer&&!peer.open&&Date.now()-born>8000)connect();
@@ -35745,20 +35767,21 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
 </style>
 <script id="v4FileScript">
 (function(){
-  var MAX=2*1024*1024, orig=window.appendChatMessage;
+  var bm=window.__bm; if(!bm)return;
+  var B=bm.B, orig=bm.append;
   if(!orig)return;
-  window.appendChatMessage=function(msg){
+  bm.append=function(msg){
     orig(msg);
     var f=msg&&msg.file;
-    if(!f||typeof f.data!=='string'||f.data.indexOf('data:')!==0)return;
+    if(!f||typeof f.data!=='string'||!(f.data.indexOf('data:')===0||(f.local&&f.data.indexOf('blob:')===0)))return;
     var body=document.getElementById('bmChatBody'),el=body&&body.lastElementChild;
     var bubble=el&&el.querySelector('.bm-msg-bubble'); if(!bubble)return;
     var a=document.createElement('a');a.className='bmf';a.href=f.data;a.download=f.name||'file';a.title='Download';
-    if(/^data:image\/(png|jpe?g|gif|webp);base64,/.test(f.data)){var im=document.createElement('img');im.src=f.data;im.alt='';im.onload=function(){body.scrollTop=body.scrollHeight;};a.appendChild(im);}
+    if(f.image||/^data:image\/(png|jpe?g|gif|webp);base64,/.test(f.data)){var im=document.createElement('img');im.src=f.data;im.alt='';im.onload=function(){body.scrollTop=body.scrollHeight;};a.appendChild(im);}
     a.appendChild(document.createTextNode('⬇ '+(f.name||'file')));
     bubble.textContent='';bubble.appendChild(a);
   };
-  function say(t){window.appendChatMessage({type:'system',text:t,ts:Date.now()});var b=document.getElementById('bmChatBody');if(b)b.scrollTop=b.scrollHeight;}
+  function say(t){bm.append({type:'system',text:t,ts:Date.now()});var b=document.getElementById('bmChatBody');if(b)b.scrollTop=b.scrollHeight;}
   function read(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result);};r.onerror=no;r.readAsDataURL(blob);});}
   async function shrink(file){
     if(!/^image\/(png|jpe?g|webp)$/.test(file.type)||file.size<300*1024)return read(file);
@@ -35766,11 +35789,50 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
     c.width=bm.width*k;c.height=bm.height*k;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);
     return c.toDataURL('image/jpeg',0.82);
   }
+  var BIG=100*1024*1024, PART=64*1024;
+  function local(who,avatar,id,blob,name){bm.append({senderId:id,senderName:who,avatar:avatar,text:name,ts:Date.now(),file:{name:name,local:true,data:URL.createObjectURL(blob),image:/^image\/(png|jpe?g|gif|webp)$/.test(blob.type)}});}
+  window.__msRecv=function(c){
+    var meta=null,parts=[],got=0;
+    c.on('data',function(d){
+      if(typeof d==='string'){try{meta=JSON.parse(d);}catch(e){return;}if(!(meta.size<=BIG)){c.close();return;}say('Receiving '+meta.name+' from '+meta.who+'…');}
+      else if(meta){parts.push(d);got+=d.byteLength;if(got>meta.size){c.close();return;}
+        if(got===meta.size){local(meta.who,'📎',meta.id,new Blob(parts,{type:meta.type}),meta.name);parts=[];c.send('ok');}}
+    });
+  };
+  function give(id,file){
+    return new Promise(function(done){
+      var c=window.__ms.peer().connect(id,{reliable:true,serialization:'raw'}); if(!c){done(false);return;}
+      var timer=setTimeout(end,20000,false);
+      function end(ok){clearTimeout(timer);done(ok);c.close();}
+      c.on('error',function(){end(false);});c.on('close',function(){clearTimeout(timer);done(false);});
+      c.on('data',function(d){if(d==='ok')end(true);});
+      c.on('open',async function(){
+        c.send(JSON.stringify({name:file.name,type:file.type,size:file.size,who:B.myName||'Player',id:B.myId}));
+        var dc=c.dataChannel;
+        for(var at=0;at<file.size;at+=PART){
+          while(dc.bufferedAmount>4*1024*1024&&dc.readyState==='open')await new Promise(function(r){setTimeout(r,50);});
+          if(dc.readyState!=='open')return end(false);
+          c.send(await file.slice(at,at+PART).arrayBuffer());
+          clearTimeout(timer);timer=setTimeout(end,30000,false);
+        }
+      });
+    });
+  }
+  async function direct(file){
+    if(file.size>BIG){say(file.name+' is too big. Limit is 100 MB');return;}
+    var ids=window.__ms&&window.__ms.peer()&&window.__ms.others();
+    if(!ids||!ids.length){say('Nobody else is connected, so '+file.name+' was not sent');return;}
+    say('Sending '+file.name+'… keep this tab open');
+    var ok=(await Promise.all(ids.map(function(id){return give(id,file);}))).filter(Boolean).length;
+    if(ok)local(B.myName||'Player',B.myAvatar||'🎮',B.myId,file,file.name);
+    say(ok?file.name+' delivered to '+ok+(ok>1?' people':' person'):'Could not deliver '+file.name);
+  }
   async function send(file){
     if(!B.db||!B.roomCode){say('Join a room first');return;}
     try{
+      if(file.size>2*1024*1024&&!/^image\/(png|jpe?g|webp)$/.test(file.type)){await direct(file);return;}
       var data=await shrink(file),name=file.name||'pasted-image.png';
-      if(data.length>2.8*1024*1024){say(name+' is too big. Limit is 2 MB');return;}
+      if(data.length>2.8*1024*1024){await direct(file);return;}
       say('Sending '+name+'…');
       await B.db.ref('battle_rooms/'+B.roomCode+'/chat').push({senderId:B.myId,senderName:B.myName||'Player',avatar:B.myAvatar||'🎮',text:'📎 '+name,ts:Date.now(),file:{name:name,data:data}});
     }catch(e){say('Could not send: '+(e.code||e.message||e));}
@@ -35784,7 +35846,7 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
     var input=document.getElementById('bmChatInput');
     if(!input||document.getElementById('bmAttach'))return;
     var b=document.createElement('button'),p=document.createElement('input');
-    b.type='button';b.id='bmAttach';b.textContent='📎';b.title='Attach a file (max 2 MB)';
+    b.type='button';b.id='bmAttach';b.textContent='📎';b.title='Attach a file (max 100 MB)';
     p.type='file';p.multiple=true;p.hidden=true;
     b.onclick=function(){p.click();};
     p.onchange=function(){Array.prototype.forEach.call(p.files,send);p.value='';};
@@ -35792,6 +35854,7 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
   },1000);
 })();
 </script>
+<style id="v5Fix">html:not(#px):not(#py):not(#pz) body #msRoot>*{flex:0 0 auto!important}html:not(#px):not(#py):not(#pz) body #msRoot #msBtn{height:auto!important;min-height:46px!important;max-height:none!important;line-height:1.35!important;white-space:normal!important}html:not(#px):not(#py):not(#pz) body #msRoot #msNote{font-size:12px!important;line-height:1.4}</style>
 </body>
 
 
