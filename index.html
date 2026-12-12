@@ -34787,7 +34787,7 @@ function isConcept(it){var t=String(it.type||'').toLowerCase().replace(/[\s_-]/g
 
 /* concept HTML → flat list of blocks, nothing dropped */
 function parseHtml(html){
-  var doc=new DOMParser().parseFromString('<body>'+String(html||'')+'</body>','text/html'),out=[];
+  var doc=new DOMParser().parseFromString('<body>'+String(html||'')+'<\/body>','text/html'),out=[];
   var BLOCK=/^(ADDRESS|ARTICLE|ASIDE|BLOCKQUOTE|DETAILS|DIV|DL|DT|DD|FIGURE|FIGCAPTION|FOOTER|H[1-6]|HEADER|HR|LI|MAIN|NAV|OL|P|PRE|SECTION|SUMMARY|TABLE|TBODY|TD|TH|THEAD|TR|UL)$/;
   var clean=function(s){return s.replace(/[ \t\r\n]+/g,' ').trim()};
   function text(n){ /* text with **bold** marks */
