@@ -16643,22 +16643,25 @@ function camJoinAreaHTML(errHtml) {
   return `
     <div style="font-size:32px;">📹</div>
     <div class="bm-cam-ttl">Video Chat</div>
-    <div class="bm-cam-hint">See your opponents live while you battle.<br>Camera only (no sound) · peer-to-peer · only people in this room can see you.</div>
+    <div class="bm-cam-hint">See your opponents live while you battle.<br>Camera only (no sound) · peer-to-peer · only people in this room can see you.<br>No camera? Choose “Just watch” to see everyone whose camera is on.</div>
     ${errHtml || ''}
-    <button class="bm-cam-join-btn" onclick="camJoin()">📹 Turn on camera</button>`;
+    <button class="bm-cam-join-btn" onclick="camJoin()">📹 Turn on camera</button>
+    <button class="bm-cam-join-btn bm-cam-watch-btn" onclick="camJoin(true)">👀 Just watch — no camera</button>`;
 }
 
-async function camJoin() {
+async function camJoin(watchOnly) {
+  const watch = watchOnly === true;      // watch-only: receive other cameras without turning mine on
   if (CAM.active) return;
   if (!B.roomCode) { alert('Join a battle room first!'); return; }
   const joinArea = document.getElementById('bmCamJoinArea');
-  if (joinArea) joinArea.innerHTML = '<div class="bm-cam-hint" style="padding:20px;">📹 Requesting camera…</div>';
+  CAM.watch = watch;
+  if (joinArea) joinArea.innerHTML = watch ? '<div class="bm-cam-hint" style="padding:20px;">⚡ Connecting…</div>' : '<div class="bm-cam-hint" style="padding:20px;">📹 Requesting camera…</div>';
 
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+  if (!watch && (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)) {
     if (joinArea) joinArea.innerHTML = camJoinAreaHTML('<div class="bm-cam-err">Camera needs a secure (https / localhost) page.</div>');
     return;
   }
-  try {
+  if (!watch) try {
     const raw = await navigator.mediaDevices.getUserMedia({
       video: camVideoConstraints(CAM.facing),
       audio: false
@@ -16671,8 +16674,9 @@ async function camJoin() {
     if (joinArea) joinArea.innerHTML = camJoinAreaHTML(`<div class="bm-cam-err">${msg}</div>`);
     return;
   }
-  camApplyQuality();
+  if (!watch) camApplyQuality();
   try {
+    if (watch) throw 0;
     const devs = await navigator.mediaDevices.enumerateDevices();
     CAM.canFlip = devs.filter(d => d.kind === 'videoinput').length > 1;
   } catch (_) { CAM.canFlip = false; }
@@ -16691,13 +16695,14 @@ async function camJoin() {
     CAM.myPeerId = id;
     CAM.active = true;
     setTimeout(camApplyQuality, 300);
-    CAM.camOn = true;
+    CAM.camOn = !watch;
     CAM.meta = {};
     if (B.db && B.roomCode) {
       const meRef = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
       try {
+        if (watch) { await meRef.child('camWatch').set(true); meRef.child('camWatch').onDisconnect().remove(); }
         await meRef.child('camPeerId').set(id);
-        await meRef.child('camOn').set(true);
+        if (!watch) await meRef.child('camOn').set(true);
         meRef.child('camPeerId').onDisconnect().remove();
         meRef.child('camOn').onDisconnect().remove();
       } catch (_) {}
@@ -16720,7 +16725,7 @@ async function camJoin() {
 
   // Someone with a higher peer id called us → answer with our own camera
   CAM.peer.on('call', (call) => {
-    call.answer(CAM.myStream);
+    if (CAM.myStream) call.answer(CAM.myStream); else call.answer();      // watch-only: receive, send nothing
     const md = call.metadata || {};
     camLink(call, md.pid || call.peer, md.name || 'Player', md.avatar || '🎮');
   });
@@ -16739,7 +16744,8 @@ function camConsider(pid, pdata) {
     if (p.pid === pid && peerId !== theirs) camDropPeer(peerId);
   });
 
-  if (theirs && !CAM.peers.has(theirs) && CAM.myPeerId && CAM.myPeerId < theirs && CAM.peer && CAM.myStream) {
+  const theirWatch = !!(pdata && pdata.camWatch);
+  if (theirs && !CAM.peers.has(theirs) && CAM.myPeerId && (theirWatch || CAM.myPeerId < theirs) && CAM.peer && CAM.myStream) {   // a watch-only viewer never calls, so publishers always call it
     const call = CAM.peer.call(theirs, CAM.myStream, { metadata: { pid: B.myId, name: B.myName || 'Player', avatar: B.myAvatar || '🎮' } });
     if (call) camLink(call, pid, pdata.name || 'Player', pdata.avatar || '🎮');
   }
@@ -16926,7 +16932,9 @@ function camLeave() {
     const meRef = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
     meRef.child('camPeerId').remove().catch(() => {});
     meRef.child('camOn').remove().catch(() => {});
+    meRef.child('camWatch').remove().catch(() => {});
   }
+  CAM.watch = false;
   CAM.tiles.forEach(t => { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); });
   CAM.tiles.clear();
   const ja = document.getElementById('bmCamJoinArea');
@@ -16939,7 +16947,10 @@ function camLeave() {
 window.camLeave = camLeave;
 
 function camToggle() {
-  if (!CAM.myStream) return;
+  if (!CAM.myStream) {
+    if (CAM.watch && CAM.active) { camLeave(); setTimeout(() => camJoin(), 150); }      // watching → switch my own camera on
+    return;
+  }
   CAM.camOn = !CAM.camOn;
   CAM.myStream.getVideoTracks().forEach(t => t.enabled = CAM.camOn);
   if (B.db && B.roomCode) B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}/camOn`).set(CAM.camOn).catch(() => {});
@@ -16982,7 +16993,9 @@ window.camToggleFloat = camToggleFloat;
 function camUpdateControls() {
   document.querySelectorAll('.cam-q-sel').forEach(se => { if (se.value !== CAM.q) se.value = CAM.q; });
   const tg = document.getElementById('bmCamToggleBtn');
-  if (tg) { tg.classList.toggle('cam-off', !CAM.camOn); tg.textContent = CAM.camOn ? '📹' : '🚫'; tg.title = CAM.camOn ? 'Turn camera off' : 'Turn camera on'; }
+  const watching = !!(CAM.watch && !CAM.myStream);
+  if (tg) { tg.classList.toggle('cam-off', !CAM.camOn); tg.textContent = watching ? '📹' : (CAM.camOn ? '📹' : '🚫'); tg.title = watching ? 'Turn on my camera' : (CAM.camOn ? 'Turn camera off' : 'Turn camera on'); }
+  document.querySelectorAll('.cam-q-sel').forEach(se => { se.style.display = watching ? 'none' : ''; });
   const fp = document.getElementById('bmCamFlipBtn');
   if (fp) fp.style.display = CAM.canFlip ? '' : 'none';
   const pin = document.getElementById('bmCamPinBtn');
@@ -16990,7 +17003,7 @@ function camUpdateControls() {
   const st = document.getElementById('bmCamStatus');
   if (st) {
     const n = Array.from(CAM.peers.values()).filter(p => p.stream).length;
-    st.textContent = CAM.camOn ? `🟢 LIVE · ${n} other${n === 1 ? '' : 's'}` : '⚫ CAMERA OFF';
+    st.textContent = watching ? `👀 WATCHING · ${n} live` : (CAM.camOn ? `🟢 LIVE · ${n} other${n === 1 ? '' : 's'}` : '⚫ CAMERA OFF');
   }
 }
 
@@ -17123,9 +17136,9 @@ function camRender() {
     });
     vis.forEach(w => { const t = CAM.tiles.get(w.key); if (t && t.parentNode === grid) grid.appendChild(t); });   // stable order (me first)
     if (empty) {
-      const onlyMe = want.length <= 1;
+      const onlyMe = CAM.myStream ? want.length <= 1 : want.length === 0;
       empty.classList.toggle('show', CAM.active && onlyMe);
-      empty.textContent = !(CAM.active && onlyMe) ? '' : (want.length === 0 ? '📷 No cameras are on' : '⏳ Waiting for other players to turn on their camera…');
+      empty.textContent = !(CAM.active && onlyMe) ? '' : (want.length === 0 ? (CAM.myStream ? '📷 No cameras are on' : '👀 Watching — no one has their camera on yet') : '⏳ Waiting for other players to turn on their camera…');
     }
     if (fl) { fl.classList.remove('show'); fl._placed = false; }
     return;
@@ -17794,6 +17807,17 @@ function injectChatStyles() {
     flex-shrink:0;
   }
   #bmVoiceControls.vc-active { display:flex; }
+  /* 🔊 volume controllers */
+  .bm-vol{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;border:1px solid rgba(148,163,184,.4);background:rgba(148,163,184,.1);font-size:12px;font-weight:700}
+  #bmVcVolRow{display:none;margin:4px 0}
+  #bmVoiceControls.vc-active ~ #bmVcVolRow{display:flex}
+  #bmSsViewArea .bm-vol{margin:6px 0 2px}
+  .bm-vol-btn{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:14px;line-height:1;padding:0}
+  .bm-vol-lbl{flex:none;opacity:.85;white-space:nowrap}
+  .bm-vol-rng{flex:1 1 auto;min-width:70px;height:20px;margin:0;accent-color:currentColor;cursor:pointer}
+  .bm-vol-pct{flex:none;min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+  #bmSsFsBottom .bm-vol{background:rgba(0,0,0,.65);color:#fff;border-color:rgba(255,255,255,.35)}
+  #msRoot .bm-vol{flex:none}
   .bm-vc-ctrl {
     width:36px;height:36px;border-radius:50%;cursor:pointer;
     display:flex;align-items:center;justify-content:center;font-size:16px;
@@ -17996,6 +18020,7 @@ function buildChatUI() {
         <button class="bm-vc-leave-btn bm-wake-mini" onclick="bmWakeOpen()">⏰ Wake Up</button>
         <button class="bm-vc-leave-btn" onclick="vcLeave()">Leave Voice</button>
       </div>
+      <div class="bm-vol" id="bmVcVolRow" data-vol="vc"><button type="button" class="bm-vol-btn" title="Mute / unmute">🔊</button><span class="bm-vol-lbl">Voice volume</span><input type="range" class="bm-vol-rng" min="0" max="100" value="100" step="1" aria-label="Voice volume volume"><span class="bm-vol-pct">100%</span></div>
       <div id="bmVcNcRow">
         <div class="nc-top"><span class="nc-lbl">🔇 Noise cancellation</span>
           <div class="nc-seg" id="bmVcNcSeg">
@@ -18039,6 +18064,7 @@ function buildChatUI() {
           <div class="bm-ss-sharer-name" id="bmSsSharerLabel">🖥️ Shared by —</div>
           <button class="bm-ss-btn bm-ss-btn-hide" style="width:auto;padding:5px 11px;font-size:11px;" onclick="ssStopWatching()">🚫 Stop watching</button>
         </div>
+        <div class="bm-vol" data-vol="ss"><button type="button" class="bm-vol-btn" title="Mute / unmute">🔊</button><span class="bm-vol-lbl">Screen volume</span><input type="range" class="bm-vol-rng" min="0" max="100" value="100" step="1" aria-label="Screen volume volume"><span class="bm-vol-pct">100%</span></div>
       </div>
 
       <!-- Action buttons (context-sensitive, rendered by ssRenderUI) -->
@@ -18050,8 +18076,9 @@ function buildChatUI() {
       <div id="bmCamJoinArea">
         <div style="font-size:32px;">📹</div>
         <div class="bm-cam-ttl">Video Chat</div>
-        <div class="bm-cam-hint">See your opponents live while you battle.<br>Camera only (no sound) · peer-to-peer · only people in this room can see you.</div>
+        <div class="bm-cam-hint">See your opponents live while you battle.<br>Camera only (no sound) · peer-to-peer · only people in this room can see you.<br>No camera? Choose “Just watch” to see everyone whose camera is on.</div>
         <button class="bm-cam-join-btn" onclick="camJoin()">📹 Turn on camera</button>
+        <button class="bm-cam-join-btn bm-cam-watch-btn" onclick="camJoin(true)">👀 Just watch — no camera</button>
       </div>
       <div id="bmCamControls">
         <button class="bm-cam-ctrl" id="bmCamToggleBtn" title="Turn camera off" onclick="camToggle()">📹</button>
@@ -18084,6 +18111,7 @@ function buildChatUI() {
         <button id="bmSsFsCloseBtn" onclick="ssCloseFullscreen()">✕ Exit Fullscreen</button>
       </div>
       <div id="bmSsFsBottom">
+        <div class="bm-vol" data-vol="ss"><button type="button" class="bm-vol-btn" title="Mute / unmute">🔊</button><span class="bm-vol-lbl">Volume</span><input type="range" class="bm-vol-rng" min="0" max="100" value="100" step="1" aria-label="Volume volume"><span class="bm-vol-pct">100%</span></div>
         <button class="bm-ss-fs-stop-btn" onclick="ssCloseFullscreen();ssStopWatching()">🚫 Stop Watching</button>
         <span class="bm-ss-esc-hint">Press ESC to exit</span>
       </div>`;
@@ -18476,6 +18504,7 @@ function vcLinkCallStream(call, name, avatar) {
     ael.srcObject = stream;
     ael.autoplay  = true;
     ael.muted     = p.muted || !VC.spkOn;
+    try { ael.volume = window.bmVolGet ? window.bmVolGet('vc') : 1; } catch (_) {}
     p.audioEl = ael;
     // Analyser
     try {
@@ -18646,6 +18675,53 @@ function vcToggleMic() {
   vcRenderParticipants();
 }
 window.vcToggleMic = vcToggleMic;
+
+
+// ── 🔊 Volume controllers (voice + screen sharing) ─────────────────────────────
+(function () {
+  const ST = {};
+  ['vc', 'ss'].forEach(k => {
+    let v = 1, m = false;
+    try { const o = JSON.parse(localStorage.getItem('bm_vol_' + k)); if (o) { v = Math.min(1, Math.max(0, +o.v)); m = !!o.m; if (isNaN(v)) v = 1; } } catch (_) {}
+    ST[k] = { v, m };
+  });
+  const eff = (k) => ST[k].m ? 0 : ST[k].v;
+  window.bmVolGet = eff;
+  function apply(k) {
+    const e = eff(k);
+    try {
+      if (k === 'vc') { if (typeof VC !== 'undefined' && VC.peers) VC.peers.forEach(p => { if (p.audioEl) p.audioEl.volume = e; }); }
+      else document.querySelectorAll('#bmSsVideo,#bmSsVideoFs,#msGrid video').forEach(v => { v.volume = e; });
+    } catch (_) {}
+  }
+  function paint(k) {
+    const pct = Math.round(ST[k].v * 100), ic = (ST[k].m || pct === 0) ? '🔇' : pct < 40 ? '🔈' : pct < 75 ? '🔉' : '🔊';
+    document.querySelectorAll('.bm-vol[data-vol="' + k + '"]').forEach(box => {
+      const r = box.querySelector('.bm-vol-rng'), b = box.querySelector('.bm-vol-btn'), p = box.querySelector('.bm-vol-pct');
+      if (r && +r.value !== pct) r.value = pct;
+      if (b) b.textContent = ic;
+      if (p) p.textContent = (ST[k].m ? 0 : pct) + '%';
+    });
+  }
+  function save(k) { try { localStorage.setItem('bm_vol_' + k, JSON.stringify(ST[k])); } catch (_) {} }
+  function sync(k) { apply(k); paint(k); }
+  document.addEventListener('input', (e) => {
+    const r = e.target.closest && e.target.closest('.bm-vol-rng'); if (!r) return;
+    const k = r.closest('.bm-vol').dataset.vol;
+    ST[k].v = r.value / 100; ST[k].m = false; save(k); sync(k);
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('.bm-vol-btn'); if (!b) return;
+    const k = b.closest('.bm-vol').dataset.vol;
+    if (ST[k].v === 0) { ST[k].v = 0.6; ST[k].m = false; } else ST[k].m = !ST[k].m;
+    save(k); sync(k); e.stopPropagation();
+  }, true);
+  // keep sliders from triggering the page's keyboard shortcuts
+  document.addEventListener('keydown', (e) => { if (e.target.classList && e.target.classList.contains('bm-vol-rng')) e.stopPropagation(); }, true);
+  // new audio/video elements appear as people join / share — keep them at the chosen level
+  setInterval(() => { sync('vc'); sync('ss'); }, 1000);
+  setTimeout(() => { sync('vc'); sync('ss'); }, 300);
+})();
 
 function vcToggleSpk() {
   VC.spkOn = !VC.spkOn;
@@ -34507,6 +34583,7 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
 .bm-cam-join-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .bm-cam-join-btn:active{transform:scale(.96)}
 .bm-cam-err{font-size:11px;font-weight:700;color:#ef4444}
+#bmCamJoinArea .bm-cam-watch-btn{background:transparent!important;border:1.5px dashed currentColor!important;opacity:.9}
 #bmCamControls{display:none;align-items:center;gap:7px;padding:2px 2px 8px;border-bottom:1px solid var(--gp-tx-12,rgba(255,255,255,.12));flex-shrink:0}
 #bmCamControls.cam-active{display:flex}
 .bm-cam-ctrl{width:34px;height:34px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
@@ -35844,7 +35921,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   function ui(body){
     if(root&&root.parentNode===body)return;
     if(!root){root=document.createElement('div');root.id='msRoot';
-      root.innerHTML='<label id="msQL">🎚 Stream quality<select id="msQ">'+Object.keys(QS).map(function(k){return '<option value="'+k+'"'+(k===qk?' selected':'')+'>'+QS[k].l+'</option>';}).join('')+'</select></label><small id="msStat"></small><button type="button" id="msBtn">📺 Share my screen</button><small id="msNote">Everyone in the room can share at once. Tap a screen for full view.</small><div id="msGrid"></div>';
+      root.innerHTML='<label id="msQL">🎚 Stream quality<select id="msQ">'+Object.keys(QS).map(function(k){return '<option value="'+k+'"'+(k===qk?' selected':'')+'>'+QS[k].l+'</option>';}).join('')+'</select></label><small id="msStat"></small><div class="bm-vol" data-vol="ss"><button type="button" class="bm-vol-btn" title="Mute / unmute">🔊</button><span class="bm-vol-lbl">Screens volume</span><input type="range" class="bm-vol-rng" min="0" max="100" value="100" step="1" aria-label="Screens volume"><span class="bm-vol-pct">100%</span></div><button type="button" id="msBtn">📺 Share my screen</button><small id="msNote">Everyone in the room can share at once. Tap a screen for full view.</small><div id="msGrid"></div>';
       el('msBtn').onclick=function(){mine?stop():start();};
       el('msQ').onchange=function(){qk=this.value;try{localStorage.setItem('ms_quality',qk);}catch(e){}applyQ();el('msNote').textContent=mine?'Quality changed to '+Q().l+'.':'Quality set. It applies when you share.';};}
     body.appendChild(root);
