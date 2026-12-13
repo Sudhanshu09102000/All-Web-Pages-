@@ -18010,6 +18010,7 @@ function buildChatUI() {
   // Wire header click to toggle minimize
   document.getElementById('bmChatHeader').addEventListener('click', (e) => {
     if (e.target.closest && e.target.closest('.bm-ch-btn')) return;   // ⧉ / − / ✕ handle themselves (⧉ used to also minimise the chat)
+    if (window.__bmChatDragged) { window.__bmChatDragged = false; return; }   // it was a drag, not a tap: don't expand/collapse
     if (e.currentTarget.ownerDocument !== document) return;            // popped out: the pop-out window is always full size
     toggleChatMinimize();
   });
@@ -18048,7 +18049,7 @@ function buildChatUI() {
     handle.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.bm-ch-btn') || panel.classList.contains('bm-chat-center')) return;
       const r = panel.getBoundingClientRect();
-      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, moved: false };
       panel.style.transition = 'none';
       panel.style.left = r.left + 'px'; panel.style.top = r.top + 'px'; panel.style.bottom = 'auto'; panel.style.right = 'auto';
       try { handle.setPointerCapture(e.pointerId); } catch (_) {}
@@ -18056,11 +18057,12 @@ function buildChatUI() {
     });
     handle.addEventListener('pointermove', (e) => {
       if (!drag) return;
+      if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
       const nx = Math.max(M, Math.min(e.clientX - drag.dx, window.innerWidth  - panel.offsetWidth  - M));
       const ny = Math.max(M, Math.min(e.clientY - drag.dy, window.innerHeight - panel.offsetHeight - M));
       panel.style.left = nx + 'px'; panel.style.top = ny + 'px';
     });
-    const end = () => { if (!drag) return; drag = null; panel.style.transition = ''; keepOnScreen(); };
+    const end = () => { if (!drag) return; if (drag.moved) { window.__bmChatDragged = true; setTimeout(() => { window.__bmChatDragged = false; }, 120); } drag = null; panel.style.transition = ''; keepOnScreen(); };
     handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
     // content grows (voice list, tabs) / screen rotates / panel opens → pull it back inside
     if (window.ResizeObserver) new ResizeObserver(() => keepOnScreen()).observe(panel);
