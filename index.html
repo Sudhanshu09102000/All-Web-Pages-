@@ -35705,6 +35705,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
 #bmScreenBody>:not(#msRoot){display:none!important}
 #msRoot{display:flex;flex-direction:column;gap:8px;padding:10px;overflow:auto;height:100%;box-sizing:border-box}
 #msRoot button{padding:9px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:700;cursor:pointer}
+#msQL{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700}#msQ{padding:8px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;font-weight:600;font-size:13px}#msQ option{color:#000}#msStat{font-size:11px;opacity:.8;min-height:14px}
 #msGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 #msGrid figure{margin:0}#msGrid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;cursor:zoom-in;object-fit:contain}
 #msGrid figcaption{font-size:12px;font-weight:700}
@@ -35739,17 +35740,43 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   function ui(body){
     if(root&&root.parentNode===body)return;
     if(!root){root=document.createElement('div');root.id='msRoot';
-      root.innerHTML='<button type="button" id="msBtn">📺 Share my screen</button><small id="msNote">Everyone in the room can share at once. Tap a screen for full view.</small><div id="msGrid"></div>';
-      el('msBtn').onclick=function(){mine?stop():start();};}
+      root.innerHTML='<label id="msQL">🎚 Stream quality<select id="msQ">'+Object.keys(QS).map(function(k){return '<option value="'+k+'"'+(k===qk?' selected':'')+'>'+QS[k].l+'</option>';}).join('')+'</select></label><small id="msStat"></small><button type="button" id="msBtn">📺 Share my screen</button><small id="msNote">Everyone in the room can share at once. Tap a screen for full view.</small><div id="msGrid"></div>';
+      el('msBtn').onclick=function(){mine?stop():start();};
+      el('msQ').onchange=function(){qk=this.value;try{localStorage.setItem('ms_quality',qk);}catch(e){}applyQ();el('msNote').textContent=mine?'Quality changed to '+Q().l+'.':'Quality set. It applies when you share.';};}
     body.appendChild(root);
   }
+  var QS={saver:{l:'Data saver · 480p 15fps',w:854,h:480,f:15,k:1000},hd:{l:'HD · 720p 30fps',w:1280,h:720,f:30,k:2500},fhd:{l:'Full HD · 1080p 30fps',w:1920,h:1080,f:30,k:6000},fhd60:{l:'Full HD · 1080p 60fps (smooth)',w:1920,h:1080,f:60,k:8000},qhd:{l:'Super HD · 1440p 30fps',w:2560,h:1440,f:30,k:8000}};
+  var qk='fhd';try{var sq=localStorage.getItem('ms_quality');if(sq&&QS[sq])qk=sq;}catch(e){}
+  function Q(){return QS[qk];}
+  function tune(snd){
+    [300,1500,4000].forEach(function(dl){setTimeout(function(){try{
+      var q=snd.getParameters();if(!q.encodings||!q.encodings.length)q.encodings=[{}];
+      var n=Math.max(1,Object.keys(viewers).length-1||1),p=Q();
+      q.encodings[0].maxBitrate=Math.round(Math.max(p.k*1000*0.4,Math.min(p.k*1000,p.k*1000*2.5/n)));
+      q.encodings[0].maxFramerate=p.f;q.encodings[0].scaleResolutionDownBy=1;q.encodings[0].networkPriority='high';
+      q.degradationPreference=p.f>=60?'maintain-framerate':'maintain-resolution';
+      snd.setParameters(q).catch(function(){});}catch(e){}},dl);});
+  }
+  function applyQ(){
+    if(!mine)return;var t=mine.getVideoTracks()[0],p=Q();
+    if(t){try{t.applyConstraints({width:{ideal:p.w},height:{ideal:p.h},frameRate:{ideal:p.f,max:p.f}}).catch(function(){});}catch(e){}}
+    Object.keys(out).forEach(function(id){try{var c=out[id],pc=c&&c.peerConnection;if(!pc)return;pc.getSenders().forEach(function(x){if(x.track&&x.track.kind==='video')tune(x);});}catch(e){}});
+    setTimeout(stat,900);
+  }
+  function stat(){
+    var n=root&&el('msStat');if(!n)return;
+    if(!mine){n.textContent='';return;}
+    var t=mine.getVideoTracks()[0],g=t&&t.getSettings?t.getSettings():{};
+    n.textContent=g.width?('Streaming '+g.width+'×'+g.height+(g.frameRate?' @ '+Math.round(g.frameRate)+' fps':'')+' · up to '+(Q().k/1000)+' Mbps'):'';
+  }
+  setInterval(function(){if(mine&&!document.hidden)stat();},2000);
   function callOne(id){
     var v=viewers[id]; if(!mine||!peer||!peer.open||!v||id===B.myId)return;
     var old=out[id]; if(old){delete out[id];old.close();}
-    var c=peer.call(v,mine,{metadata:{from:B.myId,name:B.myName||'Player'}});
+    var c=peer.call(v,mine,{metadata:{from:B.myId,name:B.myName||'Player'},sdpTransform:function(sdp){return sdp.split(/(?=\r\nm=)/).map(function(sec){return /^\r?\n?m=video/.test(sec)?sec.replace(/a=fmtp:(\d+) ([^\r\n]*)/g,function(m0,pt,p){return /x-google-start-bitrate/.test(p)||/apt=/.test(p)?m0:'a=fmtp:'+pt+' '+p+';x-google-min-bitrate='+Math.round(Q().k*0.4)+';x-google-start-bitrate='+Math.round(Q().k*0.7)+';x-google-max-bitrate='+Math.round(Q().k*1.25)+'';}):sec;}).join('');}});
     if(!c)return; c.born=Date.now(); out[id]=c;
     var pc=c.peerConnection, snd=pc&&pc.getSenders().filter(function(x){return x.track&&x.track.kind==='video';})[0];
-    if(snd)setTimeout(function(){try{var q=snd.getParameters();if(q.encodings&&q.encodings[0]){q.encodings[0].maxBitrate=1200000;snd.setParameters(q).catch(function(){});}}catch(e){}},1500);
+    if(snd)tune(snd);
   }
   function heal(){
     if(!mine)return;
@@ -35773,8 +35800,8 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   async function start(){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){el('msNote').textContent='This device cannot share its screen. You can still watch others. Use a computer to share.';return;}
     if(!ref){el('msNote').textContent='Join a battle room first.';return;}
-    try{mine=await navigator.mediaDevices.getDisplayMedia({video:{width:{max:1280},height:{max:720},frameRate:{max:15}},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:'include',selfBrowserSurface:'include',suppressLocalAudioPlayback:false});}catch(e){return;}
-    var t=mine.getVideoTracks()[0];t.contentHint='detail';t.onended=stop;
+    try{mine=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:Q().w,max:2560},height:{ideal:Q().h,max:1440},frameRate:{ideal:Q().f,max:60},cursor:'always'},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:'include',selfBrowserSurface:'include',suppressLocalAudioPlayback:false});}catch(e){return;}
+    var t=mine.getVideoTracks()[0];t.contentHint='detail';t.onended=stop;applyQ();
     show(B.myId,'You',mine);el('msBtn').textContent='⏹ Stop sharing';
     if(!mine.getAudioTracks().length)el('msNote').textContent='Sharing without sound. To include audio, stop and share again, then tick "Also share system audio" (Entire Screen or Chrome Tab).';
     syncMute();
@@ -35930,8 +35957,8 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
 /* ═══ One dock: Panel · Pen · Translate — follows the Control Panel theme ═══ */
 html body #sp-fab,html body #siteTlFab{display:none!important}
 html body #gcp-trigger{left:-9999px!important;animation:none!important}
-html body #sp-dock{--sz:clamp(32px,calc(var(--gp-fs,16px)*2.1),42px);
-  position:fixed;z-index:2147482600;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+html body #sp-dock{--sz:clamp(26px,calc(var(--gp-fs,16px)*1.7),34px);
+  position:fixed;z-index:2147482600;left:8px;right:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border-radius:999px;
   background:var(--gp-box2,#111827)!important;color:var(--gp-text,#f1f5f9);font-family:var(--gp-font,inherit);
   border:1px solid var(--gp-boxb,#334155)!important;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)!important;
@@ -35939,7 +35966,7 @@ html body #sp-dock{--sz:clamp(32px,calc(var(--gp-fs,16px)*2.1),42px);
 html body #sp-dock button{margin:0!important;border:0!important;box-shadow:none!important;min-height:0!important;cursor:pointer;background:transparent!important;
   color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:currentColor!important;-webkit-tap-highlight-color:transparent;touch-action:none}
 html body #sp-dock .spd-grip{width:var(--sz);height:11px;padding:0!important;display:grid;place-items:center}
-html body #sp-dock .spd-grip::before{content:""!important;display:block!important;position:static!important;opacity:1!important;width:14px!important;height:3px!important;border-radius:9px;background:var(--gp-accent,#3b82f6)!important}
+html body #sp-dock .spd-grip::before{content:""!important;display:block!important;position:static!important;opacity:1!important;width:12px!important;height:3px!important;border-radius:9px;background:var(--gp-accent,#3b82f6)!important}
 html body #sp-dock .spd-btn{width:var(--sz);height:var(--sz);padding:0!important;border-radius:50%!important;display:grid;place-items:center}
 #sp-dock .spd-btn svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){html body #sp-dock .spd-btn:hover{background:color-mix(in srgb,var(--gp-accent,#3b82f6) 22%,transparent)!important}}
@@ -35951,12 +35978,50 @@ html body #sp-dock.is-mini .spd-grip{height:22px}
 body:has(#gcp-panel.open) #sp-dock,html.tl-no-translate #sp-dock [data-a="tl"],html.sxp-lock #sp-dock [data-a="tl"]{display:none!important}
 html.sxp-lock body #sp-dock{z-index:2147483500}
 @media print{html body #sp-dock{display:none!important}}
+/* ✨ Premium finish */
+html body #sp-dock{gap:4px;padding:6px 4px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--gp-box2,#111827) 82%,#fff 18%),var(--gp-box2,#111827) 55%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  border:1px solid color-mix(in srgb,var(--gp-accent,#3b82f6) 38%,transparent)!important;
+  box-shadow:0 12px 28px -8px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.05) inset,0 1px 0 rgba(255,255,255,.18) inset!important;
+  transition:box-shadow .25s ease,transform .25s ease}
+html body #sp-dock:hover{box-shadow:0 16px 34px -8px rgba(0,0,0,.6),0 0 18px -4px color-mix(in srgb,var(--gp-accent,#3b82f6) 55%,transparent),0 1px 0 rgba(255,255,255,.22) inset!important}
+html body #sp-dock .spd-grip::before{width:14px!important;height:3px!important;
+  background:linear-gradient(90deg,transparent,var(--gp-accent,#3b82f6),transparent)!important;box-shadow:0 0 8px color-mix(in srgb,var(--gp-accent,#3b82f6) 70%,transparent)}
+html body #sp-dock .spd-btn{position:relative;
+  background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.02))!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 2px 5px rgba(0,0,0,.28)!important;
+  transition:transform .18s cubic-bezier(.2,.8,.3,1.2),background .2s ease,box-shadow .2s ease,color .2s ease}
+#sp-dock .spd-btn svg{stroke-width:1.7;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));transition:transform .2s ease}
+@media (hover:hover){
+  html body #sp-dock .spd-btn:hover{transform:translateY(-1px) scale(1.08);
+    background:linear-gradient(145deg,color-mix(in srgb,var(--gp-accent,#3b82f6) 45%,transparent),color-mix(in srgb,var(--gp-accent,#3b82f6) 14%,transparent))!important;
+    box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 14px -3px color-mix(in srgb,var(--gp-accent,#3b82f6) 60%,transparent)!important}
+  #sp-dock .spd-btn:hover svg{transform:scale(1.06)}}
+html body #sp-dock .spd-btn:active{transform:scale(.92)}
+html body #sp-dock .spd-btn.is-on{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--gp-accent,#3b82f6) 100%,#fff 22%),var(--gp-accent,#3b82f6))!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 14px color-mix(in srgb,var(--gp-accent,#3b82f6) 70%,transparent)!important}
+html body #sp-dock .spd-btn.is-rec{background:linear-gradient(145deg,rgba(248,113,113,.6),rgba(239,68,68,.35))!important;box-shadow:0 0 12px rgba(239,68,68,.55)!important}
+html body #sp-dock .spd-btn:not(:last-child)::after{content:"";position:absolute;left:22%;right:22%;bottom:-3px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);pointer-events:none}
+/* 👁 Visibility boost: contrast follows theme text colour, not fixed white */
+html body #sp-dock{background:var(--gp-box2,#111827)!important;-webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1.5px solid color-mix(in srgb,var(--gp-text,#f1f5f9) 45%,transparent)!important;
+  box-shadow:0 10px 26px -6px rgba(0,0,0,.6),0 0 0 3px color-mix(in srgb,var(--gp-box2,#111827) 70%,transparent)!important}
+html body #sp-dock .spd-btn{color:var(--gp-text,#f1f5f9)!important;
+  background:color-mix(in srgb,var(--gp-text,#f1f5f9) 14%,transparent)!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--gp-text,#f1f5f9) 30%,transparent) inset!important}
+#sp-dock .spd-btn svg{width:58%;height:58%;stroke-width:2.2;filter:none}
+html body #sp-dock .spd-btn:not(:last-child)::after{display:none}
+html body #sp-dock .spd-grip::before{background:var(--gp-accent,#3b82f6)!important;width:16px!important;height:4px!important;box-shadow:none}
+@media (hover:hover){html body #sp-dock .spd-btn:hover{background:var(--gp-accent,#3b82f6)!important;color:var(--gp-accent-fg,#fff)!important}}
+html body #sp-dock .spd-btn.is-on{background:var(--gp-accent,#3b82f6)!important;color:var(--gp-accent-fg,#fff)!important}
 </style>
 <script id="spDockJs">
 (function(){
   function $(i){return document.getElementById(i);}
   if($('sp-dock')||!document.body) return;
-  var KEY='spDockPos';
+  var KEY='spDockPos2';
   function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';}
   function btn(a,label,title,path){return '<button type="button" class="spd-btn" data-a="'+a+'" title="'+title+'" aria-label="'+title+'">'+ic(path)+'</button>';}
   var d=document.createElement('div');
