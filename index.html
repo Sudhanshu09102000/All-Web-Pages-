@@ -36095,6 +36095,16 @@ html body #sp-dock .spd-btn.is-on{background:var(--gp-text,#f1f5f9)!important;co
 html body #sp-dock .spd-btn:hover svg,html body #sp-dock .spd-btn.is-on svg{stroke:currentColor}
 html body #sp-dock .spd-btn.is-on{box-shadow:0 0 0 2px var(--gp-box2,#111827),0 0 0 3.5px var(--gp-text,#f1f5f9)!important}
 html body #sp-dock .spd-btn.is-rec{background:#ef4444!important;color:#fff!important}
+/* hover / active = soft tint + ring (never a solid fill), icon always keeps the text colour */
+html html body #sp-dock .spd-btn:hover,html html body #sp-dock .spd-btn:focus-visible{
+  background:color-mix(in srgb,var(--gp-text,#f1f5f9) 24%,var(--gp-box2,#111827))!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  box-shadow:0 0 0 1.5px var(--gp-text,#f1f5f9) inset,0 4px 10px -3px rgba(0,0,0,.35)!important;transform:translateY(-1px) scale(1.06)}
+html html body #sp-dock .spd-btn.is-on{
+  background:color-mix(in srgb,var(--gp-text,#f1f5f9) 30%,var(--gp-box2,#111827))!important;color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:var(--gp-text,#f1f5f9)!important;
+  box-shadow:0 0 0 2px var(--gp-text,#f1f5f9) inset!important}
+html html body #sp-dock .spd-btn.is-rec{background:#ef4444!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html html body #sp-dock .spd-btn svg,html html body #sp-dock .spd-btn:hover svg,html html body #sp-dock .spd-btn.is-on svg{stroke:currentColor!important;fill:none!important}
+html html body #sp-dock .spd-grip:hover{background:color-mix(in srgb,var(--gp-text,#f1f5f9) 18%,transparent)!important}
 </style>
 <script id="spDockJs">
 (function(){
