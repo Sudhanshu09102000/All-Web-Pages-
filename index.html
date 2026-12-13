@@ -36032,12 +36032,12 @@ html body #sp-dock{--sz:clamp(26px,calc(var(--gp-fs,16px)*1.7),34px);
 html body #sp-dock button{margin:0!important;border:0!important;box-shadow:none!important;min-height:0!important;cursor:pointer;background:transparent!important;
   color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:currentColor!important;-webkit-tap-highlight-color:transparent;touch-action:none}
 html body #sp-dock .spd-grip{width:var(--sz);height:11px;padding:0!important;display:grid;place-items:center}
-html body #sp-dock .spd-grip::before{content:""!important;display:block!important;position:static!important;opacity:1!important;width:12px!important;height:3px!important;border-radius:9px;background:var(--gp-accent,#3b82f6)!important}
+html body #sp-dock .spd-grip::before{content:""!important;display:block!important;position:static!important;opacity:1!important;width:12px!important;height:3px!important;border-radius:9px;background:var(--gp-text,#f1f5f9)!important}
 html body #sp-dock .spd-btn{width:var(--sz);height:var(--sz);padding:0!important;border-radius:50%!important;display:grid;place-items:center}
 #sp-dock .spd-btn svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){html body #sp-dock .spd-btn:hover{background:color-mix(in srgb,var(--gp-accent,#3b82f6) 22%,transparent)!important}}
-html body #sp-dock button:focus-visible{outline:2px solid var(--gp-accent,#3b82f6)!important}
-html body #sp-dock .spd-btn.is-on{background:var(--gp-accent,#3b82f6)!important;color:var(--gp-accent-fg,#fff)!important}
+@media (hover:hover){html body #sp-dock .spd-btn:hover{background:color-mix(in srgb,var(--gp-text,#f1f5f9) 22%,transparent)!important}}
+html body #sp-dock button:focus-visible{outline:2px solid var(--gp-text,#f1f5f9)!important}
+html body #sp-dock .spd-btn.is-on{background:var(--gp-text,#f1f5f9)!important;color:var(--gp-box2,#111827)!important}
 html body #sp-dock .spd-btn.is-rec{background:rgba(239,68,68,.4)!important}
 #sp-dock.is-mini .spd-btn{display:none!important}
 html body #sp-dock.is-mini .spd-grip{height:22px}
@@ -36048,12 +36048,12 @@ html.sxp-lock body #sp-dock{z-index:2147483500}
 html body #sp-dock{gap:4px;padding:6px 4px;
   background:linear-gradient(160deg,color-mix(in srgb,var(--gp-box2,#111827) 82%,#fff 18%),var(--gp-box2,#111827) 55%)!important;
   -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
-  border:1px solid color-mix(in srgb,var(--gp-accent,#3b82f6) 38%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--gp-text,#f1f5f9) 38%,transparent)!important;
   box-shadow:0 12px 28px -8px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.05) inset,0 1px 0 rgba(255,255,255,.18) inset!important;
   transition:box-shadow .25s ease,transform .25s ease}
-html body #sp-dock:hover{box-shadow:0 16px 34px -8px rgba(0,0,0,.6),0 0 18px -4px color-mix(in srgb,var(--gp-accent,#3b82f6) 55%,transparent),0 1px 0 rgba(255,255,255,.22) inset!important}
+html body #sp-dock:hover{box-shadow:0 16px 34px -8px rgba(0,0,0,.6),0 0 18px -4px color-mix(in srgb,var(--gp-text,#f1f5f9) 55%,transparent),0 1px 0 rgba(255,255,255,.22) inset!important}
 html body #sp-dock .spd-grip::before{width:14px!important;height:3px!important;
-  background:linear-gradient(90deg,transparent,var(--gp-accent,#3b82f6),transparent)!important;box-shadow:0 0 8px color-mix(in srgb,var(--gp-accent,#3b82f6) 70%,transparent)}
+  background:linear-gradient(90deg,transparent,var(--gp-text,#f1f5f9),transparent)!important;box-shadow:0 0 8px color-mix(in srgb,var(--gp-text,#f1f5f9) 70%,transparent)}
 html body #sp-dock .spd-btn{position:relative;
   background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.02))!important;
   box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 2px 5px rgba(0,0,0,.28)!important;
@@ -36061,13 +36061,13 @@ html body #sp-dock .spd-btn{position:relative;
 #sp-dock .spd-btn svg{stroke-width:1.7;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35));transition:transform .2s ease}
 @media (hover:hover){
   html body #sp-dock .spd-btn:hover{transform:translateY(-1px) scale(1.08);
-    background:linear-gradient(145deg,color-mix(in srgb,var(--gp-accent,#3b82f6) 45%,transparent),color-mix(in srgb,var(--gp-accent,#3b82f6) 14%,transparent))!important;
-    box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 14px -3px color-mix(in srgb,var(--gp-accent,#3b82f6) 60%,transparent)!important}
+    background:linear-gradient(145deg,color-mix(in srgb,var(--gp-text,#f1f5f9) 45%,transparent),color-mix(in srgb,var(--gp-text,#f1f5f9) 14%,transparent))!important;
+    box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 6px 14px -3px color-mix(in srgb,var(--gp-text,#f1f5f9) 60%,transparent)!important}
   #sp-dock .spd-btn:hover svg{transform:scale(1.06)}}
 html body #sp-dock .spd-btn:active{transform:scale(.92)}
 html body #sp-dock .spd-btn.is-on{
-  background:linear-gradient(145deg,color-mix(in srgb,var(--gp-accent,#3b82f6) 100%,#fff 22%),var(--gp-accent,#3b82f6))!important;
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 14px color-mix(in srgb,var(--gp-accent,#3b82f6) 70%,transparent)!important}
+  background:linear-gradient(145deg,color-mix(in srgb,var(--gp-text,#f1f5f9) 100%,#fff 22%),var(--gp-text,#f1f5f9))!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 0 14px color-mix(in srgb,var(--gp-text,#f1f5f9) 70%,transparent)!important}
 html body #sp-dock .spd-btn.is-rec{background:linear-gradient(145deg,rgba(248,113,113,.6),rgba(239,68,68,.35))!important;box-shadow:0 0 12px rgba(239,68,68,.55)!important}
 html body #sp-dock .spd-btn:not(:last-child)::after{content:"";position:absolute;left:22%;right:22%;bottom:-3px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);pointer-events:none}
 /* 👁 Visibility boost: contrast follows theme text colour, not fixed white */
@@ -36078,10 +36078,23 @@ html body #sp-dock .spd-btn{color:var(--gp-text,#f1f5f9)!important;
   background:color-mix(in srgb,var(--gp-text,#f1f5f9) 14%,transparent)!important;
   box-shadow:0 0 0 1px color-mix(in srgb,var(--gp-text,#f1f5f9) 30%,transparent) inset!important}
 #sp-dock .spd-btn svg{width:58%;height:58%;stroke-width:2.2;filter:none}
+/* collapsed state: show a clear round "tools" button instead of an empty pill */
+html body #sp-dock.is-mini{padding:3px}
+html body #sp-dock.is-mini .spd-grip{width:var(--sz);height:var(--sz);border-radius:50%!important;
+  background:color-mix(in srgb,var(--gp-text,#f1f5f9) 14%,transparent)!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--gp-text,#f1f5f9) 30%,transparent) inset!important}
+html body #sp-dock.is-mini .spd-grip::before{width:58%!important;height:58%!important;border-radius:0!important;box-shadow:none!important;
+  background:var(--gp-text,#f1f5f9)!important;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 7h9M17 7h3M4 17h3M11 17h9'/%3E%3Ccircle cx='15' cy='7' r='2.2'/%3E%3Ccircle cx='9' cy='17' r='2.2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 7h9M17 7h3M4 17h3M11 17h9'/%3E%3Ccircle cx='15' cy='7' r='2.2'/%3E%3Ccircle cx='9' cy='17' r='2.2'/%3E%3C/svg%3E") center/contain no-repeat}
 html body #sp-dock .spd-btn:not(:last-child)::after{display:none}
-html body #sp-dock .spd-grip::before{background:var(--gp-accent,#3b82f6)!important;width:16px!important;height:4px!important;box-shadow:none}
-@media (hover:hover){html body #sp-dock .spd-btn:hover{background:var(--gp-accent,#3b82f6)!important;color:var(--gp-accent-fg,#fff)!important}}
-html body #sp-dock .spd-btn.is-on{background:var(--gp-accent,#3b82f6)!important;color:var(--gp-accent-fg,#fff)!important}
+html body #sp-dock .spd-grip::before{background:var(--gp-text,#f1f5f9)!important;width:16px!important;height:4px!important;box-shadow:none}
+@media (hover:hover){html body #sp-dock .spd-btn:hover{background:var(--gp-text,#f1f5f9)!important;color:var(--gp-box2,#111827)!important}}
+html body #sp-dock .spd-btn.is-on{background:var(--gp-text,#f1f5f9)!important;color:var(--gp-box2,#111827)!important}
+/* theme-safe: only box + text colours are used, so every theme keeps contrast */
+html body #sp-dock .spd-btn:hover svg,html body #sp-dock .spd-btn.is-on svg{stroke:currentColor}
+html body #sp-dock .spd-btn.is-on{box-shadow:0 0 0 2px var(--gp-box2,#111827),0 0 0 3.5px var(--gp-text,#f1f5f9)!important}
+html body #sp-dock .spd-btn.is-rec{background:#ef4444!important;color:#fff!important}
 </style>
 <script id="spDockJs">
 (function(){
@@ -36128,6 +36141,7 @@ html body #sp-dock .spd-btn.is-on{background:var(--gp-accent,#3b82f6)!important;
     if(start&&moved){
       var r=d.getBoundingClientRect();           /* snap to the nearer side */
       place(r.left+r.width/2<innerWidth/2?8:innerWidth-r.width-8,r.top); save();
+      setTimeout(function(){moved=false;},150);
     }
     start=null;
   }
