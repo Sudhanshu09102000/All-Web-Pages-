@@ -22871,6 +22871,29 @@ body.rec-live-on #gcp-trigger { animation: recRing 1.4s ease-in-out infinite; }
   background: rgba(10,14,34,.96); border: 1px solid rgba(120,150,255,.35); box-shadow: 0 14px 40px rgba(0,0,0,.5); transition: .3s; }
 #rec-toast.show { opacity: 1; transform: translate(-50%,0); }
 #rec-toast.err { border-color: rgba(239,68,68,.6); }
+
+/* Light Mode: no dark dropdown lists or toast */
+html.lite-mode select option, html.lite-mode select optgroup { background-color:#fff !important; color:#000 !important; -webkit-text-fill-color:#000; }
+html.lite-mode select option:checked { background-color:#dbe7ff !important; }
+html.lite-mode #rec-toast { background:#fff !important; color:#000 !important; border:1px solid #000 !important; }
+
+/* 3-2-1 countdown (motion is done in JS, so it also plays in Light Mode) */
+#rec-count { --cd-veil:rgba(8,10,26,.72); --cd-disc:#141a38; --cd-ink:#fff; --cd-track:rgba(255,255,255,.14);
+  position:fixed; inset:0; z-index:2147483647; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px;
+  background:var(--cd-veil); font-family:'Inter',system-ui,sans-serif; }
+html.lite-mode #rec-count { --cd-veil:rgba(255,255,255,.86); --cd-disc:#fff; --cd-ink:#111; --cd-track:#e6e8ef; }
+#rec-count .cd-stage { position:relative; width:min(270px,62vw); aspect-ratio:1; display:grid; place-items:center; }
+#rec-count .cd-stage > * { grid-area:1/1; }
+#rec-count .cd-face { width:100%; height:100%; border-radius:50%; background:var(--cd-disc); }
+#rec-count svg { width:100%; height:100%; transform:rotate(-90deg); }
+#rec-count circle { fill:none; stroke-width:5; }
+#rec-count .cd-track { stroke:var(--cd-track); }
+#rec-count .cd-arc { stroke:#ff3b5c; stroke-linecap:round; stroke-dasharray:100; }
+#rec-count .cd-wave { width:100%; height:100%; border-radius:50%; border:3px solid #ff3b5c; box-sizing:border-box; opacity:0; }
+#rec-count .cd-num { font-size:clamp(84px,24vw,128px); font-weight:800; line-height:1; color:var(--cd-ink) !important; font-variant-numeric:tabular-nums; }
+#rec-count.go .cd-face { background:#ff3b5c; }
+#rec-count.go .cd-num { font-size:clamp(32px,9vw,46px); color:#fff !important; }
+#rec-count button { padding:10px 26px; border-radius:99px; cursor:pointer; font:600 14px 'Inter',system-ui,sans-serif; color:var(--cd-ink) !important; background:var(--cd-disc); border:1px solid var(--cd-ink); }
 </style>
 
 <div id="rec-toast"></div>
@@ -23020,9 +23043,56 @@ body.rec-live-on #gcp-trigger { animation: recRing 1.4s ease-in-out infinite; }
   ['gcp-close-btn', 'gcp-backdrop'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('click', stopPreview); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stopPreview(); });
 
+  /* ───────── 3 · 2 · 1 · Started ───────── */
+  var CD = { el: null, t: 0, key: null };
+  function stopCountdown() {
+    clearTimeout(CD.t);
+    if (CD.key) window.removeEventListener('keydown', CD.key, true);
+    if (CD.el) CD.el.remove();
+    CD.el = CD.key = null;
+  }
+  function cancelStart(msg) { cleanup(); toast(msg || 'Recording cancelled.'); }
+  function countdown(done) {
+    stopCountdown();
+    var el = CD.el = document.createElement('div');
+    el.id = 'rec-count'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-label', 'Recording starts in 3 seconds');
+    el.innerHTML = '<div class="cd-stage"><div class="cd-wave"></div><div class="cd-face"></div>' +
+      '<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="cd-track" cx="60" cy="60" r="55"/><circle class="cd-arc" cx="60" cy="60" r="55" pathLength="100"/></svg>' +
+      '<div class="cd-num" aria-live="assertive"></div></div><button type="button">Cancel</button>';
+    document.body.appendChild(el);
+    var num = el.querySelector('.cd-num'), arc = el.querySelector('.cd-arc'), wave = el.querySelector('.cd-wave'), btn = el.querySelector('button');
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function move(node, frames, opts) { if (!calm && node.animate) node.animate(frames, opts); }
+    btn.addEventListener('click', function () { cancelStart(); });
+    CD.key = function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.key === 'Tab') return;
+      e.stopImmediatePropagation();                       // keep portal shortcuts quiet during the countdown
+      e.preventDefault();
+      if (e.key === 'Escape') cancelStart();
+    };
+    window.addEventListener('keydown', CD.key, true);
+    move(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    var n = 3;
+    (function tick() {
+      var go = n === 0;
+      num.textContent = go ? 'Started' : n;
+      el.classList.toggle('go', go);
+      if (go) btn.style.visibility = 'hidden';
+      move(num, [{ transform: 'scale(1.9)', opacity: 0 }, { transform: 'scale(.92)', opacity: 1, offset: .45 }, { transform: 'scale(1)', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      move(wave, [{ transform: 'scale(1)', opacity: .7 }, { transform: 'scale(1.6)', opacity: 0 }], { duration: 800, easing: 'ease-out' });
+      if (!go) move(arc, [{ strokeDashoffset: 0 }, { strokeDashoffset: 100 }], { duration: 950, fill: 'forwards' });
+      else arc.style.opacity = 0;
+      CD.t = setTimeout(function () {
+        if (!go) { n--; tick(); return; }
+        stopCountdown();                                  // remove the overlay first so it is never recorded
+        CD.t = setTimeout(done, 150);
+      }, go ? 750 : 950);
+    })();
+  }
+
   /* ───────── start ───────── */
   function start() {
-    if (!supported || S.active) return;
+    if (!supported || S.active || S.pending) return;
     var fps = parseInt(cfg.fps, 10), h = parseInt(cfg.res, 10);
     var video = { frameRate: { ideal: fps }, cursor: 'always' };
     devPixels();
@@ -23033,8 +23103,10 @@ body.rec-live-on #gcp-trigger { animation: recRing 1.4s ease-in-out infinite; }
     if (cfg.sys) opts.systemAudio = 'include';
     var wantSys = cfg.sys, wantMic = cfg.mic;
 
+    S.pending = true;
     navigator.mediaDevices.getDisplayMedia(opts).then(function (disp) {
-      S.display = disp; S.hasSys = disp.getAudioTracks().length > 0;
+      S.display = disp;
+      disp.getVideoTracks()[0].addEventListener('ended', function () { if (S.pending && S.display === disp) cancelStart('Screen sharing was stopped.'); }); S.hasSys = disp.getAudioTracks().length > 0;
       if (wantSys && !S.hasSys) toast('⚠️ No internal audio was shared — tick “Share tab/system audio” in the picker next time.', true);
       if (!wantMic) return null;
       return navigator.mediaDevices.getUserMedia({ audio: { deviceId: cfg.micId ? { ideal: cfg.micId } : undefined, echoCancellation: true, noiseSuppression: cfg.nc !== 'off', autoGainControl: true, voiceIsolation: cfg.nc === 'strong' } })
@@ -23043,7 +23115,8 @@ body.rec-live-on #gcp-trigger { animation: recRing 1.4s ease-in-out infinite; }
       if (!S.display) return;
       S.mic = mic || null; S.hasMic = !!mic;
       closeControlPanel();                                // clear the panel so it isn't in the recording
-      setTimeout(begin, 700);                             // let the panel finish sliding out
+      var disp = S.display;
+      CD.t = setTimeout(function () { if (S.display === disp) countdown(begin); }, 450);   // let the panel finish sliding out
     }).catch(function (err) {
       cleanup();
       if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) toast('Recording cancelled.');
@@ -23183,7 +23256,7 @@ registerProcessor('rec-noise-gate', RecGate);`;
       // finalize exactly once, after the recorder has fully stopped
       S.vrec.onstop = function () { if (sid === S.sid) finalize(); };
 
-      S.active = true; S.paused = false; S.stopping = false; S.acc = 0; S.t0 = performance.now(); S.micMuted = false;
+      S.pending = false; S.active = true; S.paused = false; S.stopping = false; S.acc = 0; S.t0 = performance.now(); S.micMuted = false;
       S.vrec.start(1000);
       $('rec-live-card').classList.remove('paused'); $('rec-state').textContent = 'RECORDING';
       $('rec-live-sub').textContent = (S.hasAudio ? 'Video + audio in one ' + S.vext.toUpperCase() : 'Video ' + S.vext.toUpperCase() + ' only (no audio source)') + (S.hasMic && cfg.nc !== 'off' ? ' · 🔇 noise cancel' : '');
@@ -23277,6 +23350,7 @@ registerProcessor('rec-noise-gate', RecGate);`;
   }
 
   function cleanup() {
+    stopCountdown(); S.pending = false;
     S.active = false; S.stopping = false; clearInterval(S.tick); cancelAnimationFrame(S.raf);
     [S.display, S.mic].forEach(function (s) { if (s) s.getTracks().forEach(function (t) { t.stop(); }); });
     if (S.up) { try { S.up.wk.postMessage(0); S.up.wk.terminate(); S.up.sv.srcObject = null; } catch (e) {} S.up = null; }
