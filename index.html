@@ -13239,6 +13239,24 @@ function injectStyles() {
     color:#fff;font-size:15px;outline:none;transition:border .2s;
   }
   .bm-input:focus { border-color:rgba(37, 99, 235,.85);box-shadow:0 0 0 3px rgba(37, 99, 235,.14); }
+  /* ⚡ Re-enter last battle room */
+  #bmLastRoom{position:relative;margin-bottom:14px;padding:13px 14px;border-radius:16px;overflow:hidden;
+    background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(124,58,237,.16));border:1px solid rgba(96,165,250,.45);
+    box-shadow:0 8px 24px -10px rgba(37,99,235,.55);animation:bmLrIn .45s cubic-bezier(.2,.8,.3,1.1)}
+  #bmLastRoom::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);transform:translateX(-100%);animation:bmLrShine 3.2s ease-in-out infinite}
+  @keyframes bmLrShine{60%,100%{transform:translateX(100%)}}
+  @keyframes bmLrIn{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+  #bmLastRoom .lr-top{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:1.4px;color:#93c5fd;margin-bottom:8px}
+  #bmLastRoom .lr-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;animation:bmLrPulse 1.6s infinite}
+  @keyframes bmLrPulse{50%{opacity:.35}}
+  #bmLastRoom .lr-x{margin-left:auto;cursor:pointer;opacity:.6;font-size:13px;padding:0 4px;background:none;border:0;color:inherit}
+  #bmLastRoom .lr-x:hover{opacity:1}
+  #bmLastRoom .lr-row{display:flex;align-items:center;gap:12px}
+  #bmLastRoom .lr-code{font-size:26px;font-weight:900;letter-spacing:6px;font-family:ui-monospace,Consolas,monospace;color:#fff;cursor:pointer;line-height:1.1}
+  #bmLastRoom .lr-meta{font-size:11px;opacity:.7;margin-top:3px}
+  #bmLastRoom .lr-go{margin-left:auto;flex:none;padding:10px 16px;border:0;border-radius:12px;cursor:pointer;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 6px 16px -4px rgba(99,102,241,.7);transition:transform .15s,filter .15s}
+  #bmLastRoom .lr-go:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  #bmLastRoom .lr-go:active{transform:scale(.95)}
   .bm-code-input {
     text-transform:uppercase;letter-spacing:5px;font-size:24px;
     text-align:center;font-weight:700;
@@ -13727,6 +13745,7 @@ function buildUI() {
 
     <!-- SETUP -->
     <div id="bmSetup">
+      <div id="bmLastRoom" style="display:none"></div>
       <label class="bm-label">Your Name</label>
       <input id="bmName" class="bm-input" placeholder="Enter your name..." maxlength="24"/>
       <label class="bm-noname" for="bmNoName">
@@ -14025,6 +14044,7 @@ function openModal() {
   }
   // Update test status if in lobby
   if (B.roomCode) updateTestStatus();
+  try { bmRenderLastRoom(); } catch (e) {}
 }
 window.openBattleModal = openModal;
 
@@ -14077,6 +14097,47 @@ window.addEventListener('pagehide', bmLeaveBeacon);
 window.addEventListener('pageshow', e => { if (e.persisted) bmRejoin(); });   // page restored from back/forward cache
 
 // ── CREATE ────────────────────────────────────────────────────────────────────
+// ── ⚡ ENTER THE LAST BATTLE ROOM ──────────────────────────────────────────────
+const BM_LAST_KEY = 'bm_last_room';
+function bmSaveLastRoom() {
+  try { if (B.roomCode) localStorage.setItem(BM_LAST_KEY, JSON.stringify({ code: B.roomCode, name: B.myName || '', host: !!B.isHost, t: Date.now() })); } catch (_) {}
+}
+function bmAgo(t) {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  if (m < 1) return 'just now'; if (m < 60) return m + ' min ago';
+  const h = Math.round(m / 60); if (h < 24) return h + ' hr ago';
+  return Math.round(h / 24) + ' day' + (Math.round(h / 24) > 1 ? 's' : '') + ' ago';
+}
+async function bmRenderLastRoom() {
+  const box = document.getElementById('bmLastRoom'); if (!box) return;
+  let d = null; try { d = JSON.parse(localStorage.getItem(BM_LAST_KEY)); } catch (_) {}
+  if (!d || !d.code || B.roomCode) { box.style.display = 'none'; return; }
+  box.style.display = 'none';
+  try {                                                  // only offer it while the room still exists
+    if (!B.db && !initFirebase()) return;
+    const snap = await B.db.ref(`battle_rooms/${d.code}/status`).once('value');
+    if (!snap.val() || B.roomCode) return;
+  } catch (_) { /* offline: still offer it, joining will re-check */ }
+  box.innerHTML = `<div class="lr-top"><span class="lr-dot"></span>YOUR LAST BATTLE ROOM<button class="lr-x" title="Forget this room" aria-label="Forget this room">✕</button></div>
+    <div class="lr-row"><div><div class="lr-code" title="Tap to put the code in the box below">${d.code}</div>
+    <div class="lr-meta">${d.host ? '👑 You hosted' : '⚔️ You joined'} · ${bmAgo(d.t)}</div></div>
+    <button type="button" class="lr-go">⚡ Enter room</button></div>`;
+  box.style.display = 'block';
+  box.querySelector('.lr-x').onclick = () => { try { localStorage.removeItem(BM_LAST_KEY); } catch (_) {} box.style.display = 'none'; };
+  box.querySelector('.lr-code').onclick = () => {
+    const a = document.getElementById('bmJoinArea'); if (a) a.style.display = 'block';
+    const i = document.getElementById('bmCodeInput'); if (i) { i.value = d.code; i.focus(); }
+  };
+  box.querySelector('.lr-go').onclick = () => {
+    const nm = document.getElementById('bmName'), nn = document.getElementById('bmNoName');
+    if (nm && !nm.value.trim() && d.name && !(nn && nn.checked)) nm.value = d.name;
+    const i = document.getElementById('bmCodeInput'); if (i) i.value = d.code;
+    if (!bmResolveName()) { if (nm) nm.focus(); alert('Enter your name first!'); return; }
+    doJoin();
+  };
+}
+window.bmRenderLastRoom = bmRenderLastRoom;
+
 async function doCreate() {
   const name = bmResolveName();
   if (!name) { alert('Enter your name first!'); return; }
@@ -14099,6 +14160,7 @@ async function doCreate() {
 
   listenRoom();
   showLobby();
+  bmSaveLastRoom();
   // Show the direct invite link for host
   setTimeout(() => bmShowDirectLink(), 100);
 }
@@ -14132,6 +14194,7 @@ async function doJoin() {
 
   listenRoom();
   showLobby();
+  bmSaveLastRoom();
 }
 
 // ── ROOM LISTENERS ────────────────────────────────────────────────────────────
@@ -14715,6 +14778,7 @@ async function doLeave() {
   B.round = null; B._roundSeeded = false; B.myScore = 0; B.resultsDismissed = false; B.allAnswers = {};
   document.getElementById('bmLobby').style.display  = 'none';
   document.getElementById('bmSetup').style.display  = 'block';
+  try { bmRenderLastRoom(); } catch (e) {}
   document.getElementById('bmRaceTrack').style.display = 'none';
   // ── Navigate away from the test so it's not visible in background ──
   if (typeof window.showView === 'function') window.showView('portal');
