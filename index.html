@@ -14690,6 +14690,7 @@ async function doLeave() {
   }
 
   const code = B.roomCode, me = B.myId, db = B.db;
+  try { sessionStorage.removeItem('bmSession'); } catch (_) {}
   B._leaving = true;   // stops presence self-heal / beacon from re-adding or double-removing me
   bmWakeStop();
   dbStopAll();
@@ -19752,6 +19753,68 @@ setTimeout(addBattleButtons, 600);
 setTimeout(addBattleButtons, 1800);
 
 
+/* ── stay in the battle room after a refresh ── */
+(function(){
+  var KEY='bmSession', restoring=false;
+  function read(){try{return JSON.parse(sessionStorage.getItem(KEY));}catch(e){return null;}}
+  function clear(){try{sessionStorage.removeItem(KEY);}catch(e){}}
+  var pending=read();
+  function save(){
+    if(restoring||pending) return;
+    if(!B.roomCode||B._leaving){ if(B._leaving) clear(); return; }
+    var me=B.players&&B.players[B.myId]; if(!me) return;   /* only once really inside the room */
+    try{sessionStorage.setItem(KEY,JSON.stringify({
+      code:B.roomCode,id:B.myId,name:B.myName,avatar:B.myAvatar,joined:me.joined,
+      round:B.round,active:!!B.active,done:!!me.done,score:B.myScore||0,
+      idx:(B.battleIndex||0)+(B.answered?1:0),qids:B.battleQIds||null,
+      spent:B.timeSpent||{},answers:B.battleAnswers||{},skipped:B.onceskipped?Array.from(B.onceskipped):[]
+    }));}catch(e){}
+  }
+  setInterval(save,700);
+  addEventListener('pagehide',save,true);
+  async function restore(s){
+    restoring=true; pending=null;
+    try{
+      var base='battle_rooms/'+s.code;
+      if(!(await B.db.ref(base+'/status').once('value')).val()){ clear(); return; }
+      B.myId=s.id; B.myName=s.name; B.myAvatar=s.avatar; B.roomCode=s.code; B.isHost=false; B.players={}; B._leaving=false;
+      var info=(await B.db.ref(base+'/roundInfo').once('value')).val();
+      var same=!!(info&&info.id&&info.id===s.round);
+      var mine={name:s.name,avatar:s.avatar,score:same?s.score:0,qIndex:same?s.idx:0,isHost:false,joined:s.joined||Date.now()};
+      if(same){ mine.round=s.round; mine.done=s.done; B.round=s.round; B.myScore=s.score; }
+      B._myJoinData=mine;
+      var ref=B.db.ref(base+'/players/'+s.id);
+      await ref.set(mine); ref.onDisconnect().remove();
+      listenRoom(); showLobby();
+      if(same&&s.active&&!s.done){                       /* carry on from the same question */
+        await bmLoadRoundQuestions();
+        beginBattle(s.round);
+        if(B.active){
+          if(s.qids) B.battleQIds=s.qids;
+          B.myScore=s.score; B.timeSpent=s.spent; B.battleAnswers=s.answers; B.onceskipped=new Set(s.skipped);
+          ref.update({score:s.score,qIndex:s.idx});
+          var el=document.getElementById('bmMyScore'); if(el) el.textContent='Score: '+s.score;
+          bmShowQuestion(s.idx);
+        }
+      } else openModal();
+    }catch(e){ console.warn('Battle rejoin failed',e); pending=s; }
+    finally{ restoring=false; }
+  }
+  if(pending){
+    var invite=''; try{invite=new URLSearchParams(location.search).get('battle')||'';}catch(e){}
+    if(invite&&invite.toUpperCase()!==pending.code){ clear(); pending=null; return; }
+    var tries=0, t=setInterval(function(){
+      if(!pending||B.roomCode){ pending=null; clearInterval(t); return; }
+      if(++tries>60){ clearInterval(t); pending=null; return; }
+      if(window.firebase&&firebase.database&&(B.db||initFirebase())){
+        var s=pending; clearInterval(t);
+        var o=document.getElementById('bmOverlay'); if(o) o.classList.remove('open');
+        restore(s);
+      }
+    },500);
+  }
+})();
+
 window.__bm = { B: B, ICE: CAM_ICE, get append() { return appendChatMessage; }, set append(f) { appendChatMessage = f; } };
 })(); // end IIFE
 </script>
@@ -23525,7 +23588,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   }
 
   /* ───────── history ───────── */
-  function pushOp(op) { undoStack.push(op); redoStack.length = 0; if (boardOn) stampBoard(); markDirty(); }
+  function pushOp(op) { undoStack.push(op); if (undoStack.length > 300) undoStack.shift(); redoStack.length = 0; if (boardOn) stampBoard(); markDirty(); }
   function undo() {
     var op = undoStack.pop();
     if (!op) return toast('Nothing to undo');
@@ -33861,6 +33924,7 @@ html.lite-mode:not(#px) .stl-it.active{background:#eee!important}
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   (window.__gpEvery||setInterval)(function () { if (dirty && !engineActive()) { dirty = false; applyPage(); } }, 1500);
+  (window.__gpEvery||setInterval)(function () { tracked.forEach(function (r, n) { if (!n.isConnected) tracked.delete(n); }); if (pend.length) pend = pend.filter(function (p) { return p.n.isConnected; }); }, 30000);
 
   /* ---------- keep the test's own translate (state.dualLang) in step ---------- */
   function syncDock(lang) {
@@ -35863,41 +35927,30 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
 </script>
 <style id="v5Fix">html:not(#px):not(#py):not(#pz) body #msRoot>*{flex:0 0 auto!important}html:not(#px):not(#py):not(#pz) body #msRoot #msBtn{height:auto!important;min-height:46px!important;max-height:none!important;line-height:1.35!important;white-space:normal!important}html:not(#px):not(#py):not(#pz) body #msRoot #msNote{font-size:12px!important;line-height:1.4}</style>
 <style id="spDockCss">
-/* ═══ One dock: Control panel · Pen · Translate ═══ */
+/* ═══ One dock: Panel · Pen · Translate — follows the Control Panel theme ═══ */
 html body #sp-fab,html body #siteTlFab{display:none!important}
 html body #gcp-trigger{left:-9999px!important;animation:none!important}
-#sp-dock{position:fixed;z-index:2147482600;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
-  display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border-radius:22px;border:1px solid transparent;
-  background:linear-gradient(165deg,rgba(22,34,86,.96),rgba(8,12,34,.97)) padding-box,
-             linear-gradient(160deg,#f5d58a,#6d8dff 38%,#8b5cf6 70%,#f5d58a) border-box;
-  box-shadow:0 16px 36px -10px rgba(10,16,60,.6),0 3px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12);
+html body #sp-dock{--sz:clamp(32px,calc(var(--gp-fs,16px)*2.1),42px);
+  position:fixed;z-index:2147482600;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px;border-radius:999px;
+  background:var(--gp-box2,#111827)!important;color:var(--gp-text,#f1f5f9);font-family:var(--gp-font,inherit);
+  border:1px solid var(--gp-boxb,#334155)!important;box-shadow:0 8px 20px -6px rgba(0,0,0,.45)!important;
   user-select:none;-webkit-user-select:none;touch-action:none}
-#sp-dock button{font-family:inherit;border:0;cursor:pointer;color:#e8eeff;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:none}
-#sp-dock .spd-grip{width:44px;height:16px;padding:0;display:grid;place-items:center}
-#sp-dock .spd-grip::before{content:"";width:20px;height:3px;border-radius:9px;background:rgba(245,213,138,.75)}
-#sp-dock .spd-btn{position:relative;width:48px;height:48px;padding:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .18s,transform .12s}
-#sp-dock .spd-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#sp-dock .spd-btn small{font-size:9px;font-weight:700;line-height:1;color:#aebcf0}
-#sp-dock .spd-btn+.spd-btn::before{content:"";position:absolute;top:-3px;left:12px;right:12px;height:1px;background:rgba(160,180,255,.18)}
-@media (hover:hover){#sp-dock .spd-btn:hover{background:rgba(120,150,255,.18)}}
-#sp-dock .spd-btn:active{transform:scale(.93)}
-#sp-dock button:focus-visible{outline:2px solid #f5d58a;outline-offset:1px}
-#sp-dock .spd-btn.is-on{background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff}
-#sp-dock .spd-btn.is-on small{color:#fff}
-#sp-dock .spd-btn.is-rec{background:rgba(239,68,68,.35)}
-#sp-dock.is-mini .spd-btn{display:none}
-#sp-dock.is-mini .spd-grip{height:30px}
-#sp-dock.is-mini .spd-grip::before{width:22px;height:12px;border-radius:0;background:linear-gradient(#f5d58a 0 2px,transparent 2px 5px,#f5d58a 5px 7px,transparent 7px 10px,#f5d58a 10px)}
-body:has(#gcp-panel.open) #sp-dock,html.tl-no-translate #sp-dock [data-a="tl"],html.sxp-lock #sp-dock [data-a="tl"]{display:none}
-html.sxp-lock #sp-dock{z-index:2147483500}
-@media print{#sp-dock{display:none!important}}
-
-html.lite-mode body #sp-dock{background:#101a45!important;border:2px solid #000!important;box-shadow:none!important}
-html.lite-mode body #sp-dock .spd-btn,html.lite-mode body #sp-dock .spd-btn small{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html.lite-mode body #sp-dock .spd-btn svg{stroke:#fff!important}
-html.lite-mode body #sp-dock .spd-btn{background:transparent!important;border:0!important;box-shadow:none!important}
-html.lite-mode body #sp-dock .spd-btn.is-on{background:#4f46e5!important}
-html.lite-mode body #sp-dock .spd-grip{background:transparent!important;border:0!important}
+html body #sp-dock button{margin:0!important;border:0!important;box-shadow:none!important;min-height:0!important;cursor:pointer;background:transparent!important;
+  color:var(--gp-text,#f1f5f9)!important;-webkit-text-fill-color:currentColor!important;-webkit-tap-highlight-color:transparent;touch-action:none}
+html body #sp-dock .spd-grip{width:var(--sz);height:11px;padding:0!important;display:grid;place-items:center}
+html body #sp-dock .spd-grip::before{content:""!important;display:block!important;position:static!important;opacity:1!important;width:14px!important;height:3px!important;border-radius:9px;background:var(--gp-accent,#3b82f6)!important}
+html body #sp-dock .spd-btn{width:var(--sz);height:var(--sz);padding:0!important;border-radius:50%!important;display:grid;place-items:center}
+#sp-dock .spd-btn svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){html body #sp-dock .spd-btn:hover{background:color-mix(in srgb,var(--gp-accent,#3b82f6) 22%,transparent)!important}}
+html body #sp-dock button:focus-visible{outline:2px solid var(--gp-accent,#3b82f6)!important}
+html body #sp-dock .spd-btn.is-on{background:var(--gp-accent,#3b82f6)!important;color:var(--gp-accent-fg,#fff)!important}
+html body #sp-dock .spd-btn.is-rec{background:rgba(239,68,68,.4)!important}
+#sp-dock.is-mini .spd-btn{display:none!important}
+html body #sp-dock.is-mini .spd-grip{height:22px}
+body:has(#gcp-panel.open) #sp-dock,html.tl-no-translate #sp-dock [data-a="tl"],html.sxp-lock #sp-dock [data-a="tl"]{display:none!important}
+html.sxp-lock body #sp-dock{z-index:2147483500}
+@media print{html body #sp-dock{display:none!important}}
 </style>
 <script id="spDockJs">
 (function(){
@@ -35905,7 +35958,7 @@ html.lite-mode body #sp-dock .spd-grip{background:transparent!important;border:0
   if($('sp-dock')||!document.body) return;
   var KEY='spDockPos';
   function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';}
-  function btn(a,label,title,path){return '<button type="button" class="spd-btn" data-a="'+a+'" title="'+title+'" aria-label="'+title+'">'+ic(path)+'<small>'+label+'</small></button>';}
+  function btn(a,label,title,path){return '<button type="button" class="spd-btn" data-a="'+a+'" title="'+title+'" aria-label="'+title+'">'+ic(path)+'</button>';}
   var d=document.createElement('div');
   d.id='sp-dock'; d.setAttribute('translate','no'); d.className='notranslate';
   d.innerHTML='<button type="button" class="spd-grip" title="Drag to move, tap to hide or show" aria-label="Move, hide or show tools"></button>'+
