@@ -15816,6 +15816,7 @@ window.bmRcViewPlayer = function(pid) {
   const rc = document.getElementById('bmReportCard');
   if (rc) rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
 };
+window.bmRoster = bmRoster; window.bmStatsFor = bmStatsFor; window.bmRenderReportCard = bmRenderReportCard;
 window.bmGoogleQ = function(qid) {
   const q = window.state && window.state.questionsMap && window.state.questionsMap[qid];
   if (!q) return;
@@ -19997,6 +19998,28 @@ setTimeout(addBattleButtons, 1800);
       B._myJoinData=mine;
       var ref=B.db.ref(base+'/players/'+s.id);
       await ref.set(mine); ref.onDisconnect().remove();
+      /* finished round: rebuild everything the results screen needs BEFORE the room listener can open it */
+      if(same&&s.done){
+        try{
+          await bmLoadRoundQuestions();
+          var es0=window.state||{};
+          B.battleQIds=(s.qids&&s.qids.length)?s.qids:(es0.qIds?es0.qIds.slice():[]);
+          B.myScore=s.score; B.timeSpent=s.spent||{}; B.onceskipped=new Set(s.skipped||[]); B.battleAnswers=s.answers||{};
+          var ms=(await B.db.ref(base+'/answers/'+s.round+'/'+s.id).once('value')).val();
+          if(ms&&ms.items){
+            var ba={};
+            B.battleQIds.forEach(function(qid){
+              var it=ms.items['q'+qid], q=es0.questionsMap&&es0.questionsMap[qid];
+              if(it&&q) ba[qid]={metaId:String(Number(it.p)+1),correctMetaId:String(q.correct||''),isCorrect:!!it.k,secs:Number(it.t)||0};
+            });
+            B.battleAnswers=ba;
+          }
+          B.allAnswers={}; B.rcView=B.myId; B.finishedShown=false; B.resultsDismissed=false; B.active=false;
+          B.players=(await B.db.ref(base+'/players').once('value')).val()||{};
+          bmListenAnswers(); bmInjectRc2Styles();
+          try{bmTow.start();}catch(e){}
+        }catch(e){ console.warn('Battle results restore failed',e); }
+      }
       listenRoom(); showLobby();
       if(same&&s.active&&!s.done){                       /* carry on from the same question */
         await bmLoadRoundQuestions();
@@ -20007,6 +20030,14 @@ setTimeout(addBattleButtons, 1800);
           ref.update({score:s.score,qIndex:s.idx});
           var el=document.getElementById('bmMyScore'); if(el) el.textContent='Score: '+s.score;
           bmShowQuestion(s.idx);
+        }
+      } else if(same&&s.done){
+        closeModal();
+        if(bmAllDone()) bmShowFinished();
+        else {
+          document.getElementById('bmWaiting').classList.add('bm-wait-active');
+          bmRenderWaitList();
+          try{bmTow.mount('wait'); bmTow.update();}catch(e){}
         }
       } else openModal();
     }catch(e){ console.warn('Battle rejoin failed',e); pending=s; }
@@ -36500,22 +36531,22 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-maphead{display:flex;
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-legend{display:flex;gap:12px;font-size:.76rem;color:var(--px-mute)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dots{display:flex;flex-wrap:wrap;gap:5px;max-height:132px;overflow:auto;scrollbar-width:thin}
-html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot{min-width:30px;height:26px;padding:0 5px;border-radius:8px;border:1px solid var(--px-line);background:var(--px-bg);color:var(--px-mute);font:700 .7rem/1 inherit;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .12s}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot{min-width:30px;height:26px;padding:0 5px;border-radius:8px;border:1px solid var(--px-line);background:var(--px-bg);color:var(--px-mute);font-family:inherit;font-weight:700;font-size:.7rem;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .12s}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot:hover{transform:translateY(-2px)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot.correct{background:var(--px-good);border-color:var(--px-good);color:#fff}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot.wrong{background:var(--px-bad);border-color:var(--px-bad);color:#fff}
-html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-bar{position:sticky;top:8px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:16px;border-radius:18px;background:color-mix(in srgb,var(--px-surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--px-line);box-shadow:var(--px-sh1)}
-html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-chip,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-btn{height:34px;padding:0 13px;border-radius:11px;border:1px solid var(--px-line);background:var(--px-surface);color:var(--px-ink);font:600 .8rem/1 inherit;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-bar{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin-bottom:16px;border-radius:18px;background:color-mix(in srgb,var(--px-surface) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--px-line);box-shadow:var(--px-sh1)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-chip,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-btn{height:34px;padding:0 13px;border-radius:11px;border:1px solid var(--px-line);background:var(--px-surface);color:var(--px-ink);font-family:inherit;font-weight:600;font-size:.8rem;line-height:1;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-chip:hover,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-btn:hover{border-color:var(--px-accent)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-chip.on{background:var(--px-accent);border-color:var(--px-accent);color:#fff}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-chip b{margin-left:5px;opacity:.75;font-variant-numeric:tabular-nums}
-html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-search{flex:1 1 180px;min-width:140px;height:34px;padding:0 12px;border-radius:11px;border:1px solid var(--px-line);background:var(--px-bg);color:var(--px-ink);font:500 .85rem inherit;outline:none}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-search{flex:1 1 180px;min-width:140px;height:34px;padding:0 12px;border-radius:11px;border:1px solid var(--px-line);background:var(--px-bg);color:var(--px-ink);font-family:inherit;font-weight:500;font-size:.85rem;outline:none}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-search:focus{border-color:var(--px-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--px-accent) 20%,transparent)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-sp{flex:1}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-count{width:100%;font-size:.76rem;color:var(--px-mute)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--px-mute);border:1px dashed var(--px-line);border-radius:18px}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost #bmRcList{display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;align-items:start}
-html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .bm-rci{position:relative;border-radius:20px!important;background:var(--px-surface)!important;border:1px solid var(--px-line)!important;box-shadow:var(--px-sh1)!important;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .bm-rci{position:relative;border-radius:20px!important;background:var(--px-surface)!important;border:1px solid var(--px-line)!important;box-shadow:var(--px-sh1)!important;overflow-x:hidden;overflow-y:auto;resize:both;min-width:260px;max-width:100%;min-height:96px;transition:border-color .2s,box-shadow .2s}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .bm-rci::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--rcx-c,var(--px-line))}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .bm-rci-correct{--rcx-c:var(--px-good)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .bm-rci-wrong{--rcx-c:var(--px-bad)}
@@ -36542,7 +36573,7 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-rc-header::before{
 html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-rc-cmp{background:var(--px-surface)!important;border:1px solid var(--px-line)!important;box-shadow:var(--px-sh1)}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-rc-cmp-title{color:var(--px-ink)!important;font-size:.9rem!important;letter-spacing:.01em!important}
 html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-cmp-row.on{background:var(--px-soft)!important;border-color:var(--px-accent)!important}
-@media (min-width:900px){html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights{grid-template-columns:repeat(6,minmax(0,1fr))}html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-tile.wide{grid-column:span 2}}
+@media (min-width:900px){html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (max-width:520px){html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1100px){
  html:not(#px):not(#py):not(#pz) #bmFinished.bm-fin-active{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1560px;padding-inline:clamp(16px,2vw,32px)}
@@ -36553,6 +36584,63 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-cmp-row.on{backgro
 }
 @media (prefers-reduced-motion:reduce){html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost *{animation:none!important;transition:none!important}}
 
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-map{position:sticky;top:8px;z-index:25;padding:8px 12px;border-radius:16px;margin-bottom:14px;background:color-mix(in srgb,var(--px-surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-maphead{margin-bottom:6px;font-size:.8rem}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-legend{font-size:.7rem}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dots{flex-wrap:nowrap;max-height:none;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot{flex:0 0 auto;min-width:28px;height:24px}
+
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost #bmRcList{grid-template-columns:minmax(0,1fr)!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:14px}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-box,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-map{border:1.5px solid transparent;border-radius:24px;padding:20px;background:linear-gradient(var(--px-surface),var(--px-surface)) padding-box,linear-gradient(135deg,color-mix(in srgb,var(--px-accent) 75%,#fff),#a78bfa 55%,#e0a526) border-box;box-shadow:0 1px 2px rgba(16,24,40,.05),0 26px 50px -30px color-mix(in srgb,var(--px-accent) 65%,transparent)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-bt{font-size:.95rem;font-weight:800;color:var(--px-ink);margin-bottom:14px;letter-spacing:-.01em}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-box .rcx-ring{margin-bottom:14px}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-box .rcx-v{display:block}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-m{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:14px;background:var(--px-bg);border:1px solid var(--px-line)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-m b{font-size:1.25rem;font-weight:800;color:var(--px-ink);font-variant-numeric:tabular-nums}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-m span{font-size:.72rem;color:var(--px-mute)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-m.good{background:var(--px-good-bg);border-color:color-mix(in srgb,var(--px-good) 40%,transparent)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-m.bad{background:var(--px-bad-bg);border-color:color-mix(in srgb,var(--px-bad) 40%,transparent)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-rows{display:flex;flex-direction:column}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--px-line)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-row:first-child{border-top:0}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-row .rcx-k{display:flex;flex-direction:column;font-size:.86rem;font-weight:700;color:var(--px-ink)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-row small{font-size:.72rem;font-weight:500;color:var(--px-mute)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-row b{font-size:1.3rem;font-weight:800;color:var(--px-accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (min-width:1280px){
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost {display:grid;grid-template-columns:clamp(240px,17vw,320px) minmax(0,1fr) clamp(240px,17vw,320px);column-gap:24px;align-items:start}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights{grid-column:1;grid-row:1/span 2;position:sticky;top:12px;display:flex;flex-direction:column;gap:18px;margin:0}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-map{grid-column:3;grid-row:1/span 2;position:sticky;top:12px;margin:0;padding:20px;z-index:2}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-bar{grid-column:2;grid-row:1}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost #bmRcList{grid-column:2;grid-row:2}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-maphead{flex-direction:column;gap:10px;margin-bottom:14px;font-size:.95rem}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-legend{flex-wrap:wrap;gap:10px}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dots{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;max-height:calc(100vh - 250px);overflow-x:hidden;overflow-y:auto;padding:2px 4px 2px 0}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot{min-width:0;width:100%;height:34px;border-radius:10px;font-size:.78rem}
+}
+
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot.correct{background:var(--px-good)!important;border-color:var(--px-good)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot.wrong{background:var(--px-bad)!important;border-color:var(--px-bad)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dot.skip{background:var(--px-bg)!important;color:var(--px-mute)!important;-webkit-text-fill-color:var(--px-mute)!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-chip.on{background:var(--px-accent)!important;border-color:var(--px-accent)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-ib.on{background:#fff8e6!important;color:#d99a0b!important;-webkit-text-fill-color:#d99a0b!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-players{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:6px;scrollbar-width:thin}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pl{flex:0 0 auto;display:flex;align-items:center;gap:12px;min-width:230px;padding:12px 16px;border-radius:18px;border:1.5px solid var(--px-line)!important;background:var(--px-surface)!important;color:var(--px-ink)!important;-webkit-text-fill-color:var(--px-ink)!important;text-align:left;cursor:pointer;box-shadow:var(--px-sh1);transition:border-color .15s,transform .15s}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pl:hover{border-color:var(--px-accent)!important;transform:translateY(-2px)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pl.on{border-color:var(--px-accent)!important;background:var(--px-soft)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--px-accent) 16%,transparent)}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pm{font-size:1.35rem;min-width:30px;text-align:center}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pn{display:flex;flex-direction:column;min-width:0;flex:1}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pn b{font-size:.95rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pn em{font-style:normal;font-weight:500;font-size:.75rem;opacity:.65}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-pn small{font-size:.72rem;color:var(--px-mute)!important;-webkit-text-fill-color:var(--px-mute)!important}
+html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-ps{font-size:1.35rem;font-weight:800;color:var(--px-accent);-webkit-text-fill-color:var(--px-accent);font-variant-numeric:tabular-nums}
+@media (min-width:1280px){
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-players{grid-column:1/-1;grid-row:1}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-map{grid-row:2/span 2}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-bar{grid-row:2}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost #bmRcList{grid-row:3}
+}
 </style>
 <script id="bm-premium-rc-js">
 (function(){
@@ -36563,6 +36651,8 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-cmp-row.on{backgro
   var stOf=function(e){return e.classList.contains('bm-rci-correct')?'correct':e.classList.contains('bm-rci-wrong')?'wrong':'skip'};
   var secOf=function(e){var m=((e.querySelector('.bm-rci-status')||{}).textContent||'').match(/([\d.]+)s/);return m?parseFloat(m[1]):null};
   var qidOf=function(e){return e.id.replace('bm-rci-','')};
+  var gB=function(){return (window.__bm&&window.__bm.B)||{}};
+  var eh=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var fmt=function(n){return n==null?'–':n.toFixed(1)+'s'};
   function tile(k,v,s,x){return '<div class="rcx-tile '+(x||'')+'"><span class="rcx-k">'+k+'</span><b class="rcx-v">'+v+'</b><span class="rcx-s">'+s+'</span></div>'}
 
@@ -36575,17 +36665,28 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-cmp-row.on{backgro
       if(sec!=null){times.push(sec);if(!slow||sec>slow.s)slow={s:sec,n:i+1}}});
     var acc=n?Math.round(c/n*100):0,avg=times.length?times.reduce(function(a,b){return a+b},0)/times.length:null;
     var rank='–',of='';
-    try{var r=bmRoster(),vid=B.rcView||B.myId,ix=r.findIndex(function(x){return x.id===vid});if(ix>-1){rank='#'+(ix+1);of=r.length>1?'of '+r.length+' players':'solo run'}}catch(e){}
+    var vname='',plHtml='';
+    try{var BB=gB(),r=window.bmRoster(),vid=BB.rcView||BB.myId,ix=r.findIndex(function(x){return x.id===vid});
+      if(ix>-1){rank='#'+(ix+1);of=r.length>1?'of '+r.length+' players':'solo run';vname=r[ix].name}
+      var md=['🥇','🥈','🥉'];
+      plHtml=r.map(function(p,i){var t=window.bmStatsFor(p.data);
+        return '<button class="rcx-pl'+(p.id===vid?' on':'')+'" data-act="pl" data-id="'+eh(p.id)+'"><span class="rcx-pm">'+(md[i]||'#'+(i+1))+'</span><span class="rcx-pn"><b>'+eh(p.avatar)+' '+eh(p.name)+(p.isMe?' <em>(you)</em>':'')+'</b><small>'+(p.data?t.acc+'% accuracy · '+t.c+' right · '+t.w+' wrong':'still playing')+'</small></span><span class="rcx-ps">'+p.score+'</span></button>'}).join('');
+    }catch(e){console.warn(e)}
     var C=2*Math.PI*26;
-    var ins='<div class="rcx-tile wide"><div class="rcx-ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="'+(C*acc/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div><span class="rcx-k">Accuracy</span><b class="rcx-v" style="display:block">'+acc+'%</b><span class="rcx-s">'+c+' of '+n+' correct</span></div></div></div>'
-      +tile('Rank',rank,of)+tile('Average pace',fmt(avg),'per answered question')
-      +tile('Fastest correct',fmt(fast&&fast.s),fast?'Q'+fast.n:'no correct answers')
-      +tile('Slowest answer',fmt(slow&&slow.s),slow?'Q'+slow.n:'no answers yet')
-      +tile('Best streak',best,'correct in a row');
+    var rowH=function(k,sub,v){return '<div class="rcx-row"><span class="rcx-k">'+k+'<small>'+sub+'</small></span><b>'+v+'</b></div>'};
+    var ins='<div class="rcx-box"><div class="rcx-bt">'+(vname?eh(vname)+'’s performance':'Performance')+'</div><div class="rcx-ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke-dasharray="'+(C*acc/100).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div><b class="rcx-v">'+acc+'%</b><span class="rcx-s">'+c+' of '+n+' correct</span></div></div>'
+      +'<div class="rcx-trio"><div class="rcx-m good"><b>'+c+'</b><span>Correct</span></div><div class="rcx-m bad"><b>'+w+'</b><span>Wrong</span></div><div class="rcx-m"><b>'+s+'</b><span>Skipped</span></div></div>'
+      +'<div class="rcx-rows">'+rowH('Rank',of||'in this battle',rank)+'</div></div>'
+      +'<div class="rcx-box"><div class="rcx-bt">Pace and streaks</div><div class="rcx-rows">'
+      +rowH('Average pace','per answered question',fmt(avg))
+      +rowH('Fastest correct',fast?'Q'+fast.n:'no correct answers',fmt(fast&&fast.s))
+      +rowH('Slowest answer',slow?'Q'+slow.n:'no answers yet',fmt(slow&&slow.s))
+      +rowH('Best streak','correct in a row',best)+'</div></div>';
     var dots=els.map(function(e,i){return '<button class="rcx-dot '+e.dataset.st+'" data-act="go" data-q="'+qidOf(e)+'" title="Q'+(i+1)+'">'+(i+1)+'</button>'}).join('');
     var map='<div class="rcx-maphead"><b>Question map</b><span class="rcx-legend"><span><i style="background:var(--px-good)"></i>Correct</span><span><i style="background:var(--px-bad)"></i>Wrong</span><span><i style="background:var(--px-line)"></i>Skipped</span></span></div><div class="rcx-dots">'+dots+'</div>';
     var starN=els.filter(function(e){return UI.star[qidOf(e)]}).length;
-    if(!$('.rcx-insights',host)){host.innerHTML='<div class="rcx-insights"></div><div class="rcx-map"></div><div class="rcx-bar"><button class="rcx-chip" data-act="f" data-f="all"></button><button class="rcx-chip" data-act="f" data-f="correct"></button><button class="rcx-chip" data-act="f" data-f="wrong"></button><button class="rcx-chip" data-act="f" data-f="skip"></button><button class="rcx-chip" data-act="f" data-f="star"></button><input class="rcx-search" type="search" placeholder="Search questions" aria-label="Search questions"><span class="rcx-sp"></span><button class="rcx-btn" data-act="v" data-v="grid">2 columns</button><button class="rcx-btn" data-act="v" data-v="list">1 column</button><button class="rcx-btn" data-act="v" data-v="compact">Dense</button><button class="rcx-btn" data-act="open">Expand all</button><button class="rcx-btn" data-act="shut">Collapse all</button><button class="rcx-btn" data-act="csv">Export CSV</button><span class="rcx-count"></span></div>'}
+    if(!$('.rcx-insights',host)){host.innerHTML='<div class="rcx-insights"></div><div class="rcx-map"></div><div class="rcx-bar"><button class="rcx-chip" data-act="f" data-f="all"></button><button class="rcx-chip" data-act="f" data-f="correct"></button><button class="rcx-chip" data-act="f" data-f="wrong"></button><button class="rcx-chip" data-act="f" data-f="skip"></button><button class="rcx-chip" data-act="f" data-f="star"></button><input class="rcx-search" type="search" placeholder="Search questions" aria-label="Search questions"><span class="rcx-sp"></span><button class="rcx-btn" data-act="open">Expand all</button><button class="rcx-btn" data-act="shut">Collapse all</button><button class="rcx-btn" data-act="reset">Reset sizes</button><span class="rcx-count"></span></div>'}
+    var pb=$('.rcx-players',host);if(!pb){pb=document.createElement('div');pb.className='rcx-players';host.insertBefore(pb,host.firstChild)}pb.innerHTML=plHtml;
     $('.rcx-insights',host).innerHTML=ins;$('.rcx-map',host).innerHTML=map;
     var cnt={all:n,correct:c,wrong:w,skip:s,star:starN},lab={all:'All',correct:'Correct',wrong:'Wrong',skip:'Skipped',star:'Starred'};
     A('[data-act=f]',host).forEach(function(b){b.innerHTML=lab[b.dataset.f]+'<b>'+cnt[b.dataset.f]+'</b>'});
@@ -36610,7 +36711,8 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-cmp-row.on{backgro
     if(!shown&&els.length)l.insertAdjacentHTML('beforeend','<div class="rcx-empty">No questions match. Try a different filter or search.</div>');
   }
   function onClick(ev){var b=ev.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,q=b.dataset.q;
-    if(a=='f'){UI.f=b.dataset.f;apply()}
+    if(a=='pl'){gB().rcView=b.dataset.id;window.bmRenderReportCard()}
+    else if(a=='f'){UI.f=b.dataset.f;apply()}
     else if(a=='v'){UI.v=b.dataset.v;apply()}
     else if(a=='open'){A('#bmRcList .bm-rci:not(.rcx-hide) .bm-rci-opts.bm-rci-hidden').forEach(function(o){bmToggleRCI(o.id.replace('bm-rci-opts-',''))})}
     else if(a=='shut'){A('#bmRcList .bm-rci-opts.bm-rci-open').forEach(function(o){bmToggleRCI(o.id.replace('bm-rci-opts-',''))})}
@@ -36621,10 +36723,7 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmReportCard .bm-cmp-row.on{backgro
       try{navigator.clipboard.writeText(txt)}catch(x){}b.textContent='✓';setTimeout(function(){b.textContent='⧉'},1200)}
     else if(a=='go'){var t2=$('#bm-rci-'+q);if(!t2)return;if(t2.classList.contains('rcx-hide')){UI.f='all';UI.q='';var si=$('.rcx-search');if(si)si.value='';apply()}
       t2.scrollIntoView({behavior:'smooth',block:'center'});t2.classList.remove('rcx-flash');void t2.offsetWidth;t2.classList.add('rcx-flash')}
-    else if(a=='csv'){var rows=[['Question no','Status','Seconds','Question','Correct answer']];
-      A('#bmRcList .bm-rci').forEach(function(e){var o=e.querySelector('.bm-rci-opt-correct');rows.push([e.dataset.n,e.dataset.st,secOf(e)==null?'':secOf(e),(e.querySelector('.bm-rci-qtext')||{}).textContent.trim(),o?o.textContent.replace(/\s*✓$/,'').trim():''])});
-      var csv=rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
-      var u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})),a2=document.createElement('a');a2.href=u;a2.download='battle-analysis.csv';document.body.appendChild(a2);a2.click();a2.remove();setTimeout(function(){URL.revokeObjectURL(u)},500)}
+    else if(a=='reset'){A('#bmRcList .bm-rci').forEach(function(e){e.style.width='';e.style.height=''})}
   }
 })();
 
