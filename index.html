@@ -36641,6 +36641,15 @@ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-ps{font-size:1.35rem;
  html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-bar{grid-row:2}
  html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost #bmRcList{grid-row:3}
 }
+
+@media (min-width:1280px){
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights{max-height:calc(100vh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:2px 8px 14px 2px;margin-right:-8px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--px-accent) 55%,transparent) transparent}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-map{max-height:calc(100vh - 24px);display:flex;flex-direction:column;overflow:hidden}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-maphead{flex:0 0 auto}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dots{flex:1 1 auto;min-height:0;max-height:none;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--px-accent) 55%,transparent) transparent}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights::-webkit-scrollbar,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dots::-webkit-scrollbar{width:6px}
+ html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-insights::-webkit-scrollbar-thumb,html:not(#px):not(#py):not(#pz) #bmFinished #bmRcHost .rcx-dots::-webkit-scrollbar-thumb{border-radius:99px;background:color-mix(in srgb,var(--px-accent) 55%,transparent)}
+}
 </style>
 <script id="bm-premium-rc-js">
 (function(){
