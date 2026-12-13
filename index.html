@@ -16327,6 +16327,7 @@ function renderPlayerList() {
     </div>
   `).join('');
 
+  try { window.bmRenderPeople && window.bmRenderPeople(); } catch(_) {}
   // refresh test status each time players update (for host)
   if (B.isHost) updateTestStatus();
   try { bmTow.lobby(); } catch(_) {}
@@ -17382,7 +17383,22 @@ function injectChatStyles() {
     opacity:1;
     pointer-events:all;
   }
+  /* 👥 people in the room */
+  #bmPeopleBar{flex:none;border-bottom:1px solid rgba(148,163,184,.3)}
+  #bmPeopleHead{width:100%;display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border:0;background:transparent;color:inherit;font-size:12px;font-weight:800;letter-spacing:.3px;cursor:pointer}
+  #bmPeopleHead:hover{background:rgba(148,163,184,.12)}
+  #bmPeopleCaret{transition:transform .2s}
+  #bmPeopleBar.collapsed #bmPeopleCaret{transform:rotate(-90deg)}
+  #bmPeopleBar.collapsed #bmPeopleList{display:none}
+  #bmPeopleList{display:flex;flex-wrap:wrap;gap:6px;padding:2px 12px 10px;max-height:116px;overflow:auto}
+  .bm-pp{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid rgba(148,163,184,.45);background:rgba(148,163,184,.12);max-width:100%}
+  .bm-pp .av{font-size:15px;line-height:1}
+  .bm-pp .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:130px}
+  .bm-pp .tg{font-size:9px;font-weight:900;letter-spacing:.8px;padding:1px 5px;border-radius:6px;border:1px solid currentColor;opacity:.85}
+  .bm-pp.me{border-color:#3b82f6;background:rgba(59,130,246,.14)}
+  .bm-pp .on{width:7px;height:7px;border-radius:50%;background:#22c55e;flex:none}
   #bmChatPanel.bm-chat-mini { max-height:52px !important; }
+  #bmChatPanel.bm-chat-mini #bmPeopleBar,
   #bmChatPanel.bm-chat-mini #bmChatTabBar,
   #bmChatPanel.bm-chat-mini #bmChatBody,
   #bmChatPanel.bm-chat-mini #bmVoiceBody,
@@ -17954,6 +17970,9 @@ function buildChatUI() {
       <div class="bm-ch-btn" id="bmChatCloseBtn" title="Close">✕</div>
     </div>
 
+    <!-- People in room -->
+    <div id="bmPeopleBar"><button type="button" id="bmPeopleHead" aria-expanded="true"><span>👥 In this room · <b id="bmPeopleCount">0</b></span><span id="bmPeopleCaret">▾</span></button><div id="bmPeopleList"></div></div>
+
     <!-- Tab bar -->
     <div id="bmChatTabBar">
       <button class="bm-tab-btn active" id="bmTabChat" onclick="switchChatTab('chat')">💬 Chat</button>
@@ -18088,6 +18107,25 @@ function buildChatUI() {
   });
   // Also block keyup on input so nothing bleeds through
   document.getElementById('bmChatInput').addEventListener('keyup', e => e.stopPropagation());
+
+  // ── 👥 People in this room ──
+  (function(){
+    const bar = document.getElementById('bmPeopleBar'), head = document.getElementById('bmPeopleHead');
+    const esc2 = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let last = '';
+    window.bmRenderPeople = function () {
+      const list = document.getElementById('bmPeopleList'), cnt = document.getElementById('bmPeopleCount');
+      if (!list || !cnt) return;
+      const ps = Object.entries((window.B && B.players) || {});
+      ps.sort((a, b) => (b[1].isHost ? 1 : 0) - (a[1].isHost ? 1 : 0) || (a[0] === B.myId ? -1 : 0) - (b[0] === B.myId ? -1 : 0) || (a[1].joined || 0) - (b[1].joined || 0));
+      const html = ps.map(([id, p]) => `<span class="bm-pp${id === B.myId ? ' me' : ''}"><span class="on"></span><span class="av">${esc2(p.avatar || '🎮')}</span><span class="nm" title="${esc2(p.name)}">${esc2(p.name || 'Player')}</span>${p.isHost ? '<span class="tg">👑 HOST</span>' : ''}${id === B.myId ? '<span class="tg">YOU</span>' : ''}</span>`).join('') || '<span style="font-size:12px;opacity:.6">Nobody here yet</span>';
+      if (html !== last) { list.innerHTML = html; last = html; }
+      cnt.textContent = ps.length;
+    };
+    head.addEventListener('click', (e) => { e.stopPropagation(); bar.classList.toggle('collapsed'); head.setAttribute('aria-expanded', !bar.classList.contains('collapsed')); });
+    setInterval(() => { if (!document.hidden && panel.classList.contains('bm-chat-open')) window.bmRenderPeople(); }, 1200);
+    window.bmRenderPeople();
+  })();
 
   // Make chat panel itself draggable (by header)
   (function makePanelDraggable(panel, handle) {
