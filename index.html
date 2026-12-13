@@ -36269,12 +36269,25 @@ html html body #sp-dock .spd-grip:hover{background:color-mix(in srgb,var(--gp-te
 
   /* 🏠 Home: closes whatever is open and shows the portal page (asks first during a test) */
   async function goHome(){
+    var ask=window._backGuard&&window._backGuard._askBack;
+    /* ⚔️ battle screens are full-screen layers on top of the views, so they must be closed first */
+    var has=function(id,c){var el=$(id);return !!(el&&el.classList.contains(c));};
+    var results=has('bmFinished','bm-fin-active');
+    var playing=!results&&(has('bmQuestionOverlay','bm-active')||has('bmWaiting','bm-wait-active'));
+    if(results||playing){
+      if(playing&&ask&&!(await ask({icon:'⚔️',stepLabel:'Battle',title:'Leave the Battle?',sub:'You will leave this round and go to the home page.',
+        pathNodes:[{label:'🏠 Portal'},{label:'⚔️ Battle',active:true}],btnLabel:'🏠 Go Home',danger:true}))) return;
+      if(typeof window.bmExitBattle==='function') window.bmExitBattle();
+      if(typeof cleanupEngine==='function') cleanupEngine();
+      var t=$('timerPill'); if(t) t.style.display='none';
+      if(typeof showView==='function') showView('portal');
+      return;
+    }
     var bm=$('bmOverlay');
     if(bm&&bm.classList.contains('open')){ var x=$('bmClose'); if(x) x.click(); return; }  /* battle window keeps its own close flow */
     var bk=$('bkBack'); if(bk&&bk.getClientRects().length) bk.click();
     var ev=$('engineView');
     if(ev&&ev.classList.contains('active')){
-      var ask=window._backGuard&&window._backGuard._askBack;
       if(ask&&!(await ask({icon:'🏠',stepLabel:'In Test',title:'Go to Home?',sub:'This will exit the test.',
         pathNodes:[{label:'🏠 Portal'},{label:'📝 Test',active:true}],btnLabel:'🏠 Go Home',danger:true}))) return;
       if(typeof cleanupEngine==='function') cleanupEngine();
