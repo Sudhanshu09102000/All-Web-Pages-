@@ -35862,6 +35862,123 @@ html:not(#px):not(#py):not(#pz) body .subtopic-row.au-done .au-tick{background:#
 })();
 </script>
 <style id="v5Fix">html:not(#px):not(#py):not(#pz) body #msRoot>*{flex:0 0 auto!important}html:not(#px):not(#py):not(#pz) body #msRoot #msBtn{height:auto!important;min-height:46px!important;max-height:none!important;line-height:1.35!important;white-space:normal!important}html:not(#px):not(#py):not(#pz) body #msRoot #msNote{font-size:12px!important;line-height:1.4}</style>
+<style id="spDockCss">
+/* ═══ One dock: Control panel · Pen · Translate ═══ */
+html body #sp-fab,html body #siteTlFab{display:none!important}
+html body #gcp-trigger{left:-9999px!important;animation:none!important}
+#sp-dock{position:fixed;z-index:2147482600;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;border-radius:22px;border:1px solid transparent;
+  background:linear-gradient(165deg,rgba(22,34,86,.96),rgba(8,12,34,.97)) padding-box,
+             linear-gradient(160deg,#f5d58a,#6d8dff 38%,#8b5cf6 70%,#f5d58a) border-box;
+  box-shadow:0 16px 36px -10px rgba(10,16,60,.6),0 3px 10px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.12);
+  user-select:none;-webkit-user-select:none;touch-action:none}
+#sp-dock button{font-family:inherit;border:0;cursor:pointer;color:#e8eeff;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:none}
+#sp-dock .spd-grip{width:44px;height:16px;padding:0;display:grid;place-items:center}
+#sp-dock .spd-grip::before{content:"";width:20px;height:3px;border-radius:9px;background:rgba(245,213,138,.75)}
+#sp-dock .spd-btn{position:relative;width:48px;height:48px;padding:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:background .18s,transform .12s}
+#sp-dock .spd-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#sp-dock .spd-btn small{font-size:9px;font-weight:700;line-height:1;color:#aebcf0}
+#sp-dock .spd-btn+.spd-btn::before{content:"";position:absolute;top:-3px;left:12px;right:12px;height:1px;background:rgba(160,180,255,.18)}
+@media (hover:hover){#sp-dock .spd-btn:hover{background:rgba(120,150,255,.18)}}
+#sp-dock .spd-btn:active{transform:scale(.93)}
+#sp-dock button:focus-visible{outline:2px solid #f5d58a;outline-offset:1px}
+#sp-dock .spd-btn.is-on{background:linear-gradient(135deg,#4f6ef7,#8b5cf6);color:#fff}
+#sp-dock .spd-btn.is-on small{color:#fff}
+#sp-dock .spd-btn.is-rec{background:rgba(239,68,68,.35)}
+#sp-dock.is-mini .spd-btn{display:none}
+#sp-dock.is-mini .spd-grip{height:30px}
+#sp-dock.is-mini .spd-grip::before{width:22px;height:12px;border-radius:0;background:linear-gradient(#f5d58a 0 2px,transparent 2px 5px,#f5d58a 5px 7px,transparent 7px 10px,#f5d58a 10px)}
+body:has(#gcp-panel.open) #sp-dock,html.tl-no-translate #sp-dock [data-a="tl"],html.sxp-lock #sp-dock [data-a="tl"]{display:none}
+html.sxp-lock #sp-dock{z-index:2147483500}
+@media print{#sp-dock{display:none!important}}
+
+html.lite-mode body #sp-dock{background:#101a45!important;border:2px solid #000!important;box-shadow:none!important}
+html.lite-mode body #sp-dock .spd-btn,html.lite-mode body #sp-dock .spd-btn small{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.lite-mode body #sp-dock .spd-btn svg{stroke:#fff!important}
+html.lite-mode body #sp-dock .spd-btn{background:transparent!important;border:0!important;box-shadow:none!important}
+html.lite-mode body #sp-dock .spd-btn.is-on{background:#4f46e5!important}
+html.lite-mode body #sp-dock .spd-grip{background:transparent!important;border:0!important}
+</style>
+<script id="spDockJs">
+(function(){
+  function $(i){return document.getElementById(i);}
+  if($('sp-dock')||!document.body) return;
+  var KEY='spDockPos';
+  function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';}
+  function btn(a,label,title,path){return '<button type="button" class="spd-btn" data-a="'+a+'" title="'+title+'" aria-label="'+title+'">'+ic(path)+'<small>'+label+'</small></button>';}
+  var d=document.createElement('div');
+  d.id='sp-dock'; d.setAttribute('translate','no'); d.className='notranslate';
+  d.innerHTML='<button type="button" class="spd-grip" title="Drag to move, tap to hide or show" aria-label="Move, hide or show tools"></button>'+
+    btn('cp','Panel','Control panel','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>')+
+    btn('pen','Pen','Pen / cursor','<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.500 4 20zM13.500 7l3 3"/>')+
+    btn('tl','Translate','Translate','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>');
+  document.body.appendChild(d);
+
+  function place(x,y){
+    var w=d.offsetWidth,h=d.offsetHeight;
+    x=Math.max(6,Math.min(x,innerWidth-w-6)); y=Math.max(6,Math.min(y,innerHeight-h-6));
+    d.style.left=x+'px'; d.style.top=y+'px'; d.style.right='auto'; d.style.bottom='auto';
+  }
+  var saved=null;
+  try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+  function restore(){ if(saved){ d.classList.toggle('is-mini',!!saved.m); if(saved.x!=null) place(saved.x,saved.y); } }
+  function save(){
+    var r=d.getBoundingClientRect();
+    saved={x:d.style.left?r.left:null,y:r.top,m:d.classList.contains('is-mini')};
+    try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+  }
+  restore(); addEventListener('resize',restore);
+
+  /* drag by any part of the dock; a small movement still counts as a tap */
+  var start=null,moved=false;
+  d.addEventListener('pointerdown',function(e){
+    var r=d.getBoundingClientRect(); start={x:e.clientX,y:e.clientY,l:r.left,t:r.top,id:e.pointerId}; moved=false;
+  });
+  addEventListener('pointermove',function(e){
+    if(!start||e.pointerId!==start.id) return;
+    var dx=e.clientX-start.x,dy=e.clientY-start.y;
+    if(!moved&&Math.hypot(dx,dy)<8) return;
+    moved=true; place(start.l+dx,start.t+dy);
+  });
+  function end(){
+    if(start&&moved){
+      var r=d.getBoundingClientRect();           /* snap to the nearer side */
+      place(r.left+r.width/2<innerWidth/2?8:innerWidth-r.width-8,r.top); save();
+    }
+    start=null;
+  }
+  addEventListener('pointerup',end); addEventListener('pointercancel',end);
+
+  d.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(moved){moved=false;return;}
+    var b=e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('spd-grip')){
+      var bottom=d.getBoundingClientRect().bottom;
+      d.classList.toggle('is-mini');
+      if(d.style.top) place(d.getBoundingClientRect().left,bottom-d.offsetHeight);
+      save(); return;
+    }
+    var a=b.getAttribute('data-a');
+    if(a==='cp'){ var t=$('gcp-trigger'); if(t) t.click(); }
+    else if(a==='pen'){ var p=$('sp-fab'); if(p) p.click(); }
+    else{
+      var ev=$('engineView'),own=$('dualLangBtn');
+      if(ev&&ev.classList.contains('active')&&own) own.click();
+      else if(window.SiteTL) window.SiteTL.openMenu(b);
+    }
+    sync();
+  });
+
+  /* light up the buttons to match the real state */
+  function sync(){
+    d.querySelector('[data-a="pen"]').classList.toggle('is-on',!!document.querySelector('canvas.sp-on'));
+    d.querySelector('[data-a="tl"]').classList.toggle('is-on',!!(window.SiteTL&&window.SiteTL.lang));
+    d.querySelector('[data-a="cp"]').classList.toggle('is-rec',document.body.classList.contains('rec-live-on'));
+  }
+  setInterval(function(){if(!document.hidden) sync();},500);
+})();
+</script>
 </body>
 
 
