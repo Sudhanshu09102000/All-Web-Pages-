@@ -36261,10 +36261,27 @@ html html body #sp-dock .spd-grip:hover{background:color-mix(in srgb,var(--gp-te
   var d=document.createElement('div');
   d.id='sp-dock'; d.setAttribute('translate','no'); d.className='notranslate';
   d.innerHTML='<button type="button" class="spd-grip" title="Drag to move, tap to hide or show" aria-label="Move, hide or show tools"></button>'+
+    btn('home','Home','Home page','<path d="M3 11l9-7.5 9 7.5M5.500 9.500V19a1.500 1.500 0 001.500 1.500h10a1.500 1.500 0 001.500-1.500V9.500M10 20.500v-5.500h4v5.500"/>')+
     btn('cp','Panel','Control panel','<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>')+
     btn('pen','Pen','Pen / cursor','<path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 013 3L8 18.500 4 20zM13.500 7l3 3"/>')+
     btn('tl','Translate','Translate','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>');
   document.body.appendChild(d);
+
+  /* 🏠 Home: closes whatever is open and shows the portal page (asks first during a test) */
+  async function goHome(){
+    var bm=$('bmOverlay');
+    if(bm&&bm.classList.contains('open')){ var x=$('bmClose'); if(x) x.click(); return; }  /* battle window keeps its own close flow */
+    var bk=$('bkBack'); if(bk&&bk.getClientRects().length) bk.click();
+    var ev=$('engineView');
+    if(ev&&ev.classList.contains('active')){
+      var ask=window._backGuard&&window._backGuard._askBack;
+      if(ask&&!(await ask({icon:'🏠',stepLabel:'In Test',title:'Go to Home?',sub:'This will exit the test.',
+        pathNodes:[{label:'🏠 Portal'},{label:'📝 Test',active:true}],btnLabel:'🏠 Go Home',danger:true}))) return;
+      if(typeof cleanupEngine==='function') cleanupEngine();
+      var tp=$('timerPill'); if(tp) tp.style.display='none';
+    }
+    if(typeof showView==='function') showView('portal');
+  }
 
   function place(x,y){
     var w=d.offsetWidth,h=d.offsetHeight;
@@ -36313,7 +36330,8 @@ html html body #sp-dock .spd-grip:hover{background:color-mix(in srgb,var(--gp-te
       save(); return;
     }
     var a=b.getAttribute('data-a');
-    if(a==='cp'){ var t=$('gcp-trigger'); if(t) t.click(); }
+    if(a==='home'){ goHome(); }
+    else if(a==='cp'){ var t=$('gcp-trigger'); if(t) t.click(); }
     else if(a==='pen'){ var p=$('sp-fab'); if(p) p.click(); }
     else{
       var ev=$('engineView'),own=$('dualLangBtn');
