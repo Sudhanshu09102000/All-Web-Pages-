@@ -4487,6 +4487,27 @@ html.lite-mode #conceptBox .cp-imgcap .cp-imgcap-no {
 .qdot.cdot.seen { border-style: solid !important; background: rgba(167,139,250,.2) !important; }
 .qdot.cdot.current { border-color: #a78bfa !important; background: rgba(167,139,250,.34) !important; box-shadow: 0 0 0 2px rgba(167,139,250,.3) inset, 0 0 18px rgba(167,139,250,.4) !important; color: #fff !important; }
 
+/* ── concept number + visited / not visited (two ids so no theme rule overrides it) ── */
+#qNav#qNav .qdot.cdot .cdot-no {
+  flex: none; min-width: 26px; height: 26px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; border: 1.5px solid #8b5cf6; background: transparent !important;
+}
+#qNav#qNav .qdot.cdot::after {
+  content: '' !important; flex: none; box-sizing: border-box; width: 18px; height: 18px; margin-left: auto; border-radius: 50%;
+  border: 2px dashed currentColor; opacity: .45 !important; display: grid; place-items: center; font-size: 11px; line-height: 1;
+}
+#qNav#qNav .qdot.cdot.seen .cdot-no { background: #16a34a !important; border-color: #16a34a; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+#qNav#qNav .qdot.cdot.seen::after { content: '✓' !important; border: 0; background: #16a34a; color: #fff; -webkit-text-fill-color: #fff; opacity: 1 !important; }
+html.lite-mode #qNav#qNav .qdot.cdot { border: 1.5px dashed #000 !important; background: #fff !important; }
+html.lite-mode #qNav#qNav .qdot.cdot.seen { border-style: solid !important; background: #eee !important; }
+html.lite-mode #qNav#qNav .qdot.cdot.current { border: 3px solid #000 !important; }
+html.lite-mode #qNav#qNav .qdot.cdot .cdot-no { border-color: #000 !important; }
+html.lite-mode #qNav#qNav .qdot.cdot.seen .cdot-no,
+html.lite-mode #qNav#qNav .qdot.cdot.seen::after { background: #000 !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+.cl-key { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-right: 5px; border-radius: 50%; border: 1.5px dashed currentColor; font-size: 9px; font-weight: 800; }
+.cl-key.on { border-style: solid; background: #16a34a; border-color: #16a34a; color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html.lite-mode .cl-key.on { background: #000 !important; border-color: #000 !important; }
+
 /* timer paused indicator */
 #timerPill.cp-paused #timerText::after { content: " ⏸"; }
 
@@ -6260,7 +6281,10 @@ window.rtView = {
                 <div class="nav-legend-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(34,197,94,.25);border:1.5px solid rgba(34,197,94,.85);margin-right:5px;"></span>Answered</div>
                 <div class="nav-legend-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:rgba(250,204,21,.22);border:1.5px solid rgba(250,204,21,.85);margin-right:5px;"></span>Review (no answer)</div>
                 <div class="nav-legend-item"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,rgba(250,204,21,.35) 0 50%,rgba(34,197,94,.3) 50% 100%);border:1.5px solid rgba(250,204,21,.75);margin-right:5px;"></span>Review + answered</div>
-                <div class="nav-legend-item" id="navConceptLegend" style="display:none;"><span style="display:inline-block;margin-right:5px;">📖</span>Concept page</div>
+                <div id="navConceptLegend" style="display:none;">
+                  <div class="nav-legend-item"><span class="cl-key">1</span>Concept not visited</div>
+                  <div class="nav-legend-item"><span class="cl-key on">✓</span>Concept visited</div>
+                </div>
               </div>
 
               <!-- ✅ Buttons under Navigator -->
@@ -8773,10 +8797,10 @@ window.rtView = {
             const cb = document.createElement('button');
             cb.className = 'qdot cdot';
             cb._pos = pos;
-            cb.title = 'Concept page';
+            const num = document.createElement('span'); num.className = 'cdot-no'; num.textContent = it.ci + 1;   // same number as the "CONCEPT 5/13" tag
             const ic = document.createElement('span'); ic.className = 'cdot-ic'; ic.textContent = c.icon;
             const tx = document.createElement('span'); tx.className = 'cdot-tx'; tx.textContent = String(c.title).replace(/<[^>]*>/g, '');
-            cb.append(ic, tx);
+            cb.append(num, ic, tx);
             cb.addEventListener('click', () => renderConcept(pos));
             wrap.appendChild(cb);
             return;
@@ -8801,7 +8825,15 @@ window.rtView = {
           cd.classList.toggle('current', !!state.conceptView && state.seqPos === cd._pos);
           const cc = state.concepts[state.seq[cd._pos].ci];
           cd.classList.toggle('seen', !!(cc && cc.seen));
+          if (cc) {
+            cd.title = 'Concept ' + (state.seq[cd._pos].ci + 1) + (cc.seen ? ' • visited' : ' • not visited');
+            cd.setAttribute('aria-label', cd.title + ': ' + String(cc.title).replace(/<[^>]*>/g, ''));
+          }
         });
+        if (state.hasConcepts && !state.examMode) {
+          const done = state.concepts.filter(c => c.seen).length;
+          $('navLegend').textContent = (state.conceptOnly ? '' : `${state.qCount} Qs · `) + `📖 ${done}/${state.concepts.length} visited`;
+        }
         const dots = [...$('qNav').children].filter(d => !d.classList.contains('cdot'));
         dots.forEach((dot, idx) => {
           const qid = state.qIds[idx];
