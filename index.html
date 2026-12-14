@@ -18083,13 +18083,13 @@ function buildChatUI() {
         <button class="bm-vc-leave-btn" onclick="vcLeave()">Leave Voice</button>
       </div>
       <div class="bm-vol" id="bmVcVolRow" data-vol="vc"><button type="button" class="bm-vol-btn" title="Mute / unmute">🔊</button><span class="bm-vol-lbl">Voice volume</span><input type="range" class="bm-vol-rng" min="0" max="100" value="100" step="1" aria-label="Voice volume volume"><span class="bm-vol-pct">100%</span></div>
-      <div id="bmVcNcRow">
-        <div class="nc-top"><span class="nc-lbl">🔇 Noise cancellation</span>
-          <div class="nc-seg" id="bmVcNcSeg">
-            <button type="button" data-nc="off" onclick="vcSetNC('off')">Off</button>
-            <button type="button" data-nc="standard" onclick="vcSetNC('standard')">Standard</button>
-            <button type="button" data-nc="strong" onclick="vcSetNC('strong')">Strong</button>
-          </div>
+      <div id="bmVcNcRow" data-state="open">
+        <div class="nc-top"><span class="nc-lbl">✨ Noise cancellation</span><span class="nc-state" id="bmVcNcState">Listening</span></div>
+        <div class="nc-meter" id="bmVcNcMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="nc-seg" id="bmVcNcSeg" data-mode="standard"><span class="nc-pill"></span>
+          <button type="button" data-nc="off" onclick="vcSetNC('off')"><b>Off</b><small>Raw mic</small></button>
+          <button type="button" data-nc="standard" onclick="vcSetNC('standard')"><b>Standard</b><small>Daily use</small></button>
+          <button type="button" data-nc="strong" onclick="vcSetNC('strong')"><b>Strong</b><small>Noisy room</small></button>
         </div>
         <div class="nc-hint" id="bmVcNcHint"></div>
       </div>
@@ -18596,7 +18596,7 @@ function vcLinkCallStream(call, name, avatar) {
 // strong   : standard + 90 Hz rumble filter + an adaptive noise gate that mutes background sound while you're not talking
 const NC_GATE_SRC = `
 class BmGate extends AudioWorkletProcessor {
-  constructor(){ super(); this.on=false; this.k=2.5; this.floor=0.004; this.g=1; this.hold=0; this.min=0.04;
+  constructor(){ super(); this.on=false; this.k=2.5; this.floor=0.004; this.g=1; this.hold=0; this.min=0.04; this.t=0;
     this.port.onmessage=(e)=>{ Object.assign(this,e.data); }; }
   process(ins, outs){
     const i=ins[0], o=outs[0]; if(!i||!i[0]) return true;
@@ -18610,6 +18610,7 @@ class BmGate extends AudioWorkletProcessor {
       if(rms>thr) this.hold=Math.round(0.28*sampleRate/x.length);
       if(this.hold>0){ this.hold--; target=1; } else target=this.min;
     }
+    if(++this.t>=24){ this.t=0; this.port.postMessage({ rms: rms, open: target===1 }); }
     const g0=this.g, g1=g0+(target-g0)*(target>g0?0.4:0.05); this.g=g1;
     for(let c=0;c<o.length;c++){ const src=i[c]||i[0], dst=o[c];
       for(let n=0;n<dst.length;n++) dst[n]=src[n]*(g0+(g1-g0)*(n/dst.length)); }
@@ -18621,6 +18622,21 @@ registerProcessor('bm-gate', BmGate);`;
 VC.nc = { mode: 'standard', hp: null, gate: null, dest: null, src: null };
 VC.outStream = null;
 try { const m = localStorage.getItem('bm_vc_nc'); if (m === 'off' || m === 'standard' || m === 'strong') VC.nc.mode = m; } catch (_) {}
+
+function vcNcMeter(d) {
+  const row = document.getElementById('bmVcNcRow');
+  if (!row || !row.offsetParent) return;   // skip work while the tab is hidden
+  const state = VC.micOn === false ? 'muted' : d.open ? 'open' : 'blocked';
+  row.dataset.state = state;
+  const label = state === 'muted' ? 'Mic muted' : state === 'blocked' ? 'Noise blocked'
+    : VC.nc.mode === 'strong' ? 'Voice passing' : 'Mic live';
+  const el = document.getElementById('bmVcNcState');
+  if (el && el.textContent !== label) el.textContent = label;
+  const bars = document.getElementById('bmVcNcMeter').children;
+  for (let i = 0; i < bars.length - 1; i++) bars[i].style.transform = bars[i + 1].style.transform;
+  const level = state === 'muted' ? 0 : Math.min(1, Math.sqrt(d.rms) * 2.6);
+  bars[bars.length - 1].style.transform = 'scaleY(' + Math.max(0.1, level).toFixed(2) + ')';
+}
 
 async function vcSetupNC() {
   VC.outStream = null;
@@ -18641,6 +18657,7 @@ async function vcSetupNC() {
         URL.revokeObjectURL(url);
         gate = new AudioWorkletNode(ctx, 'bm-gate', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1] });
         hp.connect(gate); last = gate;
+        gate.port.onmessage = (e) => vcNcMeter(e.data);
       } catch (e) { console.warn('Noise gate unavailable, using browser suppression only:', e); gate = null; }
     }
     last.connect(dest);
@@ -18666,6 +18683,8 @@ async function vcApplyNC() {
   if (VC.nc.hp)   VC.nc.hp.frequency.value = (mode === 'strong') ? 90 : 10;
   if (VC.nc.gate) VC.nc.gate.port.postMessage({ on: mode === 'strong' });
   // 3) UI
+  const seg = document.getElementById('bmVcNcSeg');
+  if (seg) seg.dataset.mode = mode;
   document.querySelectorAll('#bmVcNcSeg button').forEach(b => b.classList.toggle('on', b.dataset.nc === mode));
   const h = document.getElementById('bmVcNcHint');
   if (h) {
@@ -34794,17 +34813,27 @@ html:not(#px):not(.lite-mode) .bm-vc-ctrl{color:var(--gp-text)!important}
 </style>
 
 <style id="bmNcStyle">
-#bmVcNcRow{display:none;flex-direction:column;gap:5px;padding:8px 10px;border-radius:12px;flex-shrink:0;
-  background:var(--gp-tx-06,rgba(255,255,255,.06));border:1px solid var(--gp-tx-12,rgba(255,255,255,.12));color:var(--gp-text,#f1f5f9)}
-#bmVoiceControls.vc-active + #bmVcNcRow{display:flex}
-#bmVcNcRow .nc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#bmVcNcRow .nc-lbl{font-size:11px;font-weight:800}
-#bmVcNcRow .nc-seg{display:flex;border-radius:9px;overflow:hidden;border:1px solid var(--gp-tx-25,rgba(255,255,255,.25))}
-#bmVcNcRow .nc-seg button{padding:4px 9px;font-size:10.5px;font-weight:700;cursor:pointer;border:0;background:transparent;color:var(--gp-text,#f1f5f9);transition:background .15s}
-#bmVcNcRow .nc-seg button+button{border-left:1px solid var(--gp-tx-25,rgba(255,255,255,.25))}
-#bmVcNcRow .nc-seg button:hover{background:var(--gp-tx-12,rgba(255,255,255,.12))}
-#bmVcNcRow .nc-seg button.on{background:linear-gradient(135deg,var(--gp-accent2,#2563eb),var(--gp-boxb,#334155));color:var(--gp-accent-fg,#fff)}
-#bmVcNcRow .nc-hint{font-size:10px;line-height:1.4;color:color-mix(in srgb,var(--gp-text,#f1f5f9) 64%,transparent)}
+#bmVcNcRow{display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:14px;flex-shrink:0;color:var(--gp-text,#f1f5f9);
+  border:1px solid color-mix(in srgb,currentColor 22%,transparent);background:linear-gradient(160deg,color-mix(in srgb,#6366f1 12%,transparent),color-mix(in srgb,#06b6d4 8%,transparent))}
+#bmVoiceControls.vc-active ~ #bmVcNcRow{display:flex}
+#bmVcNcRow .nc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bmVcNcRow .nc-lbl{font-size:12px;font-weight:800}
+#bmVcNcRow .nc-state{font-size:10px;font-weight:800;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,#10b981 18%,transparent)}
+#bmVcNcRow[data-state="blocked"] .nc-state{background:color-mix(in srgb,#6366f1 24%,transparent)}
+#bmVcNcRow[data-state="muted"] .nc-state{background:color-mix(in srgb,#ef4444 20%,transparent)}
+#bmVcNcRow .nc-meter{display:flex;align-items:center;gap:2px;height:28px}
+#bmVcNcRow .nc-meter i{flex:1;height:100%;border-radius:4px;background:linear-gradient(#06b6d4,#6366f1);transform:scaleY(.1);transition:transform .09s linear,opacity .2s}
+#bmVcNcRow:not([data-state="open"]) .nc-meter i{opacity:.28}
+#bmVcNcRow .nc-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:12px;background:color-mix(in srgb,currentColor 9%,transparent)}
+#bmVcNcRow .nc-pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:9px;background:linear-gradient(135deg,#4f46e5,#0e7490);box-shadow:0 3px 10px rgba(79,70,229,.35);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+#bmVcNcRow .nc-seg[data-mode="standard"] .nc-pill{transform:translateX(100%)}
+#bmVcNcRow .nc-seg[data-mode="strong"] .nc-pill{transform:translateX(200%)}
+#bmVcNcRow .nc-seg button{position:relative;display:flex;flex-direction:column;align-items:center;padding:5px 2px;border:0!important;background:transparent!important;box-shadow:none!important;color:inherit!important;cursor:pointer}
+#bmVcNcRow .nc-seg button.on{color:#fff!important}
+#bmVcNcRow .nc-seg b{font-size:11px}
+#bmVcNcRow .nc-seg small{font-size:9px;opacity:.75}
+#bmVcNcRow .nc-hint{font-size:10px;line-height:1.4;opacity:.7}
+@media (prefers-reduced-motion:reduce){#bmVcNcRow *{transition:none!important}}
 </style>
 <style id="bmCamResizeStyle">
 #bmCamFloat{max-width:calc(100vw - 8px)}
