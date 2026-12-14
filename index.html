@@ -36056,6 +36056,14 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
 #msGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
 #msGrid figure{margin:0}#msGrid video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;cursor:zoom-in;object-fit:contain}
 #msGrid figcaption{font-size:12px;font-weight:700}
+#msGrid figure{position:relative}
+#msGrid video.ms-cam{position:absolute;right:8px;top:8px;width:28%;height:auto;aspect-ratio:4/3;object-fit:cover;border:2px solid #fff;border-radius:10px;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+#msGrid video.ms-cam[data-c="1"]{right:auto;left:8px}
+#msGrid video.ms-cam[data-c="2"]{right:auto;left:8px;top:auto;bottom:28px}
+#msGrid video.ms-cam[data-c="3"]{top:auto;bottom:28px}
+#msGrid figure:fullscreen{background:#000}
+#msGrid figure:fullscreen>video:first-child{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+#msGrid figure:fullscreen video.ms-cam{width:18%}
 </style>
 <script id="v2Script">
 (function(){
@@ -36136,11 +36144,30 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   function show(id,name,stream){
     var f=tiles[id];
     if(!f){f=tiles[id]=document.createElement('figure');f.innerHTML='<video autoplay playsinline muted></video><figcaption></figcaption>';el('msGrid').appendChild(f);
-      f.firstChild.onclick=function(){var v=this;if(v.muted&&!wantMute(id))v.muted=false;(v.requestFullscreen||v.webkitEnterFullscreen||function(){}).call(v);};}
+      f.firstChild.onclick=function(){var v=this,b=v.parentNode;if(v.muted&&!wantMute(id))v.muted=false;
+        if(document.fullscreenElement){document.exitFullscreen();return;}
+        if(b.requestFullscreen)b.requestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();};}
     f.lastChild.textContent=name;f.firstChild.srcObject=stream;
     var vd=f.firstChild;vd.muted=wantMute(id);
     vd.play().catch(function(){vd.muted=true;vd.play().catch(function(){});});
   }
+  /* 📹 Show each sharer's camera in a corner of their screen (tap it to move it to the next corner). */
+  var camAsked=false;
+  function camOverlay(){
+    if(typeof CAM==='undefined')return;
+    var ids=Object.keys(tiles).filter(function(k){return k!==B.myId;});
+    if(ids.length&&!CAM.active&&!camAsked){camAsked=true;camJoin(true);}   /* watch only: my camera stays off */
+    ids.forEach(function(id){
+      var f=tiles[id],v=f.querySelector('.ms-cam'),st=null;
+      CAM.peers.forEach(function(p){if(p.pid===id&&p.stream)st=p.stream;});
+      if(CAM.hidden.has(id)||(CAM.meta[id]&&CAM.meta[id].camOn===false))st=null;
+      if(!st){if(v)v.remove();return;}
+      if(!v){v=document.createElement('video');v.className='ms-cam';v.autoplay=v.muted=v.playsInline=true;var at=0;
+        v.onclick=function(){at=(at+1)%4;this.dataset.c=at;};f.insertBefore(v,f.lastChild);}
+      if(v.srcObject!==st){v.srcObject=st;v.play().catch(function(){});}
+    });
+  }
+  setInterval(camOverlay,700);
   /* Audio rules: never play your own share back to yourself; while you share WITH sound, mute others' screens so system-audio capture can't create a feedback loop. */
   function wantMute(id){return id===B.myId||!!(mine&&mine.getAudioTracks().length);}
   function syncMute(){Object.keys(tiles).forEach(function(k){var v=tiles[k].firstChild;v.muted=wantMute(k);if(!v.muted)v.play().catch(function(){});});}
@@ -36167,7 +36194,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   }
   function leave(){
     stop();if(ref){ref.child('viewers').off();ref.child('live').off();ref.child('viewers/'+B.myId).remove();}
-    if(peer)peer.destroy();Object.keys(tiles).forEach(drop);peer=ref=room=null;viewers={};live={};
+    if(peer)peer.destroy();Object.keys(tiles).forEach(drop);peer=ref=room=null;camAsked=false;viewers={};live={};
   }
   function connect(){
     if(peer)peer.destroy(); out={}; born=Date.now();    peer=new Peer(undefined,{debug:0,config:{iceServers:CAM_ICE}});
@@ -36407,6 +36434,8 @@ html html body #sp-dock .spd-grip:hover{background:color-mix(in srgb,var(--gp-te
   var homeBusy=false;
   async function goHome(){
     if(homeBusy) return;                     /* a second tap must not open a second dialog */
+    var bx=document.querySelector('#sp-boardtag.sp-bd-on .sp-bd-x');
+    if(bx){ bx.click(); var cv=$('sp-canvas'),fab=$('sp-fab'); if(cv&&cv.classList.contains('sp-on')&&fab) fab.click(); }
     var has=function(id,c){var el=$(id);return !!(el&&el.classList.contains(c));};
     var results=has('bmFinished','bm-fin-active');
     var playing=!results&&(has('bmQuestionOverlay','bm-active')||has('bmWaiting','bm-wait-active'));
