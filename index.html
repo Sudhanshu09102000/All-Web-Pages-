@@ -18052,6 +18052,7 @@ function buildChatUI() {
         <span class="bm-ch-live-dot"></span>
         <span id="bmChatRoom">—</span>
       </div>
+      <div class="bm-ch-btn" id="bmChatMaxBtn" role="button" tabindex="0" title="Maximize" aria-label="Maximize">⛶</div>
       <div class="bm-ch-btn" id="bmChatMinBtn" title="Minimise">−</div>
       <div class="bm-ch-btn" id="bmChatCloseBtn" title="Close">✕</div>
     </div>
@@ -36908,6 +36909,57 @@ html:not(#a):not(#b):not(#c):not(#d) body #bmVcNcRow .nc-seg button *{color:inhe
 html:not(#a):not(#b):not(#c):not(#d) body #bmVcNcRow .nc-seg button:focus-visible{outline:3px solid #f59e0b!important;outline-offset:2px}
 html:not(#a):not(#b):not(#c):not(#d) body #bmVcNcRow .nc-meter i{background:#4f46e5!important}
 </style>
+<style id="bmMaxStyle">
+#bmChatPanel.bm-max .bmr{display:none!important}
+#bmChatPanel.bm-max #bmChatHeader{cursor:default!important}
+</style>
+<script id="bmMaxScript">
+(function(){
+  var saved = null;   // the panel's inline style before maximizing
+  function panel(){ return document.getElementById('bmChatPanel'); }
+  function label(on){
+    var b = document.getElementById('bmChatMaxBtn'); if(!b) return;
+    b.textContent = on ? '❐' : '⛶';
+    b.title = on ? 'Restore size' : 'Maximize';
+    b.setAttribute('aria-label', b.title);
+  }
+  function maximize(){
+    var p = panel(); if(!p) return;
+    if(p.classList.contains('bm-chat-mini')) toggleChatMinimize();
+    saved = p.getAttribute('style') || '';
+    var box = { left:'4px', top:'4px', right:'auto', bottom:'auto', width:'calc(100vw - 8px)', height:'calc(100dvh - 8px)',
+      'max-width':'none', 'max-height':'none', transform:'none', 'z-index':'100000' };
+    Object.keys(box).forEach(function(k){ p.style.setProperty(k, box[k], 'important'); });
+    p.style.setProperty('--bw','calc(100vw - 8px)','important');
+    p.style.setProperty('--bh','calc(100dvh - 8px)','important');
+    p.classList.add('bm-max','bm-sized');
+    if(!p.dataset.wasSized) p.dataset.wasSized = localStorage.getItem('bm_size') ? '1' : '0';
+    label(true);
+  }
+  function restore(){
+    var p = panel(); if(!p || !p.classList.contains('bm-max')) return;
+    p.setAttribute('style', saved);
+    p.classList.remove('bm-max');
+    if(p.style.getPropertyValue('--bw') === '' && p.dataset.wasSized !== '1') p.classList.remove('bm-sized');
+    delete p.dataset.wasSized;
+    label(false);
+  }
+  document.addEventListener('click', function(e){
+    var id = e.target && e.target.id;
+    if(id === 'bmChatMaxBtn'){ e.stopPropagation(); var p = panel(); p.classList.contains('bm-max') ? restore() : maximize(); }
+    else if(id === 'bmChatMinBtn' || id === 'bmChatCloseBtn') restore();   // restore first, then minimise or close
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if(e.target && e.target.id === 'bmChatMaxBtn' && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); e.stopPropagation(); e.target.click(); }
+  }, true);
+  // a maximized window stays put: stop drag handlers on the header
+  ['pointerdown','mousedown','touchstart'].forEach(function(t){
+    document.addEventListener(t, function(e){
+      if(e.target.closest && e.target.closest('#bmChatPanel.bm-max #bmChatHeader') && !e.target.closest('.bm-ch-btn')) e.stopPropagation();
+    }, {capture:true, passive:true});
+  });
+})();
+</script>
 </body>
 
 
