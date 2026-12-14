@@ -16714,31 +16714,63 @@ async function camJoin(watchOnly) {
     CAM.canFlip = devs.filter(d => d.kind === 'videoinput').length > 1;
   } catch (_) { CAM.canFlip = false; }
 
-  if (joinArea) joinArea.innerHTML = '<div class="bm-cam-hint" style="padding:20px;">⚡ Connecting to peers…</div>';
-
   if (typeof Peer === 'undefined') {
     camStopMedia();
     if (joinArea) joinArea.innerHTML = camJoinAreaHTML('<div class="bm-cam-err">Video library is still loading — try again in a moment.</div>');
     return;
   }
 
-  CAM.peer = new Peer(undefined, { debug: 0, config: { iceServers: CAM_ICE } });
+  // Show my own camera straight away; the peer server connects in the background.
+  CAM.active = true;
+  CAM.camOn = !watch;
+  CAM.meta = {};
+  CAM.linking = 'wait';
+  if (joinArea) joinArea.style.display = 'none';
+  const ctl = document.getElementById('bmCamControls');
+  if (ctl) ctl.classList.add('cam-active');
+  camUpdateControls();
+  camRender();
+  camConnect(watch, 1);
+}
 
-  CAM.peer.on('open', async (id) => {
+function camConnect(watch, attempt) {
+  if (!CAM.active) return;
+  const peer = new Peer(undefined, { debug: 0, config: { iceServers: CAM_ICE } });
+  CAM.peer = peer;
+  let opened = false, failed = false;
+
+  const fail = (why) => {
+    if (opened || failed || CAM.peer !== peer || !CAM.active) return;
+    failed = true;
+    clearTimeout(timer);
+    console.warn('Cam peer connect failed (try ' + attempt + '):', why);
+    try { peer.destroy(); } catch (_) {}
+    CAM.peer = null;
+    if (attempt < 3) { setTimeout(() => { if (CAM.active && !CAM.peer) camConnect(watch, attempt + 1); }, 1500); return; }
+    CAM.linking = 'failed';
+    camUpdateControls();
+    alert('Could not reach the video server (' + why + '). Check your internet, close Video and try again.');
+  };
+  const timer = setTimeout(() => fail('timeout'), 10000);
+
+  peer.on('open', async (id) => {
+    if (CAM.peer !== peer || !CAM.active) return;
+    opened = true;
+    clearTimeout(timer);
     CAM.myPeerId = id;
-    CAM.active = true;
+    CAM.linking = '';
+    camUpdateControls();
     setTimeout(camApplyQuality, 300);
-    CAM.camOn = !watch;
-    CAM.meta = {};
     if (B.db && B.roomCode) {
       const meRef = B.db.ref(`battle_rooms/${B.roomCode}/players/${B.myId}`);
       try {
         if (watch) { await meRef.child('camWatch').set(true); meRef.child('camWatch').onDisconnect().remove(); }
         await meRef.child('camPeerId').set(id);
-        if (!watch) await meRef.child('camOn').set(true);
+        if (!watch) await meRef.child('camOn').set(CAM.camOn);
         meRef.child('camPeerId').onDisconnect().remove();
         meRef.child('camOn').onDisconnect().remove();
-      } catch (_) {}
+      } catch (e) { console.warn('Cam publish failed:', e); }
+      if (CAM.peer !== peer || !CAM.active) return;
 
       CAM.playersRef = B.db.ref(`battle_rooms/${B.roomCode}/players`);
       const handler = (snap) => camConsider(snap.key, snap.val());
@@ -16748,22 +16780,19 @@ async function camJoin(watchOnly) {
       CAM.playersRef.on('child_removed', removed);
       CAM._handlers = { handler, removed };   // detach only OUR listeners later (never a bare .off(), it would also kill the battle's own)
     }
-    const ja = document.getElementById('bmCamJoinArea');
-    const ctl = document.getElementById('bmCamControls');
-    if (ja) ja.style.display = 'none';
-    if (ctl) ctl.classList.add('cam-active');
-    camUpdateControls();
     camRender();
   });
 
   // Someone with a higher peer id called us → answer with our own camera
-  CAM.peer.on('call', (call) => {
+  peer.on('call', (call) => {
     if (CAM.myStream) call.answer(CAM.myStream); else call.answer();      // watch-only: receive, send nothing
     const md = call.metadata || {};
     camLink(call, md.pid || call.peer, md.name || 'Player', md.avatar || '🎮');
   });
 
-  CAM.peer.on('error', (err) => { console.warn('Cam PeerJS error:', err && err.type, err); });
+  peer.on('error', (err) => { console.warn('Cam PeerJS error:', err && err.type, err); fail((err && err.type) || 'error'); });
+  // lost the signalling server after connecting → reconnect so new players can still reach us
+  peer.on('disconnected', () => { if (opened && CAM.peer === peer && !peer.destroyed) setTimeout(() => { try { if (!peer.destroyed) peer.reconnect(); } catch (_) {} }, 2000); });
 }
 window.camJoin = camJoin;
 
@@ -16967,7 +16996,7 @@ function camLeave() {
     meRef.child('camOn').remove().catch(() => {});
     meRef.child('camWatch').remove().catch(() => {});
   }
-  CAM.watch = false;
+  CAM.watch = false; CAM.linking = '';
   CAM.tiles.forEach(t => { const v = t.querySelector('video'); if (v) v.srcObject = null; t.remove(); });
   CAM.tiles.clear();
   const ja = document.getElementById('bmCamJoinArea');
@@ -17036,7 +17065,7 @@ function camUpdateControls() {
   const st = document.getElementById('bmCamStatus');
   if (st) {
     const n = Array.from(CAM.peers.values()).filter(p => p.stream).length;
-    st.textContent = watching ? `👀 WATCHING · ${n} live` : (CAM.camOn ? `🟢 LIVE · ${n} other${n === 1 ? '' : 's'}` : '⚫ CAMERA OFF');
+    st.textContent = CAM.linking === 'wait' ? '⏳ Connecting…' : CAM.linking === 'failed' ? '⚠️ Not connected' : watching ? `👀 WATCHING · ${n} live` : (CAM.camOn ? `🟢 LIVE · ${n} other${n === 1 ? '' : 's'}` : '⚫ CAMERA OFF');
   }
 }
 
