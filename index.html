@@ -10287,6 +10287,13 @@ window.cpCaptionImages = function (body) {
         bar.style.width = (Math.max(0, Math.min(1, p)) * 100) + '%';
       }
 
+      /* one arrow press = one visible screen of the concept page (32px overlap so no line is lost) */
+      function cpScreenStep() {
+        const r = $('cpScroll').getBoundingClientRect();
+        const seen = Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0);
+        return Math.max(120, Math.round(seen) - 32);
+      }
+
       function cpScrollBy(dy) {
         const sc = $('cpScroll');
         if (sc.scrollHeight > sc.clientHeight + 4 && getComputedStyle(sc).overflowY !== 'visible') {
@@ -10618,8 +10625,8 @@ window.cpCaptionImages = function (body) {
           if (lb && lb.classList.contains('open')) return;
           if (e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); goNext(); }
           else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); }
-          else if (e.key === 'ArrowDown') { e.preventDefault(); cpScrollBy(110); }
-          else if (e.key === 'ArrowUp') { e.preventDefault(); cpScrollBy(-110); }
+          else if (e.key === 'ArrowDown') { e.preventDefault(); cpScrollBy(cpScreenStep()); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); cpScrollBy(-cpScreenStep()); }
           else if (e.key === 'PageDown') { e.preventDefault(); cpScrollBy(Math.round(window.innerHeight * 0.7)); }
           else if (e.key === 'PageUp') { e.preventDefault(); cpScrollBy(-Math.round(window.innerHeight * 0.7)); }
           return;
