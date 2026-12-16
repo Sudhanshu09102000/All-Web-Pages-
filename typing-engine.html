@@ -100,6 +100,14 @@ body{margin:0;color:var(--ink);font-family:"Bricolage Grotesque",-apple-system,"
 #ssc-in{height:190px;resize:none;padding:20px 24px;border:2px solid transparent;border-radius:20px;background:var(--scr);color:#eef0ff;font:500 18px/1.8 var(--mono);box-shadow:inset 0 6px 24px rgba(0,0,0,.35)}
 #ssc-in:focus{outline:0;border-color:var(--acc);box-shadow:inset 0 6px 24px rgba(0,0,0,.35),0 0 0 5px rgba(75,59,255,.22)}
 #ssc-in::placeholder{color:#8e92c4}.ssc-foot{display:flex;justify-content:flex-end}
+/* mistake review */
+.rv{margin-top:16px}.rv h3{margin:0 0 4px;font-size:19px}.rv p{margin:0 0 10px;font-size:14px;color:var(--mut)}
+.rv-text{max-height:340px;overflow:auto;padding:16px 18px;border:2px solid var(--line);border-radius:14px;font:500 16px/2.3 var(--mono);overflow-wrap:anywhere}
+.rv del{background:#ffe0e4;color:#a50f22;border-radius:4px;padding:2px 4px}
+.rv ins{background:#d9f7e9;color:#0b6644;border-radius:4px;padding:2px 4px;text-decoration:none;font-weight:700}
+.rv mark{background:#fff0b8;color:var(--ink);border-radius:4px;padding:2px 4px}
+.rv u{text-decoration:2px dashed #b87900;text-underline-offset:5px;color:#7a5200}
+.rv small{font-size:12px;color:#7a5200}
 /* progress */
 .ty-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .ty-box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
@@ -214,7 +222,7 @@ function nums(){var o=[];for(var i=0;i<30;i++){var r=rnd(6);o.push(r==0?String(1
 function chunk(){return mode=="num"?nums():(function(){var p=mode=="weak"?weakPool():W,a=[];for(var i=0;i<40;i++)a.push(pick(p));return a.join(" ")+" "})()}
 function fixed(){return mode=="passage"||mode=="custom"}
 function addText(t){S.text+=t;var f=document.createDocumentFragment();for(var i=0;i<t.length;i++){var s=document.createElement("span");s.textContent=t[i];f.appendChild(s);sp.push(s)}area.appendChild(f)}
-function reset(){clearInterval(tm);S={text:"",st:[],pos:0,t0:0,typed:0,err:0,ok:0,keys:{},run:false,done:false};sp=[];area.innerHTML="";$("pr-out").innerHTML="";
+function reset(){clearInterval(tm);S={text:"",st:[],pos:0,t0:0,typed:0,err:0,ok:0,keys:{},ch:[],slip:[],run:false,done:false};sp=[];area.innerHTML="";$("pr-out").innerHTML="";
 $("stage").className="lr-stage"+(exam()?" m-ex":"")+(boxed()?" m-ssc":"");setTip();
 if(boxed()){S.text=exText();src.textContent=S.text;inp.value="";inp.disabled=false}else if(mode=="custom"&&!custom){area.innerHTML='<span class="hint">Paste some text above, then press Start practising.</span>';S.done=true}
 else{addText(mode=="rrb"?exText():mode=="passage"?pick(PASS):mode=="custom"?custom:chunk());sp[0].className="cur"}
@@ -229,7 +237,7 @@ $("ps-prog").style.width=(fixed()?S.pos/S.text.length*100:el/dur*100)+"%";if(exa
 function click(){if(!$("op-sound").checked)return;try{window.AC=window.AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=700+rnd(120);g.gain.value=.03;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.025)}catch(e){}}
 function key(ch){if(S.done)return;if(!S.run){S.run=true;S.t0=Date.now();tm=setInterval(function(){stats();if(!fixed()&&elapsed()>=dur)finish()},200)}
 var exp=S.text[S.pos],ok=ch===exp,k=exp.toLowerCase();S.typed++;if(k.trim()){S.keys[k]=S.keys[k]||[0,0];S.keys[k][ok?0:1]++}
-if(!ok)S.err++;else S.ok++;S.st[S.pos]=ok?1:2;sp[S.pos].className=ok?"ok":"bad";S.pos++;click();
+if(!ok)S.err++;else S.ok++;S.st[S.pos]=ok?1:2;S.ch[S.pos]=ch;if(!ok)S.slip[S.pos]=ch;sp[S.pos].className=ok?"ok":"bad";S.pos++;click();
 if(S.pos>=S.text.length){if(fixed()||exam())return finish();addText(chunk())}
 sp[S.pos].className="cur";var c=sp[S.pos];if(c.offsetTop>area.scrollTop+90)area.scrollTop=c.offsetTop-40;stats();nk()}
 function back(){if(S.done||S.pos<=0||mode=="rrb")return;sp[S.pos].className="";S.pos--;if(S.st[S.pos]==1)S.ok--;S.st[S.pos]=0;sp[S.pos].className="cur";nk()}
@@ -239,8 +247,27 @@ var el=(fixed()||exam()&&elapsed()<dur-.5)?(Date.now()-S.t0)/1000:dur,wpm=Math.r
 $("ps-wpm").textContent=wpm;$("ps-kdph").textContent=wpm*300;
 var K=LS("tt_keys")||{},miss=[];for(var c in S.keys){K[c]=K[c]||[0,0];K[c][0]+=S.keys[c][0];K[c][1]+=S.keys[c][1];if(S.keys[c][1])miss.push([c,S.keys[c][1]])}LS("tt_keys",K);
 miss.sort(function(a,b){return b[1]-a[1]});var H=LS("tt_hist")||[];H.push(wpm);LS("tt_hist",H.slice(-10));
-$("pr-out").innerHTML='<div class="res"><div><b>'+wpm+'</b><span>WPM</span></div><div><b>'+wpm*300+'</b><span>KDPH</span></div><div><b>'+acc+'%</b><span>Accuracy</span></div><div><b>'+S.ok+' / '+S.err+'</b><span>Right / wrong keys</span></div></div><p>'+(miss.length?"Keys that tripped you up: "+miss.slice(0,5).map(function(m){return "<b>"+esc(m[0])+"</b> ("+m[1]+")"}).join(", "):"Flawless. Not a single wrong key.")+"</p>"+verdict(wpm,acc);
+$("pr-out").innerHTML='<div class="res"><div><b>'+wpm+'</b><span>WPM</span></div><div><b>'+wpm*300+'</b><span>KDPH</span></div><div><b>'+acc+'%</b><span>Accuracy</span></div><div><b>'+S.ok+' / '+S.err+'</b><span>Right / wrong keys</span></div></div><p>'+(miss.length?"Keys that tripped you up: "+miss.slice(0,5).map(function(m){return "<b>"+esc(m[0])+"</b> ("+m[1]+")"}).join(", "):"Flawless. Not a single wrong key.")+"</p>"+verdict(wpm,acc)+reviewKeys();
 draw()}
+function box(n,note,legend,body){return '<div class="rv"><h3>Where your mistakes are</h3><p>'+(n?note+' '+legend:'No mistakes to show.')+'</p>'+(n?'<div class="rv-text" tabindex="0">'+body+'</div>':'')+'</div>'}
+function reviewKeys(){var out=[],red=0,fix=0,i=0,re=/\S*\s?/g,m,see=function(x){return esc(x.replace(/ /g,"\u2423"))};
+while(i<S.pos&&(m=re.exec(S.text))&&m[0]){var a=i,b=Math.min(a+m[0].length,S.pos),want=S.text.slice(a,b),got="",slips=[],j;i=a+m[0].length;
+for(j=a;j<b;j++){got+=S.ch[j];if(S.slip[j])slips.push(see(S.slip[j])+" for "+see(S.text[j]))}
+if(got!==want){red++;out.push("<del>"+see(got.replace(/ $/,""))+"</del> <ins>"+esc(want.trim()||"space")+"</ins>")}
+else if(slips.length){fix++;out.push("<mark>"+esc(want.trim()||"space")+"</mark> <small>("+slips.join(", ")+")</small>")}
+else out.push(esc(want.trim()))}
+return box(red+fix,"<b>"+red+"</b> wrong, <b>"+fix+"</b> fixed with Backspace.","<del>what you typed</del> <ins>correct</ins> <mark>fixed</mark>",out.join(" "))}
+function reviewWords(t,s){var n=t.length,m=s.length,W1=m+1,d=new Float64Array((n+1)*W1),f=new Uint8Array((n+1)*W1),i,j,k;
+function like(a,b){var p=0,q=0,l=Math.min(a.length,b.length);while(p<l&&a[p]===b[p])p++;while(q<l-p&&a[a.length-1-q]===b[b.length-1-q])q++;return (p+q)/Math.max(a.length,b.length)}
+for(j=1;j<=m;j++){d[j]=-.01*j;f[j]=2}
+for(i=1;i<=n;i++){d[i*W1]=0;f[i*W1]=1;for(j=1;j<=m;j++){k=i*W1+j;var best=d[k-W1-1]+(t[i-1]===s[j-1]?1e6:1+like(t[i-1],s[j-1])),dir=3;if(d[k-W1]>best){best=d[k-W1];dir=1}if(d[k-1]-.01>best){best=d[k-1]-.01;dir=2}d[k]=best;f[k]=dir}}
+var end=0;for(j=1;j<=m;j++)if(d[n*W1+j]>d[n*W1+end])end=j;
+var out=[],wr=0,ex=0,sk=0;i=n;j=end;
+while(i||j){var x=f[i*W1+j];
+if(x==3){i--;j--;if(t[i]===s[j])out.push(esc(s[j]));else{wr++;out.push("<del>"+esc(t[i])+"</del> <ins>"+esc(s[j])+"</ins>")}}
+else if(x==1){i--;ex++;out.push("<del>"+esc(t[i])+"</del> <small>(extra)</small>")}
+else{j--;sk++;out.push("<u>"+esc(s[j])+"</u>")}}
+return box(wr+ex+sk,"<b>"+wr+"</b> wrong, <b>"+ex+"</b> extra, <b>"+sk+"</b> skipped.","<del>what you typed</del> <ins>correct</ins> <u>skipped</u>",out.reverse().join(" "))}
 function draw(){var H=LS("tt_hist")||[],m=Math.max.apply(null,H.concat(1));
 if(H.length)$("pr-hist").innerHTML='<div class="bars">'+H.map(function(v){return '<i style="height:'+Math.max(4,v/m*100)+'%"><b>'+v+"</b></i>"}).join("")+"</div>";
 var K=LS("tt_keys")||{},h="";"abcdefghijklmnopqrstuvwxyz".split("").forEach(function(c){var d=K[c],st="";if(d&&d[0]+d[1]){var a=d[0]/(d[0]+d[1]);st=' style="background:hsl('+Math.round(a*a*120)+',65%,86%);color:hsl('+Math.round(a*a*120)+',60%,26%)"'}h+="<span"+st+">"+c+"</span>"});$("pr-heat").innerHTML=h}
@@ -265,7 +292,7 @@ function lcs(a,b){var p=new Array(b.length+1).fill(0),i,j,x,d;for(i=1;i<=a.lengt
 function finishSSC(){if(S.done)return;S.done=true;clearInterval(tm);inp.disabled=true;var el=Math.max(1,Math.min(dur,(Date.now()-S.t0)/1000)),m=el/60,tw=inp.value.trim().split(/\s+/).filter(Boolean),sw=S.text.split(" "),good=lcs(tw,sw),bad=tw.length-good,net=Math.round(good/m),gross=Math.round(inp.value.length/5/m),acc=tw.length?Math.round(good/tw.length*100):0,ks=Math.round(inp.value.length/m*60);
 $("ps-wpm").textContent=net;$("ps-kdph").textContent=ks;$("ps-acc").textContent=acc;$("ps-time").textContent=fmt(dur-el);$("ps-prog").style.width="100%";
 var H=LS("tt_hist")||[];H.push(net);LS("tt_hist",H.slice(-10));
-$("pr-out").innerHTML='<div class="res"><div><b>'+net+'</b><span>Net WPM</span></div><div><b>'+gross+'</b><span>Gross WPM</span></div><div><b>'+ks+'</b><span>KDPH</span></div><div><b>'+acc+'%</b><span>Word accuracy</span></div><div><b>'+bad+'</b><span>Wrong or extra words</span></div><div><b>'+tw.length+' / '+sw.length+'</b><span>Words typed / in paragraph</span></div></div>'+verdict(net,acc);draw()}
+$("pr-out").innerHTML='<div class="res"><div><b>'+net+'</b><span>Net WPM</span></div><div><b>'+gross+'</b><span>Gross WPM</span></div><div><b>'+ks+'</b><span>KDPH</span></div><div><b>'+acc+'%</b><span>Word accuracy</span></div><div><b>'+bad+'</b><span>Wrong or extra words</span></div><div><b>'+tw.length+' / '+sw.length+'</b><span>Words typed / in paragraph</span></div></div>'+verdict(net,acc)+reviewWords(tw,sw);draw()}
 inp.addEventListener("input",function(){if(!boxed()||S.done)return;if(!S.run){S.run=true;S.t0=Date.now();tm=setInterval(function(){stats();if(elapsed()>=dur)finishSSC()},200)}});
 ["paste","drop","cut"].forEach(function(n){inp.addEventListener(n,function(e){e.preventDefault()})});
 var NB=/^(Backspace|Delete|ArrowLeft|ArrowUp|Home|PageUp)$/;
