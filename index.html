@@ -37587,6 +37587,34 @@ html:not(#a):not(#b):not(#c):not(#d) body #bmVcNcRow .nc-meter i{background:#4f4
   });
 })();
 </script>
+<style id="cpFitImgCss">
+/* concept pictures: the frame follows the original image ratio (no white side strips) */
+html body .cp-body img:not(.cp-inline):not(.cp-broken){aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important}
+@media (min-width:768px){
+  html body .cp-body :not(.cp-eqcell)>img:not(.cp-inline):not(.cp-broken):not(.cp-eqcell){display:block;width:auto!important;min-width:0!important;max-width:100%!important;max-height:300px!important;margin-left:auto!important;margin-right:auto!important}
+}
+</style>
+<script id="cpFitImgJs">
+/* if a picture sits in its own wrapper box, shrink that box around the picture too */
+(function(){
+  function fit(){
+    if(window.innerWidth<768) return;
+    document.querySelectorAll('.cp-body img:not(.cp-inline)').forEach(function(img){
+      if(!img.naturalWidth || img.closest('.cp-eqcell')) return;
+      var p=img.parentElement;
+      while(p && !p.classList.contains('cp-body') && !/^(TD|TH|LI|A)$/.test(p.tagName) &&
+            !p.textContent.replace((p.querySelector('.cp-imgcap,figcaption')||{}).textContent||'','').trim() &&
+            p.querySelectorAll('img').length===1){
+        [['width','fit-content'],['max-width','100%'],['height','auto'],['min-height','0'],['aspect-ratio','auto'],['margin-left','auto'],['margin-right','auto']]
+          .forEach(function(r){p.style.setProperty(r[0],r[1],'important');});
+        p=p.parentElement;
+      }
+    });
+  }
+  document.addEventListener('load',function(e){if(e.target.tagName==='IMG')fit();},true);
+  new MutationObserver(function(){requestAnimationFrame(fit);}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 
 
