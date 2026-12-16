@@ -23609,7 +23609,7 @@ html.lite-mode #sp-boardtag{background:#fff!important;color:#000!important;borde
 html.lite-mode #sp-boardtag button{background:#fff!important;color:#000!important;border:1px solid #000!important}
 html.lite-mode #sp-boardtag button:hover{background:#e5e5e5!important}
 #sp-live{position:fixed;inset:0;width:100%;height:100%;z-index:2147482010;pointer-events:none;display:block}
-#sp-ring{position:fixed;left:0;top:0;z-index:2147482100;pointer-events:none;border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.65),inset 0 0 0 1px rgba(0,0,0,.35);transform:translate(-50%,-50%);display:none}
+#sp-ring{position:fixed;left:0;top:0;z-index:2147482100;pointer-events:none;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px rgba(0,0,0,.95),0 0 0 3px rgba(255,255,255,.55),0 1px 5px 1px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(0,0,0,.6);transform:translate(-50%,-50%);display:none}
 #sp-laser{position:fixed;left:0;top:0;z-index:2147482100;pointer-events:none;width:22px;height:22px;border-radius:50%;background:#ff1f1f;border:3px solid #fff;box-shadow:0 0 0 2px rgba(255,31,31,.55),0 0 22px 10px rgba(255,31,31,.75);transform:translate(-50%,-50%);display:none}
 #sp-trail{position:fixed;inset:0;width:100%;height:100%;z-index:2147482090;pointer-events:none;display:block}
 #sp-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147482500;display:none;align-items:center;gap:4px;padding:6px 8px;background:rgba(17,24,39,.94);border:1px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-family:Inter,system-ui,sans-serif;color:#f1f5f9;user-select:none;-webkit-user-select:none;max-width:calc(100vw - 16px);flex-wrap:wrap;justify-content:center}
@@ -24269,7 +24269,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     if (tool === 'eraser') return size * 4 + 8;
     if (tool === 'strokeera') return (size * 2 + 6) * 2;
     if (tool === 'highlight') return size * 4 + 4;
-    return Math.max(size, 4);
+    return Math.max(size, 8);
   }
   function moveRing(e) {
     if (!drawMode || (tool !== 'pen' && tool !== 'highlight' && tool !== 'eraser' && tool !== 'strokeera')) { ring.style.display = 'none'; return; }
