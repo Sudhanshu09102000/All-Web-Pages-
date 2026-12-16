@@ -9,3 +9,13 @@ py -m http.server 5500
 
 node generate-seo-pages.js --dry-run
 node generate-seo-pages.js 
+
+window.VIDEO_LIST = [
+  { title: 'Part 1: Stone Age overview', iframe: `<iframe ...></iframe>` },
+  { title: 'Part 2: Tools and culture', url: 'https://youtu.be/XXXXXXXXXXX', desc: 'optional line' },
+  // add as many as you want
+];
+window.VIDEO_NOTES = [
+  { title: 'Handwritten notes', file: 'notes/stone-age.pdf' },
+  { title: 'Revision sheet',    file: 'notes/revision.docx', desc: 'optional line' },
+];

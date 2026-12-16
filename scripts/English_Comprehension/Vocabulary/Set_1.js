@@ -1,7 +1,14 @@
-/* ── Chapter video (read by the site's Watch button). Keep this FIRST in the file, before any code that can throw. Replace the video ID with an embeddable video. ── */
-window.VIDEO_IFRAME = `<iframe width="1059" height="595" src="https://www.youtube.com/embed/tVe-cw_toEo" title="Gangs of Wasseypur (2012) Full Hindi Movie | Manoj Bajpayee | Nawazuddin Siddiqui" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+window.VIDEO_LIST = [
+  { title: 'Part 1: Stone Age overview', iframe: `<iframe ...></iframe>` },
+  { title: 'Part 2: Tools and culture', url: 'https://youtu.be/XXXXXXXXXXX', desc: 'optional line' },
+  // add as many as you want
+];
+window.VIDEO_NOTES = [
+  { title: 'Handwritten notes', file: 'notes/stone-age.pdf' },
+  { title: 'Revision sheet',    file: 'notes/revision.docx', desc: 'optional line' },
+];
 
-/* ═══ SNIPPET 1 — put first in every file ═══ */
+
 /* ── STYLE SNIPPET: hides the thumbnail box and the "Open Thumbnail & YouTube Kit" link on page 1 (the chapter icon still opens the studio) ── */
 (function () {
   function hide(el) {
