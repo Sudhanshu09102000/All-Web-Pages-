@@ -7202,7 +7202,7 @@ window.rtView = {
         <button type="button" class="subtopic-btn flex-grow-1" data-act="start"><span class="st-name">${escapeHtml(st.name)}</span> <span class="pill float-end" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();this.click()}">Start</span></button>
         <button type="button" class="ytw-btn" data-act="watch" aria-label="Watch videos and open notes" title="Watch videos and open notes"><svg viewBox="0 0 38 26" width="36" height="25" aria-hidden="true"><rect x="0" y="1" width="27" height="19" rx="5.5" fill="#ff0033"/><path d="M11 6 19.5 10.5 11 15z" fill="#fff"/><path d="M21.5 8.5h9.2l5.3 5.3V23a2.2 2.2 0 0 1-2.2 2.2H21.5a2.2 2.2 0 0 1-2.2-2.2V10.7a2.2 2.2 0 0 1 2.2-2.2z" fill="#fff6d6" stroke="#c9a227" stroke-width="1.5" stroke-linejoin="round"/><path d="M30.6 8.6v5.3H36" fill="none" stroke="#c9a227" stroke-width="1.5" stroke-linejoin="round"/><path d="M22.6 17.2h9.8M22.6 20.4h6.4" stroke="#8a6a10" stroke-width="1.6" stroke-linecap="round"/></svg><span>Watch &amp; Notes</span></button>
         <button type="button" class="gpv-btn" data-act="video" title="Make a video of this chapter">🎬 Video</button>
-        <button type="button" class="share-btn" data-act="share" title="Copy direct link to this test">🔗</button>
+        <button type="button" class="share-btn" data-act="share" title="Copy link to this chapter">🔗</button>
       </div>`).join('');
 
           const gsearch = n >= SXE_GROUP_SEARCH_MIN ? `
@@ -7567,7 +7567,7 @@ window.rtView = {
 
           // Share button (same style as subtopic list)
           const shareBtn = document.createElement('button');
-          shareBtn.title = 'Copy direct link to this test';
+          shareBtn.title = 'Copy link to this chapter';
           shareBtn.style.cssText = 'flex-shrink:0;width:36px;height:36px;border-radius:10px;border:1px solid rgba(59, 130, 246,.4);background:rgba(59, 130, 246,.10);color:#3b82f6;font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s,transform .15s;';
           shareBtn.textContent = '🔗';
           shareBtn.addEventListener('mouseenter', () => {
@@ -11559,7 +11559,43 @@ window.cpCaptionImages = function (body) {
         }, 2800);
       }
 
-      /* ── Auto-launch from shared URL ──
+      /* ── Shared link: open the subject + topic group, scroll to the chapter, highlight it ── */
+      function revealSharedChapter(sel) {
+        let best = null, bestScore = 0;
+        PORTAL_DATA.forEach((s, si) => s.topics.forEach((tg, gi) => tg.subtopics.forEach((st, ri) => {
+          if (st.file !== sel.fileKey) return;
+          const score = 1 + (s.title === sel.subjectTitle ? 4 : 0) + (tg.name === sel.topicName ? 2 : 0) + (st.name === sel.subtopicName ? 1 : 0);
+          if (score > bestScore) { bestScore = score; best = { si, gi, ri }; }
+        })));
+        if (!best) { alert('This chapter link is no longer available.'); return; }
+
+        openSubject(best.si);
+        const g = SXE.groups[best.gi];
+        g.userOpen = true;
+        sxeSetOpen(g, true, false);
+        const el = g.rows[best.ri].el;
+
+        if (!document.getElementById('sharedHitStyle')) {
+          const css = document.createElement('style');
+          css.id = 'sharedHitStyle';
+          css.textContent = '.subtopic-row.shared-hit{outline:3px solid #f59e0b!important;outline-offset:3px;border-radius:14px;animation:sharedHit 1s ease-in-out 4}'
+            + '@keyframes sharedHit{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.15)}50%{box-shadow:0 0 0 10px rgba(245,158,11,.45)}}';
+          document.head.appendChild(css);
+        }
+        el.classList.add('shared-hit');
+
+        // wait for showView's scroll-to-top to finish, then centre the box
+        const centre = () => el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(centre, 500);
+        setTimeout(centre, 1300);   // again, in case late-loading content pushed it down
+
+        // highlight stays until the next tap/click (or 10 seconds)
+        const clear = () => { el.classList.remove('shared-hit'); document.removeEventListener('pointerdown', clear, true); };
+        document.addEventListener('pointerdown', clear, true);
+        setTimeout(clear, 10000);
+      }
+
+      /* ── Open a shared chapter link ──
          The query string itself is long gone by this point (initBackGuard's
          pushState wipes it earlier in page load), so read the copy that was
          captured into sessionStorage at the very top of <head>, before that
@@ -11571,10 +11607,9 @@ window.cpCaptionImages = function (body) {
         let sel;
         try { sel = JSON.parse(raw); } catch (e) { return; }
         if (!sel || !sel.fileKey) return;
-        // Small delay to let page finish rendering
-        // Bootstrap (which draws the Start Test popup) is loaded with `defer`, and deferred scripts are only
-        // guaranteed to have run by DOMContentLoaded. A fixed delay alone fails on a slower page load.
-        const go = () => startTestFromPortal(sel);
+        // A shared link only SHOWS the chapter box; it never starts the test.
+        // Timeout lets the rest of this script finish setting up first.
+        const go = () => setTimeout(() => revealSharedChapter(sel), 0);
         if (document.readyState === 'complete') go();
         else document.addEventListener('DOMContentLoaded', go, { once: true });
       })();
