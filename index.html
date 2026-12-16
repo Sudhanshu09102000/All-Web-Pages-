@@ -5702,9 +5702,11 @@ window.rtView = {
                       desc is optional.
            ===================================================================== */
         var SXF_CONFIG = {
-          email: '',
+          email: 'sharma.hlr2000@gmail.com',
+          phone: '+919875333892',          /* shown as a call link */
           socials: [
-            { name: 'Instagram', url: '' },
+            { name: 'WhatsApp',  url: 'https://wa.me/919875333892', label: '+91 98753 33892' },
+            { name: 'Instagram', url: 'https://www.instagram.com/sudhanshu.hlr/', label: '@sudhanshu.hlr' },
             { name: 'YouTube',   url: '' },
             { name: 'Telegram',  url: '' },
             { name: 'GitHub',    url: '' }
@@ -5769,7 +5771,9 @@ window.rtView = {
           if (external) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
           li.appendChild(a); conn.appendChild(li); hasConn = true;
         }
+        var phone = (SXF_CONFIG.phone || '').trim();
         if (email) addConn(email, 'mailto:' + email, false);
+        if (phone) addConn('Call ' + phone.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2'), 'tel:' + phone.replace(/[^+\d]/g, ''), false);
         (SXF_CONFIG.socials || []).forEach(function (s) {
           var u = safeUrl(s && s.url);
           if (u && s.name) addConn(s.name, u, true);
@@ -5788,9 +5792,10 @@ window.rtView = {
           var out = '<p>Questions, feedback or a mistake in a test? Get in touch.</p><ul>';
           var any = false;
           if (email) { out += '<li>Email: <a href="mailto:' + email + '">' + email + '</a></li>'; any = true; }
+          if (phone) { var pd = phone.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2'); out += '<li>Phone: <a href="tel:' + phone.replace(/[^+\d]/g, '') + '">' + pd + '</a></li>'; any = true; }
           (SXF_CONFIG.socials || []).forEach(function (s) {
             var u = safeUrl(s && s.url);
-            if (u && s.name) { out += '<li>' + s.name + ': <a href="' + u + '" target="_blank" rel="noopener noreferrer">' + host(u) + '</a></li>'; any = true; }
+            if (u && s.name) { out += '<li>' + s.name + ': <a href="' + u + '" target="_blank" rel="noopener noreferrer">' + (s.label || host(u)) + '</a></li>'; any = true; }
           });
           out += '</ul>';
           if (!any) out = '<p>Contact details will be added here soon.</p>';
