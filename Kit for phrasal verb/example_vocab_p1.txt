@@ -1,0 +1,41 @@
+@@V cacography | NOUN | #22c55e | 📝
+PRON: /kəˈkɒɡrəfi/
+MEAN: bad handwriting or bad spelling
+HI: बुरी लिखावट, गलत वर्तनी
+SYN: bad handwriting; scrawl; illegible writing; poor spelling
+ANT: calligraphy; neat writing
+USE: The doctor's [[cacography]] made the prescription impossible for the chemist to read.
+USE: Teachers marked down his essay for constant [[cacography]] and spelling errors.
+USE: Her early letters show a childish [[cacography]] that later became elegant.
+PIC: 1 | A worried chemist in a white coat holds a doctor's prescription full of messy, unreadable scribbles, scratching his head with a puzzled face; shelves of medicine bottles behind him; a large question mark above his head.
+MEM: Think "caco" = bad (like a cacophony is a bad sound) and "graphy" = writing, so cacography is bad writing.
+@@Q Select the most appropriate synonym of the given word.
+W: Cacography
+1) Scrawl  2) Calligraphy  3) Shorthand  4) Dictation
+ANS: 1
+EXP: ✅ Cacography means bad handwriting, so scrawl is the closest word. 📌 "Caco" means bad and "graphy" means writing. ❌ Calligraphy is wrong because it means beautiful handwriting, the opposite idea.
+@@Q Select the most appropriate option to fill in the blank.
+W: The student's ______ was so poor that the examiner could not read a single answer.
+1) calligraphy  2) cacography  3) autograph  4) biography
+ANS: 2
+EXP: ✅ Cacography fits because the examiner could not read the answers, which points to very bad handwriting. 📌 Unreadable writing means cacography. ❌ Calligraphy is wrong because it means beautiful writing and would not cause that problem.
+@@V garrulous | ADJECTIVE | - | 🗣️
+PRON: /ˈɡærələs/
+MEAN: talking too much, especially about unimportant things
+HI: बातूनी, बहुत बोलने वाला
+SYN: talkative; chatty; loquacious; wordy
+ANT: reserved; taciturn; quiet
+USE: The [[garrulous]] neighbour kept us at the gate for an hour with her stories.
+USE: He is so [[garrulous]] that nobody can finish a sentence when he is in the room.
+USE: A [[garrulous]] guide can spoil a quiet visit to a museum.
+PIC: 2 | Inside a quiet library, a cheerful man talks non-stop with his hands waving, speech bubbles full of little pictures floating around him, while two readers at a table look tired and cover their ears.
+@@Q Select the most appropriate antonym of the given word.
+W: Garrulous
+1) Taciturn  2) Talkative  3) Cheerful  4) Generous
+ANS: 1
+EXP: ✅ Garrulous means talking too much, so taciturn, which means saying very little, is the opposite. 📌 Garrulous people gush with words; taciturn people hold them back. ❌ Talkative is wrong because it is a synonym, not an antonym.
+@@Q Select the most appropriate option to fill in the blank.
+W: The ______ barber chatted about cricket, politics and the weather during the whole haircut.
+1) reserved  2) hostile  3) garrulous  4) frugal
+ANS: 3
+EXP: ✅ Garrulous fits because the barber talked about many things without stopping. 📌 Garrulous means talking too much. ❌ Reserved is wrong because a reserved person speaks very little.

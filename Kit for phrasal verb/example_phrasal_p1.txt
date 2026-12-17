@@ -1,0 +1,43 @@
+@@PV call off | #22c55e | 🚫
+TYPE: separable
+PATTERN: call off + event, or call + it + off
+MEAN: to cancel a planned event or activity
+HI: रद्द करना, वापस लेना
+SYN: cancel; abandon; scrap
+ANT: go ahead with; carry on with
+USE: The organisers had to [[call off]] the match because of heavy rain.
+USE: The workers decided to [[call]] the strike [[off]] after the talks.
+USE: We will [[call off]] the picnic if the storm arrives.
+PIC: 1 | On a flooded cricket ground under dark rain clouds, an umpire holds an umbrella and waves both arms to stop play, while disappointed players walk away and a soaked scoreboard stands behind them.
+@@Q Select the most appropriate meaning of the given phrasal verb.
+W: Call off
+1) Cancel  2) Postpone  3) Announce  4) Continue
+ANS: 1
+EXP: ✅ Call off means to cancel (रद्द करना). 📌 When something is off, it is not happening. ❌ Postpone is wrong because it only moves the event to a later time.
+@@Q Select the most appropriate option to fill in the blank.
+W: The airline had to ______ the flight because of thick fog.
+1) call on  2) call for  3) call off  4) call up
+ANS: 3
+EXP: ✅ Call off fits because thick fog can cancel a flight. 📌 Off means stopped. ❌ Call for is wrong because it means to demand or require something.
+@@PV look after | - | 🤲
+TYPE: inseparable
+PATTERN: look after + person or thing
+MEAN: to take care of someone or something
+HI: देखभाल करना, ध्यान रखना
+SYN: take care of; care for; tend
+ANT: neglect; ignore
+USE: Meena stays at home to [[look after]] her old grandmother.
+USE: Can you [[look after]] my plants while I am away?
+USE: A good shepherd knows how to [[look after]] his sheep.
+PIC: 1 | In a warm sunlit room, a young woman gently offers a bowl of soup to her smiling grandmother, who sits in an armchair with a blanket over her knees.
+MEM: If you look after a child, your eyes follow the child everywhere.
+@@Q Select the most appropriate antonym of the given phrasal verb.
+W: Look after
+1) Nurse  2) Neglect  3) Protect  4) Admire
+ANS: 2
+EXP: ✅ Look after means to take care of, so neglect is the opposite. 📌 Neglect means giving no care. ❌ Nurse is wrong because it is close in meaning, not opposite.
+@@Q Select the most appropriate option to fill in the blank.
+W: Ravi will ______ the shop and its customers while his father is in hospital.
+1) look into  2) look down  3) look up  4) look after
+ANS: 4
+EXP: ✅ Look after fits because Ravi will take charge of the shop with care. 📌 Look after means take care of. ❌ Look into is wrong because it means to investigate.
