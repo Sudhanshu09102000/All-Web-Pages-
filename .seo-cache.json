@@ -48,12 +48,16 @@
   "lastmod": "2026-12-04"
  },
  "/english/": {
-  "hash": "44fa0690976e6c2b31949882c49b8cff7b913fcc",
-  "lastmod": "2026-12-01"
+  "hash": "9721c31fee69e2f7d22feac5c4e0b85e801b660b",
+  "lastmod": "2026-12-17"
  },
  "/english/vocabulary/": {
   "hash": "32017277d5aa3841c27381fb2da443e51a5ee1a1",
   "lastmod": "2026-12-01"
+ },
+ "/english/phrasal-verbs/": {
+  "hash": "90c47cfa5d8f5466267c323cf78cded35c93824e",
+  "lastmod": "2026-12-17"
  },
  "/computer-awareness/": {
   "hash": "5ddb68e5bb23ef9f7e40052f1df755088f8da3fd",
@@ -538,6 +542,30 @@
  "/english/vocabulary/set-3/": {
   "hash": "9fae92a2386ce143deb65dcd2b4740c32bd547a7",
   "lastmod": "2026-12-01"
+ },
+ "/english/phrasal-verbs/set-1/": {
+  "hash": "6885bbd9bc918ef7b79008a27636ba5ff0bae0bd",
+  "lastmod": "2026-12-17"
+ },
+ "/english/phrasal-verbs/set-2/": {
+  "hash": "512b9c3e0339ad521ab3321335b1730cefb35da1",
+  "lastmod": "2026-12-17"
+ },
+ "/english/phrasal-verbs/set-3/": {
+  "hash": "7bb4d0f1a8928a9720589eec31f5f7a0348adb60",
+  "lastmod": "2026-12-17"
+ },
+ "/english/phrasal-verbs/set-4/": {
+  "hash": "2b3e0e2772d667b814c3b1bcacb0072d9b924242",
+  "lastmod": "2026-12-17"
+ },
+ "/english/phrasal-verbs/set-5/": {
+  "hash": "ba32ddd2e75cafd40196a92c744fa44017b008bb",
+  "lastmod": "2026-12-17"
+ },
+ "/english/phrasal-verbs/set-6/": {
+  "hash": "f3fdb719d8f84b07ee409c3a575963e1b2884bf0",
+  "lastmod": "2026-12-17"
  },
  "/computer-awareness/computer-history-and-generations/": {
   "hash": "b07234af5fc59356b6f1e6573d09ee00e09105a6",

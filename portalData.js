@@ -189,7 +189,18 @@ const PORTAL_DATA = [
           { name: "Set 2", file: "English_Comprehension/Vocabulary/Set_2" },
           { name: "Set 3", file: "English_Comprehension/Vocabulary/Set_3" }
         ]
-      }
+      },
+      {
+        name: "Phrasal Verbs",
+        subtopics: [
+          { name: "Set 1", file: "English_Comprehension/Phrasal_Verbs/Phrasal_Verb_Set_1" },
+          { name: "Set 2", file: "English_Comprehension/Phrasal_Verbs/Phrasal_Verb_Set_2" },
+          { name: "Set 3", file: "English_Comprehension/Phrasal_Verbs/Phrasal_Verb_Set_3" },
+          { name: "Set 4", file: "English_Comprehension/Phrasal_Verbs/Phrasal_Verb_Set_4" },
+          { name: "Set 5", file: "English_Comprehension/Phrasal_Verbs/Phrasal_Verb_Set_5" },
+          { name: "Set 6", file: "English_Comprehension/Phrasal_Verbs/Phrasal_Verb_Set_6" },
+        ]
+      },
     ]
   },
   {
