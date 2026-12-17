@@ -19273,6 +19273,7 @@ async function ssStartSharing() {
       },
       systemAudio: 'include',               // show the system-audio option in the picker
       selfBrowserSurface: 'include',
+      restrictOwnAudio: true,               // keep this page's own audio (voice chat / viewers' voices) OUT of the shared system audio -> no echo
       suppressLocalAudioPlayback: false,    // sharer can still hear their own audio
     });
   } catch(e) {
@@ -36838,7 +36839,7 @@ html #bmChatPanel.bm-sized:not(.bm-chat-mini) :is(#bmChatBody,#bmVoiceBody,#bmSc
   async function start(){
     if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){el('msNote').textContent='This device cannot share its screen. You can still watch others. Use a computer to share.';return;}
     if(!ref){el('msNote').textContent='Join a battle room first.';return;}
-    try{mine=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:Q().w,max:2560},height:{ideal:Q().h,max:1440},frameRate:{ideal:Q().f,max:60},cursor:'always'},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:'include',selfBrowserSurface:'include',suppressLocalAudioPlayback:false});}catch(e){return;}
+    try{mine=await navigator.mediaDevices.getDisplayMedia({video:{width:{ideal:Q().w,max:2560},height:{ideal:Q().h,max:1440},frameRate:{ideal:Q().f,max:60},cursor:'always'},audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:'include',selfBrowserSurface:'include',restrictOwnAudio:true,suppressLocalAudioPlayback:false});}catch(e){return;}
     var t=mine.getVideoTracks()[0];t.contentHint='detail';t.onended=stop;applyQ();
     show(B.myId,'You',mine);el('msBtn').textContent='⏹ Stop sharing';
     if(!mine.getAudioTracks().length)el('msNote').textContent='Sharing without sound. To include audio, stop and share again, then tick "Also share system audio" (Entire Screen or Chrome Tab).';
