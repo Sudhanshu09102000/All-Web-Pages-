@@ -416,473 +416,1187 @@
   add();
 })();
 
-/* Field: Class_9 · Subject: Artificial_Intelligence · Chapter: Introduction_to_Python · 6 concept pages (+ overview) · 15 questions */
-
 /* ═══ SNIPPET 5 — put right after SNIPPET 4 ═══ */
-/* ── CODE-BLOCK SNIPPET: shows Python programs in a dark, colour-coded box with a Copy button and an output box. Used by the "Try it yourself" pages. ── */
+/* ── CODE-BOX SNIPPET: every <div class="cp-code" data-title="…"><pre>code</pre></div> becomes a dark code box with colours and a "Copy code" button ── */
 (function () {
-  var KW = /^(and|as|break|class|continue|def|elif|else|for|from|if|import|in|is|not|or|pass|return|while|True|False|None)$/;
-  var BI = /^(print|input|int|float|str|len|range|type|sum|max|min|round|sorted|list)$/;
-  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-  var span = function (col, txt, ex) { return '<span style="color:' + col + '!important;' + (ex || "") + '">' + esc(txt) + "</span>"; };
-  function hl(code) {
-    return code.replace(/(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([\s\S])/gm, function (m, c, s, w, n, o) {
-      if (c) return span("#94a3b8", c, "font-style:italic;");
-      if (s) return span("#86efac", s);
-      if (w) return KW.test(w) ? span("#c4b5fd", w, "font-weight:700;") : BI.test(w) ? span("#7dd3fc", w) : esc(w);
-      if (n) return span("#fbbf24", n);
-      return esc(o);
+  var css = ".cp-code{margin:14px 0;border-radius:14px;overflow:hidden;background:#0f172a;border:1px solid rgba(148,163,184,.28);box-shadow:0 8px 22px rgba(2,6,23,.35);text-align:left}" +
+    ".cp-code-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#1e293b;border-bottom:1px solid rgba(148,163,184,.2)}" +
+    ".cp-code-dots{display:flex;gap:6px}.cp-code-dots i{display:block;width:10px;height:10px;border-radius:50%}" +
+    ".cp-code-title{flex:1;min-width:0;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#cbd5e1;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+    ".cp-code-copy{cursor:pointer;border:0;border-radius:8px;padding:6px 12px;font:700 12px system-ui,-apple-system,Segoe UI,sans-serif;color:#0f172a;background:#38bdf8;transition:transform .12s,background .2s}" +
+    ".cp-code-copy:active{transform:scale(.95)}.cp-code-copy.ok{background:#4ade80}" +
+    ".cp-code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e2e8f0;white-space:pre;tab-size:4;background:transparent}" +
+    ".cp-code .k-c{color:#94a3b8;font-style:italic}.cp-code .k-s{color:#86efac}.cp-code .k-n{color:#fbbf24}.cp-code .k-f{color:#7dd3fc}";
+  try {
+    var st = document.createElement("style");
+    st.setAttribute("id", "cp-code-style");
+    st.appendChild(document.createTextNode(css));
+    document.head.appendChild(st);
+  } catch (e) {}
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function colour(code) {
+    return esc(code).replace(/(#[^\n]*)|("[^"\n]*"|'[^'\n]*')|\b(print|input|float|int)\b|(\b\d+(?:\.\d+)?\b)/g, function (m, c, s, f, n) {
+      if (c) return '<span class="k-c">' + c + "</span>";
+      if (s) return '<span class="k-s">' + s + "</span>";
+      if (f) return '<span class="k-f">' + f + "</span>";
+      return '<span class="k-n">' + n + "</span>";
     });
   }
-  var PRE = "margin:0!important;padding:12px 14px!important;overflow-x:auto;white-space:pre!important;tab-size:4;text-align:left!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:13px!important;line-height:1.6!important;border-radius:0!important;border:0!important;";
-  window.PYS = window.PYS || {};
-  window.PY = function (key) {
-    var d = window.PYS[key];
-    if (!d) return "";
-    var code = d.c.replace(/^\n+|\s+$/g, "");
-    var out = (d.o || "").replace(/^\n+|\s+$/g, "");
-    var h = '<div class="pyc" translate="no" style="margin:12px 0;border-radius:14px;overflow:hidden;background:#0b1020!important;border:1px solid rgba(226,190,100,.42);box-shadow:0 14px 30px -14px rgba(2,6,23,.7)">';
-    h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#121a3c!important;border-bottom:1px solid rgba(148,163,184,.25)">';
-    h += '<span style="color:#f6dc95!important;font:700 12px/1.3 Inter,system-ui,sans-serif;text-align:left">🐍 ' + esc(d.t) + "</span>";
-    h += '<button type="button" data-pycopy="' + encodeURIComponent(code) + '" style="flex:none;cursor:pointer;border:1px solid rgba(148,163,184,.5);background:rgba(255,255,255,.08)!important;color:#e2e8f0!important;border-radius:8px;padding:4px 10px;font:600 11.5px Inter,system-ui,sans-serif">Copy code</button></div>';
-    h += '<pre style="' + PRE + 'background:#0b1020!important;color:#e2e8f0!important"><code style="background:transparent!important;color:#e2e8f0!important;padding:0!important;font:inherit!important">' + hl(code) + "</code></pre>";
-    if (out) {
-      h += '<div style="padding:5px 12px;background:#0f2a1f!important;color:#86efac!important;font:700 10.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em;text-align:left;border-top:1px solid rgba(134,239,172,.3)">' + esc(d.l || "OUTPUT") + "</div>";
-      h += '<pre style="' + PRE + 'background:#06130d!important;color:#bbf7d0!important"><code style="background:transparent!important;color:#bbf7d0!important;padding:0!important;font:inherit!important">' + esc(out) + "</code></pre>";
+  function copyText(text, btn) {
+    function done() {
+      btn.textContent = "Copied ✓"; btn.className = "cp-code-copy ok";
+      setTimeout(function () { btn.textContent = "Copy code"; btn.className = "cp-code-copy"; }, 1800);
     }
-    return h + "</div>";
-  };
-  window.addEventListener("click", function (e) {
-    var b = e.target && e.target.closest ? e.target.closest("[data-pycopy]") : null;
-    if (!b) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    var text = decodeURIComponent(b.getAttribute("data-pycopy"));
-    var done = function (ok) {
-      b.textContent = ok ? "Copied ✓" : "Select and copy";
-      setTimeout(function () { b.textContent = "Copy code"; }, 1600);
-    };
-    var fallback = function () {
+    function fallback() {
       try {
-        var t = document.createElement("textarea");
-        t.value = text; t.style.cssText = "position:fixed;opacity:0";
-        document.body.appendChild(t); t.select();
-        var ok = document.execCommand("copy");
-        document.body.removeChild(t); done(ok);
-      } catch (x) { done(false); }
-    };
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+      } catch (e) {}
+    }
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
       else fallback();
-    } catch (x) { fallback(); }
-  }, true);
+    } catch (e) { fallback(); }
+  }
+  function build(box) {
+    box.setAttribute("data-ready", "1");
+    var pre = box.querySelector("pre");
+    if (!pre) return;
+    var code = pre.textContent.replace(/^\n+|\s+$/g, "");
+    pre.innerHTML = colour(code);
+    var bar = document.createElement("div");
+    bar.className = "cp-code-bar";
+    bar.innerHTML = '<div class="cp-code-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>' +
+      '<div class="cp-code-title"></div><button type="button" class="cp-code-copy">Copy code</button>';
+    bar.querySelector(".cp-code-title").textContent = "🐍 " + (box.getAttribute("data-title") || "Python code");
+    var btn = bar.querySelector("button");
+    btn.addEventListener("click", function () { copyText(code, btn); });
+    box.insertBefore(bar, box.firstChild);
+  }
+  function sweep() {
+    var all = document.querySelectorAll(".cp-code:not([data-ready])");
+    for (var i = 0; i < all.length; i++) build(all[i]);
+  }
+  try { new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  sweep();
 })();
 
-/* ── PROGRAMS used by the "Try it yourself" pages (each can be typed into IDLE and run with F5) ── */
-window.PYS = Object.assign(window.PYS || {}, {
-  p1: { t: "Program 1: Say hello", c: `
-# Program 1: say hello
-print("Hello, World!")
-print("Welcome to Python class")
-`, o: `
-Hello, World!
-Welcome to Python class
-` },
-  p2: { t: "Program 2: Talk to the user", l: "SAMPLE RUN (the user types Riya and 14)", c: `
-# Program 2: ask the name and age
-name = input("What is your name? ")
-age = int(input("How old are you? "))
-print("Hello", name)
-print("Next year you will be", age + 1)
-`, o: `
-What is your name? Riya
-How old are you? 14
-Hello Riya
-Next year you will be 15
-` },
-  p3: { t: "Program 3: Mini calculator", l: "SAMPLE RUN (the user types 8 and 2)", c: `
-# Program 3: calculator for two numbers
-a = float(input("First number: "))
-b = float(input("Second number: "))
-print("Sum        =", a + b)
-print("Difference =", a - b)
-print("Product    =", a * b)
-print("Division   =", a / b)
-`, o: `
-First number: 8
-Second number: 2
-Sum        = 10.0
-Difference = 6.0
-Product    = 16.0
-Division   = 4.0
-` },
-  p4: { t: "Program 4: Even or odd", l: "SAMPLE RUN (the user types 7)", c: `
-# Program 4: decide with if and else
-number = int(input("Enter a number: "))
-if number % 2 == 0:
-    print(number, "is even")
-else:
-    print(number, "is odd")
-`, o: `
-Enter a number: 7
-7 is odd
-` },
-  p5: { t: "Program 5: Multiplication table", c: `
-# Program 5: table of 5 using a loop
-n = 5
-for i in range(1, 11):
-    print(n, "x", i, "=", n * i)
-`, o: `
-5 x 1 = 5
-5 x 2 = 10
-5 x 3 = 15
-5 x 4 = 20
-5 x 5 = 25
-5 x 6 = 30
-5 x 7 = 35
-5 x 8 = 40
-5 x 9 = 45
-5 x 10 = 50
-` },
-  p6: { t: "Program 6: Star pyramid", c: `
-# Program 6: a pattern with a string multiplied
-for i in range(1, 6):
-    print("*" * i)
-`, o: `
-*
-**
-***
-****
-*****
-` },
-  p7: { t: "Program 7: Countdown timer", c: `
-# Program 7: wait one second between numbers
-import time
-for i in range(5, 0, -1):
-    print(i)
-    time.sleep(1)
-print("Blast off!")
-`, o: `
-5
-4
-3
-2
-1
-Blast off!
-` },
-  p8: { t: "Program 8: Guess the number game", l: "SAMPLE RUN (the secret number changes every time)", c: `
-# Program 8: the computer thinks of a number
-import random
-secret = random.randint(1, 10)
-guess = int(input("Guess a number from 1 to 10: "))
-if guess == secret:
-    print("Wow! You guessed it!")
-else:
-    print("Not this time. The number was", secret)
-`, o: `
-Guess a number from 1 to 10: 4
-Not this time. The number was 7
-` },
-  p9: { t: "Trick 1: Play with a word", c: `
-# Trick 1: slicing, upper case and length
-word = "Python"
-print(word[::-1])
-print(word.upper())
-print(len(word))
-`, o: `
-nohtyP
-PYTHON
-6
-` },
-  p10: { t: "Trick 2: Swap two values", c: `
-# Trick 2: swap in one line, no third box needed
-x = 5
-y = 10
-x, y = y, x
-print("x =", x, "y =", y)
-`, o: `
-x = 10 y = 5
-` },
-  p11: { t: "Trick 3: Squares in one line", c: `
-# Trick 3: a list made in a single line
-squares = [n * n for n in range(1, 6)]
-print(squares)
-print(sum(squares))
-`, o: `
-[1, 4, 9, 16, 25]
-55
-` },
-  p12: { t: "Trick 4: Palindrome checker", l: "SAMPLE RUN (the user types Madam)", c: `
-# Trick 4: a word that reads the same both ways
-text = input("Enter a word: ").lower()
-if text == text[::-1]:
-    print("Palindrome!")
-else:
-    print("Not a palindrome")
-`, o: `
-Enter a word: Madam
-Palindrome!
-` },
-  p13: { t: "Trick 5: A tiny student record", c: `
-# Trick 5: a dictionary stores key and value pairs
-student = {"name": "Aman", "class": 9, "marks": 92}
-print(student["name"], "scored", student["marks"])
-student["marks"] = 95
-print(student)
-`, o: `
-Aman scored 92
-{'name': 'Aman', 'class': 9, 'marks': 95}
-` }
-});
+/* Field: Extras · Subject: Artificial_Intelligence · Chapter: Introduction_to_Python · 32 concept pages (+ overview) · 96 questions */
 
 window.TEST_DATA = {
   1: {
-    type: "concept", icon: "🐍", accent: "#3b82f6", pauseTimer: true,
-    title: "Class Overview — Introduction to Python",
+    type: "concept", icon: "🐍", accent: "#6366f1", pauseTimer: true,
+    title: "Class Overview — What We Will Learn Today",
     thumb: {
-      image: "images/Class_9/Artificial_Intelligence/Introduction_to_Python/thumbnail.png",
-      banner: "COMPUTER KNOWLEDGE 2026",
-      line1: "LEARN PYTHON",
-      line2: "FROM ZERO",
-      line3: "FULL CHAPTER",
-      badge: "FULL CLASS",
-      ribbon: "CONCEPTS • RULES • PRACTICE",
-      burst: "",
-      mode: "creator"
+      "image": "images/Extras/Artificial_Intelligence/Introduction_to_Python/thumbnail.png",
+      "banner": "COMPETITIVE EXAMS 2026",
+      "line1": "PYTHON",
+      "line2": "FROM ZERO",
+      "line3": "FOR AI",
+      "badge": "FULL CLASS",
+      "ribbon": "BASICS • CODE • PRACTICE",
+      "burst": "",
+      "mode": "creator"
     },
     yt: {
-      title: "Introduction to Python | Full Chapter for Beginners | Computer Knowledge",
-      altTitles: ["Python Basics in One Class: Variables, Data Types, Input and Output", "Python Tokens, Keywords and Operators Made Easy"],
-      description: "Python is the most popular language for Artificial Intelligence, and its basics are simple. In this class we learn what a program is, why Python is easy, how to run it, and how names, variables and data types work.\n\n📌 IN THIS CLASS\n✅ Program, Python and Python for Artificial Intelligence\n✅ Installing Python and the three modes\n✅ Tokens, identifiers, keywords and operators\n✅ Variables, data types, type conversion, input and output\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 Program and Python\n\n👍 Like, share, subscribe.\n\n#Python #ComputerKnowledge #Coding",
-      tags: ["python for beginners", "introduction to python", "python basics", "python class 9", "python tokens", "python keywords", "python identifiers", "python operators", "python variables", "python data types", "python list tuple dictionary", "type conversion in python", "input and output in python", "python comments", "idle python", "computer knowledge", "computer awareness", "programming basics", "python mcq", "python in hindi", "python full chapter", "learn python", "python for exams", "coding for beginners", "SSC CGL", "Introduction to Python class"],
-      hashtags: ["Python", "ComputerKnowledge", "Coding"],
-      thumbText: "PYTHON FROM ZERO",
-      pinnedComment: "📌 Solve the questions and write your answers below 👇",
-      communityPost: "🐍 New class is live: Introduction to Python. Try the questions and tell me your score! 🎯",
-      chapters: "00:00 Class overview\n00:00 Program and Python",
-      playlist: "Computer Knowledge — Fast Track Classes"
+      "title": "Introduction to Python | Variables, Data Types, Operators, Input-Output | AI Class 9",
+      "altTitles": [
+        "Python Basics for Beginners in One Class",
+        "Python for AI: Complete Chapter with Practice Questions"
+      ],
+      "description": "Python is the most popular language for artificial intelligence. In this full class we learn the basics of Python slowly and clearly, from installing it to writing four small programs, with easy tricks and practice questions.\n\n📌 IN THIS CLASS\n✅ What Python is, who designed it and why it is used for AI\n✅ Installing Python and the three ways to run it\n✅ Character set, tokens, identifiers and keywords\n✅ All the operators and expressions\n✅ Variables and data types: numbers, Boolean, string, list, tuple, set, dictionary\n✅ Type conversion, input, output and comments\n✅ Four programs and a revision glossary\n✅ Practice questions after every topic\n\n⏱️ CHAPTERS\n00:00 Class overview\n00:00 Python and AI\n00:00 Installing Python\n00:00 Ways to run Python\n00:00 Program structure and IPO\n00:00 Character set, tokens, identifiers\n00:00 Operators and expressions\n00:00 Variables and data types\n00:00 Type conversion, input, output, comments\n00:00 Programs and glossary\n\n👍 Like, share, subscribe.\n\n#Python #ArtificialIntelligence #Coding",
+      "tags": [
+        "introduction to python",
+        "python for beginners",
+        "python class 9 ai",
+        "class 9 ai python",
+        "python basics",
+        "python data types",
+        "python variables",
+        "python operators",
+        "python identifiers and keywords",
+        "python input output",
+        "python comments",
+        "python tokens",
+        "python character set",
+        "python list tuple set dictionary",
+        "python type conversion",
+        "idle python",
+        "python script mode",
+        "how to install python",
+        "python for ai",
+        "why python for artificial intelligence",
+        "python programs for class 9",
+        "cbse class 9 ai",
+        "ai class 9 notes",
+        "python tutorial",
+        "coding for beginners",
+        "python questions and answers"
+      ],
+      "hashtags": [
+        "Python",
+        "ArtificialIntelligence",
+        "Coding"
+      ],
+      "thumbText": "PYTHON FROM ZERO",
+      "pinnedComment": "📌 Solve the questions and write your answers below 👇",
+      "communityPost": "🐍 New class is live: Introduction to Python. Try the questions and tell me your score! 🎯",
+      "chapters": "00:00 Class overview\n00:00 Python and AI\n00:00 Installing Python\n00:00 Ways to run Python\n00:00 Program structure and IPO\n00:00 Character set, tokens, identifiers\n00:00 Operators and expressions\n00:00 Variables and data types\n00:00 Type conversion, input, output, comments\n00:00 Programs and glossary",
+      "playlist": "Artificial Intelligence — Python Classes"
     },
     html: `
-      <p class="cp-lead">A <u>simple, step-by-step class on Python, the most popular language for Artificial Intelligence</u>. We start from what a program is and slowly reach variables, data types, input and output.</p>
+      <p class="cp-lead">A <u>simple, step-by-step class on the basics of Python</u>, the language behind most artificial intelligence (AI) work. We start from what a program is and go up to writing four small programs.</p>
       <div class="cp-stats">
-        <div class="cp-stat"><b>6</b><span>Concept pages</span></div>
-        <div class="cp-stat"><b>15</b><span>Questions</span></div>
-        <div class="cp-stat"><b>~28 min</b><span>Time needed</span></div>
+        <div class="cp-stat"><b>32</b><span>Concept pages</span></div>
+        <div class="cp-stat"><b>96</b><span>Questions</span></div>
+        <div class="cp-stat"><b>~160 min</b><span>Time needed</span></div>
       </div>
       <div class="cp-divider">Your roadmap</div>
       <ul class="cp-timeline">
-        <li><b>Program and Python</b><br>What a program is, who made Python, and why it is easy to read and learn.</li>
-        <li><b>Python for Artificial Intelligence and Its Uses</b><br>Why Python is the first choice for Artificial Intelligence, and where else it is used.</li>
-        <li><b>Installing and Running Python</b><br>How to set up Python, and the three ways to run a program: command line, IDLE and script mode.</li>
-        <li><b>Structure of a Program and Character Set</b><br>How a program is organised, the Input, Process, Output cycle, and which characters Python understands.</li>
-        <li><b>Tokens, Identifiers, Keywords and Operators</b><br>The small building blocks of a program and the rules for naming things.</li>
-        <li><b>Expressions, Variables and Data Types</b><br>How values are stored and the five standard data types.</li>
-        <li><b>Type Conversion, Input, Output and Comments</b><br>How to change one data type into another, talk to the user, and leave notes in code.</li>
-              <li><b>Try It Yourself: First Programs</b><br>Print, input and a mini calculator, ready to copy and run.</li>
-        <li><b>Try It Yourself: Decisions and Loops</b><br>Even or odd, tables, star patterns, a countdown and a guessing game.</li>
-        <li><b>Try It Yourself: Python Tricks</b><br>Reverse a word, swap values, lists, dictionaries and hidden surprises.</li>
+        <li><b>What Is Python and Why Is It Used for AI</b><br>What a program is, who designed Python and when, and the five reasons Python is the favourite language for artificial intelligence.</li>
+        <li><b>Installing Python</b><br>How to download Python 3.7.3 from Python.org and install it step by step.</li>
+        <li><b>Three Ways to Run Python</b><br>Command line mode, interactive mode IDLE and script mode, with the keys and menus you need.</li>
+        <li><b>Structure of a Program and IPO</b><br>How a small program is built line by line, and the Input, Process, Output cycle.</li>
+        <li><b>Character Set, Tokens, Identifiers and Keywords</b><br>The valid characters of Python, the atomic units of a statement, and the rules for naming things.</li>
+        <li><b>Operators and Expressions</b><br>Unary, arithmetic, relational, assignment, bitwise, shift and membership operators, and how an expression gives a value.</li>
+        <li><b>Variables and Data Types</b><br>Variables, numbers, Boolean, strings, lists, tuples, sets and dictionaries, with small examples of each.</li>
+        <li><b>Type Conversion, Input, Output and Comments</b><br>How Python changes data types, how to take input and show output, and how to write comments.</li>
+        <li><b>Programs and Glossary</b><br>Four small programs with their outputs, and a one-page revision table of every term.</li>
+        <li><b>Practice</b><br>Questions after every topic, each with a short explanation in plain words.</li>
       </ul>
-      <div class="cp-note exam"><b>Why it matters:</b> Computer knowledge questions often ask about the creator of Python, how it runs programs, the rules for names, and the difference between a list, a tuple and a dictionary.</div>
+      <div class="cp-note exam"><b>Why it matters:</b> variables, data types, operators and input-output are the base of every Python program, so learning them well makes all later AI topics much easier.</div>
     `
   },
   2: {
-    type: "concept", icon: "💻", accent: "#f59e0b", pauseTimer: true,
-    title: "Program and Python",
+    type: "concept", icon: "💻", accent: "#22c55e", pauseTimer: true,
+    title: "What Is a Program? What Is Python?",
     html: `
-      <p class="cp-lead">A computer program is a <u>set of instructions written in a programming language</u> that a computer can understand and follow. Python is one such language.</p>
-      <div class="cp-fig"><img src="images/Class_9/Artificial_Intelligence/Introduction_to_Python/1.png" alt="A simple flow: a person writes Program (code file) in a box, an arrow to Computer, an arro" data-caption="A program carries instructions to the computer, which then produces a result." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <div class="cp-grid c2"><div class="cp-card blue"><b>What is Python?</b><p>Python is a general purpose, interpreted, interactive, object oriented and high-level language. Guido van Rossum designed it and released it first in 1991.</p></div><div class="cp-card green"><b>Where did it come from?</b><p>Python borrowed ideas from two older languages: ABC, a teaching language meant to replace BASIC, and Modula-3, which supports interfaces, objects and generics.</p></div></div>
-      <p class="cp-lead">Python is easy because it uses plain English keywords, where many languages use punctuation. It also uses indentation, that is, spaces at the start of a line, instead of curly brackets to mark a block of code.</p>
-      <div class="cp-fig"><img src="images/Class_9/Artificial_Intelligence/Introduction_to_Python/2.png" alt="Guido van Rossum creator of Python portrait photo" data-caption="Guido van Rossum, the creator of the Python programming language." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <div class="cp-note trap">Python is an interpreted language, which means the interpreter reads and runs the code line by line. It is not compiled into machine code before running, as C is.</div>
-      <div class="cp-note exam">Python is dynamically typed and garbage collected. Dynamically typed means you do not declare the type of a variable. Garbage collected means unused memory is cleaned up automatically.</div>
-      <div class="cp-mnemonic">Python = Plain, Yet powerful, Typed on the go, Handy, Open, Natural.</div>
+      <p class="cp-lead">A <u>program is a set of instructions</u> written in a programming language that a computer can understand and execute.</p>
+      <p class="cp-lead">These instructions make the computer do specific tasks, such as calculations, data manipulation and controlling hardware. Programs are the building blocks of software applications and of the operating system, which is the core software that manages the computer's resources.</p>
+      <p class="cp-lead"><b>Python</b> is a general purpose, interpreted, interactive, object oriented and high-level programming language. It works well for both beginners and experts.</p>
+      <table><thead><tr><th>Fact</th><th>Detail</th></tr></thead><tbody><tr><td>Initially designed by</td><td>Guido Van Rossum</td></tr><tr><td>Year</td><td>1991</td></tr><tr><td>Developed by</td><td>Python Software Foundation</td></tr><tr><td>Dynamically typed</td><td>Python itself decides the type of a variable from its value</td></tr><tr><td>Garbage collected</td><td>Unused memory is cleaned up automatically</td></tr><tr><td>Based on</td><td>Two languages; one of them is the ABC language</td></tr><tr><td>ABC language</td><td>An interactive programming and teaching language, originally intended as a good replacement of BASIC</td></tr></tbody></table>
+      <div class="cp-note trap">Do not mix up the two names. Guido Van Rossum <b>designed</b> Python, and the Python Software Foundation <b>developed</b> it.</div>
+      <div class="cp-note exam">Designer = Guido Van Rossum. Year = 1991. ABC language = a good replacement of BASIC.</div>
+      <div class="cp-mnemonic">Guido and 1991: Python was born.</div>
     `
   },
   3: {
-    questext: "Who designed the Python programming language?",
-    options: ["Dennis Ritchie", "Guido van Rossum", "James Gosling", "Bjarne Stroustrup"],
+    questext: "Who initially designed the Python programming language?",
+    options: ["Python Software Foundation", "Guido Van Rossum", "James Gosling", "Dennis Ritchie"],
     correct: "2",
-    exptext: "✅ Guido van Rossum designed Python and released it in 1991. 📌 Think of Guido as the Python guide. ❌ Dennis Ritchie created C, James Gosling created Java and Bjarne Stroustrup created C plus plus."
+    exptext: "✅ Guido Van Rossum initially designed Python. 📌 Designer = Guido; developer = Python Software Foundation. ❌ Python Software Foundation is wrong because it developed Python, it did not design it."
   },
   4: {
-    questext: "Which pair of older languages influenced the design of Python?",
-    options: ["C and Pascal", "Lisp and Prolog", "ABC and Modula-3", "BASIC and Fortran"],
-    correct: "3",
-    exptext: "✅ Python is based on ABC and Modula-3. 📌 ABC comes first in the alphabet, just as it was the first idea behind Python. ❌ BASIC is tempting because ABC was meant to replace it, but BASIC itself was not the base."
+    questext: "In which year was Python initially designed?",
+    options: ["1981", "1999", "2001", "1991"],
+    correct: "4",
+    exptext: "✅ Python was initially designed in 1991. 📌 Guido and 1991 go together. ❌ 1999 is wrong because Python was already designed by then."
   },
   5: {
-    questext: "Consider the following statements about Python:\n1. Python uses curly brackets to mark blocks of code.\n2. Python is an interpreted language.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
-    correct: "2",
-    exptext: "✅ Only statement 2 is correct, because Python runs code through an interpreter. 📌 Python means indentation, not brackets. ❌ Statement 1 is wrong because Python marks blocks with whitespace indentation."
+    questext: "Consider the following statements:\n1. A program is a set of instructions written in a programming language that a computer can understand and execute.\n2. The ABC language was originally intended as a good replacement of BASIC.\nWhich of the statements given above is/are correct?",
+    options: ["Only statement 1 is correct", "Only statement 2 is correct", "Both statements are correct", "Neither statement is correct"],
+    correct: "3",
+    exptext: "✅ Both statements are correct, because both are taken straight from the definition of a program and from the history of Python. 📌 ABC = a replacement for BASIC. ❌ Only statement 1 is wrong because statement 2 is also true."
   },
   6: {
-    type: "concept", icon: "🤖", accent: "#ec4899", pauseTimer: true,
-    title: "Python for Artificial Intelligence and Its Uses",
+    type: "concept", icon: "🤖", accent: "#14b8a6", pauseTimer: true,
+    title: "Why Python Is Popular for AI",
     html: `
-      <p class="cp-lead">Many languages can build Artificial Intelligence, such as Lisp, Prolog, C plus plus, Java and Python, but <u>Python is the most popular</u> because it is simple and has strong community support.</p>
-      <div class="cp-fig"><img src="images/Class_9/Artificial_Intelligence/Introduction_to_Python/3.png" alt="A hub-and-spoke picture: centre circle Python, five spokes labelled Easy to read, Object o" data-caption="The five main reasons why Python is the first choice for Artificial Intelligence." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <table><thead><tr><th>Reason</th><th>What it means</th></tr></thead><tbody><tr><td>Easy and readable</td><td>The syntax is clear and close to natural language, so it is easy to learn and maintain</td></tr><tr><td>Object oriented and procedural</td><td>Functions give reuse of code, and classes and objects model real-world things</td></tr><tr><td>Portable</td><td>The same code runs on Windows, Mac and Linux without major changes</td></tr><tr><td>Free and open source</td><td>It is free to use and share, even in commercial projects, under an open-source license</td></tr><tr><td>Extensive standard library</td><td>Ready-made modules handle strings, networking and files, so less code is written from scratch</td></tr></tbody></table>
-      <p class="cp-lead">Python is also a general purpose language, so it is not limited to Artificial Intelligence. It is easy to learn and can be used to write almost anything that can be described in code.</p>
-      <div class="cp-grid c3"><div class="cp-card blue">Web and Internet development</div><div class="cp-card green">Desktop GUI applications</div><div class="cp-card amber">Software development</div><div class="cp-card violet">Business applications</div><div class="cp-card teal">Database access</div><div class="cp-card pink">Games and 3D graphics</div></div>
-      <div class="cp-fig"><img src="images/Class_9/Artificial_Intelligence/Introduction_to_Python/4.png" alt="Python code on laptop screen programming photo" data-caption="A programmer writing Python code on a laptop screen." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <div class="cp-note trap">Python supports both procedural and object oriented programming. Do not think it supports only one of the two.</div>
-      <div class="cp-note exam">Python is free and open source, so it can be used and shared for any purpose, even commercial projects.</div>
+      <p class="cp-lead">Python is widely used for artificial intelligence (AI) because of its <u>readability, extensive libraries and strong community support</u>.</p>
+      <p class="cp-lead">Data scientists and engineers rely on Python to build and prototype AI systems. Lisp, Prolog, C++, Java and Python can all be used to create AI applications, but Python is the most popular of them, for five reasons.</p>
+      <table><thead><tr><th>No.</th><th>Reason</th><th>What it means</th></tr></thead><tbody><tr><td>1</td><td>Easy to use and readable</td><td>The syntax is clear and concise, like natural language, so it is easy to learn and to maintain</td></tr><tr><td>2</td><td>Object-Oriented and Procedural</td><td>Functions give code reusability. Classes and objects model real-world entities</td></tr><tr><td>3</td><td>Portability</td><td>The same code runs on Windows, Mac and Linux without major changes, because of a bytecode interpreter</td></tr><tr><td>4</td><td>Free and open-source</td><td>Free to use and distribute for any purpose, even commercial projects, under an OSI-approved open-source license</td></tr><tr><td>5</td><td>Extensive standard library</td><td>Ready modules for string manipulation, networking and file handling, so less code is written from scratch</td></tr></tbody></table>
+      <div class="cp-note trap">Python supports <b>both</b> Procedural and Object-Oriented programming. Functions are for <b>reusability</b>; classes and objects are for <b>real-world entities</b>.</div>
+      <div class="cp-note exam">The five reasons are: readable, object-oriented and procedural, portable, free and open-source, and a big standard library.</div>
+      <div class="cp-mnemonic">R-O-P-F-L: Readable, Object-oriented, Portable, Free, Library.</div>
     `
   },
   7: {
-    questext: "Which feature of Python makes the same code run on Windows, Mac and Linux?",
-    options: ["Portability", "Garbage collection", "Dynamic typing", "Indentation"],
+    questext: "Which of these is NOT a reason why Python is popular for AI?",
+    options: ["It runs only on the Windows operating system", "It has easy to use and readable syntax", "It is portable across operating systems", "It is free and open-source"],
     correct: "1",
-    exptext: "✅ Portability means the code runs on different operating systems without major changes. 📌 Port means move: code moves easily. ❌ Dynamic typing is tempting, but it only means types need not be declared."
+    exptext: "✅ Python runs on Windows, Mac and Linux, so it is not limited to Windows. 📌 Portability is a strength of Python. ❌ Portability is wrong as an answer because it is a real reason for Python's popularity."
   },
   8: {
-    questext: "Which of the following is NOT a reason why Python is popular for Artificial Intelligence?",
-    options: ["Extensive standard library", "Free and open source", "Easy to read", "Only machine code output"],
-    correct: "4",
-    exptext: "✅ Python is not valued for machine code output, because it is interpreted. 📌 Easy, free, portable and rich in libraries are the real reasons. ❌ The other three are all genuine advantages of Python."
+    questext: "Python code is portable across Windows, Mac and Linux without major changes because of...",
+    options: ["a separate compiler for every system", "a special hardware chip", "a bytecode interpreter", "rewriting the code for each system"],
+    correct: "3",
+    exptext: "✅ A bytecode interpreter makes the code portable. 📌 Portable = bytecode interpreter. ❌ Rewriting the code is wrong because no major changes are needed."
   },
   9: {
-    questext: "In which year was Python first released?",
-    options: ["1985", "1991", "1999", "2008"],
-    correct: "2",
-    exptext: "✅ Python was first released in 1991 by Guido van Rossum. 📌 Remember nineteen ninety-one as the start of Python. ❌ 1985 is tempting because it is close to the time ABC and similar languages were in use, but it is not the year."
+    questext: "Which Python feature allows us to model real-world entities?",
+    options: ["Functions", "Standard library modules", "Classes and objects", "Comments"],
+    correct: "3",
+    exptext: "✅ Classes and objects model real-world entities. 📌 Functions = reuse; classes and objects = real world. ❌ Functions are wrong because they promote code reusability."
   },
   10: {
-    type: "concept", icon: "⬇️", accent: "#06b6d4", pauseTimer: true,
-    title: "Installing and Running Python",
+    type: "concept", icon: "🌐", accent: "#84cc16", pauseTimer: true,
+    title: "Applications of Python and Getting Started",
     html: `
-      <p class="cp-lead">Python is cross-platform, so it runs on Windows, MacOS and Linux. <u>A Python interpreter must be installed</u> on the computer before any Python program can be written and run.</p>
-      <div class="cp-fig"><img src="images/Class_9/Artificial_Intelligence/Introduction_to_Python/5.png" alt="Three step flow: Open python.org, Downloads tab, Download installer. Then Run installer, C" data-caption="The steps to download and install Python on a computer." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <div class="cp-grid c2"><div class="cp-card blue"><b>Downloading</b><p>Open the official website python.org, go to the Downloads tab and click the button for the latest Python 3 version. Save the installer file in a permanent folder.</p></div><div class="cp-card green"><b>Installing</b><p>Double click the installer, click Run, then choose Install Now. Allow the permission pop-up by clicking Yes. Finally click Close when the message says Setup was successful.</p></div></div>
-      <p class="cp-lead">A Python program file is saved with the <b>.py</b> extension. The extension tells the operating system and the programmer that the file is a Python program.</p>
-      <div class="cp-formula" translate="no"><small>Three modes</small>Command line  |  Interactive mode (IDLE)  |  Script mode</div>
-      <div class="cp-fig"><img src="images/Class_9/Artificial_Intelligence/Introduction_to_Python/6.png" alt="Three side-by-side screens: Command line window with  prompt, IDLE shell window with  prom" data-caption="The three ways of running a Python program." style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <table><thead><tr><th>Mode</th><th>How it works</th></tr></thead><tbody><tr><td>Command line</td><td>Type Python in the command prompt; each statement runs the moment you press Enter</td></tr><tr><td>Interactive mode (IDLE)</td><td>A graphical window with the >>> sign; results appear after each Enter</td></tr><tr><td>Script mode</td><td>Write the whole program in a file, save it with .py and run it with Run Module or the F5 key; all output appears after the code is complete</td></tr></tbody></table>
-      <div class="cp-note trap">IDLE stands for Integrated Development Environment. It gives a window where you can write and run code. In the shell, an extra space before a statement causes an indentation error.</div>
-      <div class="cp-note tip">In script mode use File, then New File to write code, then Save As with a .py name, then press F5 to run.</div>
+      <p class="cp-lead">Python is a high-level, <u>general-purpose</u> programming language. It is easy to learn and can write virtually anything that can be described in code.</p>
+      <p class="cp-lead">Python is different from languages such as C and Java, which are designed to be compiled to machine code. There are different types of Python applications, for example Web and Internet Development.</p>
+      <table><thead><tr><th>Point</th><th>Detail</th></tr></thead><tbody><tr><td>Cross-platform</td><td>Python runs on Windows, MacOS and Linux</td></tr><tr><td>Needed on the computer</td><td>A Python interpreter, to write and run programs</td></tr><tr><td>Also works on</td><td>The Windows Server operating system</td></tr><tr><td>Setup comes from</td><td>Python.org, then it is run on the computer or server</td></tr><tr><td>Compiled to machine code</td><td>C and Java, not Python</td></tr></tbody></table>
+      <div class="cp-note trap">Cross-platform does not mean "no setup". The Python interpreter must still be installed on the computer before any program can run.</div>
+      <div class="cp-note exam">C and Java are designed to be compiled to machine code. Python needs an interpreter. The setup is downloaded from Python.org.</div>
     `
   },
   11: {
-    questext: "Which file extension is used to save a Python program?",
-    options: [".pt", ".py", ".pyt", ".python"],
-    correct: "2",
-    exptext: "✅ Python files are saved with the .py extension. 📌 Py is short for Python. ❌ The .python extension looks right, but it is never used."
+    questext: "From which website do we download the Python setup?",
+    options: ["Python.org", "Java.com", "Install.org", "Setup.net"],
+    correct: "1",
+    exptext: "✅ The Python setup is downloaded from Python.org. 📌 Python setup = Python.org. ❌ Java.com is wrong because that is not the Python website."
   },
   12: {
-    questext: "Which key is pressed in IDLE to run a saved script?",
-    options: ["F1", "F2", "F5", "F10"],
-    correct: "3",
-    exptext: "✅ F5 runs the module, the same as choosing Run, then Run Module. 📌 F5 is the run key. ❌ F1 is only the help key."
+    questext: "Which languages are designed to be compiled to machine code, unlike Python?",
+    options: ["Only Python", "Lisp and Prolog", "BASIC and ABC", "C and Java"],
+    correct: "4",
+    exptext: "✅ C and Java are designed to be compiled to machine code. 📌 C and Java are compiled; Python uses an interpreter. ❌ BASIC and ABC are wrong because the notes name C and Java for this point."
   },
   13: {
-    questext: "Consider the following statements about Python modes:\n1. In script mode the output of every line is shown immediately.\n2. In interactive mode the output appears after each statement is entered.\nWhich of the statements given above is correct?",
-    options: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"],
+    questext: "What must be installed on a computer to write and run Python programs?",
+    options: ["A Java compiler", "A Python interpreter", "A C compiler", "A second operating system"],
     correct: "2",
-    exptext: "✅ Only statement 2 is correct, because interactive mode shows results at once. 📌 Script mode means run the whole file. ❌ Statement 1 is wrong because script mode shows output after the complete code runs."
+    exptext: "✅ A Python interpreter must be installed on the computer. 📌 No interpreter, no Python. ❌ A C compiler is wrong because Python programs are not compiled by C tools."
   },
   14: {
-    questext: "What does IDLE stand for?",
-    options: ["Integrated Development Environment", "Interactive Design and Learning Editor", "Internal Debugging Language Engine", "Integrated Digital Learning Environment"],
-    correct: "1",
-    exptext: "✅ IDLE stands for Integrated Development Environment. 📌 It is the place where you develop code. ❌ Interactive Design and Learning Editor sounds friendly, but it is not correct."
-  },
-  15: {
-    type: "concept", icon: "🚀", accent: "#22c55e", pauseTimer: true,
-    title: "Try It Yourself: Your First Programs",
+    type: "concept", icon: "💾", accent: "#10b981", pauseTimer: true,
+    title: "Downloading and Installing Python",
     html: `
-      <p class="cp-lead">The best way to learn Python is to <u>type the code and run it</u>. Open IDLE, choose File, then New File, type a program, save it with the <b>.py</b> extension and press <b>F5</b>. Every program below is ready to copy.</p>
-      ${PY("p1")}
-      <div class="cp-note tip">print() shows text on the screen. Text always goes inside quotation marks.</div>
-      ${PY("p2")}
-      <div class="cp-grid c2"><div class="cp-card blue"><b>input()</b><p>Stops the program and waits for the user to type. Whatever is typed comes back as text.</p></div><div class="cp-card green"><b>int()</b><p>Changes that text into a whole number, so we can add 1 to the age.</p></div></div>
-      <div class="cp-note trap">input() always gives a string. If the user types 10 and 5 and we do not convert, "10" + "5" joins the text and gives 105, not 15.</div>
-      ${PY("p3")}
-      <div class="cp-note exam">float() is used when the number may have a decimal part. Division with / always gives a float answer, so 8 / 2 shows 4.0 and not 4.</div>
+      <p class="cp-lead">To use Python we first <u>download the setup from Python.org</u> and then install it. This class uses <b>Python 3.7.3 (32-bit)</b> on Windows.</p>
+      <table><thead><tr><th>Download step</th><th>What to do</th></tr></thead><tbody><tr><td>1</td><td>Enter Python.org in the URL. Select the Downloads tab. A pop-up appears</td></tr><tr><td>2</td><td>Click the Python 3.7.3 button. The setup file python-3.7.3.exe starts downloading into your standard download folder</td></tr><tr><td>3</td><td>Move this file to a more permanent location, so that you can install Python</td></tr></tbody></table>
+      <table><thead><tr><th>Install step</th><th>What to do</th></tr></thead><tbody><tr><td>(i)</td><td>Open the Downloads folder and double click python-3.7.3.exe</td></tr><tr><td>(ii)</td><td>An Open File-Security Warning box appears</td></tr><tr><td>(iii)</td><td>Click Run. A Python 3.7.3 (32-bit) Setup pop-up appears</td></tr><tr><td>(iv)</td><td>Highlight "install now (or upgrade now)" and click it. A User Account Control pop-up asks: Do you want to allow the following program to make changes to this computer?</td></tr><tr><td>(v)</td><td>Click Yes. A Setup Progress pop-up with a progress bar appears and shows the components being installed</td></tr><tr><td>(vi)</td><td>When the "Setup was successful" message appears, click Close</td></tr></tbody></table>
+      <div class="cp-note trap">Do not mix up the two boxes. You click <b>Run</b> on the security warning, and <b>Yes</b> on the User Account Control box.</div>
+      <div class="cp-note exam">Run, then Install now, then Yes, then Close. The message "Setup was successful" tells us the installation is complete.</div>
+      <div class="cp-mnemonic">Run → Install now → Yes → Close.</div>
     `
   },
-  16: {
-    questext: "What is the output of the statement print(2 + 3 * 4)?",
-    options: ["20", "14", "24", "9"],
+  15: {
+    questext: "Arrange the installation steps in the correct order:\n1. Click Run on the security warning\n2. Double click python-3.7.3.exe\n3. Click Yes in the User Account Control box\n4. Click Close",
+    options: ["1 → 2 → 3 → 4", "2 → 1 → 3 → 4", "2 → 3 → 1 → 4", "1 → 3 → 2 → 4"],
     correct: "2",
-    exptext: "✅ Multiplication is done before addition, so 3 * 4 = 12 and then 2 + 12 = 14. 📌 Python follows the same BODMAS order you use in maths. ❌ 20 is tempting because it comes from adding first, which Python does not do."
+    exptext: "✅ The order is double click, Run, Yes, Close. 📌 Run → Install now → Yes → Close. ❌ 2 → 3 → 1 → 4 is wrong because Yes comes after Run, not before it."
+  },
+  16: {
+    questext: "What does the User Account Control pop-up ask during installation?",
+    options: ["Do you want to delete the setup file after installation?", "Do you want to allow the following program to make changes to this computer?", "Do you want to restart the computer right now?", "Do you want to upgrade the operating system?"],
+    correct: "2",
+    exptext: "✅ The pop-up asks whether the program may make changes to the computer. 📌 User Account Control = permission to make changes. ❌ Restart the computer is wrong because the notes do not mention any restart."
   },
   17: {
-    questext: "A user types 25 when input() asks a question. What is the data type of the value that input() returns?",
-    options: ["int", "float", "str", "bool"],
+    questext: "Which button is clicked on the Open File-Security Warning box?",
+    options: ["Yes", "Close", "Run", "Install now"],
     correct: "3",
-    exptext: "✅ input() always returns a string, even when the user types digits. 📌 Input means text, so convert it with int() or float() when a number is needed. ❌ int is tempting because 25 looks like a number, but it stays text until converted."
+    exptext: "✅ We click Run on the security warning. 📌 Run on the warning, Yes on User Account Control. ❌ Yes is wrong because it belongs to the User Account Control box."
   },
   18: {
-    type: "concept", icon: "🎮", accent: "#f97316", pauseTimer: true,
-    title: "Try It Yourself: Fun Programs with Decisions and Loops",
+    type: "concept", icon: "⌨️", accent: "#64748b", pauseTimer: true,
+    title: "Three Ways to Run Python: Command Line",
     html: `
-      <p class="cp-lead">Now let the computer <u>decide</u> and <u>repeat</u>. Notice how each block is pushed in by four spaces. That indentation is what tells Python which lines belong together.</p>
-      ${PY("p4")}
-      <div class="cp-formula" translate="no"><small>Remember</small>% gives the remainder  |  == checks equality  |  = stores a value</div>
-      ${PY("p5")}
-      <div class="cp-note tip">range(1, 11) starts at 1 and stops before 11, so the loop runs for 1 to 10. The end number is never included.</div>
-      ${PY("p6")}
-      <div class="cp-note exam">Multiplying a string by a number repeats it. "*" * 3 gives ***. This is a favourite output question.</div>
-      ${PY("p7")}
-      <p class="cp-lead">The last two programs use ready-made <b>modules</b>. The word <b>import</b> brings a module into the program, so we do not have to write that code ourselves. This is the standard library at work.</p>
-      ${PY("p8")}
-      <div class="cp-note trap">Indentation errors are the most common beginner mistake. If the lines after if, else or for are not indented, Python stops with an IndentationError.</div>
+      <p class="cp-lead">A user can run a program in Python in <u>three ways</u>. Each way suits a different kind of work.</p>
+      <table><thead><tr><th>Way</th><th>Name</th><th>Main idea</th></tr></thead><tbody><tr><td>(i)</td><td>Python (Command line)</td><td>Python runs directly on the command prompt with no argument</td></tr><tr><td>(ii)</td><td>Interactive Mode IDLE (Python GUI)</td><td>Python runs from a Graphical User Interface</td></tr><tr><td>(iii)</td><td>Python Script Mode</td><td>You write a program file and see all the output after the code is complete</td></tr></tbody></table>
+      <p class="cp-lead"><b>Command line mode.</b> Start it with: Start → All Programs → Python 3.7 → Python 3.7 (32-bit). A window opens where you write code and execute it. Python gives the output after you enter a statement and press Enter.</p>
+      <table><thead><tr><th>Statement typed</th><th>Output</th></tr></thead><tbody><tr><td>print ("Arihant Publication")</td><td>Arihant Publication</td></tr><tr><td>print (8-3)</td><td>5</td></tr><tr><td>print ("Product of 3 and 5 is", 3 * 5)</td><td>Product of 3 and 5 is 15</td></tr></tbody></table>
+      <div class="cp-note trap">Indentation plays a very crucial role in Python. If you give an extra space between &gt;&gt;&gt; and print, Python gives a syntax error.</div>
+      <div class="cp-note exam">Command line path: Start → All Programs → Python 3.7 → Python 3.7 (32-bit). Script mode and IDLE start from the IDLE menu item instead.</div>
     `
   },
   19: {
-    type: "concept", icon: "✨", accent: "#a855f7", pauseTimer: true,
-    title: "Try It Yourself: Python Tricks that Look Like Magic",
-    html: `
-      <p class="cp-lead">Python can do in <u>one line</u> what other languages need many lines for. Try these and watch what happens.</p>
-      ${PY("p9")}
-      <div class="cp-note tip">[::-1] means walk through the text backwards, so Python becomes nohtyP.</div>
-      ${PY("p10")}
-      ${PY("p11")}
-      <div class="cp-grid c2"><div class="cp-card pink"><b>List</b><p>Square brackets hold many values in order, like [1, 4, 9].</p></div><div class="cp-card teal"><b>Dictionary</b><p>Curly brackets hold key and value pairs, like "name": "Aman".</p></div></div>
-      ${PY("p12")}
-      ${PY("p13")}
-      <div class="cp-divider">Two secret surprises</div>
-      <div class="cp-grid c2"><div class="cp-card violet"><b>import this</b><p>Type it in IDLE and press Enter. Python prints its own rules of good programming, called the Zen of Python.</p></div><div class="cp-card amber"><b>import antigravity</b><p>Type it and Python opens a funny comic in your web browser. Programmers hide small jokes like this in their tools.</p></div></div>
-      <div class="cp-mnemonic">Lists use [ ], tuples use ( ), dictionaries use { }.</div>
-    `
+    questext: "Which of these is NOT one of the three ways of running a Python program?",
+    options: ["Compiler mode", "Command line", "Interactive mode IDLE", "Script mode"],
+    correct: "1",
+    exptext: "✅ The three ways are command line, interactive mode IDLE and script mode. 📌 Three ways: command line, IDLE, script. ❌ Command line is wrong as an answer because it is one of the three ways."
   },
   20: {
-    questext: "Read the code given below:\nx = 5\ny = 10\nx, y = y, x\nprint(x, y)\nWhat is the output?",
-    options: ["5 10", "10 5", "10 10", "5 5"],
-    correct: "2",
-    exptext: "✅ The line x, y = y, x swaps the two values, so x becomes 10 and y becomes 5. 📌 Swap means the two boxes exchange their contents. ❌ 5 10 is tempting because it is the order before the swap."
+    questext: "In command line mode, what does an extra space between the prompt and print give?",
+    options: ["The output 5", "A NameError", "No error at all", "A syntax error"],
+    correct: "4",
+    exptext: "✅ Indentation is very important in Python, so the extra space gives a syntax error. 📌 Extra space = syntax error. ❌ No error at all is wrong because Python is strict about spaces at the start of a line."
   },
   21: {
-    questext: "What is the output of print(\"Py\" * 3)?",
-    options: ["Py3", "PyPyPy", "Py Py Py", "Error"],
-    correct: "2",
-    exptext: "✅ Multiplying a string by a number repeats it, so the output is PyPyPy. 📌 Star on a string means repeat. ❌ Error is tempting because we usually multiply numbers, but Python allows this for strings."
+    questext: "Which path starts Python in command line mode?",
+    options: ["Start → All Programs → Python 3.7 → IDLE (Python 3.7 (32-bit))", "File → New File → Save As", "Run → Run Module", "Start → All Programs → Python 3.7 → Python 3.7 (32-bit)"],
+    correct: "4",
+    exptext: "✅ Command line mode opens from Python 3.7 (32-bit) in the Python 3.7 folder. 📌 Command line = Python 3.7 (32-bit); IDLE = the IDLE item. ❌ The IDLE path is wrong because it opens the IDLE window used for interactive and script mode."
   },
   22: {
-    questext: "What is the output of print(\"Python\"[::-1])?",
-    options: ["Python", "nohtyP", "PYTHON", "Pytho"],
+    type: "concept", icon: "🖥️", accent: "#6366f1", pauseTimer: true,
+    title: "Interactive Mode: IDLE",
+    html: `
+      <p class="cp-lead"><u>IDLE stands for Integrated Development Environment.</u> It lets you run Python from a Graphical User Interface (GUI), if you have a GUI application on your system that supports Python.</p>
+      <p class="cp-lead">A Python 3.7.3 Shell window appears. The &gt;&gt;&gt; sign appears in it. Here you write your code and press Enter, and the output shows at once. For example, print("Hello World") shows Hello World.</p>
+      <table><thead><tr><th>Ways to exit IDLE</th><th>How</th></tr></thead><tbody><tr><td>1</td><td>Press Ctrl+D from the keyboard</td></tr><tr><td>2</td><td>Click File → Exit</td></tr><tr><td>3</td><td>Click the cross button on the title bar</td></tr></tbody></table>
+      <div class="cp-note trap">The &gt;&gt;&gt; sign is shown by the Shell window. You type your code after it.</div>
+      <div class="cp-note exam">IDLE = Integrated Development Environment. There are three ways to exit: Ctrl+D, File → Exit, and the cross button.</div>
+      <div class="cp-mnemonic">Ctrl+D, File → Exit, or the cross: three ways out.</div>
+    `
+  },
+  23: {
+    questext: "IDLE stands for...",
+    options: ["Integrated Development Environment", "Interactive Data Learning Environment", "Integrated Debugging and Learning Editor", "Internal Development Engine"],
+    correct: "1",
+    exptext: "✅ IDLE stands for Integrated Development Environment. 📌 I-D-E: Integrated Development Environment. ❌ Interactive Data Learning Environment is wrong because it is not the full form given in the notes."
+  },
+  24: {
+    questext: "Which of these is NOT a way to exit the IDLE window?",
+    options: ["Pressing Ctrl+D", "Clicking File → Exit", "Pressing the F5 key", "Clicking the cross button on the title bar"],
+    correct: "3",
+    exptext: "✅ F5 is used to run a module, not to exit. 📌 Exit = Ctrl+D, File → Exit, cross button. ❌ Pressing Ctrl+D is wrong as an answer because it is a real way to exit."
+  },
+  25: {
+    questext: "In the IDLE Shell window, what does the >>> sign show?",
+    options: ["The place where the output file is saved", "The place where you write your code and press Enter", "The version number of Python", "The button used to exit IDLE"],
     correct: "2",
-    exptext: "✅ The slice [::-1] reads the text from the end to the start, so Python becomes nohtyP. 📌 Minus one means go backwards one step at a time. ❌ PYTHON is tempting, but changing case needs the upper() method."
+    exptext: "✅ The sign marks the place where you write code and press Enter. 📌 Prompt = write here. ❌ The exit button is wrong because exiting is done with Ctrl+D, File → Exit or the cross."
+  },
+  26: {
+    type: "concept", icon: "📝", accent: "#8b5cf6", pauseTimer: true,
+    title: "Script Mode: Create and Run a File",
+    html: `
+      <p class="cp-lead">Python gives output at once as you enter code. If you want to see <u>all the output after the code is complete</u>, use script mode.</p>
+      <table><thead><tr><th>Step</th><th>What to do</th></tr></thead><tbody><tr><td>Step 1: Create</td><td>Start → All Programs → Python 3.7 → IDLE (Python 3.7 (32-bit)). In the Shell window select File → New File. An Untitled window opens: write your code there</td></tr><tr><td>Save</td><td>Select File → Save As. Enter the program name with the .py extension and click Save</td></tr><tr><td>Step 2: Run</td><td>Open the IDLE file. Select File → Open, type the file name and click Open. The Filename.py file appears</td></tr><tr><td>Run it</td><td>Select Run → Run Module, or press the F5 key. The output prints in the IDLE window</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Introduction_to_Python/1.png" alt="Script mode in three steps: write, save as .py, run with F5" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Code in the file</th><th>Output in IDLE</th></tr></thead><tbody><tr><td>print ("Arihant Publications")</td><td>Arihant Publications</td></tr><tr><td>print ("Welcome to Python")</td><td>Welcome to Python</td></tr><tr><td>print ("Two and Two make four")</td><td>Two and Two make four</td></tr></tbody></table>
+      <div class="cp-note trap">The file name must end with the <b>.py</b> extension when you save it.</div>
+      <div class="cp-note exam">To run a script: Run → Run Module or press F5.</div>
+      <div class="cp-mnemonic">Write, Save (.py), Run (F5).</div>
+    `
+  },
+  27: {
+    questext: "Which extension must a Python script file have when it is saved?",
+    options: [".exe", ".py", ".txt", ".doc"],
+    correct: "2",
+    exptext: "✅ A Python script is saved with the .py extension. 📌 Python file = .py. ❌ .exe is wrong because that was the extension of the setup file, not of a script."
+  },
+  28: {
+    questext: "Which key can be pressed to run the module in IDLE?",
+    options: ["F1", "F10", "Ctrl+D", "F5"],
+    correct: "4",
+    exptext: "✅ Run → Run Module, or the F5 key, runs the script. 📌 F5 = run. ❌ Ctrl+D is wrong because it is a way to exit IDLE."
+  },
+  29: {
+    questext: "Arrange the steps of script mode in the correct order:\n1. Select Run → Run Module\n2. Select File → Save As and use the .py extension\n3. Select File → New File and write the code",
+    options: ["1 → 2 → 3", "3 → 1 → 2", "3 → 2 → 1", "2 → 3 → 1"],
+    correct: "3",
+    exptext: "✅ First write the code, then save it as .py, then run it. 📌 Write, Save, Run. ❌ 3 → 1 → 2 is wrong because the file must be saved before it is run."
+  },
+  30: {
+    type: "concept", icon: "🧱", accent: "#f97316", pauseTimer: true,
+    title: "Structure of a Python Program",
+    html: `
+      <p class="cp-lead">A Python program is a list of lines, and each line has a job. <u>Lines starting with # are comments.</u> They are only for the programmer.</p>
+      <table><thead><tr><th>Line</th><th>Code</th><th>What it does</th></tr></thead><tbody><tr><td>1</td><td>#Python Program 1</td><td>A comment line. It is non-executable and only for the programmer's reference</td></tr><tr><td>2</td><td>print("Hello")</td><td>Displays Hello</td></tr><tr><td>3</td><td>Name = "Sam"</td><td>Stores Sam in Name</td></tr><tr><td>4</td><td>print("Learner", end=" ")</td><td>Displays Learner and stays on the same line</td></tr><tr><td>5</td><td>print (Name)</td><td>Displays Sam</td></tr><tr><td>6</td><td>A = 50</td><td>Stores 50 in A</td></tr><tr><td>7</td><td>B = 300</td><td>Stores 300 in B</td></tr><tr><td>8</td><td>print (A, "Times", B, "is", A*B)</td><td>Displays 50 Times 300 is 15000</td></tr></tbody></table>
+      <table><thead><tr><th>Complete output</th></tr></thead><tbody><tr><td>Hello</td></tr><tr><td>Learner Sam</td></tr><tr><td>50 Times 300 is 15000</td></tr></tbody></table>
+      <div class="cp-code" data-title="Python Program 1 · Structure of a program"><pre>#Python Program 1
+print("Hello")
+Name = "Sam"
+print("Learner", end=" ")
+print(Name)
+A = 50
+B = 300
+print(A, "Times", B, "is", A*B)</pre></div>
+      <div class="cp-note trap">Line 1 starts with # so it is a comment. It never appears in the output.</div>
+      <div class="cp-note exam"># = comment line = non-executable. Line 8 displays 50 Times 300 is 15000.</div>
+    `
+  },
+  31: {
+    questext: "Which symbol starts a comment line in a Python program?",
+    options: ["#", "//", "/*", "--"],
+    correct: "1",
+    exptext: "✅ A line that starts with # is a comment line. 📌 Hash = comment. ❌ // is wrong because it is not the comment symbol in Python."
+  },
+  32: {
+    questext: "What does line 8, print (A, \"Times\", B, \"is\", A*B), display?",
+    options: ["50 Times 300 is 350", "A Times B is A*B", "50 Times 300 is 15000", "15000 Times 50 is 300"],
+    correct: "3",
+    exptext: "✅ A is 50, B is 300 and A*B is 15000, so the line shows 50 Times 300 is 15000. 📌 A*B means A multiplied by B. ❌ 350 is wrong because it adds the numbers, but the sign is *."
+  },
+  33: {
+    questext: "A comment line in a program is...",
+    options: ["executed first by the computer", "used to display the word Hello", "non-executable and only for the programmer's reference", "used to store the value of Name"],
+    correct: "3",
+    exptext: "✅ A comment is non-executable and only for the programmer. 📌 Comment = note to self. ❌ Executed first is wrong because comments are ignored."
+  },
+  34: {
+    type: "concept", icon: "🔄", accent: "#e11d48", pauseTimer: true,
+    title: "IPO: Input, Process, Output",
+    html: `
+      <p class="cp-lead"><u>IPO stands for Input, Process and Output.</u> It is a fundamental concept in computer science and system analysis.</p>
+      <p class="cp-lead">It describes the flow of information. Data is entered (input), manipulated (process) and presented as a result (output). A program is used to process the input and produce an appropriate output.</p>
+      <table><thead><tr><th>Stage</th><th>What happens</th></tr></thead><tbody><tr><td>Input</td><td>Data is entered</td></tr><tr><td>Process</td><td>Data is manipulated</td></tr><tr><td>Output</td><td>The result is presented</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Introduction_to_Python/2.png" alt="The IPO cycle: input, process, output" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <p class="cp-lead">To work in any language you must know the elements used to write code. In Python these are the character set, tokens, expressions, statements, input and output.</p>
+      <div class="cp-note trap">Process comes in the middle. Data is entered first, manipulated next, and shown last.</div>
+      <div class="cp-note exam">IPO = Input, Process, Output. A program turns input into useful output.</div>
+      <div class="cp-mnemonic">In, Process, Out.</div>
+    `
+  },
+  35: {
+    questext: "IPO stands for...",
+    options: ["Input, Process, Output", "Input, Program, Output", "Information, Process, Output", "Input, Print, Operation"],
+    correct: "1",
+    exptext: "✅ IPO stands for Input, Process, Output. 📌 I-P-O: in, process, out. ❌ Input, Program, Output is wrong because the middle stage is Process."
+  },
+  36: {
+    questext: "In the IPO cycle, in which stage is the data manipulated?",
+    options: ["Input", "Output", "Storage", "Process"],
+    correct: "4",
+    exptext: "✅ Data is manipulated in the Process stage. 📌 Entered, manipulated, presented. ❌ Input is wrong because input is only the entering of data."
+  },
+  37: {
+    questext: "Which of these is NOT listed as an element used to write Python programs?",
+    options: ["Character set", "Operating system", "Token", "Expressions"],
+    correct: "2",
+    exptext: "✅ The elements named are character set, token, expressions, statements, input and output. 📌 An operating system is software that manages the computer, not a language element. ❌ Character set is wrong because it is the first element named."
+  },
+  38: {
+    type: "concept", icon: "🔤", accent: "#d946ef", pauseTimer: true,
+    title: "Python Character Set",
+    html: `
+      <p class="cp-lead">A <u>character set is a set of valid characters</u> that a language can recognise. A character is any digit, alphabet or special symbol.</p>
+      <p class="cp-lead">The characters used in a Python source program belong to the Unicode standard. Python supports the following groups.</p>
+      <table><thead><tr><th>Group</th><th>Characters</th></tr></thead><tbody><tr><td>Alphabets</td><td>A to Z (uppercase) and a to z (lowercase)</td></tr><tr><td>Digits</td><td>0 to 9</td></tr><tr><td>Special characters</td><td>Space ( ) + - * / &#92; ^ &amp; % # &#36; { } [ ] ! _ (underscore) &gt; &lt; ? @ . ; : " etc.</td></tr><tr><td>White space</td><td>Blank space, horizontal tab, carriage return, newline, formfeed</td></tr><tr><td>Other characters</td><td>Python can process any ASCII and Unicode characters as data or as literals</td></tr></tbody></table>
+      <div class="cp-note trap">The underscore (_) is listed as a <b>special character</b>, even though names are allowed to contain it.</div>
+      <div class="cp-note exam">Python source uses the Unicode standard. The four named groups are alphabets, digits, special characters and white space.</div>
+      <div class="cp-mnemonic">A-D-S-W: Alphabets, Digits, Special, White space.</div>
+    `
+  },
+  39: {
+    questext: "The characters used in a Python source program belong to which standard?",
+    options: ["Roman", "Unicode", "Binary", "Decimal"],
+    correct: "2",
+    exptext: "✅ Python source characters belong to the Unicode standard. 📌 Python = Unicode. ❌ Binary is wrong because it is a number system, not the character standard named in the notes."
+  },
+  40: {
+    questext: "To which group does the underscore (_) belong in the Python character set?",
+    options: ["Alphabets", "Digits", "Special characters", "White space"],
+    correct: "3",
+    exptext: "✅ The underscore is listed among the special characters. 📌 Underscore = special. ❌ White space is wrong because it covers blank space, tab, carriage return, newline and formfeed."
+  },
+  41: {
+    questext: "Consider the following statements:\n1. A character can be a digit, an alphabet or a special symbol.\n2. Python can process only ASCII characters.\nWhich of the statements given above is/are correct?",
+    options: ["Only statement 1 is correct", "Only statement 2 is correct", "Both statements are correct", "Neither statement is correct"],
+    correct: "1",
+    exptext: "✅ Only statement 1 is correct. Python can process any ASCII and Unicode characters. 📌 ASCII and Unicode, not ASCII alone. ❌ Statement 2 is wrong because it leaves out Unicode."
+  },
+  42: {
+    type: "concept", icon: "🧩", accent: "#2dd4bf", pauseTimer: true,
+    title: "Python Tokens",
+    html: `
+      <p class="cp-lead">A program has many statements, and each statement is a sequence of tiny <u>atomic units called tokens</u>.</p>
+      <table><thead><tr><th>Token</th><th>What it is</th></tr></thead><tbody><tr><td>Identifiers</td><td>Names that the programmer gives to data items</td></tr><tr><td>Keywords</td><td>Reserved words with a special meaning</td></tr><tr><td>Operators</td><td>Tokens that perform a task or computation on operands</td></tr><tr><td>Punctuators</td><td>Punctuation marks and symbols</td></tr></tbody></table>
+      <p class="cp-lead">In this class we study identifiers, keywords and operators in detail.</p>
+      <div class="cp-note exam">Tokens are the smallest (atomic) units of a statement. Identifiers, keywords, operators and punctuators are kinds of tokens.</div>
+    `
+  },
+  43: {
+    questext: "A statement is made of a sequence of atomic units called...",
+    options: ["tokens", "comments", "modules", "libraries"],
+    correct: "1",
+    exptext: "✅ A statement is a sequence of atomic units called tokens. 📌 Atomic unit = token. ❌ Comments are wrong because they are ignored and do not form the statement."
+  },
+  44: {
+    questext: "Which of these is a kind of token?",
+    options: ["Tuple", "Dictionary", "Glossary", "Operator"],
+    correct: "4",
+    exptext: "✅ Operators are tokens. 📌 Tokens: identifiers, keywords, operators, punctuators. ❌ Tuple is wrong because it is a data type, not a token kind."
+  },
+  45: {
+    type: "concept", icon: "🏷️", accent: "#f59e0b", pauseTimer: true,
+    title: "Identifiers and Keywords",
+    html: `
+      <p class="cp-lead"><u>Identifiers are the names</u> that a programmer gives to data items, such as variables, objects, classes, functions and arrays. An identifier is a sequence of characters taken from the Python character set.</p>
+      <table><thead><tr><th>Rules for identifiers</th></tr></thead><tbody><tr><td>Only alphabets, digits and underscores are permitted</td></tr><tr><td>The name cannot start with a digit</td></tr><tr><td>Keywords cannot be used as identifiers</td></tr><tr><td>Uppercase and lowercase letters are different, because Python is case sensitive</td></tr><tr><td>Special characters are not allowed</td></tr></tbody></table>
+      <table><thead><tr><th>Valid identifiers</th><th>Invalid identifiers</th><th>Why invalid</th></tr></thead><tbody><tr><td>Name</td><td>global</td><td>global is a keyword</td></tr><tr><td>name</td><td>name 1</td><td>It has a space, which is a special character</td></tr><tr><td>name_1</td><td>2num</td><td>It starts with a digit</td></tr><tr><td>_sum</td><td></td><td></td></tr><tr><td>FirstName</td><td></td><td></td></tr></tbody></table>
+      <p class="cp-lead"><b>Keywords</b> are predefined reserved words that have special or predefined meanings. They are reserved for a special purpose and must not be used as identifier names.</p>
+      <div class="cp-note trap">Name and name are two different identifiers, because Python is case sensitive.</div>
+      <div class="cp-note exam">A keyword can never be an identifier. That is why global is invalid.</div>
+      <div class="cp-mnemonic">No digit first, no keyword, no special character.</div>
+    `
+  },
+  46: {
+    questext: "Which of these is a valid identifier?",
+    options: ["2num", "name 1", "global", "_sum"],
+    correct: "4",
+    exptext: "✅ _sum uses only an underscore and letters and does not start with a digit. 📌 Letters, digits and underscore only. ❌ global is wrong because it is a keyword."
+  },
+  47: {
+    questext: "Why is global an invalid identifier?",
+    options: ["Because it is a keyword", "Because it has a digit", "Because it has a space", "Because it is written in lowercase"],
+    correct: "1",
+    exptext: "✅ global is a keyword, and keywords cannot be identifiers. 📌 Keyword = reserved. ❌ Because it is written in lowercase is wrong, since name is also lowercase and is valid."
+  },
+  48: {
+    questext: "Consider the following statements:\n1. Name and name are the same identifier because Python ignores case.\n2. Keywords cannot be used as identifiers.\nWhich of the statements given above is/are correct?",
+    options: ["Only statement 1 is correct", "Only statement 2 is correct", "Both statements are correct", "Neither statement is correct"],
+    correct: "2",
+    exptext: "✅ Only statement 2 is correct. 📌 Python is case sensitive. ❌ Statement 1 is wrong because Name and name are different identifiers."
+  },
+  49: {
+    type: "concept", icon: "➕", accent: "#ec4899", pauseTimer: true,
+    title: "Operators: Unary and Arithmetic",
+    html: `
+      <p class="cp-lead"><u>Operators are tokens that perform a specific task or computation</u> when applied on variables or other objects (called operands) in an expression.</p>
+      <p class="cp-lead">Python operators are mostly signs or a few letters. Because Python relies on symbols and fewer English words, the code is shorter. There are two types: unary and binary.</p>
+      <table><thead><tr><th>Unary operator (one operand)</th><th>Meaning</th></tr></thead><tbody><tr><td>+</td><td>Unary plus</td></tr><tr><td>-</td><td>Unary minus</td></tr><tr><td>~</td><td>Bitwise complement</td></tr><tr><td>not</td><td>Logical negation</td></tr></tbody></table>
+      <table><thead><tr><th>Arithmetic operator (binary)</th><th>Meaning</th></tr></thead><tbody><tr><td>+</td><td>Addition</td></tr><tr><td>-</td><td>Subtraction</td></tr><tr><td>*</td><td>Multiplication</td></tr><tr><td>/</td><td>Division</td></tr><tr><td>%</td><td>Remainder / Modulus</td></tr><tr><td>**</td><td>Exponent (raise to power)</td></tr><tr><td>//</td><td>Floor division</td></tr></tbody></table>
+      <div class="cp-note trap">% gives the <b>remainder</b>, not a percent. ** raises to a power, and // is floor division.</div>
+      <div class="cp-note exam">Unary = one operand. Binary = two operands. ** = exponent.</div>
+      <div class="cp-mnemonic">Star-star is power, slash-slash is floor.</div>
+    `
+  },
+  50: {
+    questext: "An operator that works on a single operand is called a...",
+    options: ["binary operator", "assignment operator", "unary operator", "shift operator"],
+    correct: "3",
+    exptext: "✅ A unary operator works on one operand. 📌 Unary = one. ❌ Binary operator is wrong because it works on two operands."
+  },
+  51: {
+    questext: "What does the % operator give?",
+    options: ["The quotient", "The remainder (modulus)", "The percentage of a number", "The power of a number"],
+    correct: "2",
+    exptext: "✅ % is the remainder or modulus operator. 📌 % = remainder. ❌ The percentage of a number is wrong because Python does not use % for percent."
+  },
+  52: {
+    questext: "Which operator raises a number to a power?",
+    options: ["//", "**", "%", "*"],
+    correct: "2",
+    exptext: "✅ ** is the exponent operator. 📌 Two stars = power. ❌ // is wrong because it is floor division."
+  },
+  53: {
+    type: "concept", icon: "⚖️", accent: "#06b6d4", pauseTimer: true,
+    title: "Relational, Logical and Assignment Operators",
+    html: `
+      <p class="cp-lead">Binary operators work on two operands. <u>Relational operators compare two values</u>, logical operators make a decision on two conditions, and assignment operators store a value in a variable.</p>
+      <table><thead><tr><th>Relational operator</th><th>Meaning</th></tr></thead><tbody><tr><td>&lt;</td><td>Less than</td></tr><tr><td>&gt;</td><td>Greater than</td></tr><tr><td>&lt;=</td><td>Less than or equal to</td></tr><tr><td>&gt;=</td><td>Greater than or equal to</td></tr><tr><td>==</td><td>Equal to</td></tr><tr><td>!=</td><td>Not equal to</td></tr></tbody></table>
+      <p class="cp-lead"><b>Logical operators</b> are typically used with boolean values, and what they return is also a boolean value.</p>
+      <table><thead><tr><th>Assignment operator</th><th>Meaning</th></tr></thead><tbody><tr><td>=</td><td>Assignment</td></tr><tr><td>/=</td><td>Assign quotient</td></tr><tr><td>+=</td><td>Assign sum</td></tr><tr><td>*=</td><td>Assign product</td></tr><tr><td>%=</td><td>Assign remainder</td></tr><tr><td>-=</td><td>Assign difference</td></tr><tr><td>**=</td><td>Assign exponent</td></tr><tr><td>//=</td><td>Assign floor division</td></tr></tbody></table>
+      <div class="cp-note trap">A single = stores a value (assignment). A double == checks whether two values are equal.</div>
+      <div class="cp-note exam">!= means not equal to. += assigns the sum.</div>
+    `
+  },
+  54: {
+    questext: "Which operator means \"not equal to\"?",
+    options: ["==", "<=", "=", "!="],
+    correct: "4",
+    exptext: "✅ != means not equal to. 📌 Exclamation then equals = not equal. ❌ == is wrong because it checks for equality."
+  },
+  55: {
+    questext: "Which operator checks whether two values are equal?",
+    options: ["==", "=", "!=", "+="],
+    correct: "1",
+    exptext: "✅ == means equal to. 📌 Double equals asks, single equals stores. ❌ = is wrong because it is the assignment operator."
+  },
+  56: {
+    questext: "The operator += is used to...",
+    options: ["assign the quotient", "assign the product", "assign the sum", "assign the difference"],
+    correct: "3",
+    exptext: "✅ += assigns the sum. 📌 Plus-equals = sum. ❌ -= is the one that assigns the difference, so assign the difference is wrong here."
+  },
+  57: {
+    type: "concept", icon: "🔀", accent: "#eab308", pauseTimer: true,
+    title: "Bitwise, Shift and Membership Operators",
+    html: `
+      <p class="cp-lead"><u>Bitwise operators work on bits</u> and perform a bit by bit operation. Shift operators move a value left or right.</p>
+      <table><thead><tr><th>Bitwise operator</th><th>Meaning</th></tr></thead><tbody><tr><td>&amp;</td><td>Bitwise AND</td></tr><tr><td>^</td><td>Bitwise XOR</td></tr><tr><td>|</td><td>Bitwise OR</td></tr></tbody></table>
+      <table><thead><tr><th>Shift operator</th><th>Meaning</th></tr></thead><tbody><tr><td>&lt;&lt;</td><td>Shift left</td></tr><tr><td>&gt;&gt;</td><td>Shift right</td></tr></tbody></table>
+      <table><thead><tr><th>Membership operator</th><th>Meaning</th></tr></thead><tbody><tr><td>in</td><td>Tells whether a variable is in a sequence</td></tr><tr><td>not in</td><td>Tells whether a variable is not in a sequence</td></tr></tbody></table>
+      <div class="cp-note trap">~ (bitwise complement) is listed under the <b>unary</b> operators, not in the bitwise list of two operands.</div>
+      <div class="cp-note exam">^ is XOR. &lt;&lt; shifts left and &gt;&gt; shifts right. in and not in test membership.</div>
+      <div class="cp-mnemonic">Two arrows left shift left, two arrows right shift right.</div>
+    `
+  },
+  58: {
+    questext: "Which symbol is the bitwise XOR operator?",
+    options: ["&", "|", "^", "<<"],
+    correct: "3",
+    exptext: "✅ ^ is the bitwise XOR operator. 📌 & = AND, ^ = XOR, | = OR. ❌ | is wrong because it is bitwise OR."
+  },
+  59: {
+    questext: "The operator << is used to...",
+    options: ["shift a value to the left", "shift a value to the right", "check membership", "perform bitwise AND"],
+    correct: "1",
+    exptext: "✅ << shifts a value left. 📌 Arrows point the way. ❌ Shift a value to the right is wrong because that is >>."
+  },
+  60: {
+    questext: "Which operator tells whether a variable is in a sequence?",
+    options: ["not in", "&", "==", "in"],
+    correct: "4",
+    exptext: "✅ in checks whether a variable is in a sequence. 📌 in = present. ❌ not in is wrong because it checks that the variable is not in the sequence."
+  },
+  61: {
+    type: "concept", icon: "🧮", accent: "#fb7185", pauseTimer: true,
+    title: "Expressions",
+    html: `
+      <p class="cp-lead">An <u>expression is a combination of operators, constants and variables</u> as per the rules of the language. It has operands and operators together to produce a value.</p>
+      <p class="cp-lead">Any part of a program which can have a value is an expression.</p>
+      <table><thead><tr><th>Expression</th><th>What it contains</th></tr></thead><tbody><tr><td>4 * i</td><td>A constant, an operator and a variable</td></tr><tr><td>x + y / 10</td><td>Variables, operators and a constant</td></tr><tr><td>(a &lt; b)</td><td>Two variables and a relational operator</td></tr><tr><td>x - y + 10</td><td>Variables, operators and a constant</td></tr><tr><td>z &lt; 30</td><td>A variable, an operator and a constant</td></tr><tr><td>50</td><td>A single constant also has a value</td></tr></tbody></table>
+      <div class="cp-note exam">Any part of a program that can have a value is an expression.</div>
+    `
+  },
+  62: {
+    questext: "Any part of a program which can have a value is called...",
+    options: ["a comment", "an expression", "a keyword", "a punctuator"],
+    correct: "2",
+    exptext: "✅ Any part of a program which can have a value is an expression. 📌 Has a value = expression. ❌ A comment is wrong because comments are not executed and give no value."
+  },
+  63: {
+    questext: "Which of these is an expression?",
+    options: ["# add numbers", "x + y / 10", "global", "name 1"],
+    correct: "2",
+    exptext: "✅ x + y / 10 combines variables, operators and a constant to give a value. 📌 Operands plus operators = expression. ❌ global is wrong because it is a keyword."
+  },
+  64: {
+    questext: "An expression is a combination of...",
+    options: ["comments, keywords and tuples", "strings, sets and dictionaries only", "operators, constants and variables", "files, folders and drives"],
+    correct: "3",
+    exptext: "✅ An expression combines operators, constants and variables. 📌 Operators + constants + variables. ❌ Comments, keywords and tuples is wrong because comments and keywords do not produce a value."
+  },
+  65: {
+    type: "concept", icon: "📦", accent: "#22c55e", pauseTimer: true,
+    title: "Variables",
+    html: `
+      <p class="cp-lead">A <u>variable is a container object that stores a meaningful value</u> that can be used throughout the program.</p>
+      <p class="cp-lead">A program needs storage for values such as the name of a shop and the quantities of goods during run time. That storage is called a variable. Each variable has a specific type, which decides the size and layout of its memory, the range of values it can hold and the operations that can be applied. A variable is an identifier that represents a specific data item: a whole number, a fractional number, a sequence of characters or a single character.</p>
+      <p class="cp-lead"><b>Creating a variable</b> means giving it an initial value when it is declared. It can be created anywhere in a Python program.</p>
+      <table><thead><tr><th>Example of creating a variable</th><th>Value stored</th></tr></thead><tbody><tr><td>Name = 'Neha'</td><td>Neha</td></tr><tr><td>Subject = 'Computer'</td><td>Computer</td></tr><tr><td>Marks = 80</td><td>80</td></tr></tbody></table>
+      <table><thead><tr><th>Rules for variable names</th></tr></thead><tbody><tr><td>Must start with a letter or the underscore character</td></tr><tr><td>Cannot start with a number</td></tr><tr><td>Can only contain alphanumeric characters and underscores (A-z, 0-9 and _)</td></tr><tr><td>Are case sensitive (age, Age and AGE are three different variables)</td></tr><tr><td>Cannot be any of the Python keywords</td></tr></tbody></table>
+      <div class="cp-note trap">age, Age and AGE are <b>three different</b> variables, because variable names are case sensitive.</div>
+      <div class="cp-note exam">A name starts with a letter or underscore, uses only letters, digits and underscores, and is never a keyword.</div>
+    `
+  },
+  66: {
+    questext: "A variable is...",
+    options: ["a container object that stores a meaningful value", "a reserved word with a special meaning", "a symbol used for addition", "a line that is not executed"],
+    correct: "1",
+    exptext: "✅ A variable is a container object that stores a value. 📌 Variable = container. ❌ A reserved word with a special meaning is wrong because that describes a keyword."
+  },
+  67: {
+    questext: "How many different variables are age, Age and AGE?",
+    options: ["One", "Two", "None, it gives an error", "Three"],
+    correct: "4",
+    exptext: "✅ Variable names are case sensitive, so these are three variables. 📌 Case matters. ❌ One is wrong because Python does not ignore the case of letters."
+  },
+  68: {
+    questext: "Which of these is a valid variable name?",
+    options: ["2marks", "global", "total marks", "_marks"],
+    correct: "4",
+    exptext: "✅ _marks starts with an underscore and has only letters. 📌 Letter or underscore first. ❌ 2marks is wrong because a name cannot start with a number."
+  },
+  69: {
+    type: "concept", icon: "🗂️", accent: "#14b8a6", pauseTimer: true,
+    title: "Data Types: The Big Picture",
+    html: `
+      <p class="cp-lead">A <u>data type shows the kind of data values</u> that a program is expected to handle. Data types identify the type of data and the operations that can be done on it.</p>
+      <p class="cp-lead">The data can be numbers with or without decimal places, a single character, a sequence of characters, or a group of values. Python has <b>five</b> standard data types.</p>
+      <table><thead><tr><th>Data type</th><th>Kinds inside it</th></tr></thead><tbody><tr><td>Numbers</td><td>Integer, Float, Complex</td></tr><tr><td>Boolean</td><td>True and False</td></tr><tr><td>Sequences</td><td>String, list, tuple</td></tr><tr><td>Set</td><td>An unordered collection of unique elements</td></tr><tr><td>Dictionary</td><td>Key: value pairs</td></tr></tbody></table>
+      <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Introduction_to_Python/3.png" alt="Tree of the five Python data types" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note trap">String, list and tuple are <b>sequences</b>. Set and dictionary are separate data types, not part of the sequence group.</div>
+      <div class="cp-note exam">The five standard types are Numbers, Boolean, Sequences, Set and Dictionary.</div>
+      <div class="cp-mnemonic">N-B-S-S-D: Numbers, Boolean, Sequences, Set, Dictionary.</div>
+    `
+  },
+  70: {
+    questext: "How many standard data types does Python have, as shown in the figure?",
+    options: ["Five", "Three", "Four", "Six"],
+    correct: "1",
+    exptext: "✅ Python has five standard data types. 📌 N-B-S-S-D = five. ❌ Four is wrong because Boolean, Set and Dictionary are also standard data types."
+  },
+  71: {
+    questext: "Which of these is NOT a kind of Sequence?",
+    options: ["String", "list", "Set", "tuple"],
+    correct: "3",
+    exptext: "✅ Set is a separate data type. The sequences are string, list and tuple. 📌 Sequences = string, list, tuple. ❌ tuple is wrong as an answer because it is a sequence."
+  },
+  72: {
+    questext: "Float is a kind of which data type?",
+    options: ["Sequences", "Numbers", "Boolean", "Dictionary"],
+    correct: "2",
+    exptext: "✅ Float is one of the three kinds of Numbers, with Integer and Complex. 📌 Numbers = integer, float, complex. ❌ Sequences is wrong because those are string, list and tuple."
+  },
+  73: {
+    type: "concept", icon: "🔢", accent: "#84cc16", pauseTimer: true,
+    title: "Numbers: Integer, Float and Complex",
+    html: `
+      <p class="cp-lead">The Numbers data type contains <u>only numeric values</u>. It has three kinds: integers, floating point numbers and complex numbers.</p>
+      <table><thead><tr><th>Kind</th><th>What it is</th><th>Examples</th></tr></thead><tbody><tr><td>Integer</td><td>Whole numbers, with a storage range that depends on the machine</td><td>8, 17, -195</td></tr><tr><td>Float</td><td>A number with a decimal point</td><td>159.12, 734.30</td></tr><tr><td>Complex</td><td>A number a + bi, where a is the real part and b is the imaginary part</td><td>2+3i, 1+4i, 2-5i</td></tr></tbody></table>
+      <p class="cp-lead">The decimal point signals a float. So 1 is an integer and 1.0 is a floating point number. A float can also be written in exponent notation: 786.456 is written as 7.86456 E 02. Floats are used for measurable quantities such as distance, area and temperature, and they represent real numbers.</p>
+      <table><thead><tr><th>Complex number code</th><th>Result</th></tr></thead><tbody><tr><td>a = complex(2, 3) and print(a)</td><td>(2+3j)</td></tr><tr><td>a.real</td><td>2.0, the real part</td></tr><tr><td>a.imag</td><td>3.0, the imaginary part</td></tr></tbody></table>
+      <div class="cp-note trap">1 is an integer but 1.0 is a float. The decimal point decides the type.</div>
+      <div class="cp-note exam">a.real gives the real part and a.imag gives the imaginary part of a complex number.</div>
+    `
+  },
+  74: {
+    questext: "Which of these is a floating point number?",
+    options: ["1", "1.0", "17", "-195"],
+    correct: "2",
+    exptext: "✅ A decimal point makes 1.0 a floating point number. 📌 Decimal point = float. ❌ 1 is wrong because without a decimal point it is an integer."
+  },
+  75: {
+    questext: "For a complex number a, what does a.imag give?",
+    options: ["The real part", "The sum of both parts", "The sign of the number", "The imaginary part"],
+    correct: "4",
+    exptext: "✅ a.imag gives the imaginary part. 📌 real = real part, imag = imaginary part. ❌ The real part is wrong because that is given by a.real."
+  },
+  76: {
+    questext: "How is 786.456 written in exponent notation in the notes?",
+    options: ["7.86456 E 02", "7.86456 E 01", "78.6456 E 02", "0.786456 E 02"],
+    correct: "1",
+    exptext: "✅ 786.456 is written as 7.86456 E 02. 📌 Move the point two places and write E 02. ❌ 7.86456 E 01 is wrong because the point moves two places, not one."
+  },
+  77: {
+    type: "concept", icon: "✅", accent: "#10b981", pauseTimer: true,
+    title: "Boolean",
+    html: `
+      <p class="cp-lead">A Boolean value is either <u>True or False</u>. Both are valid only when written with a capital letter at the start.</p>
+      <table><thead><tr><th>Code</th><th>Result</th></tr></thead><tbody><tr><td>print(type(False))</td><td>Shows the class bool</td></tr><tr><td>print(false)</td><td>NameError: name 'false' is not defined</td></tr></tbody></table>
+      <p class="cp-lead">Note that True and False with a capital T and a capital F are valid Booleans. Otherwise Python will throw an error.</p>
+      <div class="cp-note trap">A small f in false makes it a name Python does not know, so you get a NameError.</div>
+      <div class="cp-note exam">Only True and False (capital T and F) are valid Booleans. Their type is bool.</div>
+      <div class="cp-mnemonic">Capital T, capital F, or Python shows an error.</div>
+    `
+  },
+  78: {
+    questext: "What does print(type(False)) show?",
+    options: ["The class str", "The class int", "The class bool", "A NameError"],
+    correct: "3",
+    exptext: "✅ False is a Boolean, so its type is the class bool. 📌 True and False are bool. ❌ A NameError is wrong because False with a capital F is valid."
+  },
+  79: {
+    questext: "What happens when we run print(false) with a small f?",
+    options: ["It prints False", "It prints the class bool", "NameError: name 'false' is not defined", "It prints 0"],
+    correct: "3",
+    exptext: "✅ false with a small f is not defined, so Python gives a NameError. 📌 Capital letters matter. ❌ It prints False is wrong because only the capital form is a Boolean."
+  },
+  80: {
+    questext: "Which pair is written as valid Booleans?",
+    options: ["True and False", "true and false", "TRUE and FALSE", "true and False"],
+    correct: "1",
+    exptext: "✅ Only a capital T and a capital F make valid Booleans. 📌 Capital T, capital F. ❌ true and False is wrong because the small t is not valid."
+  },
+  81: {
+    type: "concept", icon: "🧵", accent: "#64748b", pauseTimer: true,
+    title: "Sequences and Strings",
+    html: `
+      <p class="cp-lead">The <u>sequence data type is an ordered collection</u> of similar or different Python data types. It stores many values in an organised and efficient way. The sequence types are strings, lists and tuples.</p>
+      <p class="cp-lead">A <b>string</b> is a sequence of character data. The string type in Python is called <b>str</b>. String literals may be written using single quotes or double quotes.</p>
+      <table><thead><tr><th>Examples of strings</th></tr></thead><tbody><tr><td>"Rahul"</td></tr><tr><td>'ABC'</td></tr><tr><td>"??&#92;+"</td></tr><tr><td>'&#36;ABC'</td></tr></tbody></table>
+      <table><thead><tr><th>Statement</th><th>Output</th></tr></thead><tbody><tr><td>print("Arihant Publications")</td><td>Arihant Publications</td></tr><tr><td>type("Arihant Publications")</td><td>The class str</td></tr></tbody></table>
+      <p class="cp-lead">A string can contain as many characters as you want. The limit depends on your machine's memory resources. A string can also be empty.</p>
+      <div class="cp-note trap">Single quotes and double quotes both make a string. 'ABC' and "ABC" are the same kind of data.</div>
+      <div class="cp-note exam">The string type is str. Its length is limited only by the machine's memory, and an empty string is allowed.</div>
+    `
+  },
+  82: {
+    questext: "What is the type name of the string data type in Python?",
+    options: ["string", "char", "text", "str"],
+    correct: "4",
+    exptext: "✅ The string type in Python is called str. 📌 String = str. ❌ char is wrong because Python has no separate char type in the notes."
+  },
+  83: {
+    questext: "Which of these is a valid string literal?",
+    options: ["ABC", "'ABC'", "(ABC)", "{ABC}"],
+    correct: "2",
+    exptext: "✅ A string is written inside single or double quotes. 📌 Quotes make a string. ❌ ABC without quotes is wrong because Python would treat it as a name."
+  },
+  84: {
+    questext: "Consider the following statements:\n1. A string can be empty.\n2. The limit of a string depends on your machine's memory resources.\nWhich of the statements given above is/are correct?",
+    options: ["Only statement 1 is correct", "Only statement 2 is correct", "Both statements are correct", "Neither statement is correct"],
+    correct: "3",
+    exptext: "✅ Both statements are correct. 📌 Empty is fine; memory is the limit. ❌ Only statement 1 is wrong because statement 2 is also true."
+  },
+  85: {
+    type: "concept", icon: "📋", accent: "#6366f1", pauseTimer: true,
+    title: "Lists",
+    html: `
+      <p class="cp-lead">A <u>list can contain a series of values</u>. Lists are a very useful variable type in Python.</p>
+      <p class="cp-lead">All lists are zero based indexed, so the first item has index 0. The number of elements is always one more than the last index shown.</p>
+      <p class="cp-lead">In the examples, value = [34, 45, 'Neha', 56, 'Kabir'] and value1 = ['Riya', 23, 43.3].</p>
+      <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Introduction_to_Python/4.png" alt="List with index numbers 0 to 4" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Statement</th><th>Output</th></tr></thead><tbody><tr><td>print(value)</td><td>[34, 45, 'Neha', 56, 'Kabir']</td></tr><tr><td>print(value[0])</td><td>34</td></tr><tr><td>print(value[1:3])</td><td>[45, 'Neha']</td></tr><tr><td>print(value1[1])</td><td>23</td></tr><tr><td>print(value*2)</td><td>[34, 45, 'Neha', 56, 'Kabir', 34, 45, 'Neha', 56, 'Kabir']</td></tr><tr><td>print(value+value1)</td><td>[34, 45, 'Neha', 56, 'Kabir', 'Riya', 23, 43.3]</td></tr></tbody></table>
+      <p class="cp-lead">To change an element, assign a new value: value[1] = 'Riya' makes value [34, 'Riya', 'Neha', 56, 'Kabir'].</p>
+      <div class="cp-note trap">The index starts at 0, not 1. value[1:3] gives only the items at index 1 and 2.</div>
+      <div class="cp-note exam">Lists are zero based. * repeats a list, + joins two lists, and an element can be changed by its index.</div>
+      <div class="cp-mnemonic">Zero first: the first item sits at index 0.</div>
+    `
+  },
+  86: {
+    questext: "In Python, the first element of a list is at index...",
+    options: ["1", "0", "-1", "2"],
+    correct: "2",
+    exptext: "✅ Lists are zero based indexed, so the first element is at index 0. 📌 Zero first. ❌ 1 is wrong because that is the second element."
+  },
+  87: {
+    questext: "If value = [34, 45, 'Neha', 56, 'Kabir'], what does print(value[1:3]) display?",
+    options: ["[34, 45, 'Neha']", "[45, 'Neha', 56]", "[45, 'Neha']", "[34, 45]"],
+    correct: "3",
+    exptext: "✅ The slice takes the items at index 1 and 2. 📌 Start at 1, stop before 3. ❌ [45, 'Neha', 56] is wrong because the item at index 3 is left out."
+  },
+  88: {
+    questext: "After value[1] = 'Riya', what is the list value?",
+    options: ["[34, 'Riya', 'Neha', 56, 'Kabir']", "['Riya', 45, 'Neha', 56, 'Kabir']", "[34, 45, 'Riya', 56, 'Kabir']", "[34, 45, 'Neha', 56, 'Kabir', 'Riya']"],
+    correct: "1",
+    exptext: "✅ Index 1 held 45, so 45 is replaced by 'Riya'. 📌 The index tells which item changes. ❌ The first one is wrong because index 0 is the first item, not index 1."
+  },
+  89: {
+    type: "concept", icon: "📎", accent: "#8b5cf6", pauseTimer: true,
+    title: "Tuples",
+    html: `
+      <p class="cp-lead">A tuple is an <u>ordered sequence of items, the same as a list</u>. The only difference is that tuples are <b>immutable</b> and lists are <b>mutable</b>.</p>
+      <p class="cp-lead">Once a tuple is created it cannot be modified. Tuples are used to write-protect data, and they are usually faster than lists because they cannot change dynamically. Tuples are defined by parentheses ( ).</p>
+      <table><thead><tr><th>Point</th><th>List</th><th>Tuple</th></tr></thead><tbody><tr><td>Brackets</td><td>Square brackets [ ]</td><td>Parentheses ( )</td></tr><tr><td>Can it be changed?</td><td>Yes, it is mutable</td><td>No, it is immutable</td></tr><tr><td>Speed</td><td>Slower</td><td>Usually faster</td></tr><tr><td>Use</td><td>A collection of data that can change</td><td>Write-protected data</td></tr></tbody></table>
+      <table><thead><tr><th>Result in the notes' example</th></tr></thead><tbody><tr><td>A tuple of four subjects</td></tr><tr><td>One item from it</td></tr><tr><td>A slice of it</td></tr><tr><td>A second tuple</td></tr><tr><td>Both joined with +</td></tr></tbody></table>
+      <div class="cp-note trap">A tuple uses ( ) and cannot be changed. A list uses [ ] and can be changed.</div>
+      <div class="cp-note exam">Tuple = immutable list, defined by parentheses, used to write-protect data and usually faster than a list.</div>
+      <div class="cp-mnemonic">Tuple = tight, it cannot change.</div>
+    `
+  },
+  90: {
+    questext: "Which of these is immutable?",
+    options: ["List", "Set", "Dictionary", "Tuple"],
+    correct: "4",
+    exptext: "✅ A tuple cannot be modified once it is created. 📌 Tuple = tight; list = loose. ❌ List is wrong because its elements can be changed."
+  },
+  91: {
+    questext: "How is a tuple defined?",
+    options: ["With square brackets [ ]", "With curly braces { }", "With a colon :", "With parentheses ( )"],
+    correct: "4",
+    exptext: "✅ Tuples are defined by parentheses. 📌 Tuple = ( ). ❌ Square brackets is wrong because that is how lists are written."
+  },
+  92: {
+    questext: "Why are tuples usually faster than lists?",
+    options: ["Because they cannot change dynamically", "Because they store fewer items", "Because they use curly braces", "Because they are unordered"],
+    correct: "1",
+    exptext: "✅ A tuple cannot change dynamically, so it is usually faster. 📌 No change, more speed. ❌ Because they are unordered is wrong since a tuple is an ordered sequence."
+  },
+  93: {
+    type: "concept", icon: "🎯", accent: "#f97316", pauseTimer: true,
+    title: "Sets",
+    html: `
+      <p class="cp-lead">A <u>set is an unordered collection of unique elements</u>. It is defined using curly braces { } or the set() function.</p>
+      <p class="cp-lead">Sets are commonly used to eliminate duplicate items from a list, or to perform mathematical set operations like union, intersection and difference. Elements of a set must be immutable: you can include strings, numbers and tuples, but not lists or other sets. Sets are highly efficient for membership tests.</p>
+      <table><thead><tr><th>Statement</th><th>Result</th></tr></thead><tbody><tr><td>fruits.add("orange")</td><td>{'apple', 'banana', 'cherry', 'orange'}</td></tr><tr><td>fruits.remove("banana")</td><td>{'apple', 'cherry', 'orange'}</td></tr><tr><td>"apple" in fruits</td><td>True</td></tr><tr><td>"banana" in fruits</td><td>False</td></tr></tbody></table>
+      <div class="cp-note trap">A tuple can be a member of a set, but a list or another set cannot, because set elements must be immutable.</div>
+      <div class="cp-note exam">Set = unordered and unique, written with { } or set(). Operations: union, intersection, difference.</div>
+      <div class="cp-mnemonic">Set means unique: no repeats, no order.</div>
+    `
+  },
+  94: {
+    questext: "Which of these can be an element of a set?",
+    options: ["A list", "Another set", "A tuple", "None of these"],
+    correct: "3",
+    exptext: "✅ Set elements must be immutable, and a tuple is immutable. 📌 Strings, numbers and tuples are allowed. ❌ A list is wrong because a list is mutable."
+  },
+  95: {
+    questext: "A common use of a set is to...",
+    options: ["join two tuples", "eliminate duplicate items from a list", "change items by index", "store key: value pairs"],
+    correct: "2",
+    exptext: "✅ Sets keep only unique elements, so they remove duplicates. 📌 Set = unique. ❌ Store key: value pairs is wrong because that is a dictionary."
+  },
+  96: {
+    questext: "After fruits.remove(\"banana\"), what does \"banana\" in fruits give?",
+    options: ["True", "False", "NameError", "'banana'"],
+    correct: "2",
+    exptext: "✅ banana was removed, so the membership test gives False. 📌 Removed means not in. ❌ True is wrong because the element is no longer in the set."
+  },
+  97: {
+    type: "concept", icon: "📖", accent: "#e11d48", pauseTimer: true,
+    title: "Dictionary",
+    html: `
+      <p class="cp-lead">A dictionary is a <u>list of key: value pairs</u>. It is a very powerful data type to hold a lot of related information that can be associated through keys.</p>
+      <p class="cp-lead">The main operation is to extract a value based on the key name. Dictionaries are created with braces: pairs are separated by commas, and a key and its value are separated by a colon (:). In a dictionary, the key must be unique.</p>
+      <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Introduction_to_Python/5.png" alt="Keys pointing to values in a dictionary" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <table><thead><tr><th>Statement</th><th>Output</th></tr></thead><tbody><tr><td>dict.keys()</td><td>dict_keys(['Name', 'Salary', 'Post'])</td></tr><tr><td>dict.values()</td><td>dict_values(['Neha', 25000, 'Coordinator'])</td></tr><tr><td>dict['Salary']</td><td>25000</td></tr><tr><td>dict['Post']</td><td>Coordinator</td></tr></tbody></table>
+      <p class="cp-lead">Here dict = {'Name': 'Neha', 'Salary': 25000, 'Post': 'Coordinator'}.</p>
+      <div class="cp-note trap">A set holds single items. A dictionary holds <b>key: value pairs</b>, and its keys must be unique.</div>
+      <div class="cp-note exam">Braces, commas between pairs, a colon between key and value. The value is found with its key.</div>
+      <div class="cp-mnemonic">Key opens the door, value is the room.</div>
+    `
+  },
+  98: {
+    questext: "Which symbol separates a key from its value in a dictionary?",
+    options: ["Comma (,)", "Semicolon (;)", "Equal sign (=)", "Colon (:)"],
+    correct: "4",
+    exptext: "✅ A colon separates the key from its value. 📌 Key: value. ❌ A comma is wrong because it separates one pair from the next."
+  },
+  99: {
+    questext: "What does print(dict['Salary']) display for the dictionary in the notes?",
+    options: ["25000", "Neha", "Salary", "Coordinator"],
+    correct: "1",
+    exptext: "✅ The key 'Salary' is linked to the value 25000. 📌 Give the key, get the value. ❌ Coordinator is wrong because that is the value of the key 'Post'."
+  },
+  100: {
+    questext: "In a dictionary, the key must be...",
+    options: ["a number only", "changeable", "unique", "repeated"],
+    correct: "3",
+    exptext: "✅ In dictionaries, the key must be unique. 📌 One key, one value. ❌ Repeated is wrong because a repeated key would not point to one clear value."
+  },
+  101: {
+    type: "concept", icon: "🔁", accent: "#d946ef", pauseTimer: true,
+    title: "Data Type Conversion",
+    html: `
+      <p class="cp-lead"><u>Type conversion is the process of converting the value of one data type to another</u>, for example integer, string or float. There are two kinds: implicit and explicit.</p>
+      <table><thead><tr><th>Point</th><th>Implicit conversion</th><th>Explicit conversion</th></tr></thead><tbody><tr><td>Who does it</td><td>The Python interpreter, automatically</td><td>The user</td></tr><tr><td>User involvement</td><td>None</td><td>The user converts the data type to the required type</td></tr><tr><td>How</td><td>Python assigns a type once a variable is declared</td><td>Predefined functions such as int(), float() and str()</td></tr><tr><td>Other name</td><td>None given</td><td>Typecasting, because the user casts (changes) the type</td></tr></tbody></table>
+      <p class="cp-lead">Example of implicit conversion: if we write x = 10, the variable x automatically becomes an integer. In the same way, a = 7 and print(type(a)) shows an integer type without any help from you.</p>
+      <p class="cp-lead">In the notes the syntax of explicit conversion is (required_datatype)(expression). It is done by applying the required data type function to the expression.</p>
+      <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Introduction_to_Python/6.png" alt="Implicit conversion by Python and explicit conversion by the user" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
+      <div class="cp-note trap">Implicit conversion is done by Python. Explicit conversion is done by <b>you</b>, and it is called typecasting.</div>
+      <div class="cp-note exam">Explicit conversion uses int(), float() and str(). It is also called typecasting.</div>
+    `
+  },
+  102: {
+    questext: "Explicit type conversion is also called...",
+    options: ["garbage collection", "indentation", "typecasting", "bytecode"],
+    correct: "3",
+    exptext: "✅ Explicit type conversion is called typecasting, because the user casts the type. 📌 Explicit = you cast. ❌ Indentation is wrong because it is about spaces at the start of a line."
+  },
+  103: {
+    questext: "When we write x = 10 and x automatically becomes an integer, this is...",
+    options: ["implicit type conversion", "explicit type conversion", "typecasting", "a syntax error"],
+    correct: "1",
+    exptext: "✅ Python assigns the type by itself, so it is implicit conversion. 📌 Implicit = automatic. ❌ Typecasting is wrong because that is the user doing the conversion."
+  },
+  104: {
+    questext: "Consider the following statements:\n1. In implicit conversion, the user converts the type with a function.\n2. In explicit conversion, functions like int(), float() and str() are used.\nWhich of the statements given above is/are correct?",
+    options: ["Only statement 1 is correct", "Only statement 2 is correct", "Both statements are correct", "Neither statement is correct"],
+    correct: "2",
+    exptext: "✅ Only statement 2 is correct. 📌 Implicit = Python; explicit = functions. ❌ Statement 1 is wrong because implicit conversion needs no user involvement."
+  },
+  105: {
+    type: "concept", icon: "📥", accent: "#2dd4bf", pauseTimer: true,
+    title: "Input in Python",
+    html: `
+      <p class="cp-lead"><u>Input/output (I/O) is the communication</u> between an information processing system, such as a computer, and the outside world, which may be a human or another system.</p>
+      <p class="cp-lead">Results of computations are stored in the computer's memory. Then they are output: displayed on the screen, stored on a disk, or sent through a communication channel to another computer. A program interacts with the user through the input-output facility.</p>
+      <p class="cp-lead">A function is a block of organised, reusable code used to perform a single, related action. Python has many built-in functions and you can create your own. The <b>input()</b> function lets you ask the user for text input. When it is called, the program stops and waits for the user to key in the data. By default, standard input comes from the keyboard. In Python 3, input() can handle strings and not only numbers.</p>
+      <table><thead><tr><th>Syntax or example</th><th>What happens</th></tr></thead><tbody><tr><td>variable_name = input(message to be displayed)</td><td>The message is shown and the typed value is stored</td></tr><tr><td>a = input("Enter a number : ")</td><td>The user types 25 and print(a) shows 25</td></tr><tr><td>name = input("Enter your name : ")</td><td>The user types Neha and print(name) shows Neha</td></tr></tbody></table>
+      <div class="cp-note tip">Later programs write float(input(...)) to turn the typed value into a number before using it in a calculation.</div>
+      <div class="cp-note exam">variable_name = input(message). The program waits for the user, and the default input comes from the keyboard.</div>
+    `
+  },
+  106: {
+    questext: "What is input/output (I/O) in computing?",
+    options: ["A block of code that never changes", "A way to give names to data items", "A list of key: value pairs", "Communication between an information processing system and the outside world"],
+    correct: "4",
+    exptext: "✅ I/O is the communication between a computer and the outside world. 📌 I/O = talk to the outside. ❌ A way to give names to data items is wrong because that describes identifiers."
+  },
+  107: {
+    questext: "From where does standard input come by default?",
+    options: ["The screen", "The keyboard", "The disk", "Another computer only"],
+    correct: "2",
+    exptext: "✅ By default, standard input comes from the keyboard. 📌 Input = keyboard. ❌ The screen is wrong because the screen is where output is usually displayed."
+  },
+  108: {
+    questext: "Which line correctly takes a value from the user?",
+    options: ["name == input(\"Enter your name : \")", "name = input(\"Enter your name : \")", "input = name(\"Enter your name : \")", "name = print(\"Enter your name : \")"],
+    correct: "2",
+    exptext: "✅ A variable is set equal to input(message) with a single =. 📌 variable = input(message). ❌ name == input is wrong because == compares and does not store."
+  },
+  109: {
+    type: "concept", icon: "📤", accent: "#ef4444", pauseTimer: true,
+    title: "Output in Python",
+    html: `
+      <p class="cp-lead">The output of a program is shown with the <u>print() function</u>. You can give it an expression, a constant or a variable.</p>
+      <table><thead><tr><th>Syntax</th><th>print (expression / constant / variable)</th></tr></thead><tbody><tr><td>print ("Arihant")</td><td>Arihant</td></tr><tr><td>print (5.65)</td><td>5.65</td></tr><tr><td>print(10 * 3)</td><td>30</td></tr></tbody></table>
+      <p class="cp-lead">As we saw in the IPO cycle, output can be displayed on the computer screen, stored on a disk, or transmitted via a communication channel to another computer.</p>
+      <div class="cp-note trap">print(10 * 3) shows 30, the <b>result</b> of the expression, not the text 10 * 3.</div>
+      <div class="cp-note exam">print() displays an expression, constant or variable.</div>
+    `
+  },
+  110: {
+    questext: "What does print(10 * 3) display?",
+    options: ["103", "10 * 3", "30", "13"],
+    correct: "3",
+    exptext: "✅ Python works out 10 * 3 and shows 30. 📌 print shows the value of the expression. ❌ 10 * 3 is wrong because the expression is calculated, not shown as text."
+  },
+  111: {
+    questext: "Which function displays a constant, a variable or an expression as output?",
+    options: ["print()", "input()", "type()", "complex()"],
+    correct: "1",
+    exptext: "✅ print() displays output. 📌 print = out. ❌ input() is wrong because it takes data from the user."
+  },
+  112: {
+    type: "concept", icon: "💬", accent: "#ec4899", pauseTimer: true,
+    title: "Comments",
+    html: `
+      <p class="cp-lead">Comments are entries in a program for <u>documentation or explanation</u>. They are non-executable statements that are ignored by the interpreter or compiler and are not executed by the computer.</p>
+      <table><thead><tr><th>Type</th><th>How it is written</th><th>Example</th></tr></thead><tbody><tr><td>Single line comment</td><td>Starts with the # symbol</td><td># Here we define the function of addition</td></tr><tr><td>Multiline comment</td><td>Starts with ''' and ends with '''</td><td>a=20 '''Here we initialise the value of variable a as 20'''</td></tr></tbody></table>
+      <div class="cp-note trap">A comment never changes the output of a program. The computer skips it.</div>
+      <div class="cp-note exam"># = single line comment. ''' ... ''' = multiline comment.</div>
+    `
+  },
+  113: {
+    questext: "Which symbol starts a single line comment?",
+    options: ["'''", "//", "$", "#"],
+    correct: "4",
+    exptext: "✅ A single line comment starts with #. 📌 Hash for one line. ❌ ''' is wrong because it is used for multiline comments."
+  },
+  114: {
+    questext: "A multiline comment starts and ends with...",
+    options: ["a hash symbol (#)", "two slashes (//)", "two stars (**)", "three single quote marks (''')"],
+    correct: "4",
+    exptext: "✅ A multiline comment starts with ''' and ends with '''. 📌 Three quotes wrap many lines. ❌ A hash symbol is wrong because it marks a single line comment."
+  },
+  115: {
+    questext: "What does the interpreter do with a comment?",
+    options: ["It ignores it, so it is not executed", "It runs it before all other lines", "It prints it on the screen", "It stores it as a variable"],
+    correct: "1",
+    exptext: "✅ Comments are non-executable and are ignored. 📌 Comment = ignored. ❌ It prints it is wrong because comments never appear in the output."
+  },
+  116: {
+    type: "concept", icon: "🧊", accent: "#06b6d4", pauseTimer: true,
+    title: "Programs 1 and 2: Cuboid and Kilometers to Miles",
+    html: `
+      <p class="cp-lead"><u>Programs follow the IPO idea</u>: take input, process it, show the output.</p>
+      <p class="cp-lead"><b>Program 1: cuboid.</b> The program takes the length, breadth and height of a cuboid and calculates its volume, which is length × breadth × height.</p>
+      <table><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Length 5, breadth 4, height 7</td><td>Length =5</td></tr><tr><td></td><td>Breadth =4</td></tr><tr><td></td><td>Height =7</td></tr><tr><td></td><td>The volume of cuboid =140</td></tr></tbody></table>
+      <div class="cp-code" data-title="Program 1 · Volume of a cuboid"><pre># Program to find the volume of a cuboid
+l = int(input("Enter the length of the cuboid : "))
+b = int(input("Enter the breadth of the cuboid: "))
+h = int(input("Enter the height of the cuboid : "))
+volume = l * b * h
+print("Length =", l)
+print("Breadth =", b)
+print("Height =", h)
+print("The volume of cuboid =", volume)</pre></div>
+      <p class="cp-lead"><b>Program 2: kilometers to miles.</b> The comment lines in the program explain each step.</p>
+      <table><thead><tr><th>Step in the program</th><th>Meaning</th></tr></thead><tbody><tr><td>kilometers = float(input("Enter value in kilometers: "))</td><td>Takes the kilometers from the user as a decimal number</td></tr><tr><td>conv_fac = 0.621371</td><td>The conversion factor</td></tr><tr><td>miles = kilometers * conv_fac</td><td>Calculates the miles</td></tr><tr><td>print('%0.3f kilometers is equal to %0.3f miles' % (kilometers, miles))</td><td>Shows both values with 3 decimal places</td></tr></tbody></table>
+      <table><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>5.5</td><td>5.500 kilometers is equal to 3.418 miles</td></tr></tbody></table>
+      <div class="cp-code" data-title="Program 2 · Kilometers to miles"><pre># To take kilometers from the user
+kilometers = float(input("Enter value in kilometers: "))
+# Conversion factor
+conv_fac = 0.621371
+# calculate miles
+miles = kilometers * conv_fac
+print('%0.3f kilometers is equal to %0.3f miles' % (kilometers, miles))</pre></div>
+      <div class="cp-note trap">Without float() the typed kilometers would not be a decimal number, so the multiplication would not work.</div>
+      <div class="cp-note exam">Volume 5 × 4 × 7 = 140. Conversion factor = 0.621371. 5.5 km = 3.418 miles.</div>
+    `
+  },
+  117: {
+    questext: "For length 5, breadth 4 and height 7, what is the volume of the cuboid?",
+    options: ["16", "35", "140", "28"],
+    correct: "3",
+    exptext: "✅ Volume = 5 × 4 × 7 = 140. 📌 Volume = length × breadth × height. ❌ 16 is wrong because it adds the three numbers instead of multiplying."
+  },
+  118: {
+    questext: "What is 5.5 kilometers in miles, as shown in the notes?",
+    options: ["3.581 miles", "3.418 miles", "0.621 miles", "5.500 miles"],
+    correct: "2",
+    exptext: "✅ 5.5 × 0.621371 = 3.418 miles to three decimal places. 📌 Kilometers × 0.621371 = miles. ❌ 5.500 miles is wrong because that is the number of kilometers entered."
+  },
+  119: {
+    questext: "Which conversion factor is used to change kilometers to miles in the program?",
+    options: ["1.8", "0.621371", "0.3", "1.609"],
+    correct: "2",
+    exptext: "✅ The program uses conv_fac = 0.621371. 📌 Kilometers × 0.621371. ❌ 1.8 is wrong because that belongs to the Celsius to Fahrenheit formula."
+  },
+  120: {
+    type: "concept", icon: "🌡️", accent: "#eab308", pauseTimer: true,
+    title: "Programs 3 and 4: Simple Interest and Temperature",
+    html: `
+      <p class="cp-lead"><u>Program 3 finds simple interest</u> for an entered principal amount, time and rate of interest.</p>
+      <table><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Principal amount 5000</td><td></td></tr><tr><td>Time 2</td><td></td></tr><tr><td>Rate of interest 10</td><td>Simple interest is 1000.0</td></tr></tbody></table>
+      <div class="cp-code" data-title="Program 3 · Simple interest"><pre># Program to find simple interest
+P = float(input("Enter principal amount : "))
+T = float(input("Enter time : "))
+R = float(input("Enter rate of interest : "))
+SI = (P * T * R) / 100
+print("Simple interest is ", SI)</pre></div>
+      <p class="cp-lead"><b>Program 4</b> converts Celsius to Fahrenheit using the formula below.</p>
+      <div class="cp-formula" translate="no"><small>Celsius to Fahrenheit</small>F = C × 1.8 + 32</div>
+      <table><thead><tr><th>Step in the program</th><th>Meaning</th></tr></thead><tbody><tr><td>Celsius = float(input("Enter temp in Celsius: "))</td><td>Takes the temperature as a decimal number</td></tr><tr><td>Fahrenheit = Celsius * 1.8 + 32</td><td>Applies the formula</td></tr><tr><td>print("Temperature in Celsius is : ", Celsius)</td><td>Shows the Celsius value</td></tr><tr><td>print("Temperature in Fahrenheit is : ", Fahrenheit)</td><td>Shows the Fahrenheit value</td></tr></tbody></table>
+      <table><thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>25.4</td><td>Temperature in Celsius is : 25.4</td></tr><tr><td></td><td>Temperature in Fahrenheit is : 77.72</td></tr></tbody></table>
+      <div class="cp-code" data-title="Program 4 · Celsius to Fahrenheit"><pre>Celsius = float(input("Enter temp in Celsius: "))
+Fahrenheit = Celsius * 1.8 + 32
+print("Temperature in Celsius is : ", Celsius)
+print("Temperature in Fahrenheit is : ", Fahrenheit)</pre></div>
+      <div class="cp-note trap">Do not forget to add 32 at the end. 25.4 × 1.8 gives 45.72, but the answer is 45.72 + 32 = 77.72.</div>
+      <div class="cp-note exam">F = C × 1.8 + 32. Input 25.4 gives 77.72. Principal 5000, time 2, rate 10 gives simple interest 1000.0.</div>
+    `
+  },
+  121: {
+    questext: "Principal 5000, time 2 and rate of interest 10 give a simple interest of...",
+    options: ["100.0", "500.0", "10000.0", "1000.0"],
+    correct: "4",
+    exptext: "✅ The program shows Simple interest is 1000.0 for these values. 📌 5000 × 2 × 10 ÷ 100 = 1000. ❌ 10000.0 is wrong because that is 5000 × 2 without the rate part."
+  },
+  122: {
+    questext: "What is 25.4 degrees Celsius in Fahrenheit, as shown in the notes?",
+    options: ["77.72", "45.72", "57.72", "25.4"],
+    correct: "1",
+    exptext: "✅ 25.4 × 1.8 + 32 = 77.72. 📌 Multiply by 1.8, then add 32. ❌ 45.72 is wrong because it forgets to add 32."
+  },
+  123: {
+    questext: "Which formula is used to convert Celsius to Fahrenheit?",
+    options: ["F = C × 32 + 1.8", "F = C ÷ 1.8 + 32", "F = C × 1.8 + 32", "F = C + 1.8 × 32"],
+    correct: "3",
+    exptext: "✅ The formula is F = C × 1.8 + 32. 📌 Times 1.8, plus 32. ❌ F = C × 32 + 1.8 is wrong because the numbers 1.8 and 32 are swapped."
+  },
+  124: {
+    questext: "Using F = C × 1.8 + 32, what is 10 degrees Celsius in Fahrenheit?",
+    options: ["42", "18", "50", "32"],
+    correct: "3",
+    exptext: "✅ 10 × 1.8 = 18, and 18 + 32 = 50. 📌 Multiply first, then add 32. ❌ 18 is wrong because it forgets to add 32."
+  },
+  125: {
+    type: "concept", icon: "📚", accent: "#c026d3", pauseTimer: true,
+    title: "Glossary: Quick Revision",
+    html: `
+      <p class="cp-lead">Here is the whole chapter in <u>one revision table</u>. Read each term with its short meaning.</p>
+      <table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Program</td><td>A set of instructions written in a programming language that a computer can understand and execute</td></tr><tr><td>Python</td><td>A general purpose interpreted, interactive, object oriented and high-level programming language</td></tr><tr><td>IDLE</td><td>Integrated Development Environment</td></tr><tr><td>Character Set</td><td>A set of valid characters that a language can recognise</td></tr><tr><td>Keywords</td><td>Predefined reserved words with special or predefined meanings</td></tr><tr><td>Operators</td><td>Tokens that perform a specific task or computation when applied on variables or other objects (operands)</td></tr><tr><td>Variable</td><td>A container object that stores a meaningful value that can be used throughout the program</td></tr><tr><td>Strings</td><td>The sequence of character data</td></tr><tr><td>List</td><td>A sequence data type used to store a collection of data</td></tr><tr><td>Tuple</td><td>An ordered sequence of items, same as a list</td></tr><tr><td>Set</td><td>An unordered collection of unique elements</td></tr><tr><td>Dictionaries</td><td>Lists of key: value pairs</td></tr><tr><td>Type Conversion</td><td>The process of converting the value of one data type (integer, string, float and so on) to another</td></tr></tbody></table>
+      <div class="cp-note exam">Learn each term with its one-line meaning. These are the favourite one-mark questions.</div>
+    `
+  },
+  126: {
+    questext: "Which term means \"an unordered collection of unique elements\"?",
+    options: ["Set", "Tuple", "List", "Dictionary"],
+    correct: "1",
+    exptext: "✅ A set is an unordered collection of unique elements. 📌 Set = unique. ❌ Tuple is wrong because it is an ordered sequence, the same as a list."
+  },
+  127: {
+    questext: "Which term means \"lists of key: value pairs\"?",
+    options: ["Set", "String", "Tuple", "Dictionary"],
+    correct: "4",
+    exptext: "✅ Dictionaries are lists of key: value pairs. 📌 Key: value = dictionary. ❌ Set is wrong because a set holds single unique elements."
+  },
+  128: {
+    questext: "The process of converting the value of one data type to another data type is called...",
+    options: ["character set", "type conversion", "indentation", "commenting"],
+    correct: "2",
+    exptext: "✅ Converting one data type to another is called type conversion. 📌 Convert the type = type conversion. ❌ Character set is wrong because it is the set of valid characters."
+  },
+  129: {
+    questext: "Which pair is NOT correctly matched?",
+    options: ["Operators – tokens that perform a task or computation on operands", "Variable – a container object that stores a meaningful value", "IDLE – Integrated Development Environment", "Character set – a set of instructions written in a programming language"],
+    correct: "4",
+    exptext: "✅ A set of instructions written in a programming language is a program, not a character set. 📌 Character set = valid characters. ❌ IDLE – Integrated Development Environment is correct, so it is not the odd one out."
   }
-
 };
 
 window.IMG_PROMPTS = Object.assign(window.IMG_PROMPTS || {}, {
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/thumbnail.png": { t: "thumb", accent: "#3b82f6", objects: "a clean glowing Python logo style pair of blue and yellow snakes, a laptop showing code and a subtle circuit pattern" },
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/1.png": { t: "fig", about: "A simple flow: a person writes Program (code file) in a box, an arrow to Computer, an arrow to Output on a screen. Labels: Instructions, Computer, Result." },
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/2.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Guido van Rossum creator of Python portrait photo\". Download a clear, suitable photo and save it as images/Class_9/Artificial_Intelligence/Introduction_to_Python/2.png. The photo must show Guido van Rossum",
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/3.png": { t: "fig", about: "A hub-and-spoke picture: centre circle Python, five spokes labelled Easy to read, Object oriented and procedural, Portable, Free and open source, Large standard library." },
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/4.png": "REAL PHOTO NEEDED (do not generate with AI). Search this text on Google Images: \"Python code on laptop screen programming photo\". Download a clear, suitable photo and save it as images/Class_9/Artificial_Intelligence/Introduction_to_Python/4.png. A laptop showing Python code",
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/5.png": { t: "fig", about: "Three step flow: Open python.org, Downloads tab, Download installer. Then Run installer, Click Install Now, Setup successful." },
-  "images/Class_9/Artificial_Intelligence/Introduction_to_Python/6.png": { t: "fig", about: "Three side-by-side screens: Command line window with >>> prompt, IDLE shell window with >>> prompt, IDLE script editor with Run Module menu. Labels under each: Command line, IDLE shell, Script mode." }
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/thumbnail.png": { t: "thumb", accent: "#6366f1", objects: "a sleek laptop showing lines of code, a realistic silicon chip and a subtle glowing circuit-board pattern" },
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/1.png": { t: "fig", about: "Three boxes joined by arrows from left to right: 'Write code (File → New File)' in blue, 'Save as name.py (File → Save As)' in amber, 'Run (Run → Run Module or F5)' in green. Under the last box a small output window labelled 'All output appears together'." },
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/2.png": { t: "fig", about: "Three rounded boxes in a row joined by arrows: 'Input' (blue) with the label 'Data is entered', 'Process' (amber) with the label 'Data is manipulated', 'Output' (green) with the label 'Result is shown'. Title above: IPO cycle." },
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/3.png": { t: "fig", about: "Tree diagram: top box 'Data Type' with five boxes below it: Numbers, Boolean, Sequences, Set, Dictionary. Under Numbers: Integer, Float, Complex. Under Sequences: String, list, tuple. Use a different soft colour for each of the five groups." },
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/4.png": { t: "fig", about: "A row of five cells showing the list [34, 45, 'Neha', 56, 'Kabir'] with index numbers 0, 1, 2, 3, 4 under the cells. Colour the cells at index 1 and 2 green and put a bracket under them labelled 'value[1:3]'. Label index 0 as 'first item'." },
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/5.png": { t: "fig", about: "Three rows linked by arrows from key to value: Name → 'Neha', Salary → 25000, Post → 'Coordinator'. Keys in blue boxes on the left, values in green boxes on the right. Title: dict. Footer text: 'Keys must be unique'." },
+  "images/Extras/Artificial_Intelligence/Introduction_to_Python/6.png": { t: "fig", about: "Two horizontal lanes. Top lane (blue) titled 'Implicit: Python does it': 'x = 10' → arrow → 'integer'. Bottom lane (amber) titled 'Explicit (typecasting): you do it': 'value' → box 'int() / float() / str()' → 'new data type'." }
 });
 
 /* CHANGE LOG
-   - Added three "Try It Yourself" concept pages (pages 15, 18, 19) with 13 ready-to-run Python programs, each with a Copy code button and its checked output, plus 5 output-based questions (16, 17, 20, 21, 22). The colour-coded code box comes from SNIPPET 5, placed before window.TEST_DATA.
-   - Python was first released in 1991 by Guido van Rossum; the Python Software Foundation now looks after it. The older line saying it was developed by the foundation is stated in this corrected form.
-   - The old Python 3.7.3 installer steps are replaced with the general current steps: download the latest Python 3 installer from python.org, run it, and tick the option to add Python to the path.
-   - In Python 3, input() always returns text (a string). The older idea that it evaluates the typed expression belongs to Python 2.
-   - Booleans are a separate data type in Python 3 (class bool) that behaves like the integers 1 and 0.
+   - Python is "based on two languages": the PDF page break cuts the list after the ABC language, so only ABC is written (unclear, second language not in the notes).
+   - The list of Python applications is cut off after "Web and Internet Development"; only that item is written.
+   - The downloaded file is called 3.7.3.exe in one place and python-3.7.3.exe in another; written as python-3.7.3.exe everywhere.
+   - Lines 3 to 7 of the structure program were explained in plain words, because the notes' explanation is cut off; the output shows 50 Times 300 (code), while the notes' output line says 50 times (lowercase).
+   - Tokens: the list is cut off at a page break; identifiers, keywords, operators and punctuators are written (the notes spell it "Puntuators"). Meanings of punctuators are in plain words.
+   - Keywords: the keyword table is not readable in the PDF, so no full keyword list is given; only global (listed as invalid in the notes) is used.
+   - Operators: the heading and the list for logical operators are cut off, so only their description is written. The heading names "Relational (comparison)" and "Membership" are not visible in the notes and are the standard names for the lists shown.
+   - Expressions: the notes say "from the above program we have 5 expressions" but that program is not in the notes; the five items are shown as plain examples.
+   - Complex numbers: the notes show complex(2.3) printing (2+3i); this is corrected to complex(2, 3) printing (2+3j), the way Python really writes it.
+   - Boolean: the notes show the class bool line twice before the NameError; it is shown once.
+   - Input: the notes say input() "evaluates the expression"; this is old Python 2 behaviour, so it is left out. The notes also say Python has two input functions but name only input(); the second is cut off. A tip about float(input(...)) from the notes' own programs was added.
+   - Tuple example: the code is cut off, so only the printed results are shown. Cuboid and simple interest programs: the code is cut off; the formulas (length x breadth x height, and the output for 5000, 2, 10) are taken from the printed results.
+   - Comments: the single line example wording is cleaned to "Here we define the function of addition".
+   - Website menus, adverts and links at the end of the PDF were ignored.
+   - Solution code boxes: the code of Programs 1 and 3 is cut off in the notes, so it was rebuilt from the printed output and the program titles. Programs 2 and 4 and the structure program follow the notes.
 */
