@@ -417,16 +417,21 @@
 })();
 
 /* ═══ SNIPPET 5 — put right after SNIPPET 4 ═══ */
-/* ── CODE-BOX SNIPPET: every <div class="cp-code" data-title="…"><pre>code</pre></div> becomes a dark code box with colours and a "Copy code" button ── */
+/* ── CODE-BOX SNIPPET: every <div class="cp-code" data-title="…"><pre>code</pre></div> becomes a theme-aware code box (light page → light box, dark page → dark box) with colours and a "Copy code" button ── */
 (function () {
-  var css = ".cp-code{margin:14px 0;border-radius:14px;overflow:hidden;background:#0f172a;border:1px solid rgba(148,163,184,.28);box-shadow:0 8px 22px rgba(2,6,23,.35);text-align:left}" +
-    ".cp-code-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#1e293b;border-bottom:1px solid rgba(148,163,184,.2)}" +
-    ".cp-code-dots{display:flex;gap:6px}.cp-code-dots i{display:block;width:10px;height:10px;border-radius:50%}" +
-    ".cp-code-title{flex:1;min-width:0;font:600 12px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;color:#cbd5e1;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
-    ".cp-code-copy{cursor:pointer;border:0;border-radius:8px;padding:6px 12px;font:700 12px system-ui,-apple-system,Segoe UI,sans-serif;color:#0f172a;background:#38bdf8;transition:transform .12s,background .2s}" +
-    ".cp-code-copy:active{transform:scale(.95)}.cp-code-copy.ok{background:#4ade80}" +
-    ".cp-code pre{margin:0;padding:14px 16px;overflow-x:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e2e8f0;white-space:pre;tab-size:4;background:transparent}" +
-    ".cp-code .k-c{color:#94a3b8;font-style:italic}.cp-code .k-s{color:#86efac}.cp-code .k-n{color:#fbbf24}.cp-code .k-f{color:#7dd3fc}";
+  var F = "!important;";
+  var css =
+    ".cp-code{margin:14px 0 " + F + "border-radius:14px " + F + "overflow:hidden " + F + "text-align:left " + F + "background:var(--cc-bg) " + F + "border:1px solid var(--cc-line) " + F + "box-shadow:0 8px 22px var(--cc-shadow) " + F + "}" +
+    ".cp-code[data-th=dark]{--cc-bg:#0f172a;--cc-bar:#1e293b;--cc-line:rgba(148,163,184,.3);--cc-shadow:rgba(2,6,23,.4);--cc-text:#e2e8f0;--cc-title:#cbd5e1;--cc-com:#94a3b8;--cc-str:#86efac;--cc-num:#fbbf24;--cc-fn:#7dd3fc;--cc-btn:#38bdf8;--cc-btntx:#0f172a}" +
+    ".cp-code[data-th=light]{--cc-bg:#f8fafc;--cc-bar:#e2e8f0;--cc-line:#cbd5e1;--cc-shadow:rgba(15,23,42,.12);--cc-text:#0f172a;--cc-title:#334155;--cc-com:#64748b;--cc-str:#15803d;--cc-num:#b45309;--cc-fn:#0369a1;--cc-btn:#0284c7;--cc-btntx:#ffffff}" +
+    ".cp-code .cp-code-bar{display:flex " + F + "align-items:center " + F + "gap:10px " + F + "padding:9px 12px " + F + "background:var(--cc-bar) " + F + "border-bottom:1px solid var(--cc-line) " + F + "margin:0 " + F + "}" +
+    ".cp-code .cp-code-dots{display:flex " + F + "gap:6px " + F + "}.cp-code .cp-code-dots i{display:block " + F + "width:10px " + F + "height:10px " + F + "border-radius:50% " + F + "}" +
+    ".cp-code .cp-code-title{flex:1 " + F + "min-width:0 " + F + "font:600 12px/1.3 system-ui,-apple-system,Segoe UI,sans-serif " + F + "color:var(--cc-title) " + F + "letter-spacing:.3px " + F + "overflow:hidden " + F + "text-overflow:ellipsis " + F + "white-space:nowrap " + F + "text-transform:none " + F + "}" +
+    ".cp-code .cp-code-copy{cursor:pointer " + F + "border:0 " + F + "border-radius:8px " + F + "padding:6px 12px " + F + "font:700 12px system-ui,-apple-system,Segoe UI,sans-serif " + F + "color:var(--cc-btntx) " + F + "background:var(--cc-btn) " + F + "text-transform:none " + F + "letter-spacing:0 " + F + "}" +
+    ".cp-code .cp-code-copy:active{transform:scale(.95) " + F + "}.cp-code .cp-code-copy.ok{background:#22c55e " + F + "color:#ffffff " + F + "}" +
+    ".cp-code pre{margin:0 " + F + "padding:14px 16px " + F + "overflow-x:auto " + F + "font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace " + F + "color:var(--cc-text) " + F + "background:transparent " + F + "white-space:pre " + F + "tab-size:4 " + F + "border:0 " + F + "border-radius:0 " + F + "text-align:left " + F + "}" +
+    ".cp-code pre span{font-family:inherit " + F + "}" +
+    ".cp-code pre .k-c{color:var(--cc-com) " + F + "font-style:italic " + F + "}.cp-code pre .k-s{color:var(--cc-str) " + F + "}.cp-code pre .k-n{color:var(--cc-num) " + F + "}.cp-code pre .k-f{color:var(--cc-fn) " + F + "}";
   try {
     var st = document.createElement("style");
     st.setAttribute("id", "cp-code-style");
@@ -441,6 +446,29 @@
       if (f) return '<span class="k-f">' + f + "</span>";
       return '<span class="k-n">' + n + "</span>";
     });
+  }
+  /* theme: find the real page colour behind the box; dark page → dark box, light page → light box */
+  function isDarkPage(box) {
+    try {
+      var el = box.parentElement;
+      while (el) {
+        var c = window.getComputedStyle(el).backgroundColor || "";
+        var m = c.match(/rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)(?:[ ,/]+([\d.]+))?/);
+        if (m && (m[4] === undefined || parseFloat(m[4]) > 0.5)) {
+          return (0.299 * m[1] + 0.587 * m[2] + 0.114 * m[3]) < 140;
+        }
+        el = el.parentElement;
+      }
+    } catch (e) {}
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) {}
+    return false;
+  }
+  function applyTheme() {
+    var all = document.querySelectorAll(".cp-code");
+    for (var i = 0; i < all.length; i++) {
+      var t = isDarkPage(all[i]) ? "dark" : "light";
+      if (all[i].getAttribute("data-th") !== t) all[i].setAttribute("data-th", t);
+    }
   }
   function copyText(text, btn) {
     function done() {
@@ -477,8 +505,16 @@
   function sweep() {
     var all = document.querySelectorAll(".cp-code:not([data-ready])");
     for (var i = 0; i < all.length; i++) build(all[i]);
+    applyTheme();
   }
   try { new MutationObserver(sweep).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try {
+    var ao = { attributes: true, attributeFilter: ["class", "style", "data-theme", "data-bs-theme", "data-mode"] };
+    new MutationObserver(applyTheme).observe(document.documentElement, ao);
+    if (document.body) new MutationObserver(applyTheme).observe(document.body, ao);
+  } catch (e) {}
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch (e) {}
+  setInterval(applyTheme, 1500);
   sweep();
 })();
 
