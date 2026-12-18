@@ -27691,9 +27691,10 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
     if (!c.rects.length) return null;
     var text = c.text.replace(/\s+/g, ' ').trim();
     var words = tokenize(text).map(function (x) { return x.t; });
-    if (!words.length) return null;
+    var symOnly = !words.length;   /* e.g. a selected { } ( ) [ ] = symbol run */
+    if (symOnly && !(fromSel && text)) return null;
     var SENT_END = /[.!?\u0964\u0965\u061f\u3002\uff01\uff1f\u2026]/;
-    var kind = words.length === 1 ? (isNumTok(words[0]) ? 'number' : 'word') : (words.length <= 5 && !SENT_END.test(text) ? 'phrase' : 'sentence');
+    var kind = symOnly ? 'phrase' : words.length === 1 ? (isNumTok(words[0]) ? 'number' : 'word') : (words.length <= 5 && !SENT_END.test(text) ? 'phrase' : 'sentence');
     var display, key, nums = null;
     if (kind === 'word' || kind === 'number') {
       display = words[0].replace(/['\u2019]s$/i, '').replace(/['\u2019]$/, '');
@@ -27701,8 +27702,9 @@ html body #wdp.wd-show.wd-out{animation:wdOut .16s ease-in both!important}
       key = display.toLowerCase().replace(/\u2019/g, "'");
       if (kind === 'number') nums = numInfo(display);
     } else {
-      display = text.replace(/^[^\p{L}\p{M}\p{N}]+/u, '').replace(/[^\p{L}\p{M}\p{N}.!?'"\u2019\u201d)\u0964\u0965\u061f\u3002\uff01\uff1f]+$/u, '');
-      key = kind === 'phrase' ? words.join(' ').toLowerCase().replace(/\u2019/g, "'") : display;
+      display = text;   /* keep every character exactly as selected: { } [ ] ( ) = : ; etc. */
+      var hasSym = symOnly || /[^\p{L}\p{M}\p{N}\s'\u2019\-]/u.test(text);
+      key = kind === 'phrase' ? (hasSym ? text : words.join(' ').toLowerCase().replace(/\u2019/g, "'")) : display;
     }
     var L = 1e9, T = 1e9, R = -1e9, B = -1e9;
     c.rects.forEach(function (r) { L = Math.min(L, r.l); T = Math.min(T, r.t); R = Math.max(R, r.l + r.w); B = Math.max(B, r.t + r.h); });

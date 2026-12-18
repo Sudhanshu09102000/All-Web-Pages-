@@ -231,7 +231,8 @@ const PORTAL_DATA = [
       {
         name: "Artificial Intelligence",
         subtopics: [
-          { name: "1. Introduction to Python", file: "Extras/Artificial_Intelligence/Introduction_to_Python" }
+          { name: "1. Introduction to Python", file: "Extras/Artificial_Intelligence/Introduction_to_Python" },
+          { name: "2. Python Conditional and Looping Statements", file: "Extras/Artificial_Intelligence/Python_Conditional_and_Looping_Statements" }
         ]
       }
     ]
