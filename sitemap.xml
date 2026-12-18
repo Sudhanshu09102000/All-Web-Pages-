@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mockportalssc.in/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://mockportalssc.in/general-awareness/</loc>
@@ -67,6 +67,14 @@
   <url>
     <loc>https://mockportalssc.in/computer-awareness/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mockportalssc.in/extras/</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://mockportalssc.in/extras/artificial-intelligence/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://mockportalssc.in/general-awareness/geography/general-introduction/</loc>
@@ -611,5 +619,9 @@
   <url>
     <loc>https://mockportalssc.in/computer-awareness/types-of-computers/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://mockportalssc.in/extras/artificial-intelligence/introduction-to-python/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>

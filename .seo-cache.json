@@ -63,6 +63,14 @@
   "hash": "5ddb68e5bb23ef9f7e40052f1df755088f8da3fd",
   "lastmod": "2026-12-01"
  },
+ "/extras/": {
+  "hash": "e29b41b88e6685a17df88cb3b7901ce2facd7bc6",
+  "lastmod": "2026-12-18"
+ },
+ "/extras/artificial-intelligence/": {
+  "hash": "b9bc55ad0f576937f8bb8a973d3a97a73e55b0b5",
+  "lastmod": "2026-12-18"
+ },
  "/general-awareness/geography/general-introduction/": {
   "hash": "371ff59a065c08f4c082a789d4cc9add9209675a",
   "lastmod": "2026-12-01"
@@ -606,5 +614,9 @@
  "/computer-awareness/types-of-computers/": {
   "hash": "00b45c0316354c336d3cb817321760ece10c28d7",
   "lastmod": "2026-12-01"
+ },
+ "/extras/artificial-intelligence/introduction-to-python/": {
+  "hash": "91ea462be5f821b124a855a3f77f7d513d47c375",
+  "lastmod": "2026-12-18"
  }
 }
