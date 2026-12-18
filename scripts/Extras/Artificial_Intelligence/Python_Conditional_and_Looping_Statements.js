@@ -416,6 +416,166 @@
   add();
 })();
 
+/* ═══ SNIPPET 5 — put right after SNIPPET 4 ═══ */
+/* ── CODE-BOX SNIPPET: every code example (class "cp-code") becomes a beautiful dark editor box with line numbers, Python colours and a "Copy code" button; outputs (class "cp-out") become a terminal box; small code words (class "cp-ic") become neat chips ── */
+(function () {
+  var CSS = [
+    ".cp-code{position:relative;display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:10px 0;border-radius:14px;overflow:hidden;text-align:left;background:linear-gradient(165deg,#141b3d,#0a0f26 78%);border:1px solid rgba(226,190,100,.32);box-shadow:0 14px 30px -14px rgba(2,6,23,.7),0 0 26px -10px rgba(129,140,248,.45),inset 0 1px 0 rgba(255,255,255,.08);color:#e6ebff;font-size:13px;line-height:1.6;-webkit-text-size-adjust:100%}",
+    ".cp-code *{box-sizing:border-box;margin:0;text-shadow:none;letter-spacing:0;text-transform:none}",
+    ".cp-code::before{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#f6dc95,transparent);opacity:.85;pointer-events:none}",
+    ".cpc-bar{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 12px;background:rgba(255,255,255,.045);border-bottom:1px solid rgba(148,163,184,.18)}",
+    ".cpc-dots{display:flex;gap:5px;flex:none}",
+    ".cpc-dots i{display:block;width:9px;height:9px;border-radius:50%;background:#ff5f57}",
+    ".cpc-dots i:nth-child(2){background:#febc2e}",
+    ".cpc-dots i:nth-child(3){background:#28c840}",
+    ".cpc-title{flex:1 1 auto;min-width:0;font:700 11.5px/1.3 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#c9d3f0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
+    ".cpc-chip{flex:none;padding:2px 8px;border-radius:999px;font:800 9.5px/1.4 Inter,system-ui,sans-serif;letter-spacing:.08em!important;text-transform:uppercase!important;color:#f6dc95!important;background:rgba(246,220,149,.1);border:1px solid rgba(246,220,149,.35)}",
+    ".cpc-btn{flex:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:5px 11px;border-radius:999px;border:1px solid rgba(165,180,252,.45);color:#fff!important;font:700 11.5px/1 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#6366f1,#a855f7 62%,#ec4899);box-shadow:0 6px 14px -6px rgba(168,85,247,.8),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,filter .15s,background .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}",
+    ".cpc-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}",
+    ".cpc-btn:active{transform:scale(.96)}",
+    ".cpc-btn svg{width:13px;height:13px;flex:none}",
+    ".cpc-btn .ok{display:none}",
+    ".cpc-btn.done{background:linear-gradient(135deg,#059669,#22c55e);border-color:rgba(134,239,172,.6);box-shadow:0 6px 14px -6px rgba(34,197,94,.8),inset 0 1px 0 rgba(255,255,255,.3)}",
+    ".cpc-btn.done .cp{display:none}",
+    ".cpc-btn.done .ok{display:block}",
+    ".cpc-body{display:block;padding:10px 12px 11px 0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace!important}",
+    ".cpc-l{display:flex;align-items:flex-start;min-width:0}",
+    ".cpc-n{flex:none;width:2.4em;padding-right:10px;text-align:right;font-style:normal;color:#5b6a93;-webkit-user-select:none;user-select:none}",
+    ".cpc-t{flex:1 1 auto;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;color:#e6ebff;font-family:inherit;tab-size:4}",
+    ".cpc-k{color:#c4a7ff;font-weight:700}",
+    ".cpc-s{color:#86efac}",
+    ".cpc-d{color:#fbbf77}",
+    ".cpc-f{color:#7dd3fc}",
+    ".cpc-c{color:#7b88a8;font-style:italic}",
+    ".cpc-o{color:#f9a8d4}",
+    "td>.cp-code{margin:2px 0;font-size:12px}",
+    "td>.cp-code .cpc-bar{padding:5px 6px 5px 10px}",
+    "td>.cp-code .cpc-btn{padding:4px 9px;font-size:10.5px}",
+    ".cp-out{position:relative;display:block;box-sizing:border-box;max-width:100%;min-width:0;margin:2px 0;padding:22px 12px 9px 14px;border-radius:12px;text-align:left;background:linear-gradient(165deg,#070b19,#0b1224);border:1px solid rgba(74,222,128,.28);border-left:4px solid #22c55e;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);color:#b8f5c9!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:12.5px;line-height:1.6;white-space:normal;overflow-wrap:anywhere}",
+    ".cp-out::before{content:'OUTPUT';position:absolute;top:6px;left:14px;font:800 9px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:#4ade80;opacity:.85}",
+    ".cp-ic{display:inline-block;padding:1px 7px;margin:0 1px;border-radius:7px;background:#1b2147;border:1px solid rgba(129,140,248,.38);color:#c7d2fe!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-size:.92em;font-weight:600;white-space:nowrap;line-height:1.5}",
+    "@media (max-width:560px){.cp-code{font-size:12px}.cpc-chip{display:none}}"
+  ].join("");
+
+  var KW = { "if":1, "elif":1, "else":1, "for":1, "while":1, "in":1, "and":1, "or":1, "not":1, "is":1, "def":1, "return":1, "break":1, "continue":1, "pass":1, "import":1, "from":1, "True":1, "False":1, "None":1 };
+  var BI = { "print":1, "input":1, "int":1, "float":1, "str":1, "range":1, "len":1, "list":1, "bool":1 };
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function hl(line) {
+    var re = /(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\b\d+(?:\.\d+)?\b)|([A-Za-z_]\w*)|(==|!=|<=|>=|\+|-|\*|\/|%|=|<|>)|([\s\S])/g;
+    var out = "", m;
+    while ((m = re.exec(line))) {
+      if (m[1]) out += '<span class="cpc-c">' + esc(m[1]) + "</span>";
+      else if (m[2]) out += '<span class="cpc-s">' + esc(m[2]) + "</span>";
+      else if (m[3]) out += '<span class="cpc-d">' + esc(m[3]) + "</span>";
+      else if (m[4]) {
+        var w = m[4];
+        if (KW[w]) out += '<span class="cpc-k">' + w + "</span>";
+        else if (BI[w] || line.charAt(re.lastIndex) === "(") out += '<span class="cpc-f">' + w + "</span>";
+        else out += esc(w);
+      }
+      else if (m[5]) out += '<span class="cpc-o">' + esc(m[5]) + "</span>";
+      else out += esc(m[6]);
+    }
+    return out;
+  }
+
+  function toText(html) {
+    var tmp = document.createElement("div");
+    tmp.innerHTML = html.replace(/<br\s*\/?>/gi, "\n");
+    var t = (tmp.textContent || "").replace(/\u00a0/g, " ").replace(/\r/g, "");
+    var lines = t.split("\n");
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    while (lines.length && !lines[0].trim()) lines.shift();
+    return lines;
+  }
+
+  function copyText(text, done) {
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      } catch (e) {}
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  var ICON_COPY = '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  var ICON_OK = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  function build(el) {
+    el.setAttribute("data-cpc", "1");
+    el.setAttribute("translate", "no");
+    var lines = toText(el.innerHTML);
+    if (!lines.length) return;
+    var label = el.getAttribute("data-label") || "Python";
+    var title = el.getAttribute("data-title") || "";
+    var body = "";
+    for (var i = 0; i < lines.length; i++) {
+      body += '<span class="cpc-l"><i class="cpc-n">' + (i + 1) + '</i><span class="cpc-t">' + (lines[i] ? hl(lines[i]) : " ") + "</span></span>";
+    }
+    el.innerHTML =
+      '<div class="cpc-bar"><span class="cpc-dots"><i></i><i></i><i></i></span>' +
+      '<span class="cpc-title">' + esc(title || label) + "</span>" +
+      (title ? '<span class="cpc-chip">' + esc(label) + "</span>" : "") +
+      '<button type="button" class="cpc-btn" aria-label="Copy code">' + ICON_COPY + ICON_OK + '<span class="cpc-lbl">Copy code</span></button></div>' +
+      '<div class="cpc-body">' + body + "</div>";
+    var btn = el.querySelector(".cpc-btn");
+    var text = lines.join("\n");
+    var timer = null;
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      copyText(text, function () {
+        btn.classList.add("done");
+        btn.querySelector(".cpc-lbl").textContent = "Copied!";
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove("done");
+          btn.querySelector(".cpc-lbl").textContent = "Copy code";
+        }, 1800);
+      });
+    });
+  }
+
+  function addStyle() {
+    if (document.getElementById("cpcode-style")) return;
+    var st = document.createElement("style");
+    st.id = "cpcode-style";
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  var queued = false;
+  function sweep() {
+    queued = false;
+    try {
+      addStyle();
+      document.querySelectorAll(".cp-code:not([data-cpc])").forEach(build);
+    } catch (e) {}
+  }
+  function queue() {
+    if (queued) return;
+    queued = true;
+    (window.requestAnimationFrame || setTimeout)(sweep);
+  }
+  try { new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  addStyle();
+  sweep();
+})();
+
 /* Field: Extras · Subject: Artificial_Intelligence · Chapter: Python_Conditional_and_Looping_Statements · 13 concept pages (+ overview) · 41 questions */
 
 window.TEST_DATA = {
@@ -501,7 +661,7 @@ window.TEST_DATA = {
       <p class="cp-lead">Sequence statements are the simplest kind. <u>They are instructions that are executed in the same order in which they are written in the program.</u></p>
       <p class="cp-lead">When a program is run, the CPU begins execution, executes some number of statements and then stops at the end. The sequence of statements that the CPU executes is called the program's path. A straight line program has sequential flow, which means it takes the same path every time it is run.</p>
       <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Python_Conditional_and_Looping_Statements/1.png" alt="Four statements joined by arrows from top to bottom" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <table><thead><tr><th>Example: a program which adds two integers</th></tr></thead><tbody><tr><td>print("A program which adds two integers\\n")</td></tr><tr><td>x = int(input("Enter first integer:"))</td></tr><tr><td>y = int(input("Enter second integer:"))</td></tr><tr><td>sum = x + y</td></tr><tr><td>print("Sum is : ", sum)</td></tr></tbody></table>
+      <div class="cp-code" data-label="Python" data-title="Example: a program which adds two integers">print("A program which adds two integers\\n")<br>x = int(input("Enter first integer:"))<br>y = int(input("Enter second integer:"))<br>sum = x + y<br>print("Sum is : ", sum)</div>
       <p class="cp-lead">If the user types 5 and 11, the output is: Enter first integer : 5, Enter second integer: 11, and then Sum is: 16.</p>
       <div class="cp-note trap">A straight line program never skips or repeats a line. Every run follows the same path.</div>
       <div class="cp-note exam">Program's path = the sequence of statements the CPU executes. Straight line program = the same path every time.</div>
@@ -534,7 +694,7 @@ window.TEST_DATA = {
       <table><thead><tr><th>Selection statement</th><th>Use</th></tr></thead><tbody><tr><td>if</td><td>One condition, one action</td></tr><tr><td>if-else</td><td>One condition, two paths</td></tr><tr><td>if-elif-else</td><td>Several conditions tested one by one</td></tr><tr><td>Nested if</td><td>An if placed inside another if or else</td></tr></tbody></table>
       <div class="cp-divider">1. The if statement</div>
       <p class="cp-lead">The if statement is the simplest and most common selection structure. It branches depending on the value or state of variables. If the condition is true, the action is carried out. Otherwise, the action is ignored.</p>
-      <table><thead><tr><th>Syntax and example</th><th>Result</th></tr></thead><tbody><tr><td>if (conditional expression):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)</td><td>The statements run only when the condition is true</td></tr><tr><td>x = 1<br>y = 3<br>x = x + y<br>if (x &gt; y):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("x is greater")</td><td>x becomes 4 before the comparison, so 4 &gt; 3 is True. Output: x is greater</td></tr></tbody></table>
+      <table><thead><tr><th>Syntax and example</th><th>Result</th></tr></thead><tbody><tr><td><div class="cp-code" data-label="Syntax">if (conditional expression):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)</div></td><td>The statements run only when the condition is true</td></tr><tr><td><div class="cp-code" data-label="Python">x = 1<br>y = 3<br>x = x + y<br>if (x &gt; y):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("x is greater")</div></td><td>x becomes 4 before the comparison, so 4 &gt; 3 is True. Output: x is greater</td></tr></tbody></table>
       <div class="cp-note trap">The condition is checked after x = x + y. So x is 4 at that time, and not 1.</div>
       <div class="cp-note exam">An if statement runs its statements only when the condition is true. If the condition is false, they are ignored.</div>
     `
@@ -564,7 +724,7 @@ window.TEST_DATA = {
       <p class="cp-lead">The if-else statement also tests a condition. <u>If the condition is True, the block after if runs. Otherwise, the block after else runs.</u></p>
       <p class="cp-lead">In an if-else statement, either the if block or the else block executes, never both.</p>
       <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Python_Conditional_and_Looping_Statements/2.png" alt="Flowchart of if-else with a True path and a False path" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <table><thead><tr><th>Syntax and example</th><th>Result</th></tr></thead><tbody><tr><td>if (conditional statement):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)</td><td>One of the two blocks runs</td></tr><tr><td>x = 0<br>y = 3<br>x = x + y<br>if (x &gt; y):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("x is greater")<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("we are in else part because x is not greater")</td><td>x becomes 3, which is the same as y. The if condition is False, so the output is: we are in else part because x is not greater</td></tr></tbody></table>
+      <table><thead><tr><th>Syntax and example</th><th>Result</th></tr></thead><tbody><tr><td><div class="cp-code" data-label="Syntax">if (conditional statement):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)</div></td><td>One of the two blocks runs</td></tr><tr><td><div class="cp-code" data-label="Python">x = 0<br>y = 3<br>x = x + y<br>if (x &gt; y):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("x is greater")<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("we are in else part because x is not greater")</div></td><td>x becomes 3, which is the same as y. The if condition is False, so the output is: we are in else part because x is not greater</td></tr></tbody></table>
       <p class="cp-lead">Indentation shows which lines belong to the if. For example, in if (a==b): c=a, only the indented line c=a is part of the if. The statements that follow on later lines are not part of it. They run whether the condition a==b is True or False.</p>
       <div class="cp-note trap">The else part is chosen when x is the same as y, too. The condition x &gt; y is False when the two are equal.</div>
       <div class="cp-note exam">if-else runs either the if block or the else block, never both. Lines that are not indented are not part of the if.</div>
@@ -595,8 +755,8 @@ window.TEST_DATA = {
       <p class="cp-lead">Sometimes we need different actions for different conditions. <u>The if-elif-else statement tests several conditions one by one, from the top towards the bottom.</u></p>
       <p class="cp-lead">First, the first condition is evaluated. If it is true, its statements are processed. Otherwise, the next condition is evaluated, and this goes on several times. As soon as a true condition is found, the statements linked to it are executed.</p>
       <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Python_Conditional_and_Looping_Statements/3.png" alt="Ladder of conditions tested from top to bottom with an else at the end" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <table><thead><tr><th>Syntax</th></tr></thead><tbody><tr><td>if (condition 1):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement 1<br>elif (condition 2):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement 2<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement 3</td></tr></tbody></table>
-      <table><thead><tr><th>Example code</th><th>Output for a value of x</th></tr></thead><tbody><tr><td>if ((x%5==0) and (x%8==0)):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by both 5 and 8")<br>elif (x%8==0):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by 8")<br>elif (x%5==0):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by 5")<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by none")</td><td>x = 40: Divisible by both 5 and 8<br>x = 16: Divisible by 8<br>x = 15: Divisible by 5<br>x = 7: Divisible by none</td></tr></tbody></table>
+      <div class="cp-code" data-label="Syntax" data-title="Syntax">if (condition 1):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement 1<br>elif (condition 2):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement 2<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;statement 3</div>
+      <table><thead><tr><th>Example code</th><th>Output for a value of x</th></tr></thead><tbody><tr><td><div class="cp-code" data-label="Python">if ((x%5==0) and (x%8==0)):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by both 5 and 8")<br>elif (x%8==0):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by 8")<br>elif (x%5==0):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by 5")<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;print("Divisible by none")</div></td><td>x = 40: Divisible by both 5 and 8<br>x = 16: Divisible by 8<br>x = 15: Divisible by 5<br>x = 7: Divisible by none</td></tr></tbody></table>
       <div class="cp-note trap">The order of the conditions matters. The test for both 5 and 8 comes first, so that 40 is not caught by a later, smaller test.</div>
       <div class="cp-note exam">Conditions are tested from the top downwards. The first true condition runs its statements. else is for the case when nothing is true.</div>
       <div class="cp-mnemonic">Top to bottom, first true wins.</div>
@@ -626,7 +786,7 @@ window.TEST_DATA = {
     html: `
       <p class="cp-lead">Nested means one thing placed inside another. <u>In a nested if, if statements or if-else statements are placed inside the statement block of an if or an else.</u></p>
       <table><thead><tr><th>Form</th><th>Where the inner if is placed</th></tr></thead><tbody><tr><td>(i)</td><td>Nested inside both the if part and the else part</td></tr><tr><td>(ii)</td><td>Nested inside the if part</td></tr><tr><td>(iii)</td><td>Nested inside the else part</td></tr><tr><td>(iv)</td><td>One if inside another if statement</td></tr></tbody></table>
-      <table><thead><tr><th>Example: find the largest of a, b and c</th><th>Meaning</th></tr></thead><tbody><tr><td>if (a &gt; b):<br>&nbsp;&nbsp;&nbsp;&nbsp;if (a &gt; c):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result a<br>&nbsp;&nbsp;&nbsp;&nbsp;else:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result c<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;if (b &gt; c):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result b<br>&nbsp;&nbsp;&nbsp;&nbsp;else:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result c</td><td>If a is bigger than b, then a competes with c. Otherwise, b competes with c. The winner is the result</td></tr></tbody></table>
+      <table><thead><tr><th>Example: find the largest of a, b and c</th><th>Meaning</th></tr></thead><tbody><tr><td><div class="cp-code" data-label="Python">if (a &gt; b):<br>&nbsp;&nbsp;&nbsp;&nbsp;if (a &gt; c):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result a<br>&nbsp;&nbsp;&nbsp;&nbsp;else:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result c<br>else:<br>&nbsp;&nbsp;&nbsp;&nbsp;if (b &gt; c):<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result b<br>&nbsp;&nbsp;&nbsp;&nbsp;else:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;result c</div></td><td>If a is bigger than b, then a competes with c. Otherwise, b competes with c. The winner is the result</td></tr></tbody></table>
       <div class="cp-note trap">The nested if can take four forms. All four have an if placed inside another if or else block.</div>
       <div class="cp-note exam">Nested if = if or if-else placed inside the block of an if or an else. It has four forms.</div>
       <div class="cp-mnemonic">Nested = a nest inside a nest, an if inside an if.</div>
@@ -690,7 +850,7 @@ window.TEST_DATA = {
       <div class="cp-divider">1. The while loop</div>
       <p class="cp-lead">A while loop tests its ending condition before running the statements in the loop body, even the first time. So if the condition is not met when the loop begins, the statements inside will never be carried out.</p>
       <div class="cp-fig"><img src="images/Extras/Artificial_Intelligence/Python_Conditional_and_Looping_Statements/4.png" alt="Flowchart of a while loop with a test condition and a body that loops back" style="display:block;width:100%;max-width:420px;max-height:240px;height:auto;object-fit:contain;margin:10px auto;border-radius:12px"></div>
-      <table><thead><tr><th>Syntax</th><th>Rule</th></tr></thead><tbody><tr><td>while (loop-condition):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)</td><td>The loop goes on while the condition is true. If it is false the first time, the loop does not run even once</td></tr></tbody></table>
+      <table><thead><tr><th>Syntax</th><th>Rule</th></tr></thead><tbody><tr><td><div class="cp-code" data-label="Syntax">while (loop-condition):<br>&nbsp;&nbsp;&nbsp;&nbsp;statement(s)</div></td><td>The loop goes on while the condition is true. If it is false the first time, the loop does not run even once</td></tr></tbody></table>
       <p class="cp-lead">The condition is checked at the start, before entering the loop. This is called entry control checking. If the condition fails, entry into the loop is not allowed. So a while loop is often called an Entry Control Loop.</p>
       <div class="cp-note trap">A while loop can run zero times. If the loop-condition is False at the start, the body is skipped completely.</div>
       <div class="cp-note exam">while = entry control loop. The condition is tested before the body, even the first time.</div>
@@ -753,7 +913,7 @@ window.TEST_DATA = {
     html: `
       <p class="cp-lead">The for statement holds one or more statements that form the body of the loop. <u>The statements in the body repeat continuously a certain number of times.</u></p>
       <p class="cp-lead">The for loop is also an entry control loop, because its condition is checked before entering the scope of the loop. It is often used with the range( ) function.</p>
-      <table><thead><tr><th>Example code</th><th>Output</th></tr></thead><tbody><tr><td>for i in range(1, 5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("A")<br>&nbsp;&nbsp;&nbsp;&nbsp;print("B")</td><td>A<br>B<br>A<br>B<br>A<br>B<br>A<br>B</td></tr></tbody></table>
+      <table><thead><tr><th>Example code</th><th>Output</th></tr></thead><tbody><tr><td><div class="cp-code" data-label="Python">for i in range(1, 5):<br>&nbsp;&nbsp;&nbsp;&nbsp;print("A")<br>&nbsp;&nbsp;&nbsp;&nbsp;print("B")</div></td><td><div class="cp-out">A<br>B<br>A<br>B<br>A<br>B<br>A<br>B</div></td></tr></tbody></table>
       <p class="cp-lead">range(1, 5) makes the numbers 1, 2, 3 and 4. So the body runs four times, and each time it prints A and then B. That is eight lines of output.</p>
       <div class="cp-note trap">range(1, 5) gives four numbers, not five. The body runs four times.</div>
       <div class="cp-note exam">for loop = repeats its body a certain number of times, and it is an entry control loop, just like while.</div>
@@ -783,7 +943,7 @@ window.TEST_DATA = {
     title: "Difference Between for Loop and while Loop",
     html: `
       <p class="cp-lead">Both loops repeat a block of code, but they are used in different situations. <u>Use for when the number of rounds is known, and use while when it is not.</u></p>
-      <table><thead><tr><th>Feature</th><th>for loop</th><th>while loop</th></tr></thead><tbody><tr><td>Syntax</td><td>for i in range( ):</td><td>while (condition):</td></tr><tr><td>Initialization</td><td>Done within the loop structure</td><td>Done before the loop structure</td></tr><tr><td>Condition</td><td>The loop continues until the condition is false</td><td>The loop continues until the condition is false</td></tr><tr><td>Increment or decrement</td><td>Done within the loop structure</td><td>Must be done explicitly within the loop</td></tr><tr><td>Use cases</td><td>Suitable for iterating over a known range or sequence</td><td>Suitable for indefinite iteration, or when the number of iterations is unknown</td></tr><tr><td>Control</td><td>More control over the number of iterations</td><td>Less control over the number of iterations, but can handle more complex conditions</td></tr><tr><td>Examples</td><td>for i in range(5):</td><td>while x &lt; 5:</td></tr></tbody></table>
+      <table><thead><tr><th>Feature</th><th>for loop</th><th>while loop</th></tr></thead><tbody><tr><td>Syntax</td><td><code class="cp-ic">for i in range( ):</code></td><td><code class="cp-ic">while (condition):</code></td></tr><tr><td>Initialization</td><td>Done within the loop structure</td><td>Done before the loop structure</td></tr><tr><td>Condition</td><td>The loop continues until the condition is false</td><td>The loop continues until the condition is false</td></tr><tr><td>Increment or decrement</td><td>Done within the loop structure</td><td>Must be done explicitly within the loop</td></tr><tr><td>Use cases</td><td>Suitable for iterating over a known range or sequence</td><td>Suitable for indefinite iteration, or when the number of iterations is unknown</td></tr><tr><td>Control</td><td>More control over the number of iterations</td><td>Less control over the number of iterations, but can handle more complex conditions</td></tr><tr><td>Examples</td><td><code class="cp-ic">for i in range(5):</code></td><td><code class="cp-ic">while x &lt; 5:</code></td></tr></tbody></table>
       <div class="cp-note trap">The condition row is the same for both loops: each continues until its condition is false.</div>
       <div class="cp-note exam">for = known range, more control. while = unknown number of rounds, initialization before the loop, change done inside the loop.</div>
       <div class="cp-mnemonic">For = fixed count. While = while it lasts.</div>
@@ -812,7 +972,7 @@ window.TEST_DATA = {
     title: "Practice Programs — Part 1",
     html: `
       <p class="cp-lead">Now we use if, if-else and if-elif together in small programs. <u>Each program takes an input, makes a decision and shows an output.</u></p>
-      <table><thead><tr><th>Program</th><th>Main idea</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>1. Is the integer greater than 10?</td><td>a = int(input("Enter a number:")), then if (a&gt;10): print(a, "is greater than 10")</td><td>56</td><td>Number is 56<br>56 is greater than 10</td></tr><tr><td>2. Add a number to 100.00 when x is not zero</td><td>The sum starts at 100.00. x = float(input(...)). if (x != 0.0): sum = sum + x</td><td>45.9</td><td>Real number is 45.9<br>The sum is: 145.9</td></tr><tr><td>3. Yes or No question</td><td>The user types 1 for Yes or 0 for No. For 0, the elif (ans == '0') part runs</td><td>0</td><td>Your choice: 0<br>Now we will not continue the processing of transaction</td></tr><tr><td>4. Even or odd</td><td>d = n % 2. If d == 0 the number is even. Otherwise it is odd</td><td>45</td><td>The number is 45<br>Remainder on division by 2 is: 1<br>The number is an odd number.</td></tr></tbody></table>
+      <table><thead><tr><th>Program</th><th>Main idea</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>1. Is the integer greater than 10?</td><td>a = int(input("Enter a number:")), then if (a&gt;10): print(a, "is greater than 10")</td><td>56</td><td><div class="cp-out">Number is 56<br>56 is greater than 10</div></td></tr><tr><td>2. Add a number to 100.00 when x is not zero</td><td>The sum starts at 100.00. x = float(input(...)). if (x != 0.0): sum = sum + x</td><td>45.9</td><td><div class="cp-out">Real number is 45.9<br>The sum is: 145.9</div></td></tr><tr><td>3. Yes or No question</td><td>The user types 1 for Yes or 0 for No. For 0, the elif (ans == '0') part runs</td><td>0</td><td><div class="cp-out">Your choice: 0<br>Now we will not continue the processing of transaction</div></td></tr><tr><td>4. Even or odd</td><td>d = n % 2. If d == 0 the number is even. Otherwise it is odd</td><td>45</td><td><div class="cp-out">The number is 45<br>Remainder on division by 2 is: 1<br>The number is an odd number.</div></td></tr></tbody></table>
       <div class="cp-note trap">The sign != means not equal. The program adds x only when x is not 0.0.</div>
       <div class="cp-note exam">56 is greater than 10. 100.00 + 45.9 = 145.9. 45 % 2 = 1, so 45 is odd. A remainder of 0 means even.</div>
     `
@@ -846,7 +1006,7 @@ window.TEST_DATA = {
     title: "Practice Programs — Part 2",
     html: `
       <p class="cp-lead">These programs use conditions and loops together. <u>The last program prints the Fibonacci series with a while loop.</u></p>
-      <table><thead><tr><th>Program</th><th>Main idea</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>5. Square of a positive number</td><td>Accept a positive value and print its square</td><td>6</td><td>The square of 6 is 36</td></tr><tr><td>6. Alphabet, digit or other character</td><td>If the character is A to Z or a to z, it is an alphabet. Else if it is 0 to 9, it is a digit. Otherwise it is another character</td><td>a, and then 2</td><td>You entered an alphabet<br>You entered a digit</td></tr><tr><td>7. Largest of 3 numbers</td><td>Let l = i. If j &gt; l then l = j. If k &gt; l then l = k</td><td>i = 78, j = 54, k = 23</td><td>The largest number is 78</td></tr><tr><td>8. Fibonacci series using a while loop</td><td>n = int(input("Enter the limit:")), i = 1, a = 0, b = 1. While (i &lt;= n): print(a), c = a + b, a = b, b = c, i = i + 1</td><td>Limit 10</td><td>0, 1, 1, 2, 3, 5, 8, 13, 21, 34</td></tr></tbody></table>
+      <table><thead><tr><th>Program</th><th>Main idea</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>5. Square of a positive number</td><td>Accept a positive value and print its square</td><td>6</td><td>The square of 6 is 36</td></tr><tr><td>6. Alphabet, digit or other character</td><td>If the character is A to Z or a to z, it is an alphabet. Else if it is 0 to 9, it is a digit. Otherwise it is another character</td><td>a, and then 2</td><td><div class="cp-out">You entered an alphabet<br>You entered a digit</div></td></tr><tr><td>7. Largest of 3 numbers</td><td>Let l = i. If j &gt; l then l = j. If k &gt; l then l = k</td><td>i = 78, j = 54, k = 23</td><td>The largest number is 78</td></tr><tr><td>8. Fibonacci series using a while loop</td><td>n = int(input("Enter the limit:")), i = 1, a = 0, b = 1. While (i &lt;= n): print(a), c = a + b, a = b, b = c, i = i + 1</td><td>Limit 10</td><td>0, 1, 1, 2, 3, 5, 8, 13, 21, 34</td></tr></tbody></table>
       <p class="cp-lead">In the Fibonacci program, each new number is the sum of the two numbers before it. The loop counter i makes the loop run n times.</p>
       <div class="cp-note trap">In program 7, l starts as the first number and changes only when a bigger number is found.</div>
       <div class="cp-note exam">Largest of 78, 54 and 23 is 78. Fibonacci starts 0, 1, 1, 2, 3, 5, 8. It uses c = a + b inside a while loop.</div>
