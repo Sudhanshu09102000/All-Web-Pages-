@@ -532,7 +532,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">symbolic</li><li class="vc-chip">emblematic</li><li class="vc-chip">representative</li><li class="vc-chip">figurative</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">literal</li><li class="vc-chip">plain</li><li class="vc-chip">explicit</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A <b>semiotic</b> study of road signs shows how colours quickly tell drivers what to do. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The professor explained the <b>semiotic</b> meaning of the dove in the painting.</p></li><li><span class="vc-n">3</span><p class="vc-s">Every flag carries a <b>semiotic</b> message about the history and pride of a nation.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/1.png" alt="Illustration of the word semiotic: a driver at a crossroads looking at colourful traffic signs with arrows and pictograms, thoughtful face, " loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/1.png" alt="Illustration of the word semiotic: a driver at a crossroads looking at colourful traffic signs with arrows and pictograms, thoughtful face, sunny street." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -560,7 +560,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">spotless</li><li class="vc-chip">pristine</li><li class="vc-chip">flawless</li><li class="vc-chip">pure</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">dirty</li><li class="vc-chip">stained</li><li class="vc-chip">flawed</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The hotel room was <b>immaculate</b>, with fresh sheets and not a speck of dust. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The minister has an <b>immaculate</b> record, with no charge of corruption against him.</p></li><li><span class="vc-n">3</span><p class="vc-s">She wore an <b>immaculate</b> white gown that shone under the chandelier lights.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/2.png" alt="Illustration of the word immaculate: a pleased guest entering a bright hotel room with a perfectly made bed, shining floor and fresh flowers" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/2.png" alt="Illustration of the word immaculate: a pleased guest entering a bright hotel room with a perfectly made bed, shining floor and fresh flowers." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -756,7 +756,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">traditionalist</li><li class="vc-chip">follower</li><li class="vc-chip">conventionalist</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">nonconformist</li><li class="vc-chip">rebel</li><li class="vc-chip">maverick</li><li class="vc-chip">iconoclast</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A <b>conformist</b> at school, he wore the same style and said what others said. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The company needs creative people, not <b>conformists</b> who never question anything.</p></li><li><span class="vc-n">3</span><p class="vc-s">Society often rewards the <b>conformist</b> and doubts the person who thinks differently.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/9.png" alt="Illustration of the word conformist: rows of identical students in the same uniform and posture, one boy in the centre copying his neighbour" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/9.png" alt="Illustration of the word conformist: rows of identical students in the same uniform and posture, one boy in the centre copying his neighbours." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -952,7 +952,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">pause</li><li class="vc-chip">gap</li><li class="vc-chip">interval</li><li class="vc-chip">break</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">continuity</li><li class="vc-chip">continuation</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">After a long <b>hiatus</b>, the singer came back with a new album.</p></li><li><span class="vc-n">2</span><p class="vc-s">There was a <b>hiatus</b> in the talks when both sides left the room.</p></li><li><span class="vc-n">3</span><p class="vc-s">The teacher's illness caused a month-long <b>hiatus</b> in our classes. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/16.png" alt="Illustration of the word hiatus: a quiet empty classroom with chairs stacked, a wall calendar with crossed-out days and sunlight through the" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/16.png" alt="Illustration of the word hiatus: a quiet empty classroom with chairs stacked, a wall calendar with crossed-out days and sunlight through the windows." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1092,7 +1092,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">monologue</li><li class="vc-chip">self-talk</li><li class="vc-chip">one-man speech</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">dialogue</li><li class="vc-chip">conversation</li><li class="vc-chip">discussion</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In his famous <b>soliloquy</b>, Hamlet asks whether it is better to live or die.</p></li><li><span class="vc-n">2</span><p class="vc-s">Alone on the stage, the actor delivered a long <b>soliloquy</b> about lost love. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">She talked to the mirror in a quiet <b>soliloquy</b> before the big interview.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/21.png" alt="Illustration of the word soliloquy: a lone actor on a dim stage under a single spotlight speaking with a hand on his chest, empty theatre se" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/21.png" alt="Illustration of the word soliloquy: a lone actor on a dim stage under a single spotlight speaking with a hand on his chest, empty theatre seats." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1120,7 +1120,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">split</li><li class="vc-chip">division</li><li class="vc-chip">rift</li><li class="vc-chip">breach</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">unity</li><li class="vc-chip">union</li><li class="vc-chip">harmony</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">A bitter <b>schism</b> divided the party into two groups after the election. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>schism</b> in the church began over a small change in prayer.</p></li><li><span class="vc-n">3</span><p class="vc-s">Both families tried to heal the <b>schism</b> that ended their long friendship.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/22.png" alt="Illustration of the word schism: a large group of people in a hall splitting into two angry sides facing each other with a wide gap between " loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/22.png" alt="Illustration of the word schism: a large group of people in a hall splitting into two angry sides facing each other with a wide gap between them." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1260,7 +1260,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">painkiller</li><li class="vc-chip">anodyne</li><li class="vc-chip">pain reliever</li><li class="vc-chip">palliative</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">irritant</li><li class="vc-chip">stimulant</li><li class="vc-chip">aggravator</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">He took an <b>analgesic</b> to ease his headache before the long meeting. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Aspirin is a common <b>analgesic</b> found in nearly every home medicine box.</p></li><li><span class="vc-n">3</span><p class="vc-s">The surgeon gave an <b>analgesic</b> so that the patient felt no pain after the operation.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/27.png" alt="Illustration of the word analgesic: a man at an office desk holding his forehead with a glass of water and a tablet strip, relieved expressi" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/27.png" alt="Illustration of the word analgesic: a man at an office desk holding his forehead with a glass of water and a tablet strip, relieved expression." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1400,7 +1400,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">monotony</li><li class="vc-chip">boredom</li><li class="vc-chip">dullness</li><li class="vc-chip">drudgery</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">excitement</li><li class="vc-chip">interest</li><li class="vc-chip">thrill</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>tedium</b> of copying long lists made the clerk yawn all afternoon. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Travelling by bus for twelve hours was pure <b>tedium</b> for the children.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her lively stories broke the <b>tedium</b> of the long winter evenings.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/32.png" alt="Illustration of the word tedium: a clerk yawning while copying from a tall pile of papers at a desk with a wall clock showing late afternoon" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/32.png" alt="Illustration of the word tedium: a clerk yawning while copying from a tall pile of papers at a desk with a wall clock showing late afternoon." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1568,7 +1568,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">treachery</li><li class="vc-chip">betrayal</li><li class="vc-chip">disloyalty</li><li class="vc-chip">deceit</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">loyalty</li><li class="vc-chip">faithfulness</li><li class="vc-chip">honesty</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">His <b>perfidy</b> shocked the team, as he sold their secret plans to rivals. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The king never forgave the <b>perfidy</b> of the minister he had trusted most.</p></li><li><span class="vc-n">3</span><p class="vc-s">In the epic, the general's <b>perfidy</b> led to the fall of the fort.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/38.png" alt="Illustration of the word perfidy: a man secretly handing a sealed envelope to a stranger in a dark alley while a colleague watches shocked f" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/38.png" alt="Illustration of the word perfidy: a man secretly handing a sealed envelope to a stranger in a dark alley while a colleague watches shocked from a window." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1596,7 +1596,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">savant</li><li class="vc-chip">scholar</li><li class="vc-chip">all-rounder</li><li class="vc-chip">sage</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">ignoramus</li><li class="vc-chip">novice</li><li class="vc-chip">layman</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">Leonardo da Vinci was a <b>polymath</b>: a painter, an inventor and a scientist. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Our teacher is a <b>polymath</b>, equally at ease with poetry, physics and music.</p></li><li><span class="vc-n">3</span><p class="vc-s">A true <b>polymath</b>, she solved maths problems and then composed songs at night.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/39.png" alt="Illustration of the word polymath: a Renaissance-style scholar at a desk surrounded by paintings, sketches of flying machines, a globe and a" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/39.png" alt="Illustration of the word polymath: a Renaissance-style scholar at a desk surrounded by paintings, sketches of flying machines, a globe and a violin." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -1848,7 +1848,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">gourmet</li><li class="vc-chip">foodie</li><li class="vc-chip">connoisseur</li><li class="vc-chip">gastronome</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">ascetic</li><li class="vc-chip">abstainer</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">As an <b>epicure</b>, he travelled the world to taste rare cheeses and fine wines.</p></li><li><span class="vc-n">2</span><p class="vc-s">The <b>epicure</b> sent back the dish because the sauce lacked balance. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">Only a true <b>epicure</b> can tell the difference between two types of tea.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/48.png" alt="Illustration of the word epicure: a refined gentleman in a restaurant tasting a spoonful from a dish with a thoughtful frown while a waiter " loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/48.png" alt="Illustration of the word epicure: a refined gentleman in a restaurant tasting a spoonful from a dish with a thoughtful frown while a waiter waits." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -2576,7 +2576,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">rule of the rich</li><li class="vc-chip">rule by wealth</li><li class="vc-chip">oligarchy</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">democracy</li><li class="vc-chip">meritocracy</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In a <b>plutocracy</b>, money decides who makes the laws.</p></li><li><span class="vc-n">2</span><p class="vc-s">Critics feared the country was sliding into a <b>plutocracy</b> ruled by billionaires. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The old republic became a <b>plutocracy</b> when only the rich could hold office.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/74.png" alt="Illustration of the word plutocracy: a few rich men in suits at a big table stacked with gold coins, ordinary citizens watching from outside" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/74.png" alt="Illustration of the word plutocracy: a few rich men in suits at a big table stacked with gold coins, ordinary citizens watching from outside." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -2604,7 +2604,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">rule by merit</li><li class="vc-chip">talent-based system</li><li class="vc-chip">rule of the able</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">nepotism</li><li class="vc-chip">favouritism</li><li class="vc-chip">cronyism</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">In a <b>meritocracy</b>, the best candidate gets the job, not the boss's relative. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Competitive exams are meant to build a <b>meritocracy</b> in public service.</p></li><li><span class="vc-n">3</span><p class="vc-s">The firm's <b>meritocracy</b> rewarded hard-working juniors with fast promotions.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/75.png" alt="Illustration of the word meritocracy: an interview panel shaking hands with a confident young candidate who is selected, other candidates cl" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/75.png" alt="Illustration of the word meritocracy: an interview panel shaking hands with a confident young candidate who is selected, other candidates clapping." loading="lazy"></figure>
       </div>
       </div></div>
     `
@@ -2688,7 +2688,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">flatterer</li><li class="vc-chip">toady</li><li class="vc-chip">yes-man</li><li class="vc-chip">fawner</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">critic</li><li class="vc-chip">detractor</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The minister was surrounded by <b>sycophants</b> who agreed with every word he said.</p></li><li><span class="vc-n">2</span><p class="vc-s">A <b>sycophant</b> laughs at the boss's jokes even when they are not funny. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">She refused to be a <b>sycophant</b> and gave her honest opinion to the director.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/78.png" alt="Illustration of the word sycophant: a smiling man clapping at his boss's weak joke in an office meeting while the boss beams and colleagues " loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_3/78.png" alt="Illustration of the word sycophant: a smiling man clapping at his boss's weak joke in an office meeting while the boss beams and colleagues roll their eyes." loading="lazy"></figure>
       </div>
       </div></div>
     `
