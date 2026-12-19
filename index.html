@@ -37625,6 +37625,84 @@ html body .cp-body img:not(.cp-inline):not(.cp-broken){aspect-ratio:auto!importa
   new MutationObserver(function(){requestAnimationFrame(fit);}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="navUnifyCss">
+/* ═══ Same position for the bottom buttons on the QUESTION page and the CONCEPT page (tablet / desktop) ═══
+   Previous  = Back to Q…  -> bottom-left of the box, identical spot on both pages
+   Save & Next = Start Q… / Concept -> bottom-right of the box, identical spot on both pages
+   The four buttons are anchored to the box itself, so box padding differences can no longer move them. */
+@media (min-width: 768px) {
+  html:not(#px) #questionBox.test-resizable-box,
+  html:not(#px) #conceptBox.test-resizable-box { padding-bottom: 0 !important; position: relative !important; border-width: 2px !important; }
+
+  /* both footer rows: same height, buttons in the middle stay centred and clear of the corner buttons */
+  html:not(#px) #questionBox #qaOneLine,
+  html:not(#px) #conceptBox .cp-footer {
+    box-sizing: border-box !important; position: static !important;
+    min-height: 4rem !important; margin: 0 !important;
+    padding: 0 11.5rem !important; align-items: center !important; justify-content: center !important;
+  }
+
+  /* the four corner buttons: one size, one look, one place */
+  html:not(#px) #prevBtn, html:not(#px) #cpPrevBtn,
+  html:not(#px) #saveNextBtn, html:not(#px) #cpNextBtn {
+    position: absolute !important; top: auto !important; bottom: .75rem !important; margin: 0 !important; z-index: 6;
+    box-sizing: border-box !important; height: 2.5rem !important; min-height: 0 !important; min-width: 10rem !important;
+    padding: 0 1.1rem !important; display: inline-flex !important; align-items: center !important; justify-content: center !important;
+    font-size: 1rem !important; line-height: 1 !important; white-space: nowrap; transform: none !important;
+  }
+  html:not(#px) #prevBtn, html:not(#px) #cpPrevBtn { left: 1rem !important; right: auto !important; }
+  html:not(#px) #saveNextBtn, html:not(#px) #cpNextBtn { right: 1rem !important; left: auto !important; }
+}
+/* hint cursor while hovering the empty side strips (see navGutterJs) */
+#engineView.gutter-prev, #engineView.gutter-next { cursor: pointer; }
+</style>
+<script id="navGutterJs">
+/* Click the empty space to the LEFT / RIGHT of the question or concept box = Previous / Next
+   (same as pressing the corner buttons). Only plain layout areas count: buttons, links, inputs,
+   panels, pop-ups and the floating tool icons are never treated as "empty space". */
+(function () {
+  var last = 0;
+  function $(id) { return document.getElementById(id); }
+  function shown(el) { return !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden'; }
+  function ctx() {
+    var ev = $('engineView');
+    if (!ev || !shown(ev) || document.body.classList.contains('sv-on')) return null;
+    var cb = $('conceptBox'), qb = $('questionBox');
+    if (shown(cb)) return { box: cb, prev: $('cpPrevBtn'), next: $('cpNextBtn'), concept: true };
+    if (shown(qb)) return { box: qb, prev: $('prevBtn'), next: $('saveNextBtn'), concept: false };
+    return null;
+  }
+  /* which side (-1 prev, +1 next, 0 none) does this event point at? */
+  function side(e) {
+    if (e.button > 0) return 0;
+    var c = ctx(); if (!c) return 0;
+    var t = e.target;
+    if (!t || t === c.box || c.box.contains(t) || !t.contains(c.box)) return 0;   // only layout wrappers that hold the box
+    var r = c.box.getBoundingClientRect();
+    if (e.clientY < r.top || e.clientY > r.bottom) return 0;
+    if (e.clientX < r.left) return -1;
+    if (e.clientX > r.right) return 1;
+    return 0;
+  }
+  document.addEventListener('mousemove', function (e) {
+    var ev = $('engineView'); if (!ev) return;
+    var s = side(e);
+    ev.classList.toggle('gutter-prev', s < 0);
+    ev.classList.toggle('gutter-next', s > 0);
+  }, { passive: true });
+  document.addEventListener('click', function (e) {
+    var s = side(e); if (!s) return;
+    var sel = window.getSelection && String(window.getSelection());
+    if (sel) return;                                                   // user was selecting text, not clicking
+    var now = Date.now(); if (now - last < 300) return; last = now;
+    var c = ctx(); if (!c) return;
+    var b = s < 0 ? c.prev : c.next;
+    if (!b || b.disabled) return;
+    if (s > 0 && c.concept && b.dataset && b.dataset.act && b.dataset.act !== 'next') return;   // never auto-submit / jump from the side
+    b.click();
+  });
+})();
+</script>
 </body>
 
 
