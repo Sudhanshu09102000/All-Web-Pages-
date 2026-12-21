@@ -23839,7 +23839,13 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   /* ───────── single-screen view: every concept / question card is its own ink page ─────────
      Ink is anchored to the card it was written on (so it scrolls with it and is saved WITH it). */
   function svOn() { try { return !!(window.svApi && window.svApi.on()); } catch (e) { return false; } }
-  function svSig() { var st = window.state; return (st && st.qIds && st.qIds.length) ? (st.qIds[0] || '') + '|' + st.qIds.length : ''; }
+  function svSig() {
+    var st = window.state; if (!st || !st.qIds || !st.qIds.length) return '';
+    /* question numbers repeat in every chapter (1, 2, 3...), so the chapter itself must be part of the key */
+    var t = st.selectedTest || {}, ch = t.fileKey;
+    if (!ch) { var q = (st.questionsMap || {})[st.qIds[0]] || {}; ch = [t.subjectTitle, t.topicName, t.subtopicName, String(q.text || '').slice(0, 80)].join('/'); }
+    return String(ch).replace(/#/g, '') + '|' + (st.qIds[0] || '') + '|' + st.qIds.length;
+  }
   function svRecKey(r) { var st = window.state, g = svSig(); return r.t === 'c' ? g + '#c' + r.pos : g + '#q' + st.qIds[r.idx]; }
   function svCards() {
     var out = [];
@@ -25458,7 +25464,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     try {
       var eng = document.getElementById('engineView'), st = window.state;
       if (st && st.qIds && st.qIds.length && eng && eng.classList.contains('active')) {
-        var sig = (st.qIds[0] || '') + '|' + st.qIds.length;
+        var sig = svSig();
         if (svOn()) return { key: sig + '#sv', pos: 5e8, kind: 'sv' };       // single-screen view: ONE layer, ink belongs to the card it sits on
         if (st.conceptView) return { key: sig + '#c' + st.seqPos, pos: st.seqPos, kind: 'c' };
         var pos = (typeof curSeqPos === 'function') ? curSeqPos() : st.currentIndex;
@@ -26319,7 +26325,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   function listPages() {
     var out = [], st = window.state, eng = document.getElementById('engineView');
     if (st && st.qIds && st.qIds.length && eng && eng.classList.contains('active')) {
-      var sig = (st.qIds[0] || '') + '|' + st.qIds.length;
+      var sig = svSig();
       var seq = (st.seq && st.seq.length) ? st.seq : st.qIds.map(function (_, i) { return { t: 'q', idx: i }; });
       seq.forEach(function (it, pos) {
         if (it.t === 'c') {
