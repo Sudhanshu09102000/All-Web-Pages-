@@ -7106,7 +7106,7 @@ window.rtView = {
         timeTotalSec: 15 * 60,     // default 15 mins demo
         timeLeftSec: 15 * 60,
         timerHandle: null,
-        soundEnabled: true,
+        soundEnabled: (() => { try { return localStorage.getItem('mp_sound') !== 'off'; } catch (_) { return true; } })(),
         examMode: false,         // default = PRACTICE mode (ON = hide explanations until submit)
 
         /* ── Dual-language translation ── */
@@ -7118,6 +7118,24 @@ window.rtView = {
         // per question state
         qState: {},              // keyed by qId
         shuffled: {},            // keyed by qId -> {order:[idx], correctMetaId:"1-4"} where metaId is display position 1-4
+      };
+
+      // Sound On/Off: remembered on this device and, when logged in, in the account (see gpSyncJs)
+      window.__gpSound = {
+        paint() {
+          const on = state.soundEnabled, btn = document.getElementById('soundBtn');
+          if (btn) btn.textContent = `Sound: ${on ? 'On' : 'Off'}`;
+          document.querySelectorAll('.sv-sound').forEach(b => { b.textContent = on ? '\uD83D\uDD0A Sound: On' : '\uD83D\uDD07 Sound: Off'; b.classList.toggle('sv-sound-off', !on); });
+        },
+        toggle() {
+          state.soundEnabled = !state.soundEnabled;
+          this.paint();
+          try { localStorage.setItem('mp_sound', state.soundEnabled ? 'on' : 'off'); } catch (_) { }
+        },
+        reload() {                       // called after account settings are loaded or reset
+          try { state.soundEnabled = localStorage.getItem('mp_sound') !== 'off'; } catch (_) { }
+          this.paint();
+        }
       };
 
       function buildSubjects() {
@@ -10528,11 +10546,8 @@ window.cpCaptionImages = function (body) {
         }, true);
 
 
-        $('soundBtn').onclick = () => {
-          state.soundEnabled = !state.soundEnabled;
-          $('soundBtn').textContent = `Sound: ${state.soundEnabled ? 'On' : 'Off'}`;
-          try { document.querySelectorAll('.sv-sound').forEach(b => { b.textContent = state.soundEnabled ? '\uD83D\uDD0A Sound: On' : '\uD83D\uDD07 Sound: Off'; b.classList.toggle('sv-sound-off', !state.soundEnabled); }); } catch (_) { }
-        };
+        $('soundBtn').onclick = () => window.__gpSound.toggle();
+        window.__gpSound.paint();
 
 
 
@@ -30875,8 +30890,7 @@ html.lite-mode .sv-chip, html.lite-mode .sv-pill { background: #fff !important; 
       case 'hint':
         if (idx < 0) break; st.conceptView = false; st.currentIndex = idx; openCenterHelpModal(); break;
       case 'sound':
-        st.soundEnabled = !st.soundEnabled;
-        var sb = $('soundBtn'); if (sb) sb.textContent = 'Sound: ' + (st.soundEnabled ? 'On' : 'Off');
+        window.__gpSound.toggle();
         refreshAll(); break;
       case 'google':
         if (idx < 0) break; st.conceptView = false; st.currentIndex = idx; googleSearchCurrentQuestion(); break;
@@ -33998,10 +34012,10 @@ html body #wdp .wd-pop{animation:wdHlPop .38s cubic-bezier(.2,.9,.3,1.4)}
   if (window.__gpCloudSyncOn) return; window.__gpCloudSyncOn = true;
 
   var APP = 'gpAppearanceSettings';
-  var PLAIN = ['gpPerfBoost', 'quizLiteMode', 'qaOnlyMode', 'tlOnly', 'abRate', 'abMode', 'abVoice', 'abWake', 'ssReadingColor',
+  var PLAIN = ['mp_sound', 'gpPerfBoost', 'quizLiteMode', 'qaOnlyMode', 'tlOnly', 'abRate', 'abMode', 'abVoice', 'abWake', 'ssReadingColor',
                'rec_sys', 'rec_mic', 'rec_res', 'rec_fps', 'rec_hdr', 'rec_q', 'rec_auto', 'rec_nc'];
   var PREFIX = ['abVoiceTl_'];
-  var HOOKS = ['__gpAppearance', '__gpLite', '__gpPerf', '__gpQA', '__gpTlOnly', '__gpAB', '__gpRec', '__gpRt'];
+  var HOOKS = ['__gpAppearance', '__gpLite', '__gpPerf', '__gpQA', '__gpTlOnly', '__gpAB', '__gpRec', '__gpRt', '__gpSound'];
 
   var LS; try { LS = window.localStorage; LS.length; } catch (e) { return; }
   var _set = Storage.prototype.setItem, _rem = Storage.prototype.removeItem;
