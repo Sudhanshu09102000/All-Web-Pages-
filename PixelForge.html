@@ -915,8 +915,10 @@ html.dtx #dtx{display:grid}html.dtx body>*:not(#dtx){display:none!important}
 <div class="r2"><div><label>Target total size (KB)</label><input id="kb" type="number" min="1" placeholder="Off"></div><div><label>DPI (print density)</label><input id="dpi" type="number" value="150" min="1" max="1200"></div></div>
 <div class="chips" id="kchips"><span class="chip">20</span><span class="chip">50</span><span class="chip">100</span><span class="chip">200</span><span class="chip">500</span><span class="chip">1000</span></div>
 <label class="chk"><input type="checkbox" id="pad" checked> Pad up to target if the file is smaller</label>
-<label>Increase file size by %</label><input id="inc" type="number" min="1" max="1000" placeholder="Off">
+<label>Increase current size by %</label><input id="inc" type="number" min="1" max="1000" placeholder="Off">
 <div class="chips" id="ichips"><span class="chip" data-v="10">+10%</span><span class="chip" data-v="25">+25%</span><span class="chip" data-v="50">+50%</span><span class="chip" data-v="100">+100%</span><span class="chip" data-v="200">+200%</span><span class="chip" data-v="">Off</span></div>
+<label>Decrease current size by %</label><input id="dec" type="number" min="1" max="99" placeholder="Off">
+<div class="chips" id="dchips2"><span class="chip" data-v="10">−10%</span><span class="chip" data-v="25">−25%</span><span class="chip" data-v="50">−50%</span><span class="chip" data-v="75">−75%</span><span class="chip" data-v="90">−90%</span><span class="chip" data-v="">Off</span></div>
 <label>Quality · <b id="qv">100</b>%<span id="qh"></span></label><input id="q" type="range" min="1" max="100" value="100">
 <select id="mode"><option value="orig">Keep original pixels</option><option value="scale">Scale by percent</option><option value="exact">Exact width × height (px)</option><option value="fit">Fit longest side (px)</option></select>
 <div id="m_scale" hidden><label>Scale %</label><input id="sc" type="number" value="50" min="1" max="400"></div>
@@ -1396,7 +1398,7 @@ for(let n=0;n<12&&!b;n++){if(n)c=mk(k);b=await find(c);if(!b){if(fixed)break;con
 if(b&&!fixed&&k<1&&b.size<T*.6){const k2=Math.min(1,k*Math.sqrt(T/b.size)*.93),c2=mk(k2),b2=await find(c2);if(b2){b=b2;c=c2;k=k2}}
 if(!b)b=await blob(c,mime,.02)}
 if(o.fmt=='jpeg'||o.fmt=='png')b=await setDpi(b,o.dpi,o.fmt);
-if(T&&o.pad&&o.fmt!='pdf')b=await padTo(b,o.fmt,Math.floor(o.inc>0?T:T*.99),o.inc>0);
+if(T&&o.pad&&o.fmt!='pdf')b=await padTo(b,o.fmt,Math.floor(o.pct?T:T*.99),!!o.pct);
 return{blob:b,w:c.width,h:c.height}}
 const durl=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
 async function pdf(list){const{jsPDF}=window.jspdf;let doc;const bufs=await Promise.all(list.map(async x=>new Uint8Array(await x.jpg.arrayBuffer())));
@@ -1482,13 +1484,14 @@ $('#d_fsv').textContent=LS.fs+'pt';$('#d_marginv').textContent=LS.margin+'pt';$(
 ['size','ori','font','fs','margin','range','scale'].forEach(k=>{const e=$('#d_'+k);e.value=LS[k];e.oninput=()=>{LS[k]=e.type=='range'?+e.value:e.value;look();keep()}});
 
 /* ===== default settings panel ===== */
-const cfg=()=>{const g=i=>$('#'+i).value,c=i=>$('#'+i).checked;return{fmt:S.fmt,q:+g('q'),kb:+g('kb')||0,inc:Math.max(0,+g('inc')||0),pad:c('pad'),mode:g('mode'),sc:+g('sc')||100,W:+g('W')||0,H:+g('H')||0,fit:+g('fit')||1920,stretch:c('stretch'),dpi:+g('dpi')||96,page:g('page'),pw:+g('pw')||0,merge:true,rot:S.rot,flip:c('flip'),gray:c('gray'),br:g('br'),ct:g('ct'),bg:g('bg'),suf:g('suf')}};
-function ui(){const m=$('#mode').value;['scale','exact','fit'].forEach(k=>$('#m_'+k).hidden=m!=k);$('#pdfo').hidden=!['pdf','pptx'].includes(S.fmt);$('#pwo').hidden=!['eqw','eqs'].includes($('#page').value);$('#qv').textContent=$('#q').value;$('#brv').textContent=$('#br').value;$('#ctv').textContent=$('#ct').value;$('#rv').textContent=S.rot+'°';$('#mpdf').hidden=!(S.merged||rawItems().length);$('#mppt').hidden=!S.mergedP;const tg=+$('#kb').value>0||+$('#inc').value>0;$('#qh').textContent=tg?' · auto (target set)':'';$('#q').style.opacity=tg?.45:1}
-const chg=ks=>{if(ks)for(const[a,b]of[['inc','kb'],['kb','inc']])if(ks.includes(a)&&+$('#'+a).value>0){$('#'+b).value='';ks=[...ks,b]}ui();const c=cfg();S.def=c;scope().forEach(it=>{(ks||Object.keys(c)).forEach(k=>{if(k=='fmt'){if(OUT[it.kind].includes(c.fmt))it.s.fmt=c.fmt}else it.s[k]=c[k]});if(done(it))it.stale=1});render()};
+const cfg=()=>{const g=i=>$('#'+i).value,c=i=>$('#'+i).checked;return{fmt:S.fmt,q:+g('q'),kb:+g('kb')||0,inc:Math.max(0,+g('inc')||0),dec:Math.min(99,Math.max(0,+g('dec')||0)),pad:c('pad'),mode:g('mode'),sc:+g('sc')||100,W:+g('W')||0,H:+g('H')||0,fit:+g('fit')||1920,stretch:c('stretch'),dpi:+g('dpi')||96,page:g('page'),pw:+g('pw')||0,merge:true,rot:S.rot,flip:c('flip'),gray:c('gray'),br:g('br'),ct:g('ct'),bg:g('bg'),suf:g('suf')}};
+function ui(){const m=$('#mode').value;['scale','exact','fit'].forEach(k=>$('#m_'+k).hidden=m!=k);$('#pdfo').hidden=!['pdf','pptx'].includes(S.fmt);$('#pwo').hidden=!['eqw','eqs'].includes($('#page').value);$('#qv').textContent=$('#q').value;$('#brv').textContent=$('#br').value;$('#ctv').textContent=$('#ct').value;$('#rv').textContent=S.rot+'°';$('#mpdf').hidden=!(S.merged||rawItems().length);$('#mppt').hidden=!S.mergedP;const tg=+$('#kb').value>0||+$('#inc').value>0||+$('#dec').value>0;$('#qh').textContent=tg?' · auto (target set)':'';$('#q').style.opacity=tg?.45:1}
+const chg=ks=>{if(ks)for(const a of['kb','inc','dec'])if(ks.includes(a)&&+$('#'+a).value>0){for(const b of['kb','inc','dec'])if(b!=a){$('#'+b).value='';ks=[...ks,b]}break}ui();const c=cfg();S.def=c;scope().forEach(it=>{(ks||Object.keys(c)).forEach(k=>{if(k=='fmt'){if(OUT[it.kind].includes(c.fmt))it.s.fmt=c.fmt}else{it.s[k]=c[k];if((k=='inc'||k=='dec')&&c[k]>0)it.s.base=curSize(it)}});if(done(it))it.stale=1});render()};
 $$('#rs input,#rs select').forEach(e=>0);
 $$('aside .card input,aside input,aside select').forEach(e=>{if(e.id&&!e.id.startsWith('d_'))e.addEventListener('input',()=>{chg([e.id])})});
 $('#dchips').onclick=e=>{if(e.target.classList.contains('chip')){$('#dpi').value=e.target.textContent;chg(['dpi'])}};
 $('#ichips').onclick=e=>{if(e.target.classList.contains('chip')){$('#inc').value=e.target.dataset.v;chg(['inc'])}};
+$('#dchips2').onclick=e=>{if(e.target.classList.contains('chip')){$('#dec').value=e.target.dataset.v;chg(['dec'])}};
 $('#kchips').onclick=e=>{if(e.target.classList.contains('chip')){$('#kb').value=e.target.textContent;chg(['kb'])}};
 $('#rl').onclick=()=>{S.rot=(S.rot+270)%360;chg(['rot'])};$('#rr').onclick=()=>{S.rot=(S.rot+90)%360;chg(['rot'])};
 function chips(){const ok=new Set(S.items.flatMap(i=>OUT[i.kind]));$('#tg').innerHTML=ALL.map(f=>`<button class="chip${S.fmt==f?' on':''}" data-f="${f}"${S.items.length&&!ok.has(f)?' disabled':''}>${LBL(f)}</button>`).join('');
@@ -1727,8 +1730,10 @@ async function* srcs(it){if(it.kind=='img'){yield{n:0,src:it.src,w:it.w,h:it.h};
 if(it.kind=='pptx'){const kp=FW.pick();for(const n of RV([...Array(it.sl.length).keys()],it)){if(kp&&!kp.has(n+1))continue;const c=await drawSlide(it,n,Math.round(960*LS.scale));yield{n:n+1,src:c,w:c.width,h:c.height}}return}
 const d=await pdfjsLib.getDocument({data:it.ab.slice(0)}).promise,k=FW.pick();for(const n of RV([...Array(d.numPages)].map((_,i)=>i+1),it)){if(k&&!k.has(n))continue;const c=(it.edits&&it.edits[n])||await pcv(await d.getPage(n),LS.scale);yield{n,src:c,w:c.width,h:c.height}}}
 function npg(it){const kp=FW.pick();return Math.max(1,it.kind=='img'?1:kp?[...Array(it.np)].filter((_,i)=>kp.has(i+1)).length:it.np)}
-/* "increase by %" becomes an exact byte target based on the original file */
-const sized=it=>{const o={...it.s};if(o.inc>0){o.kb=it.size*(1+o.inc/100)/1024;o.pad=true}return o};
+/* "increase / decrease by %" becomes an exact byte target based on the original file */
+/* the size shown on the card right now; stored when a percentage is picked so re-converting does not compound */
+const curSize=it=>done(it)?osz(it):it.size;
+const sized=it=>{const o={...it.s};o.pct=o.inc>0?o.inc:o.dec>0?-Math.min(99,o.dec):0;if(o.pct){o.kb=(o.base||it.size)*(1+o.pct/100)/1024;o.pad=true}return o};
 async function conv(it){const o=sized(it),f=o.fmt,b=oname(it)+o.suf,outs=[],ps=[];
 if(!rast(it,f)){const rt=await FW.readText(it.kind=='img'?it.src:it.file,it.kind);if(it.rev&&rt&&rt.pages)rt.pages=rt.pages.slice().reverse();outs.push({name:b+'.'+XT(f),blob:await FW.write(f,rt,base(it.name))});return{outs,tx:rt.pages}}
 if(f=='pdf'||f=='pptx'){const T=(o.kb||0)*1024,N=npg(it),mk=l=>f=='pptx'?pptx(l):pdf(l);
@@ -1736,7 +1741,7 @@ let ov=f=='pptx'?14000+2500*N:1500+700*N,P,blob;
 let G=null;const src0=async function*(){if(G){yield*G;return}if(T&&N<=40){G=[];for await(const g of srcs(it)){G.push(g);yield g}}else yield*srcs(it)};
 for(let t=0;t<4;t++){const tpp=T?Math.max(400,(T-ov)/N):0;P=[];const pend=new Set();for await(const g of src0()){const p={s:o};P.push(p);const pr=enc(g,{...o,q:T?o.q:Math.min(o.q,92),fmt:'jpeg',kb:tpp/1024}).then(out=>{p.out=out;p.jpg=out.blob;pend.delete(pr)});pend.add(pr);if(pend.size>=3)await Promise.race(pend)}await Promise.all(pend);
 blob=await mk(P);if(!T||blob.size<=T)break;ov+=blob.size-T+Math.ceil(T*.01)}
-if(T&&o.pad&&blob.size<T&&P.length){const d=T-blob.size-64,l=P[P.length-1];if(d>0){const j=await padTo(l.jpg,'jpeg',l.jpg.size+d,o.inc>0);if(j!==l.jpg){const old=l.jpg;l.jpg=j;const nb=await mk(P);if(nb.size<=T)blob=nb;else l.jpg=old}}}
+if(T&&o.pad&&blob.size<T&&P.length){const d=T-blob.size-64,l=P[P.length-1];if(d>0){const j=await padTo(l.jpg,'jpeg',l.jpg.size+d,!!o.pct);if(j!==l.jpg){const old=l.jpg;l.jpg=j;const nb=await mk(P);if(nb.size<=T)blob=nb;else l.jpg=old}}}
 if(o.merge)return{outs,ps:P,merge:1,sz:blob.size,pv:P,mk:f=='pptx'?'p':void 0,bl:blob};
 outs.push({name:b+'.'+f,blob});return{outs,pv:P}}
 const NP=npg(it),zz=f=='zip'&&new JSZip(),ff=f=='zip'?'png':f=='pptx'?'jpeg':f;
@@ -1772,7 +1777,7 @@ sl=(k,l,o,c='')=>`<label class="${c}">${l}<select data-k="${k}">${o.map(([v,t])=
 ck=(k,l,c='')=>`<label class="chk ${c}"><input data-k="${k}" type="checkbox"${s[k]?' checked':''}> ${l}</label>`,
 rg=(k,l,a,b)=>`<label class="${R}">${l} <b>${s[k]}</b>%<input data-k="${k}" type="range" min="${a}" max="${b}" value="${s[k]}"></label>`;
 return`<div class="fm">${sl('fmt','Convert to',OUT[i.kind].map(v=>[v,LBL(v)]))}${f('suf','Name suffix','text')}
-${f('kb','Target total size (KB)','number',R,'min=1 placeholder="Off"')}${ck('pad','Pad up to target',R)}<div class="kc ${R}"><small>Target:</small>${[20,50,100,200,500,1000].map(v=>`<span class="chip${s.kb==v?' on':''}" data-kc="${v}">${v}</span>`).join('')}<span class="chip${s.kb?'':' on'}" data-kc="0">Off</span></div>${f('inc','Increase file size by %','number',R,'min=1 max=1000 placeholder="Off"')}<div class="kc ${R}"><small>Increase:</small>${[10,25,50,100,200].map(v=>`<span class="chip${s.inc==v?' on':''}" data-ic="${v}">+${v}%</span>`).join('')}<span class="chip${s.inc?'':' on'}" data-ic="0">Off</span></div>${rg('q','Quality',1,100)}
+${f('kb','Target total size (KB)','number',R,'min=1 placeholder="Off"')}${ck('pad','Pad up to target',R)}<div class="kc ${R}"><small>Target:</small>${[20,50,100,200,500,1000].map(v=>`<span class="chip${s.kb==v?' on':''}" data-kc="${v}">${v}</span>`).join('')}<span class="chip${s.kb?'':' on'}" data-kc="0">Off</span></div>${f('inc','Increase current size by %','number',R,'min=1 max=1000 placeholder="Off"')}<div class="kc ${R}"><small>Increase:</small>${[10,25,50,100,200].map(v=>`<span class="chip${s.inc==v?' on':''}" data-ic="${v}">+${v}%</span>`).join('')}<span class="chip${s.inc?'':' on'}" data-ic="0">Off</span></div>${f('dec','Decrease current size by %','number',R,'min=1 max=99 placeholder="Off"')}<div class="kc ${R}"><small>Decrease:</small>${[10,25,50,75,90].map(v=>`<span class="chip${s.dec==v?' on':''}" data-dc="${v}">−${v}%</span>`).join('')}<span class="chip${s.dec?'':' on'}" data-dc="0">Off</span></div>${rg('q','Quality',1,100)}
 ${sl('mode','Resize',[['orig','Original pixels'],['scale','Scale %'],['exact','Exact width × height'],['fit','Longest side']],R)}${f('sc','Scale %','number','m-scale '+R,'min=1')}${f('W','Width px','number','m-exact '+R,'min=1')}${f('H','Height px','number','m-exact '+R,'min=1')}${ck('stretch','Stretch to exact','m-exact '+R)}${f('fit','Longest side px','number','m-fit '+R,'min=1')}
 ${f('dpi','DPI','number',R,'min=1 max=1200')}${sl('page','PDF page',PGOPT,'m-pdf '+R)}${f('pw','Page width (mm) · blank = widest page','number','m-pdf m-pw '+R,'min=20 max=2000 step=any')}
 ${sl('rot','Rotate',[[0,'0°'],[90,'90°'],[180,'180°'],[270,'270°']],R)}${ck('flip','Mirror',R)}${ck('gray','Black & white',R)}${rg('br','Brightness',50,150)}${rg('ct','Contrast',50,150)}${f('bg','Background','color',R)}</div>`}
@@ -1861,8 +1866,7 @@ $('#grid').onclick=async e=>{const el=e.target.closest('.it');if(!el)return;cons
 if(A('[data-r]'))run([it]);
 else if(A('[data-rot]')){it.s.rot=((it.s.rot||0)+ +A('[data-rot]').dataset.rot)%360;st()}
 else if(A('[data-mir]')){it.s.flip=!it.s.flip;st()}
-else if(A('[data-kc]')){it.s.kb=+A('[data-kc]').dataset.kc;if(it.s.kb)it.s.inc=0;st()}
-else if(A('[data-ic]')){it.s.inc=+A('[data-ic]').dataset.ic;if(it.s.inc)it.s.kb=0;st()}
+else if(A('[data-kc],[data-ic],[data-dc]')){const d=A('[data-kc],[data-ic],[data-dc]').dataset,k=d.kc!=null?'kb':d.ic!=null?'inc':'dec',v=+(d.kc??d.ic??d.dc);it.s[k]=v;if(v&&k!='kb')it.s.base=curSize(it);if(v)for(const o of['kb','inc','dec'])if(o!=k)it.s[o]=0;st()}
 else if(A('[data-x]')){S.items=S.items.filter(i=>i!=it);S.merged=null;render()}
 else if(A('[data-sp]'))split(it);
 else if(A('[data-xp]'))XP.open(it);
@@ -1887,7 +1891,7 @@ if(t.tagName=='SELECT'||t.type=='checkbox'){if(done(it))it.stale=1;render();retu
 if(t.type=='range')t.parentNode.querySelector('b').textContent=t.value;
 pvQueue(it);
 if(done(it)){it.stale=1;el.classList.add('stale')}
-if(k=='kb'||k=='inc'){const o=k=='kb'?'inc':'kb';if(+t.value>0){it.s[o]=0;const x=el.querySelector('[data-k="'+o+'"]');if(x)x.value=''}for(const[n,d]of[['kb','kc'],['inc','ic']])el.querySelectorAll('[data-'+d+']').forEach(c=>c.classList.toggle('on',+c.dataset[d]==(it.s[n]||0)))}});
+if((k=='inc'||k=='dec')&&+t.value>0)it.s.base=curSize(it);if(['kb','inc','dec'].includes(k)){for(const[n,d]of[['kb','kc'],['inc','ic'],['dec','dc']]){if(n!=k&&+t.value>0){it.s[n]=0;const x=el.querySelector('[data-k="'+n+'"]');if(x)x.value=''}el.querySelectorAll('[data-'+d+']').forEach(c=>c.classList.toggle('on',+c.dataset[d]==(it.s[n]||0)))}}});
 const rnClean=t=>cleanName(t.value).trim();
 function rnState(el,it){const inp=el.querySelector('[data-rn]'),btn=el.querySelector('[data-rok]');if(!inp||!btn)return;const dirty=rnClean(inp)!==(it.cn||'');btn.disabled=!dirty;btn.classList.toggle('dirty',dirty);btn.classList.toggle('ok',!!it.cn)}
 function applyRn(el,it){const inp=el.querySelector('[data-rn]'),btn=el.querySelector('[data-rok]'),nv=rnClean(inp);inp.value=nv;if(nv===(it.cn||''))return rnState(el,it);
@@ -1943,7 +1947,7 @@ async function zipParts(){const P=[];for(const it of scope()){let fs=[];if(done(
 async function zipFit(P,T,rep){const tot=()=>P.reduce((a,p)=>a+zsz(p),0)+zov(P.reduce((a,p)=>a+p.fs.length,0));if(!T||tot()<=T)return true;
  const R=P.filter(p=>rast(p.it,p.it.s.fmt)),fx=P.filter(p=>!R.includes(p)).reduce((a,p)=>a+zsz(p),0)+zov(P.reduce((a,p)=>a+p.fs.length,0));R.forEach(p=>p.b0=zsz(p));
  let f=Math.max(.02,(T-fx)/Math.max(1,R.reduce((a,p)=>a+p.b0,0)));
- for(let r=0;r<4;r++){let i=0;for(const p of R){rep('Compressing '+(++i)+'/'+R.length+'…');const t={...p.it,s:{...p.it.s,kb:Math.max(1,Math.floor(p.b0*f*.96/1024)),inc:0,pad:false}};
+ for(let r=0;r<4;r++){let i=0;for(const p of R){rep('Compressing '+(++i)+'/'+R.length+'…');const t={...p.it,s:{...p.it.s,kb:Math.max(1,Math.floor(p.b0*f*.96/1024)),inc:0,dec:0,pad:false}};
   try{const x=await conv(t);Object.assign(t,{outs:x.outs,ps:x.merge?x.ps:null,mk:x.mk,psz:x.merge?x.sz:0,bn:oname(t)+t.s.suf});p.fs=(await filesOf(t)).map(q=>({name:q.name,blob:q.blob}))}catch(e){console.error(e)}}
   if(tot()<=T)return true;f*=(T-fx)/Math.max(1,R.reduce((a,p)=>a+zsz(p),0))*.97}
  return tot()<=T}
@@ -2015,7 +2019,7 @@ const snap=()=>{const a=snapI();a.def=S.def&&{...S.def};return a};
 const snapI=()=>S.items.map(it=>({it,rev:it.rev,s:{...it.s},outs:it.outs,ps:it.ps,mk:it.mk,psz:it.psz,pv:it.pv,tx:it.tx,stale:it.stale,cn:it.cn,bn:it.bn,src:it.src,w:it.w,h:it.h,th:it.th,th0:it.th0,ed:it.edits&&{...it.edits},sc:it.scan&&{...it.scan,pages:it.scan.pages&&{...it.scan.pages}}}));
 function hb(){const u=$('#undo'),r=$('#redo');if(u)u.disabled=!HI.u.length;if(r)r.disabled=!HI.r.length}
 function mark(k){const n=Date.now();if(k&&k==HI.k&&n-HI.t<900){HI.t=n;return}HI.k=k||'';HI.t=n;HI.u.push(snap());S.items.forEach(pushI);if(HI.u.length>60)HI.u.shift();HI.r=[];hb()}
-function setAside(c){if(!c)return;const v=(i,x)=>{const e=$('#'+i);if(e)e.value=x==null?'':x},k=(i,x)=>{const e=$('#'+i);if(e)e.checked=!!x};S.fmt=c.fmt;S.rot=c.rot;v('q',c.q);v('kb',c.kb||'');v('inc',c.inc||'');k('pad',c.pad);v('mode',c.mode);v('sc',c.sc);v('W',c.W||'');v('H',c.H||'');k('stretch',c.stretch);v('fit',c.fit);v('dpi',c.dpi);v('page',c.page);v('pw',c.pw||'');k('flip',c.flip);k('gray',c.gray);v('br',c.br);v('ct',c.ct);v('bg',c.bg);v('suf',c.suf);S.def={...c};ui();chips()}
+function setAside(c){if(!c)return;const v=(i,x)=>{const e=$('#'+i);if(e)e.value=x==null?'':x},k=(i,x)=>{const e=$('#'+i);if(e)e.checked=!!x};S.fmt=c.fmt;S.rot=c.rot;v('q',c.q);v('kb',c.kb||'');v('inc',c.inc||'');v('dec',c.dec||'');k('pad',c.pad);v('mode',c.mode);v('sc',c.sc);v('W',c.W||'');v('H',c.H||'');k('stretch',c.stretch);v('fit',c.fit);v('dpi',c.dpi);v('page',c.page);v('pw',c.pw||'');k('flip',c.flip);k('gray',c.gray);v('br',c.br);v('ct',c.ct);v('bg',c.bg);v('suf',c.suf);S.def={...c};ui();chips()}
 const cpSc=x=>x&&{...x,pages:x.pages&&{...x.pages}};
 function restore(sn){setAside(sn.def);S.items=sn.map(x=>{Object.assign(x.it,{rev:x.rev,s:{...x.s},outs:x.outs,ps:x.ps,mk:x.mk,psz:x.psz,pv:x.pv,tx:x.tx,stale:x.stale,cn:x.cn,bn:x.bn,busy:0,src:x.src,w:x.w,h:x.h,th:x.th,th0:x.th0,edits:x.ed&&{...x.ed},scan:cpSc(x.sc)});return x.it});render();hb();remerge().then(()=>{ui();render()})}
 const sameSn=(a,b)=>a.length==b.length&&a.every((x,i)=>x.it===b[i].it&&isame(x,b[i]))&&JSON.stringify(a.def)==JSON.stringify(b.def);
@@ -2038,9 +2042,9 @@ function ibtn(e){const el=e.target.closest&&e.target.closest('.it');if(!el)retur
 $('#grid').addEventListener('input',ibtn);$('#grid').addEventListener('click',e=>setTimeout(()=>ibtn(e),0));
 
 $('#grid').addEventListener('input',e=>{const el=e.target.closest('.it');if(el&&!e.target.hasAttribute('data-rn'))mark('i'+el.dataset.id+(e.target.dataset.k||e.target.id||''))},true);
-$('#grid').addEventListener('click',e=>{if(e.target.closest('[data-rot],[data-mir],[data-kc],[data-ic],[data-x],[data-c],[data-rs]'))mark()},true);
+$('#grid').addEventListener('click',e=>{if(e.target.closest('[data-rot],[data-mir],[data-kc],[data-ic],[data-dc],[data-x],[data-c],[data-rs]'))mark()},true);
 document.querySelector('aside').addEventListener('input',e=>{if(!/^d_/.test(e.target.id))mark('a'+e.target.id)},true);
-document.querySelector('aside').addEventListener('click',e=>{if(e.target.closest('#tg,#dchips,#kchips,#ichips,#rl,#rr'))mark()},true);
+document.querySelector('aside').addEventListener('click',e=>{if(e.target.closest('#tg,#dchips,#kchips,#ichips,#dchips2,#rl,#rr'))mark()},true);
 addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const t=e.target;if(t.tagName=='TEXTAREA'||(t.tagName=='INPUT'&&!['range','checkbox','color','button'].includes(t.type)))return;const k=e.key.toLowerCase();
 if(k=='z'&&!e.shiftKey){e.preventDefault();undo()}else if(k=='y'||(k=='z'&&e.shiftKey)){e.preventDefault();redo()}});
 /* ===== preview (shows what Save will download) ===== */
@@ -2488,7 +2492,7 @@ const toPng=async b=>{const m=await createImageBitmap(b),c=document.createElemen
 async function openZip(f){const z=await JSZip.loadAsync(f.blob),L=[];z.forEach((p,e)=>{if(!e.dir)L.push({name:p,e})});zmap[f.id]=L;
  const c=box.querySelector('[data-zc="'+f.id+'"]');if(c)c.innerHTML=L.length?L.map((x,i)=>`<div class="px-z"><span>${esc(x.name)}</span><button class="btn" data-ze="${f.id}:${i}">⬇</button></div>`).join(''):'<span class="mt">Empty archive</span>'}
 const OKS={mode:['orig','scale','exact','fit'],page:['img','a4','letter']};
-const sum=s=>[LBL(String(s.fmt)),s.kb?'target '+s.kb+' KB':'',s.inc?'size +'+s.inc+'%':'',s.mode=='scale'?'scale '+s.sc+'%':s.mode=='exact'?s.W+'×'+s.H+' px':s.mode=='fit'?'longest side '+s.fit+' px':'',s.rot?'rotate '+s.rot+'°':'',s.flip?'mirrored':'',s.gray?'black & white':'','quality '+s.q+'%'].filter(Boolean).join(' · ');
+const sum=s=>[LBL(String(s.fmt)),s.kb?'target '+s.kb+' KB':'',s.inc?'size +'+s.inc+'%':'',s.dec?'size −'+s.dec+'%':'',s.mode=='scale'?'scale '+s.sc+'%':s.mode=='exact'?s.W+'×'+s.H+' px':s.mode=='fit'?'longest side '+s.fit+' px':'',s.rot?'rotate '+s.rot+'°':'',s.flip?'mirrored':'',s.gray?'black & white':'','quality '+s.q+'%'].filter(Boolean).join(' · ');
 /* Copy = add the same card (same source file, same settings) to this device's own queue, below the existing ones, and convert it */
 async function addBlob(name,blob){if(!kindOf(name)){toast('PixelForge cannot open '+(name.split('.').pop()||'this').toUpperCase()+' files. Use Download instead.',3600);return false}
  const file=new File([blob],name,{type:blob.type||''});const n0=S.items.length;await add([file]);if(S.items.length<=n0)return false;toast('Added to your PixelForge · '+name+' · same name, type and size',3200);return true}
