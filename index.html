@@ -29998,6 +29998,8 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
       if (nc) {
         var o = nc.writeText;
         nc.writeText = function (t) { push(t); return Promise.resolve(); };
+        var ow = nc.write;
+        if (ow) { nc.write = function () { return Promise.resolve(); }; restore.push(function () { nc.write = ow; }); }
         restore.push(function () { try { if (o) nc.writeText = o; else delete nc.writeText; } catch (e) {} });
       }
     } catch (e) {}
@@ -30023,6 +30025,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
   function staticPromptFor(btn) {
     var el = btn, i;
     for (i = 0; el && i < 6; i++, el = el.parentElement) {
+      if (i > 0 && leafButtons(el).length > 1) break;      // this container holds other boxes too
       var attrs = el.attributes || [];
       for (var k = 0; k < attrs.length; k++) {
         var n = attrs[k].name.toLowerCase(), v = attrs[k].value;
@@ -30068,6 +30071,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
       var live = document.getElementById('conceptBox') || document.getElementById('cpBody');   // what is on screen (incl. thumbnail area)
       setTimeout(function () {                         // let onerror-made placeholders appear
         var out = [];
+        enqueue(function (next) {
         startCapture();
         try {
           cells.concat(live ? [{ el: live, label: 'On screen now' }] : []).forEach(function (cellObj) {
@@ -30085,6 +30089,8 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
         stopCapture();
         box.remove();
         resolve(out);
+        next();
+        });
       }, 900);
     });
   }
@@ -30121,7 +30127,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
   function promptText(x) { return x.prompt + '. Name this image ' + x.name + '.'; }
   /* Prompts that are really "find a real photo on Google" (REAL PHOTO NEEDED / search Google ...) go to Google Images, not ChatGPT */
   var GOOGLE_IMG = 'https://www.google.com/search?tbm=isch&q=';
-  var GOOGLE_RE  = /REAL PHOTO NEEDED|do not generate with AI|\b(?:search|find|look\s*up|check)\b[^.\n]{0,40}\bgoogle\b|\bgoogle(?:\s+images?)?(?:\s+search)?\s*[:\-\u2013\u2014]|^\s*google\b/i;
+  var GOOGLE_RE  = /REAL (?:PHOTO|IMAGE|PICTURE) (?:NEEDED|REQUIRED)|do not generate with AI|\b(?:search|find|look\s*up|check)\b[^.\n]{0,40}\bgoogle\b|\bgoogle(?:\s+images?)?(?:\s+search)?\s*[:\-\u2013\u2014]|^\s*google\b/i;
   function isGoogleItem(p) { return GOOGLE_RE.test(String(p || '')); }
   function googleQuery(p) {
     var s = String(p || ''), m;
@@ -30129,7 +30135,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
     if (m) return m[1].trim();
     s = s.replace(/REAL PHOTO NEEDED/ig, ' ')
          .replace(/\(?\s*do not generate with AI\s*\)?/ig, ' ')
-         .replace(/\b(?:search|find|look\s*up|check)(?:\s+(?:it|this|for))?\s+(?:on|in)\s+google(?:\s+images?)?(?:\s+for)?/ig, ' ')
+         .replace(/\b(?:search|find|look\s*up|check)(?:\s+(?:it|this|for))?(?:\s+(?:on|in))?\s+google(?:\s+images?)?(?:\s+for)?/ig, ' ')
          .replace(/\bgoogle(?:\s+images?)?(?:\s+search)?\s*[:\-\u2013\u2014]/ig, ' ');
     m = s.match(/["\u201C]([^"\u201D]{3,200})["\u201D]/);
     if (m) return m[1].trim();
@@ -30253,12 +30259,27 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
   var GPT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12)">' +
     [0, 60, 120, 180, 240, 300].map(function (a) { return '<rect x="0.9" y="-9.7" width="4" height="10.9" rx="2" transform="rotate(' + a + ')"/>'; }).join('') + '</g></svg>';
 
-  function promptOf(copyBtn) {                       // synchronous, so the tab opens inside the user's click
-    startCapture();
-    try { copyBtn.click(); } catch (e) {}
-    var c = stopCapture();
-    if (c.length) return c[0];
-    try { return staticPromptFor(copyBtn); } catch (e) { return ''; }
+  var queue = [], reading = false;                    // only one clipboard capture may be open at a time
+  function enqueue(job) { queue.push(job); pump(); }
+  function pump() {
+    if (reading || !queue.length) return;
+    reading = true;
+    queue.shift()(function () { reading = false; pump(); });
+  }
+  function readPrompt(copyBtn, done) {                // reads this box's prompt WITHOUT touching the clipboard
+    enqueue(function (next) {
+      var label = copyBtn.innerHTML, cls = copyBtn.className, tries = 0;
+      startCapture();
+      try { copyBtn.click(); } catch (e) {}
+      (function check() {
+        if (!captured.length && tries++ < 20) { setTimeout(check, 30); return; }
+        var c = stopCapture(), p = c[0] || '';
+        if (copyBtn.innerHTML !== label) copyBtn.innerHTML = label;      // undo the "Copied" look
+        if (copyBtn.className !== cls) copyBtn.className = cls;
+        if (!p) { try { p = staticPromptFor(copyBtn); } catch (e) {} }
+        try { done(tidy(p)); } finally { next(); }
+      })();
+    });
   }
 
   function styleIcon(ic, isG) {
@@ -30281,18 +30302,20 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
   }
 
   function sendOne(copyBtn, icon) {
-    var prompt = tidy(promptOf(copyBtn));
-    if (prompt.length < 9) { say('Could not read the prompt of this box.', true); return; }
-    var isG = isGoogleItem(prompt); styleIcon(icon, isG);
-    var name = ''; try { name = nameFor(copyBtn); } catch (e) {}
-    if (!name) {
-      var all = promptButtons(), ix = all.indexOf(copyBtn);
-      name = (ix > -1 ? ix + 1 : 1) + '.png';
-    }
-    var item = { prompt: prompt, name: name };
-    var w = null; try { w = window.open(urlFor(item), '_blank'); } catch (e) {}
-    if (w) { try { w.opener = null; } catch (e) {} say(isG ? 'Opened Google Images for ' + name + '.' : 'Sent ' + name + ' to ChatGPT.'); icon.classList.add('sent'); setTimeout(function () { icon.classList.remove('sent'); }, 1200); }
-    else { say('Browser blocked the tab – use the link.', true); showPanel([item]); }
+    var w = null; try { w = window.open('about:blank', '_blank'); } catch (e) {}
+    if (w) { try { w.opener = null; } catch (e) {} }
+    readPrompt(copyBtn, function (prompt) {
+      if (prompt.length < 9) { if (w) w.close(); say('Could not read the prompt of this box.', true); return; }
+      var isG = isGoogleItem(prompt); styleIcon(icon, isG);
+      var name = ''; try { name = nameFor(copyBtn); } catch (e) {}
+      if (!name) {
+        var all = promptButtons(), ix = all.indexOf(copyBtn);
+        name = (ix > -1 ? ix + 1 : 1) + '.png';
+      }
+      var item = { prompt: prompt, name: name };
+      if (w) { w.location.replace(urlFor(item)); say(isG ? 'Opened Google Images for ' + name + '.' : 'Sent ' + name + ' to ChatGPT.'); icon.classList.add('sent'); setTimeout(function () { icon.classList.remove('sent'); }, 1200); }
+      else { say('Browser blocked the tab – use the link.', true); showPanel([item]); }
+    });
   }
 
   function promptButtons() {
@@ -30314,6 +30337,7 @@ html.lite-mode .cip-gpt.cip-g svg path.gb, html.lite-mode .cip-gpt.cip-g svg pat
       ic.type = 'button'; ic.className = 'cip-gpt';
       var g = false; try { g = looksGoogle(cb); } catch (e) {}
       styleIcon(ic, g);
+      readPrompt(cb, function (p) { if (p.length >= 9) styleIcon(ic, isGoogleItem(p)); });
       ic.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); sendOne(cb, ic); });
       cb.insertAdjacentElement('afterend', ic);
     });
@@ -33217,6 +33241,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
 
   /* ───────────────────────── circle-to-highlight (mouse pointer mode) ─────────────────────────
      Drag a loop around words with the mouse → they are highlighted in the last highlight colour used.
+     Circle words that are ALL highlighted already → those highlights are removed.
      Not active in pen mode (the pen canvas receives the drag) or highlighter mode (drag selects text). */
   var LAST_C = 'mp_hl_last';
   var HL_RGB = ['#facc15', '#4ade80', '#f472b6', '#60a5fa', '#fb923c', '#c084fc', '#2dd4bf', '#f87171', '#a3e635', '#94a3b8'];
@@ -33275,7 +33300,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       $$(ROOTS).forEach(function (root) {
         var rr = root.getBoundingClientRect();
         if (!root.getClientRects().length || rr.right < bb.l || rr.left > bb.r || rr.bottom < bb.t || rr.top > bb.b) return;
-        var idx = buildIndex(root), runs = [], rg = document.createRange();
+        var idx = buildIndex(root), runs = [], rg = document.createRange(), ids = {}, plain = false;
         idx.nodes.forEach(function (node, i) {
           var host = node.parentElement, re = /\S+/g, m;
           if (!host || host.closest('script,style,textarea,input,#auSelBar')) return;
@@ -33286,11 +33311,15 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
             if (!inside(p, x, y)) continue;
             var top = document.elementFromPoint(x, y);                              // skip text hidden behind another panel
             if (!top || !root.contains(top)) continue;
+            if (/[\p{L}\p{N}]/u.test(m[0])) {                                          // lone punctuation doesn't count
+              var mk = host.closest('mark.au-hl');
+              if (mk) ids[mk.getAttribute('data-hid')] = 1; else plain = true;
+            }
             var s = idx.starts[i] + m.index, e = s + m[0].length, last = runs[runs.length - 1];
             if (last && !idx.full.slice(last.e, s).trim()) last.e = e; else runs.push({ s: s, e: e });
           }
         });
-        if (runs.length) out.push({ root: root, runs: runs });
+        if (runs.length) out.push({ root: root, runs: runs, ids: Object.keys(ids), plain: plain });
       });
       return out;
     }
@@ -33306,9 +33335,21 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     function highlight(found) {
       if (!AU.uid) { openAuth('login', 'Log in to save your highlights to your account.'); return; }
       if (!AU.ready) { toast('Loading your account…'); return; }
-      var c = lastColor();
-      track(curBucket(), function () {
+      var c = lastColor(), b = curBucket();
+      var erase = found.every(function (f) { return !f.plain; }) && found.some(function (f) { return f.ids.length; });
+      track(b, function () {
+        if (erase) { found.forEach(function (f) { f.ids.forEach(function (id) { delHl(b, id); }); }); toast('Highlight removed', 1100); return; }
         found.forEach(function (f) {
+          f.runs.forEach(function (run) {                                            // grow over a highlight it overlaps, so none gets cut short
+            $$('mark.au-hl', f.root).forEach(function (m) {
+              var a = offsetIn(f.root, m, 0), z = a + m.textContent.length;
+              if (f.ids.indexOf(m.getAttribute('data-hid')) < 0) return;
+              $$('mark.au-hl[data-hid="' + m.getAttribute('data-hid') + '"]', f.root).forEach(function (n) {
+                var na = offsetIn(f.root, n, 0), nz = na + n.textContent.length;
+                if (a < run.e && z > run.s) { run.s = Math.min(run.s, na); run.e = Math.max(run.e, nz); }
+              });
+            });
+          });
           f.runs.slice().reverse().forEach(function (run) { var rg = rangeAt(f.root, run.s, run.e); if (rg) createFromSelection(c, rg); });
         });
       });
