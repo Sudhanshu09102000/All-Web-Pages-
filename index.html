@@ -33207,12 +33207,145 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     Object.keys(overlap).forEach(function (id) { delHl(bucket, id); });
     var rec = { t: full.slice(s, e), p: full.slice(Math.max(0, s - PL), s), s: full.slice(e, e + PL), c: c, k: kindOf(root), ts: Date.now() };
     var pgNow = pageId(root); if (pgNow) rec.pg = pgNow;
+    rememberColor(c);
     putHl(bucket, 'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), rec);
     if (sel) sel.removeAllRanges();
     hideBar();
     applyAll(true);
     return true;
   }
+
+  /* ───────────────────────── circle-to-highlight (mouse pointer mode) ─────────────────────────
+     Drag a loop around words with the mouse → they are highlighted in the last highlight colour used.
+     Not active in pen mode (the pen canvas receives the drag) or highlighter mode (drag selects text). */
+  var LAST_C = 'mp_hl_last';
+  var HL_RGB = ['#facc15', '#4ade80', '#f472b6', '#60a5fa', '#fb923c', '#c084fc', '#2dd4bf', '#f87171', '#a3e635', '#94a3b8'];
+  function lastColor() { var c = 0; try { c = parseInt(localStorage.getItem(LAST_C), 10); } catch (e) {} return c >= 0 && c <= 9 ? c : 0; }
+  function rememberColor(c) { try { if (localStorage.getItem(LAST_C) !== String(c)) localStorage.setItem(LAST_C, String(c)); } catch (e) {} }
+
+  (function circleToHighlight() {
+    var pts = null, pid = null, trail = null, line = null;
+    function penOn() { return !!document.querySelector('canvas.sp-on'); }
+    function canStart(e) {
+      var t = e.target, eng = $('#engineView');
+      if (e.pointerType === 'touch' || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return false;
+      if (!eng || !eng.classList.contains('active') || AU.hlOn || penOn() || !t || !t.closest) return false;
+      if (t.closest('input,textarea,select,[contenteditable="true"],canvas,video,#hudDock')) return false;
+      if (/resize|grab|move/.test(getComputedStyle(t).cursor)) return false;        // drag handles keep their own job
+      if (rootOf(t)) return true;
+      return eng.contains(t) && !t.closest('button,a,[role="button"]');
+    }
+    function clearTrail() { if (trail) trail.remove(); trail = line = null; }
+    function drawTrail() {
+      if (!trail) {
+        var NS = 'http://www.w3.org/2000/svg';
+        trail = document.createElementNS(NS, 'svg');
+        trail.setAttribute('style', 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000');
+        line = document.createElementNS(NS, 'polyline');
+        line.setAttribute('style', 'fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.75;stroke:' + HL_RGB[lastColor()]);
+        trail.appendChild(line); document.body.appendChild(trail);
+      }
+      line.setAttribute('points', pts.map(function (p) { return p.x + ',' + p.y; }).join(' '));
+    }
+    function box(p) {
+      var xs = p.map(function (q) { return q.x; }), ys = p.map(function (q) { return q.y; });
+      var l = Math.min.apply(null, xs), t = Math.min.apply(null, ys), r = Math.max.apply(null, xs), b = Math.max.apply(null, ys);
+      return { l: l, t: t, r: r, b: b, w: r - l, h: b - t };
+    }
+    function isCircle(p) {
+      if (p.length < 8) return false;
+      var bb = box(p); if (bb.w < 18 || bb.h < 12) return false;
+      var n = p.length, q = Math.ceil(n / 4), gap = Infinity, i, j, area = 0;
+      for (i = 0; i < q; i++) for (j = n - q; j < n; j++) gap = Math.min(gap, Math.hypot(p[i].x - p[j].x, p[i].y - p[j].y));
+      if (gap > Math.max(30, 0.25 * Math.hypot(bb.w, bb.h))) return false;           // the loop must (nearly) close
+      for (i = 0; i < n; i++) { j = (i + 1) % n; area += p[i].x * p[j].y - p[j].x * p[i].y; }
+      return Math.abs(area / 2) > 0.4 * bb.w * bb.h;                                // a line or scribble encloses almost nothing
+    }
+    function inside(p, x, y) {                                                       // winding number: a double loop still counts
+      var w = 0;
+      for (var i = 0; i < p.length; i++) {
+        var a = p[i], b = p[(i + 1) % p.length], side = (b.x - a.x) * (y - a.y) - (x - a.x) * (b.y - a.y);
+        if (a.y <= y) { if (b.y > y && side > 0) w++; } else if (b.y <= y && side < 0) w--;
+      }
+      return w !== 0;
+    }
+    /* runs of circled words, per text block, as character offsets */
+    function circledRuns(p) {
+      var bb = box(p), out = [];
+      $$(ROOTS).forEach(function (root) {
+        var rr = root.getBoundingClientRect();
+        if (!root.getClientRects().length || rr.right < bb.l || rr.left > bb.r || rr.bottom < bb.t || rr.top > bb.b) return;
+        var idx = buildIndex(root), runs = [], rg = document.createRange();
+        idx.nodes.forEach(function (node, i) {
+          var host = node.parentElement, re = /\S+/g, m;
+          if (!host || host.closest('script,style,textarea,input,#auSelBar')) return;
+          while ((m = re.exec(node.data))) {
+            rg.setStart(node, m.index); rg.setEnd(node, m.index + m[0].length);
+            var r = rg.getClientRects()[0]; if (!r || !r.width) continue;
+            var x = r.left + r.width / 2, y = r.top + r.height / 2;
+            if (!inside(p, x, y)) continue;
+            var top = document.elementFromPoint(x, y);                              // skip text hidden behind another panel
+            if (!top || !root.contains(top)) continue;
+            var s = idx.starts[i] + m.index, e = s + m[0].length, last = runs[runs.length - 1];
+            if (last && !idx.full.slice(last.e, s).trim()) last.e = e; else runs.push({ s: s, e: e });
+          }
+        });
+        if (runs.length) out.push({ root: root, runs: runs });
+      });
+      return out;
+    }
+    function rangeAt(root, s, e) {
+      var idx = buildIndex(root), rg = document.createRange(), started = false;
+      for (var i = 0; i < idx.nodes.length; i++) {
+        var a = idx.starts[i], z = a + idx.nodes[i].data.length;
+        if (!started && s < z) { rg.setStart(idx.nodes[i], s - a); started = true; }
+        if (started && e <= z) { rg.setEnd(idx.nodes[i], e - a); return rg; }
+      }
+      return null;
+    }
+    function highlight(found) {
+      if (!AU.uid) { openAuth('login', 'Log in to save your highlights to your account.'); return; }
+      if (!AU.ready) { toast('Loading your account…'); return; }
+      var c = lastColor();
+      track(curBucket(), function () {
+        found.forEach(function (f) {
+          f.runs.slice().reverse().forEach(function (run) { var rg = rangeAt(f.root, run.s, run.e); if (rg) createFromSelection(c, rg); });
+        });
+      });
+    }
+    function stop() {
+      pts = null; pid = null; clearTrail();
+      window.removeEventListener('pointermove', move, true);
+      window.removeEventListener('pointerup', up, true);
+      window.removeEventListener('pointercancel', stop, true);
+    }
+    function move(e) {
+      if (e.pointerId !== pid) return;
+      if (!(e.buttons & 1) || penOn()) { stop(); return; }
+      var last = pts[pts.length - 1];
+      if (Math.hypot(e.clientX - last.x, e.clientY - last.y) < 3) return;
+      pts.push({ x: e.clientX, y: e.clientY });
+      var bb = box(pts); if (bb.w > 14 || bb.h > 14) drawTrail();                    // a normal click leaves no mark
+    }
+    function swallow(e) { e.preventDefault(); e.stopImmediatePropagation(); }
+    function up(e) {
+      if (e.pointerId !== pid) return;
+      var p = pts; stop();
+      if (!isCircle(p)) return;
+      window.addEventListener('click', swallow, true);                               // circling must never answer an option
+      setTimeout(function () { window.removeEventListener('click', swallow, true); }, 0);
+      var found = circledRuns(p);
+      if (found.length) highlight(found);
+    }
+    window.addEventListener('pointerdown', function (e) {
+      if (pts) stop();
+      if (!canStart(e)) return;
+      pid = e.pointerId; pts = [{ x: e.clientX, y: e.clientY }];
+      window.addEventListener('pointermove', move, true);
+      window.addEventListener('pointerup', up, true);
+      window.addEventListener('pointercancel', stop, true);
+    }, true);
+  })();
 
   /* ───────────────────────── highlight mode + floating colour bar ───────────────────────── */
   var bar, barTarget = null, barT;
@@ -33265,7 +33398,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     if (!barTarget) return;
     if (barTarget.type === 'sel') { createFromSelection(c); return; }
     var b = curBucket(), id = barTarget.id, rec = b && AU.hl[b] && AU.hl[b][id];
-    if (rec) { rec.c = c; AU.hv++; cacheSave(); rset('hl/' + b + '/' + id + '/c', c); $$('mark.au-hl[data-hid="' + id + '"]').forEach(function (m) { m.setAttribute('data-c', String(c)); }); }
+    if (rec) { rememberColor(c); rec.c = c; AU.hv++; cacheSave(); rset('hl/' + b + '/' + id + '/c', c); $$('mark.au-hl[data-hid="' + id + '"]').forEach(function (m) { m.setAttribute('data-c', String(c)); }); }
     hideBar();
   }
   function removeFromBar() {
@@ -34012,7 +34145,7 @@ html body #wdp .wd-pop{animation:wdHlPop .38s cubic-bezier(.2,.9,.3,1.4)}
   if (window.__gpCloudSyncOn) return; window.__gpCloudSyncOn = true;
 
   var APP = 'gpAppearanceSettings';
-  var PLAIN = ['mp_sound', 'gpPerfBoost', 'quizLiteMode', 'qaOnlyMode', 'tlOnly', 'abRate', 'abMode', 'abVoice', 'abWake', 'ssReadingColor',
+  var PLAIN = ['mp_sound', 'mp_hl_last', 'gpPerfBoost', 'quizLiteMode', 'qaOnlyMode', 'tlOnly', 'abRate', 'abMode', 'abVoice', 'abWake', 'ssReadingColor',
                'rec_sys', 'rec_mic', 'rec_res', 'rec_fps', 'rec_hdr', 'rec_q', 'rec_auto', 'rec_nc'];
   var PREFIX = ['abVoiceTl_'];
   var HOOKS = ['__gpAppearance', '__gpLite', '__gpPerf', '__gpQA', '__gpTlOnly', '__gpAB', '__gpRec', '__gpRt', '__gpSound'];
