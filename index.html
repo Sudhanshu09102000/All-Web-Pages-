@@ -33626,7 +33626,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     if (!user || g) {                          // signed out, OR signed in but NOT allowed in yet → behave as logged out
       var wasIn = !!AU.uid;
       try { if (AU.uid) sessionStorage.removeItem('mp_resume_shown_' + AU.uid); } catch (e) {}
-      stopResumeLive(); AU.resDirty = false; resShownFor = null;
+      stopResumeLive(); AU.resDirty = false; resShownFor = null; lastPos = ''; window.__resBoxShownThisLoad = false;
       closeResumeBox(true);
       AU.uid = null; AU.name = ''; AU.email = ''; AU.phone = ''; AU.done = {}; AU.rev = {}; AU.hl = {}; AU.ready = false; AU.resume = null;
       if (!g) AU.after = null;
@@ -33648,7 +33648,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     AU.uid = user.uid; AU.email = user.email || ''; AU.phone = ''; AU.name = user.displayName || AU.name || '';
     var c = cacheLoad(user.uid);
     AU.done = (c && c.done) || {}; AU.rev = (c && c.rev) || {}; AU.hl = (c && c.hl) || {}; if (c && c.name && !AU.name) AU.name = c.name;
-    AU.resume = (c && c.resume) || null; AU.resDirty = !!(c && c.resDirty && c.resume);
+    AU.cloudOk = false; AU.resume = (c && c.resume) || null; AU.resDirty = !!(c && c.resDirty && c.resume);
     AU.ready = false; AU.hv++;
     renderAll();
     showResumeSoon(0);          /* start checking right away; it retries until the page is free (and falls back to the device copy if the cloud is slow) */
@@ -33662,6 +33662,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       var rem = (v.resume && v.resume.fileKey) ? v.resume : null;
       if (AU.resDirty && AU.resume && (!rem || (AU.resume.ts || 0) > (rem.ts || 0))) { flushResume(); }
       else { AU.resume = rem; AU.resDirty = false; }
+      AU.cloudOk = true;
       if (v.profile && v.profile.name) AU.name = v.profile.name;
       cacheSave();
       if (!v.profile || v.profile.email !== user.email) {      // first verified login (or migrated old account) → save profile
@@ -33669,6 +33670,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       }
     }).catch(syncFail).then(function () {
       if (uid !== AU.uid) return;
+      if (!AU.cloudOk && !AU.resDirty) AU.resume = null;      // never trust this device's old copy
       AU.ready = true; AU.hv++; renderAll(); scheduleApply(true); boardSync(); if (AU.resDirty) flushResume(); showResumeSoon(0); startResumeLive();
       try { window.dispatchEvent(new Event('au-state')); } catch (e) {}
       if (AU.after) { var f = AU.after; AU.after = null; f(); }
@@ -33678,6 +33680,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   /* ───────────────────────── "Continue where you left off" ───────────────────────── */
   var resumeT = 0, rEl = null, rKeyH = null;
   var resShownFor = null;
+  var lastPos = '';
   function engineOn() { var e = document.getElementById('engineView'); return !!(e && e.classList.contains('active')); }
   /* device id + server clock: so "newest" is decided on the server's time, not on each phone's own clock */
   var DEV = (function () { try { var d = localStorage.getItem('mp_dev_id'); if (!d) { d = Math.random().toString(36).slice(2, 10); localStorage.setItem('mp_dev_id', d); } return d; } catch (e) { return Math.random().toString(36).slice(2, 10); } })();
@@ -33737,7 +33740,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   /* remember the exact page the learner is on (called every 2 s while a test is open) */
   function trackResume() {
     if (!AU.uid || !AU.ready) return;
-    var S = window.state; if (!S || !engineOn()) return;
+    var S = window.state; if (!S || !engineOn()) { lastPos = ''; return; }
     var t = S.selectedTest;
     if (!t || !t.fileKey || t.custom || t.fileKey === '__custom__') return;
     if (S.submitted) {                                   // finished this test → nothing left to resume
@@ -33756,8 +33759,9 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       r.label = 'Question ' + (qi + 1) + ' of ' + (S.qCount || '?');
     }
     r.pct = p >= 0 ? Math.round(((p + 1) / seq.length) * 100) : 0;
-    var o = AU.resume;
-    if (o && o.fileKey === r.fileKey && o.k === r.k && o.n === r.n) return;
+    var pos = AU.uid + '|' + r.fileKey + '|' + r.k + '|' + r.n;
+    if (pos === lastPos) return;                          // learner has not moved on THIS device
+    lastPos = pos;
     AU.resume = r; AU.resDirty = true; cacheSave();
     clearTimeout(resumeT); resumeT = setTimeout(flushResume, 2500);
   }
@@ -33784,7 +33788,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       var waited = Date.now() - t0;
       if (waited > 40000) return;
       if (AU.ready && !AU.resume) { console.info('[resume] nothing saved for this account yet'); return; }   // nothing saved
-      var haveData = AU.ready || (waited > 3500 && !!AU.resume);
+      var haveData = AU.ready && AU.cloudOk;
       if (!haveData || dlgOpen() || engineOn() || document.visibilityState !== 'visible') { resPoll = setTimeout(tick, 600); return; }
       if (!resumeValid(AU.resume)) {                      // syllabus (portalData.js) may not be ready yet - keep retrying instead of giving up for good
         if (waited < 15000) { resPoll = setTimeout(tick, 600); return; }
@@ -33800,44 +33804,8 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
   /* debug helpers: type  __resumeDebug()  or  __resumeShow()  in the browser console */
   window.__resumeDebug = function () { return { uid: AU.uid, ready: AU.ready, resume: AU.resume, valid: resumeValid(AU.resume), shownThisLoad: resShownFor === AU.uid, engineOpen: engineOn(), loginBoxOpen: dlgOpen() }; };
   window.__resumeShow = function () { if (!AU.resume) return 'no saved position'; resShownFor = null; openResumeBox(AU.resume); return 'shown'; };
-  /* ── DEVICE-LOCAL "continue where you left off" (works with no login / no Firebase / no sync) ──
-     Saves the exact page every 2 s while a test is open, and shows the card again on the next page load. */
-  var LRK = 'mp_resume_local_v1';
-  function localCapture() {
-    try {
-      var S = window.state; if (!S || !engineOn()) return;
-      var t = S.selectedTest; if (!t || !t.fileKey || t.custom || t.fileKey === '__custom__') return;
-      if (S.submitted) { var o = JSON.parse(localStorage.getItem(LRK) || 'null'); if (o && o.fileKey === t.fileKey) localStorage.removeItem(LRK); return; }
-      var seq = S.seq || [], i, p = -1;
-      var r = { subjectTitle: t.subjectTitle || '', topicName: t.topicName || '', subtopicName: t.subtopicName || '', fileKey: t.fileKey, ts: Date.now(), k: 'q', n: S.currentIndex || 0 };
-      if (S.conceptView && seq[S.seqPos] && seq[S.seqPos].t === 'c') {
-        p = S.seqPos; r.k = 'c'; r.n = seq[p].ci;
-        var no = 0; for (i = 0; i <= p; i++) if (seq[i].t === 'c') no++;
-        r.label = 'Concept ' + no + ' of ' + (S.concepts ? S.concepts.length : no);
-      } else {
-        for (i = 0; i < seq.length; i++) if (seq[i].t === 'q' && seq[i].idx === r.n) { p = i; break; }
-        r.label = 'Question ' + (r.n + 1) + ' of ' + (S.qCount || '?');
-      }
-      r.pct = (p >= 0 && seq.length) ? Math.round(((p + 1) / seq.length) * 100) : (S.qCount ? Math.round(((r.n + 1) / S.qCount) * 100) : 0);
-      localStorage.setItem(LRK, JSON.stringify(r));
-    } catch (e) { console.warn('[resume] local capture failed', e); }
-  }
-  setInterval(localCapture, 2000);
-  window.addEventListener('pagehide', localCapture);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') localCapture(); });
-  function showLocalResume() {
-    var t0 = Date.now();
-    (function tick() {
-      if (window.__resBoxShownThisLoad || rEl) return;
-      var w = Date.now() - t0; if (w > 45000) return;
-      var r = null; try { r = JSON.parse(localStorage.getItem(LRK) || 'null'); } catch (e) {}
-      if (!r || !r.fileKey) { console.info('[resume] no local position saved yet'); return; }
-      if (w < 3500 || dlgOpen() || engineOn() || document.visibilityState !== 'visible' || !resumeValid(r)) { setTimeout(tick, 600); return; }
-      openResumeBox(r);
-    })();
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showLocalResume); else showLocalResume();
-  window.__resumeLocal = function () { try { return JSON.parse(localStorage.getItem(LRK) || 'null'); } catch (e) { return null; } };
+  /* The position belongs to the ACCOUNT only. Remove the old device-only copy. */
+  try { localStorage.removeItem('mp_resume_local_v1'); } catch (e) {}
   /* ── TEMPORARY DIAGNOSTIC: open the portal with  ?resume=debug  (e.g. 127.0.0.1:5500/index.html?resume=debug)
      to see a small chip at the bottom-left that says whether a position is saved and why the card is (not) showing. ── */
   var __rd = false; try { __rd = localStorage.getItem('_resDebug') === '1'; } catch (e) {}
@@ -33846,7 +33814,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
     chip.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483600;max-width:min(430px,92vw);background:#0b1226 !important;color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;font:12px/1.45 monospace;padding:10px 12px;border-radius:10px;border:1px solid #6f8cff;white-space:pre-wrap;pointer-events:none';
     var addChip = function () { if (document.body) document.body.appendChild(chip); else setTimeout(addChip, 100); }; addChip();
     setInterval(function () {
-      var L = null; try { L = JSON.parse(localStorage.getItem(LRK) || 'null'); } catch (e) {}
+      var L = AU.resume;
       var why = [];
       if (window.__resBoxShownThisLoad) why.push('card was shown this load');
       if (engineOn()) why.push('a test is open');
@@ -33855,7 +33823,7 @@ html body #auSelBar button.au-x:hover,html body #auSelBar button.au-xp:hover,htm
       if (L && !resumeValid(L)) why.push('chapter NOT found in syllabus (' + portal().length + ' subjects loaded)');
       chip.textContent = 'RESUME DEBUG  (build R3)\n' +
         'logged in: ' + (AU.uid ? 'yes' : 'no') + '   cloud ready: ' + (AU.ready ? 'yes' : 'no') + '\n' +
-        'saved on this device: ' + (L ? (L.label + ' - ' + L.subtopicName + ' (' + Math.round((Date.now() - L.ts) / 1000) + 's ago)') : 'NOTHING yet (open a chapter test, wait 3 s)') + '\n' +
+        'cloud position read: ' + (AU.cloudOk ? 'yes' : 'no') + '\n' +
         'saved in account: ' + (AU.resume ? (AU.resume.label + ' - ' + AU.resume.subtopicName) : 'nothing') + '\n' +
         'held back because: ' + (why.join(', ') || 'nothing');
     }, 1000);
