@@ -37990,7 +37990,7 @@ html body .cp-body img:not(.cp-inline):not(.cp-broken){aspect-ratio:auto!importa
 .tm-s b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.tm-s small{color:#9da1d6;font-size:10px}
 .tm-s div:first-child b{font-size:30px;line-height:1.05;color:#fbbf24}
 #tmSpark{display:block;width:100%;height:38px;margin:8px 0 2px}
-#tmBar{height:6px;border-radius:6px;background:#2c2c66;overflow:hidden}#tmBar i{display:block;height:100%;width:0;background:#10b981;transition:width .2s}
+#tmBar{height:6px;border-radius:6px;background:#2c2c66;overflow:hidden}#tmBar i{display:block;height:100%;width:0;background:#10b981}
 #tmTape{margin:10px 0;padding:12px;border-radius:14px;background:#08081c;font:600 19px/1.6 ui-monospace,Consolas,monospace;white-space:pre;overflow:hidden;cursor:text;text-align:center}
 #tmTape .o{color:#34d399}#tmTape .x{color:#fff;background:#e11d48}#tmTape .c{color:#111;background:#fbbf24;border-radius:4px}#tmTape .n{color:#8e92c4}
 #tmMsg{text-align:center;color:#b9bcf0;min-height:18px;margin-bottom:8px}
@@ -38035,11 +38035,12 @@ html body #tmHud#tmHud #tmTape span.c{white-space:nowrap}
 #tmOpts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 html body #tmHud #tmOpts button{margin:0;padding:6px 14px;border-radius:20px;border:1.5px solid var(--l)}
 html body #tmHud #tmMic[aria-pressed=true]{background:#e11d48!important;border-color:#e11d48;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:tmBlink 1.4s infinite}
+#tmHud,#tmHud *{transition:none!important}
 </style>
 <script id="tmJs">
 (function(){
 'use strict';
-var on=false,paused=false,strict=false,anyCase=false,store={},cur=null,chars=[],last=0,hud,row,inp,S,timer;
+var seg=new Intl.Segmenter(),part1={p:-1,s:''},hl=null,raf=0,scrollDue=false,on=false,paused=false,strict=false,anyCase=false,store={},cur=null,chars=[],last=0,hud,row,inp,S,timer;
 var $=function(i){return document.getElementById(i)};
 function fresh(){return{ms:0,keys:0,good:0,hist:[],miss:{}}}
 S=fresh();
@@ -38058,16 +38059,17 @@ function collect(){
       var block=p.closest('p,li,td,th,h1,h2,h3,h4,h5,h6,div,tr,figcaption');
       if(block!==prev){gap=true;prev=block}
       var tt=getComputedStyle(p).textTransform;
-      for(var i=0;i<n.data.length;i++){
-        var c=n.data[i];
-        if(/\s/.test(c)){gap=true;continue}
-        c=norm(c);
+      var parts=seg.segment(n.data)[Symbol.iterator](),part;
+      while(!(part=parts.next()).done){
+        var c=part.value.segment,i=part.value.index,len=c.length;
+        if(/^\s+$/.test(c)){gap=true;continue}
+        c=norm(c.replace(/\p{Cf}/gu,''));
         if(tt==='uppercase')c=c.toUpperCase();
         else if(tt==='lowercase')c=c.toLowerCase();
         else if(tt==='capitalize'&&(i===0?gap:/[\s(\[\/-]/.test(n.data[i-1])))c=c.toUpperCase();
-        if(!/[\x21-\x7e]/.test(c))continue;
+        if(!c||/\p{Emoji_Presentation}|\uFE0F/u.test(c))continue;
         if(gap&&out.length)out.push({c:' '});
-        gap=false;out.push({c:c,n:n,i:i});
+        gap=false;out.push({c:c,n:n,i:i,l:len});
       }
     }
   });
@@ -38077,12 +38079,12 @@ function sync(){
   if(!on)return;
   if(!ready()){cur=null;chars=[];paint();return}
   var s=window.state,key=s.seq[s.seqPos].ci;
-  chars=collect();
+  chars=collect();hl=null;
   var text=chars.map(function(x){return x.c}).join('');
   if(!store[key]||store[key].text!==text)store[key]={text:text,res:[],pos:0};
   if(cur!==store[key]&&rec)vmsg='🎙 Listening… read the text aloud.';cur=store[key];paint();
 }
-function range(x){var r=new Range();r.setStart(x.n,x.i);r.setEnd(x.n,x.i+1);return r}
+function range(x){var r=new Range();r.setStart(x.n,x.i);r.setEnd(x.n,x.i+x.l);return r}
 function spaceMark(){
   var m=$('tmSpace'),x=on&&cur&&chars[cur.pos],prev=x&&x.c===' '&&chars[cur.pos-1];
   if(!m){m=document.createElement('div');m.id='tmSpace';m.innerHTML='<b>␣ space</b>';document.body.appendChild(m)}
@@ -38097,14 +38099,22 @@ addEventListener('resize',function(){if(on)spaceMark()});
 function colour(){
   spaceMark();
   if(!window.Highlight||!CSS.highlights)return;
-  ['tm-ok','tm-bad','tm-cur'].forEach(function(k){CSS.highlights.delete(k)});
-  if(!on||!cur)return;
-  var ok=new Highlight(),bad=new Highlight();
-  cur.res.forEach(function(v,i){var x=chars[i];if(x&&x.n&&x.n.isConnected)(v?ok:bad).add(range(x))});
-  CSS.highlights.set('tm-ok',ok);CSS.highlights.set('tm-bad',bad);
-  var x=chars[cur.pos];if(x&&x.n&&x.n.isConnected)CSS.highlights.set('tm-cur',new Highlight(range(x)));
+  if(!on||!cur){hl=null;['tm-ok','tm-bad','tm-cur'].forEach(function(k){CSS.highlights.delete(k)});return}
+  if(!hl){hl={ok:new Highlight(),bad:new Highlight(),cur:new Highlight(),was:[],r:[]};CSS.highlights.set('tm-ok',hl.ok);CSS.highlights.set('tm-bad',hl.bad);CSS.highlights.set('tm-cur',hl.cur)}
+  for(var i=0,n=Math.max(cur.res.length,hl.was.length);i<n;i++){
+    var v=cur.res[i],c=chars[i];
+    if(v===hl.was[i]||!c||!c.n)continue;
+    var r=hl.r[i]||(hl.r[i]=range(c));
+    hl.ok.delete(r);hl.bad.delete(r);
+    if(v!==undefined)(v?hl.ok:hl.bad).add(r);
+    hl.was[i]=v;
+  }
+  var x=chars[cur.pos];hl.cur.clear();
+  if(x&&x.n&&x.n.isConnected)hl.cur.add(hl.r[cur.pos]||(hl.r[cur.pos]=range(x)));
 }
-function follow(){
+function follow(){scrollDue=true;paint()}
+function paint(){if(!raf)raf=requestAnimationFrame(render)}
+function scrollToCursor(){
   var x=chars[cur.pos];if(x&&!x.n)x=chars[cur.pos-1];if(!x||!x.n)return;
   var r=range(x).getBoundingClientRect(),h=hud.getBoundingClientRect();
   var limit=(innerWidth<700&&h.top>innerHeight/3)?h.top:innerHeight;
@@ -38113,8 +38123,8 @@ function follow(){
     if(sc.scrollHeight>sc.clientHeight+4&&getComputedStyle(sc).overflowY!=='visible')sc.scrollBy(0,dy);else scrollBy(0,dy);
   }
 }
-var esc=function(c){return c.replace(/&/g,'&amp;').replace(/</g,'&lt;')};
-function paint(){
+function render(){
+  raf=0;
   if(!hud)return;
   var min=S.ms/60000,wpm=S.ms>1000?Math.round(S.good/5/min):0;
   $('tmW').textContent=wpm;
@@ -38123,24 +38133,33 @@ function paint(){
   var t=Math.floor(S.ms/1000);$('tmT').textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2);
   var len=cur?chars.length:0,p=cur?cur.pos:0;
   $('tmBar').firstChild.style.width=(len?p/len*100:0)+'%';
-  var html='';
-  for(var i=Math.max(0,p-12);i<Math.min(len,p+18);i++){
-    var k=i===p?'c':i<p?(cur.res[i]?'o':cur.res[i]===false?'x':'n'):'n';
-    html+='<span class="'+k+'">'+(i===p&&chars[i].c===' '?'␣ space':esc(chars[i].c))+'</span>';
+  var tape=$('tmTape'),from=Math.max(0,p-12),to=Math.min(len,p+18);
+  while(tape.children.length<30)tape.appendChild(document.createElement('span'));
+  for(var j=0;j<30;j++){
+    var i=from+j,el=tape.children[j],txt='',k='n';
+    if(i<to){txt=i===p&&chars[i].c===' '?'␣ space':chars[i].c;k=i===p?'c':i<p?(cur.res[i]?'o':cur.res[i]===false?'x':'n'):'n'}
+    else if(!len&&!j)txt='⌨️';
+    if(el.textContent!==txt)el.textContent=txt;
+    if(el.className!==k)el.className=k;
+    var d=txt?'':'none';if(el.style.display!==d)el.style.display=d;
   }
-  $('tmTape').innerHTML=html||'⌨️';
   var worst=Object.keys(S.miss).sort(function(a,b){return S.miss[b]-S.miss[a]}).slice(0,4).join('  ');
-  $('tmMsg').textContent=!cur?'Open a concept page to start typing.':!len?'No English text to type on this page.':p>=len?'🏆 Page complete at '+wpm+' WPM. Press → for the next page.':paused?'Paused. Tap the text strip to resume.':vmsg?vmsg:worst?'Keys to practise: '+worst:!anyCase&&/[A-Z]/.test((chars[p]||{}).c)?'Capital '+chars[p].c+': hold Shift.':'Type the glowing letter. Click any word to jump there.';
+  $('tmMsg').textContent=!cur?'Open a concept page to start typing.':!len?'No English text to type on this page.':p>=len?'🏆 Page complete at '+wpm+' WPM. Press → for the next page.':paused?'Paused. Tap the text strip to resume.':vmsg?vmsg:/[^\x00-\x7f]/.test((chars[p]||{}).c||'')?'Next: '+chars[p].c+' — switch your keyboard to this language, or press Tab to skip.':worst?'Keys to practise: '+worst:!anyCase&&/[A-Z]/.test((chars[p]||{}).c)?'Capital '+chars[p].c+': hold Shift.':'Type the glowing letter. Click any word to jump there.';
   var next=cur&&chars[p]?chars[p].c.toLowerCase():'';
   [].forEach.call($('tmKeys').querySelectorAll('kbd'),function(el){el.classList.toggle('on',el.dataset.k===next)});
   var h=S.hist.slice(-60),top=Math.max.apply(null,h.concat(40));
   $('tmLine').setAttribute('points',h.map(function(v,i){return (h.length>1?i/(h.length-1)*300:0)+','+(36-v/top*33)}).join(' '));
   colour();
+  if(scrollDue){scrollDue=false;if(cur)scrollToCursor()}
 }
 function type(c){
   freshPhrase();
   if(!cur||cur.pos>=chars.length)return;
-  var want=chars[cur.pos].c,ok=anyCase?norm(c).toLowerCase()===want.toLowerCase():norm(c)===want,now=Date.now();
+  var want=chars[cur.pos].c,fold=function(t){t=t.normalize('NFD');return anyCase?t.toLowerCase():t},now=Date.now();
+  var typed=fold(norm(c)),goal=fold(want),sofar=(part1.p===cur.pos?part1.s:'')+typed,ok=sofar===goal;
+  if(!ok&&goal.indexOf(sofar)===0){part1={p:cur.pos,s:sofar};return}
+  if(!ok&&/^\p{M}+$/u.test(typed)&&cur.res[cur.pos-1]===false)return;   /* leftover sign of a letter already marked wrong */
+  part1.p=-1;
   if(last)S.ms+=Math.min(now-last,2000);last=now;
   S.keys++;
   if(ok){S.good++;if(cur.res[cur.pos]===undefined)cur.res[cur.pos]=true;cur.pos++}
@@ -38148,11 +38167,13 @@ function type(c){
   paint();follow();
 }
 function back(word){
+  part1.p=-1;
   freshPhrase();
   if(!cur||!cur.pos)return;
   do{cur.pos--;delete cur.res[cur.pos]}while(word&&cur.pos&&chars[cur.pos-1].c!==' ');
   delete cur.res[cur.pos];paint();follow();
 }
+function skip(){if(!cur||cur.pos>=chars.length)return;freshPhrase();part1.p=-1;delete cur.res[cur.pos];cur.pos++;paint();follow()}
 function pause(v){if(v)stopMic();paused=v;last=0;if(v)inp.blur();else inp.focus({preventScroll:true});paint()}
 
 /* Called before every other keyboard shortcut in the portal. */
@@ -38162,8 +38183,10 @@ window.__tmKey=function(e){
   if(!mine&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;
   if((panel&&panel.classList.contains('open'))||(lb&&lb.classList.contains('open')))return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();pause(true);return}
-  if(e.key==='Backspace'){e.preventDefault();e.stopImmediatePropagation();back(e.ctrlKey||e.altKey);return}
+  if(e.key==='Backspace'&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();back(e.ctrlKey||e.altKey);return}
+  if(e.isComposing||e.keyCode===229){if(mine)e.stopImmediatePropagation();return}   /* let the language keyboard work */
   if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();skip();return}
   if(/^(Arrow|Page|Home|End|F\d)/.test(e.key))return;          /* navigation still works */
   if(mine){e.stopImmediatePropagation();if(e.key==='Enter'){e.preventDefault();type(' ')}return} /* text arrives via "input" */
   if(e.key==='Enter'||e.key.length===1){e.preventDefault();e.stopImmediatePropagation();type(e.key==='Enter'?' ':e.key)}
@@ -38171,7 +38194,7 @@ window.__tmKey=function(e){
 /* ---- voice typing: speak the text, each word is checked (case and punctuation ignored) ---- */
 var rec=null,vmsg='',SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 var NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
-function key(w){w=w.toLowerCase().replace(/&/g,'and').replace(/%/g,'percent').replace(/[^a-z0-9]/g,'');var n=NUM.indexOf(w);return n<0?w:String(n)}
+function key(w){w=w.toLowerCase().replace(/&/g,'and').replace(/%/g,'percent').normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]/gu,'');var n=NUM.indexOf(w);return n<0?w:String(n)}
 function wordAt(p){var e=p;while(e<chars.length&&chars[e].c!==' ')e++;return{a:p,e:e,k:key(chars.slice(p,e).map(function(x){return x.c}).join(''))}}
 function mark(w,ok){
   for(var i=w.a;i<=w.e&&i<chars.length;i++){cur.res[i]=ok;S.keys++;if(ok)S.good++}
@@ -38184,10 +38207,14 @@ function hear(text,live){
     var w=wordAt(cur.pos);
     while(!w.k&&w.e<chars.length){mark(w,true);w=wordAt(cur.pos)}      /* lone punctuation */
     var k=key(said[i]),two=said[i+1]?key(said[i]+said[i+1]):'';
-    if(k===w.k){mark(w,true);continue}
+    if(k===w.k||(live&&i===said.length-1&&k.length>=3&&w.k.indexOf(k)===0&&k.length>=w.k.length*.7)){mark(w,true);continue}   /* nearly complete word */
     if(two===w.k){mark(w,true);i++;continue}
     if(said[i+1]&&key(said[i+1])===w.k)continue;                        /* an extra word such as "um" */
-    if(live)break;                       /* maybe half-heard: wait for the final result */
+    if(live){                              /* mid-phrase: judge only once a later word proves we have moved on */
+      var after=w.e<chars.length?wordAt(w.e+1):null,nk=said[i+1]?key(said[i+1]):'';
+      if(!strict&&after&&nk&&nk===after.k){mark(w,false);continue}
+      break;
+    }
     var next=w.e<chars.length?wordAt(w.e+1):null;
     if(next&&k===next.k&&!strict){mark(w,false);mark(next,true);continue}  /* one word skipped */
     if(strict){for(var j=w.a;j<w.e;j++)cur.res[j]=false;S.keys++;break}
@@ -38210,9 +38237,17 @@ function heard(e){
     if(e.results[i].isFinal){rewind();hear(t);snap=null}else part+=' '+t;
   }
   if(part.trim()){rewind();hear(part,true)}
+  switchLang();
 }
 /* typing, clicking or restarting mid-phrase: drop that phrase and listen afresh */
 function freshPhrase(){if(snap){snap=null;if(rec)try{rec.abort()}catch(e){}}}
+var LANGS=[['Devanagari','hi-IN'],['Bengali','bn-IN'],['Tamil','ta-IN'],['Telugu','te-IN'],['Gujarati','gu-IN'],['Gurmukhi','pa-IN'],['Kannada','kn-IN'],['Malayalam','ml-IN'],['Latin','']].map(function(a){return[new RegExp('\\p{Script='+a[0]+'}','u'),a[1]]});
+function langNow(){
+  var en=/^en/i.test(navigator.language)?navigator.language:'en-IN';
+  for(var i=cur?cur.pos:0;i<chars.length;i++)for(var j=0;j<LANGS.length;j++)if(LANGS[j][0].test(chars[i].c))return LANGS[j][1]||en;
+  return en;
+}
+function switchLang(){if(!rec)return;var l=langNow();if(l!==rec.lang){rec.lang=l;snap=null;try{rec.abort()}catch(e){}}}
 function micUI(){var b=$('tmMic');if(!b)return;b.setAttribute('aria-pressed',!!rec);b.textContent=rec?'⏹ Stop voice':'🎙 Voice typing'}
 function stopMic(msg){
   var r=rec;rec=null;snap=null;vmsg=msg||'';last=0;
@@ -38222,7 +38257,7 @@ function stopMic(msg){
 function startMic(){
   if(!SR){vmsg='Voice typing isn’t supported in this browser. Try Chrome or Edge.';paint();return}
   var r=rec=new SR(),began=Date.now();
-  r.lang=/^en/i.test(navigator.language)?navigator.language:'en-IN';r.continuous=true;r.interimResults=true;
+  r.lang=langNow();r.continuous=true;r.interimResults=true;
   r.onresult=function(e){if(rec===r)heard(e)};
   r.onerror=function(e){
     if(rec!==r||e.error==='no-speech'||e.error==='aborted')return;
@@ -38256,7 +38291,7 @@ function build(){
   hud=document.createElement('div');hud.id='tmHud';
   hud.innerHTML='<header><span>⌨️ Typing practice</span><button data-a="strict" title="Strict: wait for the right key">Strict: off</button><button data-a="keys" title="Show or hide keyboard">⌨</button><button data-a="again" title="Restart this page">↺</button><button data-a="min" title="Minimise">—</button><button data-a="off" title="Turn off">✕</button></header>'+
    '<div class="b"><div class="tm-s">'+[['tmW','WPM'],['tmA','accuracy'],['tmR','right'],['tmX','wrong'],['tmT','time']].map(function(a){return '<div><b id="'+a[0]+'"></b><small>'+a[1]+'</small></div>'}).join('')+'</div>'+
-   '<svg id="tmSpark" viewBox="0 0 300 38" preserveAspectRatio="none"><polyline id="tmLine" fill="none" stroke="#818cf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div id="tmBar"><i></i></div><div id="tmOpts"><button type="button" id="tmCase" data-a="case" role="radio" aria-checked="false"><i></i>Ignore case</button><button type="button" id="tmMic" data-a="mic" aria-pressed="false">🎙 Voice typing</button></div><div id="tmTape"></div><div id="tmMsg"></div>'+
+   '<svg id="tmSpark" viewBox="0 0 300 38" preserveAspectRatio="none"><polyline id="tmLine" fill="none" stroke="#818cf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div id="tmBar"><i></i></div><div id="tmOpts"><button type="button" id="tmCase" data-a="case" role="radio" aria-checked="false"><i></i>Ignore case</button><button type="button" id="tmMic" data-a="mic" aria-pressed="false">🎙 Voice typing</button><button type="button" data-a="skip" title="Skip this letter (Tab)">⏭ Skip</button></div><div id="tmTape"></div><div id="tmMsg"></div>'+
    '<div id="tmKeys">'+['qwertyuiop','asdfghjkl','zxcvbnm,.',' '].map(function(r){return '<div>'+r.split('').map(function(k){return '<kbd data-k="'+k+'"'+(k===' '?' class="sp">space':'>'+k)+'</kbd>'}).join('')+'</div>'}).join('')+'</div></div>'+
    '<textarea id="tmIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input"></textarea>';
   document.body.appendChild(hud);inp=$('tmIn');
@@ -38270,12 +38305,15 @@ function build(){
     if(a==='mic'){paused=false;if(rec)stopMic();else startMic();paint();fit();return}
     if(a==='again')return restart();
     if(a==='min')hud.classList.toggle('min');
+    if(a==='skip')skip();
     if(a==='case'){anyCase=!anyCase;b.setAttribute('aria-checked',anyCase)}
     if(a==='strict'){strict=!strict;b.textContent='Strict: '+(strict?'on':'off')}
     if(a==='keys'){var k=$('tmKeys');k.style.display=k.style.display?'':'none'}
     pause(false);
   });
-  inp.addEventListener('input',function(){var v=inp.value;inp.value='';if(!paused&&ready())v.split('').forEach(function(c){type(c==='\n'?' ':c)})});
+  function take(){var v=inp.value;inp.value='';if(!paused&&ready())Array.from(v).forEach(function(c){type(c==='\n'?' ':c)})}
+  inp.addEventListener('input',function(e){var x=cur&&chars[cur.pos];if(e.isComposing&&x&&/[^\x00-\x7f]/.test(x.c))return;take()});
+  inp.addEventListener('compositionend',take);
   inp.addEventListener('beforeinput',function(e){if(e.inputType==='deleteContentBackward'){e.preventDefault();back()}});
 
   /* drag by the header, always kept on screen */
@@ -38323,7 +38361,7 @@ function build(){
     if(!p&&document.caretRangeFromPoint){var r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r){n=r.startContainer;o=r.startOffset}}
     for(var i=0;i<chars.length;i++)if(chars[i].n===n&&chars[i].i>=o){
       while(i&&chars[i-1].c!==' ')i--;
-      freshPhrase();cur.pos=i;pause(false);return;
+      freshPhrase();cur.pos=i;pause(false);switchLang();return;
     }
   });
 
