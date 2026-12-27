@@ -38036,6 +38036,7 @@ html body #tmHud#tmHud #tmTape span.c{white-space:nowrap}
 html body #tmHud #tmOpts button{margin:0;padding:6px 14px;border-radius:20px;border:1.5px solid var(--l)}
 html body #tmHud #tmMic[aria-pressed=true]{background:#e11d48!important;border-color:#e11d48;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:tmBlink 1.4s infinite}
 #tmHud,#tmHud *{transition:none!important}
+html body #tmHud #tmTape span.s{opacity:.4;text-decoration:line-through}
 </style>
 <script id="tmJs">
 (function(){
@@ -38146,7 +38147,7 @@ function render(){
   while(tape.children.length<30)tape.appendChild(document.createElement('span'));
   for(var j=0;j<30;j++){
     var i=from+j,el=tape.children[j],txt='',k='n';
-    if(i<to){txt=i===p&&chars[i].c===' '?'␣ space':chars[i].c;k=i===p?'c':i<p?(cur.res[i]?'o':cur.res[i]===false?'x':'n'):'n'}
+    if(i<to){txt=i===p&&chars[i].c===' '?'␣ space':chars[i].c;k=i===p?'c':i<p?(cur.res[i]?'o':cur.res[i]===false?'x':'s'):'n'}
     else if(!len&&!j)txt='⌨️';
     if(el.textContent!==txt)el.textContent=txt;
     if(el.className!==k)el.className=k;
@@ -38182,7 +38183,13 @@ function back(word){
   do{cur.pos--;delete cur.res[cur.pos]}while(word&&cur.pos&&chars[cur.pos-1].c!==' ');
   delete cur.res[cur.pos];paint();follow();
 }
-function skip(){if(!cur||cur.pos>=chars.length)return;freshPhrase();part1.p=-1;delete cur.res[cur.pos];cur.pos++;paint();follow()}
+/* Tab: jump over the rest of the current word and its space (Shift+Tab: one letter only) */
+function skip(one){
+  if(!cur||cur.pos>=chars.length)return;
+  freshPhrase();part1.p=-1;
+  do{var c=chars[cur.pos].c;delete cur.res[cur.pos];cur.pos++}while(!one&&c!==' '&&cur.pos<chars.length);
+  paint();follow();
+}
 function pause(v){if(v)stopMic();paused=v;last=0;if(v)inp.blur();else if(ready())inp.focus({preventScroll:true});paint()}
 
 /* Called before every other keyboard shortcut in the portal. */
@@ -38195,7 +38202,7 @@ window.__tmKey=function(e){
   if(e.key==='Backspace'&&!e.isComposing){e.preventDefault();e.stopImmediatePropagation();back(e.ctrlKey||e.altKey);return}
   if(e.isComposing||e.keyCode===229){if(mine)e.stopImmediatePropagation();return}   /* let the language keyboard work */
   if(e.ctrlKey||e.metaKey||e.altKey)return;
-  if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();skip();return}
+  if(e.key==='Tab'){e.preventDefault();e.stopImmediatePropagation();skip(e.shiftKey);return}
   if(/^(Arrow|Page|Home|End|F\d)/.test(e.key))return;          /* navigation still works */
   if(mine){e.stopImmediatePropagation();if(e.key==='Enter'){e.preventDefault();type(' ')}return} /* text arrives via "input" */
   if(e.key==='Enter'||e.key.length===1){e.preventDefault();e.stopImmediatePropagation();type(e.key==='Enter'?' ':e.key)}
@@ -38328,7 +38335,7 @@ function build(){
   hud=document.createElement('div');hud.id='tmHud';
   hud.innerHTML='<header><span>⌨️ Typing practice</span><button data-a="strict" title="Strict: wait for the right key">Strict: off</button><button data-a="keys" title="Show or hide keyboard">⌨</button><button data-a="again" title="Restart this page">↺</button><button data-a="min" title="Minimise">—</button><button data-a="off" title="Turn off">✕</button></header>'+
    '<div class="b"><div class="tm-s">'+[['tmW','WPM'],['tmA','accuracy'],['tmR','right'],['tmX','wrong'],['tmT','time']].map(function(a){return '<div><b id="'+a[0]+'"></b><small>'+a[1]+'</small></div>'}).join('')+'</div>'+
-   '<svg id="tmSpark" viewBox="0 0 300 38" preserveAspectRatio="none"><polyline id="tmLine" fill="none" stroke="#818cf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div id="tmBar"><i></i></div><div id="tmOpts"><button type="button" id="tmCase" data-a="case" role="radio" aria-checked="false"><i></i>Ignore case</button><button type="button" id="tmMic" data-a="mic" aria-pressed="false">🎙 Voice typing</button><button type="button" data-a="skip" title="Skip this letter (Tab)">⏭ Skip</button></div><div id="tmTape"></div><div id="tmMsg"></div>'+
+   '<svg id="tmSpark" viewBox="0 0 300 38" preserveAspectRatio="none"><polyline id="tmLine" fill="none" stroke="#818cf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div id="tmBar"><i></i></div><div id="tmOpts"><button type="button" id="tmCase" data-a="case" role="radio" aria-checked="false"><i></i>Ignore case</button><button type="button" id="tmMic" data-a="mic" aria-pressed="false">🎙 Voice typing</button><button type="button" data-a="skip" title="Skip this word (Tab)">⏭ Skip</button></div><div id="tmTape"></div><div id="tmMsg"></div>'+
    '<div id="tmKeys">'+['qwertyuiop','asdfghjkl','zxcvbnm,.',' '].map(function(r){return '<div>'+r.split('').map(function(k){return '<kbd data-k="'+k+'"'+(k===' '?' class="sp">space':'>'+k)+'</kbd>'}).join('')+'</div>'}).join('')+'</div></div>'+
    '<textarea id="tmIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input"></textarea>';
   document.body.appendChild(hud);inp=$('tmIn');
