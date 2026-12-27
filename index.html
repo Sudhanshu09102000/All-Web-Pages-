@@ -38032,6 +38032,9 @@ html body #tmHud#tmHud #tmTape span.c{display:inline-block;min-width:1.1em;font-
 @keyframes tmBlink{50%{opacity:.55}}
 @media (prefers-reduced-motion:reduce){#tmSpace{animation:none}}
 html body #tmHud#tmHud #tmTape span.c{white-space:nowrap}
+#tmOpts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+html body #tmHud #tmOpts button{margin:0;padding:6px 14px;border-radius:20px;border:1.5px solid var(--l)}
+html body #tmHud #tmMic[aria-pressed=true]{background:#e11d48!important;border-color:#e11d48;color:#fff!important;-webkit-text-fill-color:#fff!important;animation:tmBlink 1.4s infinite}
 </style>
 <script id="tmJs">
 (function(){
@@ -38077,7 +38080,7 @@ function sync(){
   chars=collect();
   var text=chars.map(function(x){return x.c}).join('');
   if(!store[key]||store[key].text!==text)store[key]={text:text,res:[],pos:0};
-  cur=store[key];paint();
+  if(cur!==store[key]&&rec)vmsg='🎙 Listening… read the text aloud.';cur=store[key];paint();
 }
 function range(x){var r=new Range();r.setStart(x.n,x.i);r.setEnd(x.n,x.i+1);return r}
 function spaceMark(){
@@ -38127,7 +38130,7 @@ function paint(){
   }
   $('tmTape').innerHTML=html||'⌨️';
   var worst=Object.keys(S.miss).sort(function(a,b){return S.miss[b]-S.miss[a]}).slice(0,4).join('  ');
-  $('tmMsg').textContent=!cur?'Open a concept page to start typing.':!len?'No English text to type on this page.':p>=len?'🏆 Page complete at '+wpm+' WPM. Press → for the next page.':paused?'Paused. Tap the text strip to resume.':worst?'Keys to practise: '+worst:!anyCase&&/[A-Z]/.test((chars[p]||{}).c)?'Capital '+chars[p].c+': hold Shift.':'Type the glowing letter. Click any word to jump there.';
+  $('tmMsg').textContent=!cur?'Open a concept page to start typing.':!len?'No English text to type on this page.':p>=len?'🏆 Page complete at '+wpm+' WPM. Press → for the next page.':paused?'Paused. Tap the text strip to resume.':vmsg?vmsg:worst?'Keys to practise: '+worst:!anyCase&&/[A-Z]/.test((chars[p]||{}).c)?'Capital '+chars[p].c+': hold Shift.':'Type the glowing letter. Click any word to jump there.';
   var next=cur&&chars[p]?chars[p].c.toLowerCase():'';
   [].forEach.call($('tmKeys').querySelectorAll('kbd'),function(el){el.classList.toggle('on',el.dataset.k===next)});
   var h=S.hist.slice(-60),top=Math.max.apply(null,h.concat(40));
@@ -38135,6 +38138,7 @@ function paint(){
   colour();
 }
 function type(c){
+  freshPhrase();
   if(!cur||cur.pos>=chars.length)return;
   var want=chars[cur.pos].c,ok=anyCase?norm(c).toLowerCase()===want.toLowerCase():norm(c)===want,now=Date.now();
   if(last)S.ms+=Math.min(now-last,2000);last=now;
@@ -38144,11 +38148,12 @@ function type(c){
   paint();follow();
 }
 function back(word){
+  freshPhrase();
   if(!cur||!cur.pos)return;
   do{cur.pos--;delete cur.res[cur.pos]}while(word&&cur.pos&&chars[cur.pos-1].c!==' ');
   delete cur.res[cur.pos];paint();follow();
 }
-function pause(v){paused=v;last=0;if(v)inp.blur();else inp.focus({preventScroll:true});paint()}
+function pause(v){if(v)stopMic();paused=v;last=0;if(v)inp.blur();else inp.focus({preventScroll:true});paint()}
 
 /* Called before every other keyboard shortcut in the portal. */
 window.__tmKey=function(e){
@@ -38163,7 +38168,72 @@ window.__tmKey=function(e){
   if(mine){e.stopImmediatePropagation();if(e.key==='Enter'){e.preventDefault();type(' ')}return} /* text arrives via "input" */
   if(e.key==='Enter'||e.key.length===1){e.preventDefault();e.stopImmediatePropagation();type(e.key==='Enter'?' ':e.key)}
 };
+/* ---- voice typing: speak the text, each word is checked (case and punctuation ignored) ---- */
+var rec=null,vmsg='',SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var NUM='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split(' ');
+function key(w){w=w.toLowerCase().replace(/&/g,'and').replace(/%/g,'percent').replace(/[^a-z0-9]/g,'');var n=NUM.indexOf(w);return n<0?w:String(n)}
+function wordAt(p){var e=p;while(e<chars.length&&chars[e].c!==' ')e++;return{a:p,e:e,k:key(chars.slice(p,e).map(function(x){return x.c}).join(''))}}
+function mark(w,ok){
+  for(var i=w.a;i<=w.e&&i<chars.length;i++){cur.res[i]=ok;S.keys++;if(ok)S.good++}
+  cur.pos=Math.min(w.e+1,chars.length);
+}
+function hear(text,live){
+  if(!cur||!ready())return;
+  var said=text.trim().split(/\s+/).filter(key);
+  for(var i=0;i<said.length&&cur.pos<chars.length;i++){
+    var w=wordAt(cur.pos);
+    while(!w.k&&w.e<chars.length){mark(w,true);w=wordAt(cur.pos)}      /* lone punctuation */
+    var k=key(said[i]),two=said[i+1]?key(said[i]+said[i+1]):'';
+    if(k===w.k){mark(w,true);continue}
+    if(two===w.k){mark(w,true);i++;continue}
+    if(said[i+1]&&key(said[i+1])===w.k)continue;                        /* an extra word such as "um" */
+    if(live)break;                       /* maybe half-heard: wait for the final result */
+    var next=w.e<chars.length?wordAt(w.e+1):null;
+    if(next&&k===next.k&&!strict){mark(w,false);mark(next,true);continue}  /* one word skipped */
+    if(strict){for(var j=w.a;j<w.e;j++)cur.res[j]=false;S.keys++;break}
+    mark(w,false);
+  }
+  vmsg='🎙 Heard: '+said.slice(-6).join(' ');
+  paint();follow();
+}
+var snap=null;
+function rewind(){
+  if(!snap||snap.c!==cur)snap={c:cur,pos:cur.pos,res:cur.res.slice(),keys:S.keys,good:S.good};
+  else{cur.pos=snap.pos;cur.res=snap.res.slice();S.keys=snap.keys;S.good=snap.good}
+}
+function heard(e){
+  if(!cur||!ready())return;
+  var now=Date.now(),part='';
+  if(last)S.ms+=Math.min(now-last,15000);last=now;
+  for(var i=e.resultIndex;i<e.results.length;i++){
+    var t=e.results[i][0].transcript;
+    if(e.results[i].isFinal){rewind();hear(t);snap=null}else part+=' '+t;
+  }
+  if(part.trim()){rewind();hear(part,true)}
+}
+/* typing, clicking or restarting mid-phrase: drop that phrase and listen afresh */
+function freshPhrase(){if(snap){snap=null;if(rec)try{rec.abort()}catch(e){}}}
+function micUI(){var b=$('tmMic');if(!b)return;b.setAttribute('aria-pressed',!!rec);b.textContent=rec?'⏹ Stop voice':'🎙 Voice typing'}
+function stopMic(msg){
+  var r=rec;rec=null;snap=null;vmsg=msg||'';last=0;
+  if(r)try{r.abort()}catch(e){}
+  micUI();
+}
+function startMic(){
+  if(!SR){vmsg='Voice typing isn’t supported in this browser. Try Chrome or Edge.';paint();return}
+  var r=rec=new SR(),began=Date.now();
+  r.lang=/^en/i.test(navigator.language)?navigator.language:'en-IN';r.continuous=true;r.interimResults=true;
+  r.onresult=function(e){if(rec===r)heard(e)};
+  r.onerror=function(e){
+    if(rec!==r||e.error==='no-speech'||e.error==='aborted')return;
+    stopMic(e.error==='network'?'Voice typing needs an internet connection.':e.error==='audio-capture'?'No microphone was found.':/not-allowed|service/.test(e.error)?'Allow microphone access in the browser, then try again.':'Voice typing stopped ('+e.error+').');paint();
+  };
+  r.onend=function(){if(rec!==r)return;snap=null;setTimeout(function(){if(rec===r)try{r.start()}catch(e){stopMic();paint()}},Date.now()-began<1000?600:50);began=Date.now()};
+  try{r.start();last=Date.now();vmsg='🎙 Listening… read the text aloud.'}catch(e){rec=null;vmsg='Could not start the microphone.'}
+  micUI();paint();
+}
 function set(v){
+  if(!v)stopMic();
   on=v;paused=false;last=0;
   row.setAttribute('aria-checked',v);
   hud.style.display=v?'block':'none';
@@ -38174,7 +38244,7 @@ function set(v){
     var c=$('gcp-close-btn');if(c)c.click();
   }else{inp.blur();colour()}
 }
-function restart(){if(cur){cur.res=[];cur.pos=0}S=fresh();last=0;pause(false)}
+function restart(){freshPhrase();vmsg='';if(cur){cur.res=[];cur.pos=0}S=fresh();last=0;pause(false)}
 function reset(){store={};cur=null;chars=[];S=fresh();if(hud)set(false)}
 window.__tm={reset:reset};
 
@@ -38186,7 +38256,7 @@ function build(){
   hud=document.createElement('div');hud.id='tmHud';
   hud.innerHTML='<header><span>⌨️ Typing practice</span><button data-a="strict" title="Strict: wait for the right key">Strict: off</button><button data-a="keys" title="Show or hide keyboard">⌨</button><button data-a="again" title="Restart this page">↺</button><button data-a="min" title="Minimise">—</button><button data-a="off" title="Turn off">✕</button></header>'+
    '<div class="b"><div class="tm-s">'+[['tmW','WPM'],['tmA','accuracy'],['tmR','right'],['tmX','wrong'],['tmT','time']].map(function(a){return '<div><b id="'+a[0]+'"></b><small>'+a[1]+'</small></div>'}).join('')+'</div>'+
-   '<svg id="tmSpark" viewBox="0 0 300 38" preserveAspectRatio="none"><polyline id="tmLine" fill="none" stroke="#818cf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div id="tmBar"><i></i></div><button type="button" id="tmCase" data-a="case" role="radio" aria-checked="false"><i></i>Ignore case</button><div id="tmTape"></div><div id="tmMsg"></div>'+
+   '<svg id="tmSpark" viewBox="0 0 300 38" preserveAspectRatio="none"><polyline id="tmLine" fill="none" stroke="#818cf8" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div id="tmBar"><i></i></div><div id="tmOpts"><button type="button" id="tmCase" data-a="case" role="radio" aria-checked="false"><i></i>Ignore case</button><button type="button" id="tmMic" data-a="mic" aria-pressed="false">🎙 Voice typing</button></div><div id="tmTape"></div><div id="tmMsg"></div>'+
    '<div id="tmKeys">'+['qwertyuiop','asdfghjkl','zxcvbnm,.',' '].map(function(r){return '<div>'+r.split('').map(function(k){return '<kbd data-k="'+k+'"'+(k===' '?' class="sp">space':'>'+k)+'</kbd>'}).join('')+'</div>'}).join('')+'</div></div>'+
    '<textarea id="tmIn" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input"></textarea>';
   document.body.appendChild(hud);inp=$('tmIn');
@@ -38197,6 +38267,7 @@ function build(){
     if(e.target.closest('#tmTape'))return pause(false);
     if(!a)return;b.blur();
     if(a==='off')return set(false);
+    if(a==='mic'){paused=false;if(rec)stopMic();else startMic();paint();fit();return}
     if(a==='again')return restart();
     if(a==='min')hud.classList.toggle('min');
     if(a==='case'){anyCase=!anyCase;b.setAttribute('aria-checked',anyCase)}
@@ -38252,7 +38323,7 @@ function build(){
     if(!p&&document.caretRangeFromPoint){var r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r){n=r.startContainer;o=r.startOffset}}
     for(var i=0;i<chars.length;i++)if(chars[i].n===n&&chars[i].i>=o){
       while(i&&chars[i-1].c!==' ')i--;
-      cur.pos=i;pause(false);return;
+      freshPhrase();cur.pos=i;pause(false);return;
     }
   });
 
