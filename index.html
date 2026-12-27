@@ -38040,7 +38040,7 @@ html body #tmHud #tmMic[aria-pressed=true]{background:#e11d48!important;border-c
 <script id="tmJs">
 (function(){
 'use strict';
-var seg=new Intl.Segmenter(),part1={p:-1,s:''},hl=null,raf=0,scrollDue=false,on=false,paused=false,strict=false,anyCase=false,store={},cur=null,chars=[],last=0,hud,row,inp,S,timer;
+var lastQ='',seg=new Intl.Segmenter(),part1={p:-1,s:''},hl=null,raf=0,scrollDue=false,on=false,paused=false,strict=false,anyCase=false,cur=null,chars=[],last=0,hud,row,inp,S,timer;
 var $=function(i){return document.getElementById(i)};
 function fresh(){return{ms:0,keys:0,good:0,hist:[],miss:{}}}
 S=fresh();
@@ -38049,16 +38049,18 @@ var norm=function(c){return c.replace(/[‘’′]/,"'").replace(/[“”″]/,'
 
 /* Collect the typeable characters of the concept page, remembering where each one sits. */
 function collect(){
-  var out=[],prev=null,gap=false;
+  var out=[],prev=null,gap=false,seen=new Map();
   ['cpTitle','cpSub','cpBody'].forEach(function(id){
     var root=$(id);if(!root)return;gap=true;
     var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
     while((n=w.nextNode())){
       var p=n.parentElement;
-      if(p.closest('script,style,svg,button,.katex-mathml')||!p.getClientRects().length)continue;
+      var info=seen.get(p);
+      if(!info){info={skip:!!p.closest('script,style,svg,button,.katex-mathml')||!p.getClientRects().length};if(!info.skip)info.tt=getComputedStyle(p).textTransform;seen.set(p,info)}
+      if(info.skip)continue;
       var block=p.closest('p,li,td,th,h1,h2,h3,h4,h5,h6,div,tr,figcaption');
       if(block!==prev){gap=true;prev=block}
-      var tt=getComputedStyle(p).textTransform;
+      var tt=info.tt;
       var parts=seg.segment(n.data)[Symbol.iterator](),part;
       while(!(part=parts.next()).done){
         var c=part.value.segment,i=part.value.index,len=c.length;
@@ -38075,14 +38077,21 @@ function collect(){
   });
   return out;
 }
+/* leaving a page throws away its marks, stats and saved text positions */
+function wipe(){
+  freshPhrase();cur=null;hl=null;S=fresh();last=0;part1.p=-1;vmsg=rec?'🎙 Listening… read the text aloud.':'';
+  if(window.CSS&&CSS.highlights)['tm-ok','tm-bad','tm-cur'].forEach(function(k){CSS.highlights.delete(k)});
+}
 function sync(){
   if(!on)return;
-  if(!ready()){cur=null;chars=[];paint();return}
+  if(onQ()&&$('questionText').textContent!==lastQ){lastQ=$('questionText').textContent;vmsg=''}
+  if(!ready()){if(cur)wipe();chars=[];inp.blur();switchLang();paint();return}
   var s=window.state,key=s.seq[s.seqPos].ci;
   chars=collect();hl=null;
   var text=chars.map(function(x){return x.c}).join('');
-  if(!store[key]||store[key].text!==text)store[key]={text:text,res:[],pos:0};
-  if(cur!==store[key]&&rec)vmsg='🎙 Listening… read the text aloud.';cur=store[key];paint();
+  if(cur&&cur.key!==key)wipe();
+  if(!cur||cur.text!==text)cur={key:key,text:text,res:[],pos:0};
+  paint();
 }
 function range(x){var r=new Range();r.setStart(x.n,x.i);r.setEnd(x.n,x.i+x.l);return r}
 function spaceMark(){
@@ -38144,7 +38153,7 @@ function render(){
     var d=txt?'':'none';if(el.style.display!==d)el.style.display=d;
   }
   var worst=Object.keys(S.miss).sort(function(a,b){return S.miss[b]-S.miss[a]}).slice(0,4).join('  ');
-  $('tmMsg').textContent=!cur?'Open a concept page to start typing.':!len?'No English text to type on this page.':p>=len?'🏆 Page complete at '+wpm+' WPM. Press → for the next page.':paused?'Paused. Tap the text strip to resume.':vmsg?vmsg:/[^\x00-\x7f]/.test((chars[p]||{}).c||'')?'Next: '+chars[p].c+' — switch your keyboard to this language, or press Tab to skip.':worst?'Keys to practise: '+worst:!anyCase&&/[A-Z]/.test((chars[p]||{}).c)?'Capital '+chars[p].c+': hold Shift.':'Type the glowing letter. Click any word to jump there.';
+  $('tmMsg').textContent=!cur?(onQ()?vmsg||'Tap 🎙 Voice typing, then say an option’s exact text to select it.':'Open a concept page to start typing.'):!len?'No English text to type on this page.':p>=len?'🏆 Page complete at '+wpm+' WPM. Press → for the next page.':paused?'Paused. Tap the text strip to resume.':vmsg?vmsg:/[^\x00-\x7f]/.test((chars[p]||{}).c||'')?'Next: '+chars[p].c+' — switch your keyboard to this language, or press Tab to skip.':worst?'Keys to practise: '+worst:!anyCase&&/[A-Z]/.test((chars[p]||{}).c)?'Capital '+chars[p].c+': hold Shift.':'Type the glowing letter. Click any word to jump there.';
   var next=cur&&chars[p]?chars[p].c.toLowerCase():'';
   [].forEach.call($('tmKeys').querySelectorAll('kbd'),function(el){el.classList.toggle('on',el.dataset.k===next)});
   var h=S.hist.slice(-60),top=Math.max.apply(null,h.concat(40));
@@ -38174,7 +38183,7 @@ function back(word){
   delete cur.res[cur.pos];paint();follow();
 }
 function skip(){if(!cur||cur.pos>=chars.length)return;freshPhrase();part1.p=-1;delete cur.res[cur.pos];cur.pos++;paint();follow()}
-function pause(v){if(v)stopMic();paused=v;last=0;if(v)inp.blur();else inp.focus({preventScroll:true});paint()}
+function pause(v){if(v)stopMic();paused=v;last=0;if(v)inp.blur();else if(ready())inp.focus({preventScroll:true});paint()}
 
 /* Called before every other keyboard shortcut in the portal. */
 window.__tmKey=function(e){
@@ -38229,6 +38238,7 @@ function rewind(){
   else{cur.pos=snap.pos;cur.res=snap.res.slice();S.keys=snap.keys;S.good=snap.good}
 }
 function heard(e){
+  if(onQ())return answer(e);
   if(!cur||!ready())return;
   var now=Date.now(),part='';
   if(last)S.ms+=Math.min(now-last,15000);last=now;
@@ -38244,10 +38254,37 @@ function freshPhrase(){if(snap){snap=null;if(rec)try{rec.abort()}catch(e){}}}
 var LANGS=[['Devanagari','hi-IN'],['Bengali','bn-IN'],['Tamil','ta-IN'],['Telugu','te-IN'],['Gujarati','gu-IN'],['Gurmukhi','pa-IN'],['Kannada','kn-IN'],['Malayalam','ml-IN'],['Latin','']].map(function(a){return[new RegExp('\\p{Script='+a[0]+'}','u'),a[1]]});
 function langNow(){
   var en=/^en/i.test(navigator.language)?navigator.language:'en-IN';
-  for(var i=cur?cur.pos:0;i<chars.length;i++)for(var j=0;j<LANGS.length;j++)if(LANGS[j][0].test(chars[i].c))return LANGS[j][1]||en;
+  var list=onQ()?Array.from(options().map(function(o){return o.text}).join(' ')):chars.slice(cur?cur.pos:0).map(function(x){return x.c});
+  for(var i=0;i<list.length;i++)for(var j=0;j<LANGS.length;j++)if(LANGS[j][0].test(list[i]))return LANGS[j][1]||en;
   return en;
 }
 function switchLang(){if(!rec)return;var l=langNow();if(l!==rec.lang){rec.lang=l;snap=null;try{rec.abort()}catch(e){}}}
+/* ---- question pages: say an option's exact text to select it ---- */
+var used=-1;
+function onQ(){var v=$('engineView'),q=$('questionBox'),st=window.state;return !!(v&&v.classList.contains('active')&&st&&!st.conceptView&&q&&q.getClientRects().length)}
+function options(){return [].map.call(document.querySelectorAll('#optionsArea .option'),function(el){
+  var t=el.querySelector('.opt-text'),full=t?t.innerText:'';
+  return{el:el,text:full,keys:[full].concat(full.split('\n')).map(phrase).filter(Boolean)};
+})}
+function phrase(t){return t.trim().split(/\s+/).map(key).join('')}
+function pick(text,final){
+  var said=phrase(text),all=options();if(!said)return false;
+  var hit=all.filter(function(o){return o.keys.indexOf(said)>=0});
+  if(hit.length!==1)return false;
+  /* mid-phrase: hold back if a longer option starts with the same words */
+  if(!final&&all.some(function(o){return o!==hit[0]&&o.keys.some(function(k){return k.indexOf(said)===0})}))return false;
+  hit[0].el.click();vmsg='✅ Selected option '+hit[0].el.getAttribute('data-meta')+': '+text.trim();return true;
+}
+function answer(e){
+  var part='',end=e.results.length-1;
+  for(var i=Math.max(e.resultIndex,used+1);i<=end;i++){
+    var t=e.results[i][0].transcript;
+    if(!e.results[i].isFinal){part+=' '+t;continue}
+    if(pick(t,true))used=i;else vmsg='🎙 Heard: '+t.trim()+' (no option has exactly this text)';
+  }
+  if(part&&used<end&&pick(part,false))used=end;
+  paint();
+}
 function micUI(){var b=$('tmMic');if(!b)return;b.setAttribute('aria-pressed',!!rec);b.textContent=rec?'⏹ Stop voice':'🎙 Voice typing'}
 function stopMic(msg){
   var r=rec;rec=null;snap=null;vmsg=msg||'';last=0;
@@ -38256,14 +38293,14 @@ function stopMic(msg){
 }
 function startMic(){
   if(!SR){vmsg='Voice typing isn’t supported in this browser. Try Chrome or Edge.';paint();return}
-  var r=rec=new SR(),began=Date.now();
+  var r=rec=new SR(),began=Date.now();used=-1;
   r.lang=langNow();r.continuous=true;r.interimResults=true;
   r.onresult=function(e){if(rec===r)heard(e)};
   r.onerror=function(e){
     if(rec!==r||e.error==='no-speech'||e.error==='aborted')return;
     stopMic(e.error==='network'?'Voice typing needs an internet connection.':e.error==='audio-capture'?'No microphone was found.':/not-allowed|service/.test(e.error)?'Allow microphone access in the browser, then try again.':'Voice typing stopped ('+e.error+').');paint();
   };
-  r.onend=function(){if(rec!==r)return;snap=null;setTimeout(function(){if(rec===r)try{r.start()}catch(e){stopMic();paint()}},Date.now()-began<1000?600:50);began=Date.now()};
+  r.onend=function(){if(rec!==r)return;snap=null;used=-1;setTimeout(function(){if(rec===r)try{r.start()}catch(e){stopMic();paint()}},Date.now()-began<1000?600:50);began=Date.now()};
   try{r.start();last=Date.now();vmsg='🎙 Listening… read the text aloud.'}catch(e){rec=null;vmsg='Could not start the microphone.'}
   micUI();paint();
 }
@@ -38274,13 +38311,13 @@ function set(v){
   hud.style.display=v?'block':'none';
   clearInterval(timer);
   if(v){
-    sync();inp.focus({preventScroll:true});
-    timer=setInterval(function(){if(last&&Date.now()-last<2000&&S.ms>1000){S.hist.push(Math.round(S.good/5/(S.ms/60000)));paint()}},1000);
+    sync();if(ready())inp.focus({preventScroll:true});
+    timer=setInterval(function(){if(last&&Date.now()-last<2000&&S.ms>1000){S.hist.push(Math.round(S.good/5/(S.ms/60000)));if(S.hist.length>60)S.hist.shift();paint()}},1000);
     var c=$('gcp-close-btn');if(c)c.click();
   }else{inp.blur();colour()}
 }
 function restart(){freshPhrase();vmsg='';if(cur){cur.res=[];cur.pos=0}S=fresh();last=0;pause(false)}
-function reset(){store={};cur=null;chars=[];S=fresh();if(hud)set(false)}
+function reset(){wipe();chars=[];if(hud)set(false)}
 window.__tm={reset:reset};
 
 function build(){
@@ -38368,6 +38405,8 @@ function build(){
   var q;function later(){clearTimeout(q);q=setTimeout(sync,150)}
   var mo=new MutationObserver(later);
   ['cpTitle','cpSub','cpBody'].forEach(function(i){mo.observe($(i),{childList:true,subtree:true,characterData:true})});
+  ['optionsArea','questionText'].forEach(function(i){mo.observe($(i),{childList:true,subtree:true})});
+  mo.observe($('questionBox'),{attributes:true,attributeFilter:['style','class']});
   mo.observe($('conceptBox'),{attributes:true,attributeFilter:['style','class']});
   var view=$('engineView'),was=false;
   function vis(){var a=view.classList.contains('active');sec.style.display=a?'':'none';if(was&&!a)reset();was=a}
