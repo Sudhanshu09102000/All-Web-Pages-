@@ -37973,7 +37973,7 @@ html body .cp-body img:not(.cp-inline):not(.cp-broken){aspect-ratio:auto!importa
 <style id="tmCss">
 ::highlight(tm-ok){background-color:rgba(16,185,129,.32)}
 ::highlight(tm-bad){background-color:rgba(225,29,72,.42);text-decoration:underline wavy #e11d48}
-::highlight(tm-cur){background-color:#fbbf24;color:#111}
+::highlight(tm-cur){background-color:#ffd60a;color:#000;text-decoration:underline 3px #e11d48}
 #tmRow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;border:1.5px solid #6366f1;background:#14143a;color:#fff;cursor:pointer;font:700 14px system-ui,sans-serif;text-align:left}
 #tmRow small{display:block;font-weight:500;font-size:11px;color:#b9bcf0}
 #tmRow i{margin-left:auto;flex:none;width:52px;height:28px;border-radius:20px;background:#3b3d6b;position:relative;transition:background .25s}
@@ -38023,6 +38023,15 @@ html body #tmHud #tmCase{display:flex;align-items:center;gap:8px;margin:10px aut
 #tmCase i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;transition:box-shadow .2s}
 html body #tmHud #tmCase[aria-checked=true]{border-color:var(--a)}
 html body #tmHud #tmCase[aria-checked=true] i{border-color:var(--a);background:var(--a)!important;box-shadow:inset 0 0 0 3px var(--b)}
+/* what you are about to type: full strength, current letter in bright yellow on every theme */
+html body #tmHud #tmTape .n{opacity:1!important;font-weight:800}
+html body #tmHud#tmHud :is(#tmTape span.c,kbd.on){background:#ffd60a!important;color:#000!important;-webkit-text-fill-color:#000!important;opacity:1!important;box-shadow:0 0 0 2px #000,0 0 0 4px #ffd60a!important}
+html body #tmHud#tmHud #tmTape span.c{display:inline-block;min-width:1.1em;font-size:1.35em;font-weight:900;line-height:1.25;margin:0 4px;text-decoration:underline 3px}
+#tmSpace{position:fixed;z-index:1000;display:none;width:4px;margin-left:0;background:#ffd60a;border:1px solid #000;border-radius:2px;pointer-events:none;animation:tmBlink 1s ease-in-out infinite}
+#tmSpace b{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:7px;background:#ffd60a;color:#000!important;-webkit-text-fill-color:#000;border:1.5px solid #000;font:800 12px system-ui,sans-serif}
+@keyframes tmBlink{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){#tmSpace{animation:none}}
+html body #tmHud#tmHud #tmTape span.c{white-space:nowrap}
 </style>
 <script id="tmJs">
 (function(){
@@ -38071,7 +38080,19 @@ function sync(){
   cur=store[key];paint();
 }
 function range(x){var r=new Range();r.setStart(x.n,x.i);r.setEnd(x.n,x.i+1);return r}
+function spaceMark(){
+  var m=$('tmSpace'),x=on&&cur&&chars[cur.pos],prev=x&&x.c===' '&&chars[cur.pos-1];
+  if(!m){m=document.createElement('div');m.id='tmSpace';m.innerHTML='<b>␣ space</b>';document.body.appendChild(m)}
+  m.style.display='none';
+  if(!prev||!prev.n||!prev.n.isConnected||!ready())return;
+  var r=range(prev).getBoundingClientRect(),v=$('cpScroll').getBoundingClientRect();
+  if(r.bottom<v.top||r.top>v.bottom)return;
+  m.style.cssText='display:block;left:'+r.right+'px;top:'+r.top+'px;height:'+r.height+'px';
+}
+addEventListener('scroll',function(){if(on)spaceMark()},true);
+addEventListener('resize',function(){if(on)spaceMark()});
 function colour(){
+  spaceMark();
   if(!window.Highlight||!CSS.highlights)return;
   ['tm-ok','tm-bad','tm-cur'].forEach(function(k){CSS.highlights.delete(k)});
   if(!on||!cur)return;
@@ -38081,7 +38102,7 @@ function colour(){
   var x=chars[cur.pos];if(x&&x.n&&x.n.isConnected)CSS.highlights.set('tm-cur',new Highlight(range(x)));
 }
 function follow(){
-  var x=chars[cur.pos];if(!x||!x.n)return;
+  var x=chars[cur.pos];if(x&&!x.n)x=chars[cur.pos-1];if(!x||!x.n)return;
   var r=range(x).getBoundingClientRect(),h=hud.getBoundingClientRect();
   var limit=(innerWidth<700&&h.top>innerHeight/3)?h.top:innerHeight;
   if(r.top<80||r.bottom>limit-60){
@@ -38102,7 +38123,7 @@ function paint(){
   var html='';
   for(var i=Math.max(0,p-12);i<Math.min(len,p+18);i++){
     var k=i===p?'c':i<p?(cur.res[i]?'o':cur.res[i]===false?'x':'n'):'n';
-    html+='<span class="'+k+'">'+esc(chars[i].c)+'</span>';
+    html+='<span class="'+k+'">'+(i===p&&chars[i].c===' '?'␣ space':esc(chars[i].c))+'</span>';
   }
   $('tmTape').innerHTML=html||'⌨️';
   var worst=Object.keys(S.miss).sort(function(a,b){return S.miss[b]-S.miss[a]}).slice(0,4).join('  ');
