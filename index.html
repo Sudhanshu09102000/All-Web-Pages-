@@ -39,12 +39,10 @@
   </style>
 
   <!-- ===== Content protection: behaviour ===== -->
-  <script>/* chapter video: sees Back before the portal's back guard */
+  <script>/* YouTube player: sees Back before the portal's back guard */
 window.addEventListener("popstate",function(e){if(window.__ytwPop)window.__ytwPop(e)});</script>
-<script id="tmKeyGuard">
-(function(){
-  window.addEventListener('keydown',function(e){if(window.__tmKey)window.__tmKey(e)},true); /* typing mode gets keys first */
-})();
+<script>
+window.addEventListener('keydown',function(e){if(window.__tmKey)window.__tmKey(e)},true); /* typing mode gets keys first */
 </script>
 <script>
   (function () {
@@ -7484,7 +7482,7 @@ window.rtView = {
             const st = g.tg.subtopics[+row.dataset.s];
             if (a === 'watch') {
               if (window.GPWatch) window.GPWatch.open({ subject: SXE.subject.title, topic: g.tg.name, name: st.name, file: st.file });
-            else if (a === 'start') {
+            } else if (a === 'start') {
               startTestFromPortal({ subjectTitle: SXE.subject.title, topicName: g.tg.name, subtopicName: st.name, fileKey: st.file });
             } else if (a === 'share') {
               e.stopPropagation();
@@ -35525,8 +35523,6 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 </script>
 
 
-
-
 <style id="chapterRowFix">
 /* ═════ Chapter rows — clean layout on phone + desktop ═════ */
 html:not(#px) .subtopic-row{display:grid!important;grid-template-columns:36px minmax(0,1fr) 62px auto;grid-template-areas:"tick btn rev share";align-items:center;column-gap:8px!important;row-gap:0!important;min-width:0;max-width:100%}
@@ -35592,13 +35588,13 @@ html:not(#px):not(#py) body .subtopic-row.ssx-hide{display:none!important}
 </style>
 <style id="chapterWatchCss">
 /* ═════ Chapter "Watch" button + YouTube player ═════ */
-html:not(#px) .subtopic-row{grid-template-columns:36px minmax(0,1fr) 62px auto auto auto;grid-template-areas:"tick btn rev watch video share"}
+html:not(#px) .subtopic-row{grid-template-columns:36px minmax(0,1fr) 62px auto auto;grid-template-areas:"tick btn rev watch share"}
 html:not(#px) body .subtopic-row .ytw-btn{grid-area:watch;align-self:center;height:36px;padding:0 .8rem 0 .65rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;white-space:nowrap;
   border-radius:10px;border:1px solid rgba(255,0,51,.38);background:linear-gradient(180deg,rgba(255,0,51,.07),rgba(255,0,51,.17));color:inherit;font:700 .76rem/1 Inter,system-ui,sans-serif;transition:border-color .15s,box-shadow .15s}
 html:not(#px) body .subtopic-row .ytw-btn:hover{border-color:#ff0033;box-shadow:0 6px 18px -8px #ff0033}
 html:not(#px) body .subtopic-row .ytw-btn:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
 @media (max-width:640px){
-  html:not(#px) .subtopic-row{grid-template-columns:40px auto minmax(0,1fr) auto auto auto;grid-template-areas:"name name name name name name" "tick rev start watch video share"}
+  html:not(#px) .subtopic-row{grid-template-columns:40px auto minmax(0,1fr) auto auto;grid-template-areas:"name name name name name" "tick rev start watch share"}
   html:not(#px) body .subtopic-row .ytw-btn{width:52px;height:40px;padding:0;border-radius:12px}
   html:not(#px) body .subtopic-row .ytw-btn span{display:none}
 }
@@ -37630,31 +37626,7 @@ function build(){
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',build);else build();
 })();
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
-<style id="premiumTheme">
-/* Premium finish: ink navy, porcelain and a champagne-gold hairline */
-:root{--lx-gold:#c6a15b;--lx-ink:#0e1a33;--lx-line:rgba(198,161,91,.28);--lx-card:rgba(255,255,255,.045);--lx-shadow:0 1px 2px rgba(3,8,20,.3),0 18px 40px -24px rgba(3,8,20,.7)}
-html.lite-mode{--lx-line:rgba(14,26,51,.11);--lx-card:#fff;--lx-shadow:0 1px 2px rgba(14,26,51,.05),0 16px 36px -24px rgba(14,26,51,.28)}
-body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-html.lite-mode:not(#px) body{background:#f6f7fa!important}
-#portalView .brand-title{font-family:Fraunces,Georgia,serif!important;font-weight:600;letter-spacing:-.015em}
-html:not(#px):not(#py):not(#pz) body #portalView :is(.glass,.bk-cta,.ctb-cta){background:var(--lx-card)!important;border:1px solid var(--lx-line)!important;border-radius:20px!important;box-shadow:var(--lx-shadow)!important}
-html:not(#px):not(#py):not(#pz) body #portalView .glass .glass{box-shadow:none!important;border-radius:14px!important}
-html:not(#px):not(#py):not(#pz) body #searchInput{width:100%;min-height:50px;border-radius:14px!important;border:1px solid var(--lx-line)!important;padding:0 16px}
-html:not(#px):not(#py):not(#pz) body #searchInput:focus{border-color:var(--lx-gold)!important;box-shadow:0 0 0 4px rgba(198,161,91,.18)!important}
-html:not(#px):not(#py):not(#pz) body :is(.bk-cta-btn,.ctb-btn,.sxl-btn){border-radius:14px!important;font-weight:700}
-html:not(#px):not(#py):not(#pz) body :is(.bk-cta-btn,#ctbOpenBtn){background:var(--lx-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid var(--lx-gold)!important;padding:.7rem 1.3rem;box-shadow:0 10px 24px -14px rgba(14,26,51,.7)!important}
-html:not(#px):not(#py):not(#pz) body .subtopic-row{border-radius:16px}
-@media (max-width:640px){html:not(#px):not(#py):not(#pz) body .subtopic-row{background:var(--lx-card)!important;border:1px solid var(--lx-line)!important;box-shadow:var(--lx-shadow);padding:14px}}
-html:not(#px):not(#py):not(#pz) body .subtopic-row .subtopic-btn .pill{background:var(--lx-ink)!important;border:1px solid var(--lx-gold)!important}
-html:not(#px):not(#py):not(#pz) body #quizView .btn{border-radius:12px;font-weight:700}
-@media (hover:hover){html:not(#px) body :is(.bk-cta-btn,#ctbOpenBtn,.btn):hover{filter:brightness(1.08)}}
-:is(button,a,input):focus-visible{outline:2px solid var(--lx-gold);outline-offset:2px}
-::selection{background:rgba(198,161,91,.35)}
-html:not(#px):not(#py):not(#pz) body #portalView button.au-chip,html:not(#px):not(#py):not(#pz) body #portalView button.au-chip *{color:#0e1a33!important;-webkit-text-fill-color:#0e1a33!important}
-html:not(#px):not(#py):not(#pz) body #portalView button.au-chip{background:#fff!important;border:1px solid #c6a15b!important}
-</style>
 </body>
 
 
-</html>
+</html> 
