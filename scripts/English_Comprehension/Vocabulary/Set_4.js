@@ -520,7 +520,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">After losing his home, he sank into <b>lypemania</b> and rarely spoke. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Her <b>lypemania</b> was so deep that even happy news brought only tears.</p></li><li><span class="vc-n">3</span><p class="vc-s">The doctor noticed signs of <b>lypemania</b> in the grieving old man.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">In Greek, "lype" means grief, so lypemania is overwhelming grief.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/1.png" alt="Illustration of the word lypemania: An old man sits alone beside the ruins of his house at dusk, head bowed, tears on his face, holding a br" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/1.png" alt="Illustration of the word lypemania: An old man sits alone beside the ruins of his house at dusk, head bowed, tears on his face, holding a broken photo frame, while grey clouds hang low above him." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">After losing his home, he sank into <mark class="vc-hl">lypemania</mark> and rarely spoke.</p></div></div>
       </div></div>
     `
@@ -549,7 +549,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">His <b>nosomania</b> made him believe every headache was a deadly illness. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">Despite normal reports, her <b>nosomania</b> sent her to five more doctors.</p></li><li><span class="vc-n">3</span><p class="vc-s">Reading about diseases online only made his <b>nosomania</b> worse.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Noso" means disease and "mania" means obsession.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/2.png" alt="Illustration of the word nosomania: A worried man wrapped in a blanket checks his temperature, surrounded by many medicine bottles and healt" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/2.png" alt="Illustration of the word nosomania: A worried man wrapped in a blanket checks his temperature, surrounded by many medicine bottles and health charts, while a calm doctor shows him a report marked NORMAL." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His <mark class="vc-hl">nosomania</mark> made him believe every headache was a deadly illness.</p></div></div>
       </div></div>
     `
@@ -578,7 +578,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">His <b>sitomania</b> made him search the kitchen for food every hour. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The doctor explained that <b>sitomania</b> is different from ordinary hunger.</p></li><li><span class="vc-n">3</span><p class="vc-s">Because of <b>sitomania</b>, she kept thinking about food even after dinner.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Sito" means food and "mania" means obsession.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/3.png" alt="Illustration of the word sitomania: A man in pyjamas stands before an open refrigerator at midnight, eyes wide with urgent craving, reaching" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/3.png" alt="Illustration of the word sitomania: A man in pyjamas stands before an open refrigerator at midnight, eyes wide with urgent craving, reaching for several dishes at once while a wall clock shows twelve." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">His <mark class="vc-hl">sitomania</mark> made him search the kitchen for food every hour.</p></div></div>
       </div></div>
     `
@@ -607,7 +607,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>salubrious</b> mountain air helped him recover quickly. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">They moved to a <b>salubrious</b> area with clean water and many trees.</p></li><li><span class="vc-n">3</span><p class="vc-s">A morning walk in the garden is a <b>salubrious</b> habit.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Latin "salus" means health.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/4.png" alt="Illustration of the word salubrious: A recovering man breathes deeply on a sunny wooden balcony among green pine mountains, smiling with ros" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/4.png" alt="Illustration of the word salubrious: A recovering man breathes deeply on a sunny wooden balcony among green pine mountains, smiling with rosy cheeks, fresh mist and a clear stream below him." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">salubrious</mark> mountain air helped him recover quickly.</p></div></div>
       </div></div>
     `
@@ -636,7 +636,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The court ordered the company to <b>reinstate</b> the dismissed worker. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The school decided to <b>reinstate</b> the sports period after complaints.</p></li><li><span class="vc-n">3</span><p class="vc-s">Voters hoped the new government would <b>reinstate</b> the old pension scheme.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">"Re" means again and "instate" means to place in a position.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/5.png" alt="Illustration of the word reinstate: A smiling employee returns to his office desk as a manager warmly hands back his identity card and colle" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/5.png" alt="Illustration of the word reinstate: A smiling employee returns to his office desk as a manager warmly hands back his identity card and colleagues clap, with a court order lying on the table." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The court ordered the company to <mark class="vc-hl">reinstate</mark> the dismissed worker.</p></div></div>
       </div></div>
     `
@@ -665,7 +665,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">She <b>bagged</b> the gold medal in the national swimming contest. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The young actor <b>bagged</b> a major role after one audition.</p></li><li><span class="vc-n">3</span><p class="vc-s">Our firm <b>bagged</b> a large contract from a foreign client.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Picture putting a prize into your bag.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/6.png" alt="Illustration of the word bagged: A young woman swimmer stands dripping beside a pool, proudly holding up a shining gold medal, while the cro" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/6.png" alt="Illustration of the word bagged: A young woman swimmer stands dripping beside a pool, proudly holding up a shining gold medal, while the crowd cheers and water sparkles behind her." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">She <mark class="vc-hl">bagged</mark> the gold medal in the national swimming contest.</p></div></div>
       </div></div>
     `
@@ -694,7 +694,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The patient was admitted to hospital with <b>renal</b> failure.</p></li><li><span class="vc-n">2</span><p class="vc-s">Drinking enough water supports healthy <b>renal</b> function.</p></li><li><span class="vc-n">3</span><p class="vc-s">A <b>renal</b> specialist examined the stone in his kidney. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Latin "renes" means kidneys.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/7.png" alt="Illustration of the word renal: A doctor in a white coat points to a large kidney model while showing a scan with a small stone to an attent" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/7.png" alt="Illustration of the word renal: A doctor in a white coat points to a large kidney model while showing a scan with a small stone to an attentive patient in a bright clinic." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">A <mark class="vc-hl">renal</mark> specialist examined the stone in his kidney.</p></div></div>
       </div></div>
     `
@@ -723,7 +723,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>obsequious</b> clerk praised every foolish idea of his boss. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">An <b>obsequious</b> waiter kept bowing to the rich guest for a tip.</p></li><li><span class="vc-n">3</span><p class="vc-s">His <b>obsequious</b> manner made it clear that he wanted a favour.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Latin "sequi" means to follow: such a person follows every wish.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/8.png" alt="Illustration of the word obsequious: An office clerk bows very low with an exaggerated smile and clasped hands, praising his boss, who holds" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/8.png" alt="Illustration of the word obsequious: An office clerk bows very low with an exaggerated smile and clasped hands, praising his boss, who holds up a silly drawing, while colleagues exchange doubtful looks." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">obsequious</mark> clerk praised every foolish idea of his boss.</p></div></div>
       </div></div>
     `
@@ -752,7 +752,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The <b>officious</b> neighbour rearranged our furniture without being asked. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">An <b>officious</b> guard stopped everyone to give needless instructions.</p></li><li><span class="vc-n">3</span><p class="vc-s">Her <b>officious</b> advice on cooking annoyed the experienced chef.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">An officious person acts like an officer where nobody asked.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/9.png" alt="Illustration of the word officious: A nosy neighbour enthusiastically drags a sofa across a family's living room without permission, giving " loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/9.png" alt="Illustration of the word officious: A nosy neighbour enthusiastically drags a sofa across a family's living room without permission, giving orders with a raised finger, while the surprised owners frown with folded arms." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The <mark class="vc-hl">officious</mark> neighbour rearranged our furniture without being asked.</p></div></div>
       </div></div>
     `
@@ -781,7 +781,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">He tends to <b>domineer</b> over his younger brothers at home. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">A good leader guides the team but does not <b>domineer</b>.</p></li><li><span class="vc-n">3</span><p class="vc-s">She would <b>domineer</b> every meeting and silence other opinions.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Latin "dominus" means master.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/10.png" alt="Illustration of the word domineer: A tall older boy stands on a chair, pointing and shouting orders, while two younger brothers sweep and ca" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/10.png" alt="Illustration of the word domineer: A tall older boy stands on a chair, pointing and shouting orders, while two younger brothers sweep and carry books with unhappy faces in a family living room." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">He tends to <mark class="vc-hl">domineer</mark> over his younger brothers at home.</p></div></div>
       </div></div>
     `
@@ -810,7 +810,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">I admire the <b>candor</b> with which she admitted her mistake. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">The minister spoke with rare <b>candor</b> about the failed project.</p></li><li><span class="vc-n">3</span><p class="vc-s">His <b>candor</b> hurt at first, but the advice proved useful.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">Latin "candidus" means white and pure; compare the word candid.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/11.png" alt="Illustration of the word candor: A young woman stands before her manager, one hand on her heart, openly showing a cracked vase she broke, wh" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/11.png" alt="Illustration of the word candor: A young woman stands before her manager, one hand on her heart, openly showing a cracked vase she broke, while the manager nods with a respectful smile." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">I admire the <mark class="vc-hl">candor</mark> with which she admitted her mistake.</p></div></div>
       </div></div>
     `
@@ -838,7 +838,7 @@ window.TEST_DATA = {
       <div class="vc-pair vc-p2"><div class="vc-card vc-syn"><div class="vc-lab"><i>✅</i>Synonyms</div><ul class="vc-chips"><li class="vc-chip">camouflage</li><li class="vc-chip">mask</li><li class="vc-chip">conceal</li><li class="vc-chip">cloak</li></ul></div><div class="vc-card vc-ant"><div class="vc-lab"><i>↔️</i>Antonyms</div><ul class="vc-chips"><li class="vc-chip">reveal</li><li class="vc-chip">expose</li></ul></div></div>
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The king would <b>disguise</b> himself as a farmer to hear complaints. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">He tried to <b>disguise</b> his voice during the phone call.</p></li><li><span class="vc-n">3</span><p class="vc-s">She could not <b>disguise</b> her joy on seeing the result.</p></li></ol></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/12.png" alt="Illustration of the word disguise: A king in a dim palace room puts on a plain farmer's turban and rough shawl before a mirror, with his gol" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/12.png" alt="Illustration of the word disguise: A king in a dim palace room puts on a plain farmer's turban and rough shawl before a mirror, with his golden crown and royal robe set aside." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The king would <mark class="vc-hl">disguise</mark> himself as a farmer to hear complaints.</p></div></div>
       </div></div>
     `
@@ -867,7 +867,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The speaker's wild <b>gesticulation</b> knocked the glass off the table.</p></li><li><span class="vc-n">2</span><p class="vc-s">With much <b>gesticulation</b>, the tourist asked the way to the station. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">His <b>gesticulation</b> showed anger even before he spoke.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">It is related to the word gesture.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/13.png" alt="Illustration of the word gesticulation: A tourist with a backpack waves both arms energetically, pointing and miming a moving train, while a" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/13.png" alt="Illustration of the word gesticulation: A tourist with a backpack waves both arms energetically, pointing and miming a moving train, while a puzzled local shopkeeper watches closely on a busy street." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">With much <mark class="vc-hl">gesticulation</mark>, the tourist asked the way to the station.</p></div></div>
       </div></div>
     `
@@ -896,7 +896,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The cat <b>sprang</b> onto the table and seized the fish. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">2</span><p class="vc-s">He <b>sprang</b> out of bed when the alarm rang.</p></li><li><span class="vc-n">3</span><p class="vc-s">The guard <b>sprang</b> forward to catch the falling child.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">The forms are spring, sprang and sprung.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/14.png" alt="Illustration of the word sprang: An orange cat leaps high through the air onto a kitchen table, claws stretched towards a fish on a plate, w" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/14.png" alt="Illustration of the word sprang: An orange cat leaps high through the air onto a kitchen table, claws stretched towards a fish on a plate, while a startled cook raises both hands." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">The cat <mark class="vc-hl">sprang</mark> onto the table and seized the fish.</p></div></div>
       </div></div>
     `
@@ -925,7 +925,7 @@ window.TEST_DATA = {
       <div class="vc-card vc-use"><div class="vc-lab"><i>✍️</i>Usage — 3 sentences</div><ol><li><span class="vc-n">1</span><p class="vc-s">The army was called to crush the <b>insurrection</b> in the province.</p></li><li><span class="vc-n">2</span><p class="vc-s">Heavy taxes led the farmers to an <b>insurrection</b> against the ruler. <span class="vc-pic" title="Shown in the picture">🖼️</span></p></li><li><span class="vc-n">3</span><p class="vc-s">The leader of the <b>insurrection</b> was arrested after three days.</p></li></ol></div>
       <div class="vc-card vc-mem"><div class="vc-lab"><i>💡</i>Memory hook</div><p class="vc-t">It comes from a Latin word meaning to rise up.</p></div>
       </div>
-      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/15.png" alt="Illustration of the word insurrection: A large crowd of angry farmers in old-fashioned clothes marches with raised fists and farming tools t" loading="lazy"></figure>
+      <div class="vc-side"><figure class="vc-fig"><img class="vc-img" src="images/English_Comprehension/Vocabulary/Set_4/15.png" alt="Illustration of the word insurrection: A large crowd of angry farmers in old-fashioned clothes marches with raised fists and farming tools towards a ruler's fortress gate, where alarmed guards stand under a stormy sky." loading="lazy"></figure>
       <div class="vc-cap"><div class="vc-lab"><i>🖼️</i>Sentence shown in the picture</div><p class="vc-q">Heavy taxes led the farmers to an <mark class="vc-hl">insurrection</mark> against the ruler.</p></div></div>
       </div></div>
     `
