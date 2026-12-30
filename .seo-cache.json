@@ -48,12 +48,12 @@
   "lastmod": "2026-12-04"
  },
  "/english/": {
-  "hash": "9721c31fee69e2f7d22feac5c4e0b85e801b660b",
-  "lastmod": "2026-12-17"
+  "hash": "42a9a148bbd352231b82503ea7d0000f07dab821",
+  "lastmod": "2026-12-30"
  },
  "/english/vocabulary/": {
-  "hash": "32017277d5aa3841c27381fb2da443e51a5ee1a1",
-  "lastmod": "2026-12-01"
+  "hash": "27bf5853b028d0864a6742b4d225b72fb549c6ce",
+  "lastmod": "2026-12-30"
  },
  "/english/phrasal-verbs/": {
   "hash": "90c47cfa5d8f5466267c323cf78cded35c93824e",
@@ -64,12 +64,12 @@
   "lastmod": "2026-12-01"
  },
  "/extras/": {
-  "hash": "e29b41b88e6685a17df88cb3b7901ce2facd7bc6",
-  "lastmod": "2026-12-18"
+  "hash": "ade4da7adfaea00b01fe96a7fa818f5b73716885",
+  "lastmod": "2026-12-30"
  },
  "/extras/artificial-intelligence/": {
-  "hash": "b9bc55ad0f576937f8bb8a973d3a97a73e55b0b5",
-  "lastmod": "2026-12-18"
+  "hash": "86036169beebc0b197b9acbe845b0fa0839e6f27",
+  "lastmod": "2026-12-30"
  },
  "/general-awareness/geography/general-introduction/": {
   "hash": "371ff59a065c08f4c082a789d4cc9add9209675a",
@@ -540,16 +540,20 @@
   "lastmod": "2026-12-04"
  },
  "/english/vocabulary/set-1/": {
-  "hash": "549309f026a8f40a49b118f48738cab410aa8627",
-  "lastmod": "2026-12-01"
+  "hash": "294e60a22ac4066e8889b5b77026a26684e35342",
+  "lastmod": "2026-12-30"
  },
  "/english/vocabulary/set-2/": {
-  "hash": "58fb4e1d09dd922b5f961f6d99b26ac5922ee1d1",
-  "lastmod": "2026-12-01"
+  "hash": "793c7729e278aba4da4c659d5356ad6c06bac38a",
+  "lastmod": "2026-12-30"
  },
  "/english/vocabulary/set-3/": {
-  "hash": "9fae92a2386ce143deb65dcd2b4740c32bd547a7",
-  "lastmod": "2026-12-01"
+  "hash": "b63b26819b4c9e0bcd968e376b3c2805ac801527",
+  "lastmod": "2026-12-30"
+ },
+ "/english/vocabulary/set-4/": {
+  "hash": "a79c7ccc74a4bfc4bad2103d1f0634180e6e6c61",
+  "lastmod": "2026-12-30"
  },
  "/english/phrasal-verbs/set-1/": {
   "hash": "6885bbd9bc918ef7b79008a27636ba5ff0bae0bd",
@@ -616,7 +620,11 @@
   "lastmod": "2026-12-01"
  },
  "/extras/artificial-intelligence/introduction-to-python/": {
-  "hash": "91ea462be5f821b124a855a3f77f7d513d47c375",
-  "lastmod": "2026-12-18"
+  "hash": "63bdc718fde00807ec74a5c71024ce05443d3009",
+  "lastmod": "2026-12-30"
+ },
+ "/extras/artificial-intelligence/python-conditional-and-looping-statements/": {
+  "hash": "67ec1f0167f5519ae633b392c14d358f6c2a8ac6",
+  "lastmod": "2026-12-30"
  }
 }
