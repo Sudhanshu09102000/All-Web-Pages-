@@ -187,7 +187,8 @@ const PORTAL_DATA = [
         subtopics: [
           { name: "Set 1", file: "English_Comprehension/Vocabulary/Set_1" },
           { name: "Set 2", file: "English_Comprehension/Vocabulary/Set_2" },
-          { name: "Set 3", file: "English_Comprehension/Vocabulary/Set_3" }
+          { name: "Set 3", file: "English_Comprehension/Vocabulary/Set_3" },
+          { name: "Set 4", file: "English_Comprehension/Vocabulary/Set_4" }
         ]
       },
       {
