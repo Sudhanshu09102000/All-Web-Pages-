@@ -37626,7 +37626,35 @@ function build(){
 if(document.readyState==='loading')addEventListener('DOMContentLoaded',build);else build();
 })();
 </script>
+<style id="chapterBarCss">
+/* Chapter rows: one action line. PC = name + buttons in one row; phone = name, then one button row */
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-area{container-type:inline-size}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row:not(.ssx-hide){display:grid!important;grid-template-columns:44px minmax(0,1fr) auto 104px auto 44px;grid-template-areas:"tick name rev start watch share";align-items:center;column-gap:0!important;row-gap:12px!important;margin:10px 0 0!important;padding:10px!important;border-radius:18px;border:1px solid rgba(148,163,184,.28);background:linear-gradient(180deg,rgba(148,163,184,.10),rgba(148,163,184,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 22px -18px rgba(0,0,0,.7);transition:border-color .18s}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row:hover{border-color:rgba(212,175,55,.65)}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row.au-done{border-color:rgba(34,197,94,.45)}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .st-name{grid-area:name;margin:0 12px!important;min-width:0;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere;font-size:1rem;line-height:1.35;font-weight:700;text-align:left;cursor:pointer}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row :is(.au-tick,.pill,.ytw-btn,.share-btn){box-sizing:border-box;height:44px!important;min-height:0!important;border-radius:13px!important;align-self:center;transform:none;transition:filter .15s,border-color .15s,transform .1s}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row :is(.au-tick,.pill,.ytw-btn,.share-btn):active{transform:scale(.95)}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row :is(.au-tick,.pill,.ytw-btn,.share-btn):focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .au-tick{grid-area:tick;width:44px;margin:0!important;border-width:1.5px!important}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .au-revb{grid-area:rev;margin:0 8px 0 0;white-space:nowrap}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .subtopic-btn .pill{grid-area:start;width:100%;margin:0!important;padding:0 10px!important;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.92rem!important;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;cursor:pointer;color:#fff!important;-webkit-text-fill-color:#fff!important;background:linear-gradient(180deg,#3b76f6,#1d4ed8)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px -10px #2563eb}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .subtopic-btn .pill::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .pill:hover{filter:brightness(1.12)}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .ytw-btn{grid-area:watch;width:auto;margin:0 0 0 8px!important;padding:0 12px!important;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .ytw-btn svg{flex:none;width:32px;height:22px}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .share-btn{grid-area:share;width:44px;margin:0 0 0 8px!important;padding:0;display:grid;place-items:center}
+@container (max-width:619px){html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .ytw-btn span{display:none}}
+@media (max-width:640px){
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row:not(.ssx-hide){grid-template-columns:44px auto minmax(0,1fr) auto 44px;grid-template-areas:"name name name name name" "tick rev start watch share";padding:12px!important}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .st-name{margin:0 2px!important}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .subtopic-btn .pill{margin:0 0 0 8px!important;width:auto;justify-self:stretch}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .au-revb{margin:0 0 0 6px}
+html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .ytw-btn{width:58px;padding:0!important}
+}
+html.lite-mode:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row:not(.ssx-hide){background:#fff!important;border-color:#000!important;box-shadow:none}
+</style>
 </body>
 
 
-</html> 
+</html>
