@@ -23774,14 +23774,14 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
 
   /* ───────── canvas sizing ───────── */
   function setup() {
-    dpr = Math.min(window.devicePixelRatio || 1, 3);
     W = window.innerWidth; H = window.innerHeight;
+    dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4200000 / (W * H || 1))));
     [cv, base, lcv, liveBase].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     lbctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    [ctx, bctx, lctx, lbctx].forEach(function (c) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; });
+    [ctx, bctx, lctx, lbctx].forEach(function (c) { c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'low'; });
     if (live) { live._fz = undefined; live._ei = undefined; }
     rebuild(); render();
   }
@@ -24069,17 +24069,35 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     return { t: it.t, color: it.color, size: it.size, vp: it.vp, anc: it.anc, o0: it.o0, _opq: true,
              pts: it.pts.slice(Math.max(0, a), b + 1), tail: tail || null };
   }
+  function tipBox(it) {                                  // screen area touched by the unfinished tail
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, sh = shiftOf(it), pad = it.size * 6 + 24;
+    function add(q) { if (q.x < x0) x0 = q.x; if (q.y < y0) y0 = q.y; if (q.x > x1) x1 = q.x; if (q.y > y1) y1 = q.y; }
+    for (var i = Math.max(0, it._fz - 4); i < it.pts.length; i++) add(it.pts[i]);
+    if (it.tail) add(it.tail);
+    return { x0: x0 + sh.x - pad, y0: y0 + sh.y - pad, x1: x1 + sh.x + pad, y1: y1 + sh.y + pad };
+  }
   function drawLiveInk(it) {
     var n = it.pts.length;
     if (it._fz !== undefined && it._fz >= n) it._fz = undefined;            // shift-line mode replaced the points
-    if (it._fz === undefined) { it._fz = 0; lbctx.clearRect(0, 0, W, H); }
+    var full = it._fz === undefined;
+    if (full) { it._fz = 0; it._box = null; lbctx.clearRect(0, 0, W, H); }
+    var now = tipBox(it), old = it._box, x = 0, y = 0, w = W, h = H;
+    if (!full && old) {
+      x = Math.max(0, Math.floor(Math.min(now.x0, old.x0))); y = Math.max(0, Math.floor(Math.min(now.y0, old.y0)));
+      w = Math.min(W, Math.ceil(Math.max(now.x1, old.x1))) - x; h = Math.min(H, Math.ceil(Math.max(now.y1, old.y1))) - y;
+    }
     if (n - it._fz > LIVE_KEEP + LIVE_CHUNK) {
       var to = n - 1 - LIVE_KEEP;
       drawItem(lbctx, segItem(it, it._fz - 2, to, null));
       it._fz = to;
     }
+    it._box = tipBox(it);
+    if (w <= 0 || h <= 0) return;
+    lctx.save(); lctx.beginPath(); lctx.rect(x, y, w, h); lctx.clip();
+    lctx.clearRect(x, y, w, h);
     lctx.drawImage(liveBase, 0, 0, W, H);
     drawItem(lctx, segItem(it, it._fz - 2, n - 1, it.tail));
+    lctx.restore();
   }
   function eraseLiveStep() {
     var it = live, n = it.pts.length, from = it._ei === undefined ? 0 : it._ei;
@@ -24087,8 +24105,8 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     it._ei = n - 1;
   }
   function renderLive() {
-    lctx.clearRect(0, 0, W, H);
     var inc = !!(live && live.pts && (live.t === 'pen' || live.t === 'highlight'));
+    if (!inc) lctx.clearRect(0, 0, W, H);
     var op = (inc && live.t === 'highlight') ? '0.38' : '';
     if (op !== _lop) { lcv.style.opacity = op; _lop = op; }
     if (inc) drawLiveInk(live);
@@ -24149,7 +24167,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
         if (hits(items[i], p, r)) { erasedNow.push({ item: items[i], idx: i }); items.splice(i, 1); removed = true; }
       }
     } finally { _oc = null; }
-    if (removed) { rebuild(); render(); }
+    if (removed) rebuildSoon();
   }
 
   /* ───────── pointer input ───────── */
@@ -24274,7 +24292,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     if (!drawMode || (tool !== 'pen' && tool !== 'highlight' && tool !== 'eraser' && tool !== 'strokeera')) { ring.style.display = 'none'; return; }
     var d = ringDiameter(), bg = (tool === 'pen' || tool === 'highlight') ? color : 'transparent', op = tool === 'highlight' ? '.55' : '1';
     if (d !== ring._d) { ring.style.width = ring.style.height = d + 'px'; ring._d = d; }
-    ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px';
+    ring.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0) translate(-50%,-50%)';
     if (ring.style.display !== 'block') ring.style.display = 'block';
     if (bg !== ring._bg) { ring.style.background = bg; ring._bg = bg; }
     if (op !== ring._op) { ring.style.opacity = op; ring._op = op; }
@@ -25321,6 +25339,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     if (textEl) commitText();
     drawMode = on;
     cv.classList.toggle('sp-on', on);
+    document.documentElement.classList.toggle('sp-drawing', on);
     if (!on) { ring.style.display = 'none'; laser.style.display = 'none'; trail = []; down = false; live = null; sel = []; marquee = null; selDrag = null; shapeDrag = null; hideShapes(); render(); renderLive(); hideHelp(); }
     applyCursor(); refreshBar();
     toast(on ? '✏️  Pen mode  —  ' + TOOL_NAME[tool] + '   (Space = cursor · ? = shortcuts)' : '🖱️  Mouse cursor');
@@ -26560,6 +26579,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
   function typing(e) {
     var t = e.target; if (!t || !t.tagName) return false;
     var tag = t.tagName.toLowerCase();
+    if (tag === 'input' && /^(range|color|checkbox|radio|button)$/.test(t.type)) return false;   // slider / picker focus must not kill shortcuts
     return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable || t.contentEditable === 'true';
   }
   function skipSpace(e) {
@@ -26587,9 +26607,11 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     /* blank board open: keys that drive the test underneath (1-4, Enter, arrows ...) must not touch it */
     if (boardOn && !e.ctrlKey && !e.metaKey && !e.altKey && /^(Digit\d|Numpad\d|Enter|NumpadEnter|Arrow(Left|Right|Up|Down)|PageUp|PageDown|Home|End)$/.test(e.code) && !(e.shiftKey && /^Digit[1-8]$/.test(e.code))) { stop(e); return; }
 
-    if (!drawMode) return;
+    if (!drawMode && !boardOn) return;
 
     var k = e.key;
+    var m = /^Key([A-Z])$/.exec(e.code || '');              // Bengali / Hindi keyboard layouts still work
+    if (m && k.length === 1 && k.charCodeAt(0) > 127) k = m[1].toLowerCase();
 
     /* undo / redo */
     if (e.ctrlKey || e.metaKey) {
@@ -26606,7 +26628,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
       var gp = document.getElementById('gcp-panel');
       if (gp && gp.classList.contains('open')) return;     // let the control panel close first
       stop(e);
-      if (helpEl.classList.contains('sp-show')) hideHelp(); else if (shVisible()) hideShapes(); else if (sel.length) clearSel(); else setMode(false);
+      if (helpEl.classList.contains('sp-show')) hideHelp(); else if (shVisible()) hideShapes(); else if (sel.length) clearSel(); else if (drawMode) setMode(false); else setBoard(false);
       return;
     }
 
@@ -26625,7 +26647,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     if (k === '.' || k === '>') { stop(e); gotoPage(cur + 1); return; }
     var lower = k.length === 1 ? k.toLowerCase() : '';
     if (e.shiftKey && !/[a-z]/i.test(k)) return;
-    if (TOOL_BY_KEY[lower]) { stop(e); setTool(TOOL_BY_KEY[lower]); return; }
+    if (TOOL_BY_KEY[lower]) { stop(e); if (!drawMode) setMode(true); setTool(TOOL_BY_KEY[lower]); return; }
     if (lower === 'f') { stop(e); toggleFill(); return; }
     if (lower === 'q') { stop(e); nextColor(); return; }
     if (lower === 'x') { stop(e); if (e.shiftKey) deletePage(); else if (sel.length) deleteSel(); else clearAll(); return; }
@@ -26669,7 +26691,7 @@ html.lite-mode #sp-pick .spp-foot .spp-go:disabled{opacity:.4!important}
     var w = function () { var r = f.apply(this, arguments); try { syncView(); } catch (err) { console.error(err); } return r; };
     w.__sp = true; window[n] = w;
   });
-  setInterval(function () { if (document.hidden || (window.__gpBusy && window.__gpBusy())) return; try { syncView(); svRebind(); checkShift(); } catch (_) {} }, 1000);
+  setInterval(function () { if (down || document.hidden || (window.__gpBusy && window.__gpBusy())) return; try { syncView(); svRebind(); checkShift(); } catch (_) {} }, 1000);
 
   /* ───────── go ───────── */
   setup(); sizeTrail(); applyCursor(); refreshBar();
@@ -37653,6 +37675,10 @@ html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .au-revb{margin:0 0 
 html:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row .ytw-btn{width:58px;padding:0!important}
 }
 html.lite-mode:not(#px):not(#py):not(#pz):not(#pq) body .subtopic-row:not(.ssx-hide){background:#fff!important;border-color:#000!important;box-shadow:none}
+</style>
+<style id="spSmoothCss">
+html.sp-drawing *,html.sp-drawing *::before,html.sp-drawing *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#sp-ring{will-change:transform}
 </style>
 </body>
 
